@@ -756,6 +756,10 @@ PRICES: dict[tuple[str, str], Price] = {
         "Baseten's list price for the same model", "https://www.baseten.co/library/mammoth-1/", "2026-11-01", 0.10,
         applies_to="maker",
     ),
+    ("baselabs", "baselabs/bison-1"): Price(
+        "Baseten's list price for the same model", "https://www.baseten.co/library/bison-1/", "2026-11-28", 0.10,
+        applies_to="maker",
+    ),
     # Setups on our GPUs whose weights a public API also serves (read 5 November 2026), at that host's list price for
     # the same weights. OpenRouter's endpoints API gives each host's price and precision. Gemma 4 31B and Qwen3-14B:
     # DeepInfra's standard FP8 endpoint, the price OpenRouter's model list gives for each (no cache rate).
