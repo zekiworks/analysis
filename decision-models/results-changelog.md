@@ -2,6 +2,15 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 73629171 (28 November 2026)
+
+- Base Labs' bison-1 (baselabs/bison-1 at bf8350b, a decision model post-trained from Gemma 4 31B; Ümit #18345, #18393) on logic's load (one RTX PRO 6000, Base Labs' decision server, BF16, one question per request; probabilities rounded to 6 places, as elephant-1's and mammoth-1's). Turkish Text (run 1648): 1,536 of 2,198 right (69.9%); English (1644): 485 of 547 (88.7%); English "I don't know" (1646): 417 (76.2%); Turkish "Bilmiyorum" (1651). Its card lists English only, so the Turkish leaderboards mark it as not officially supported. Cost at Baseten's list price for the same model ($0.10 per million input tokens).
+- No Page images: the Base Labs decision server reads text only, as for elephant-1 and mammoth-1. No Stability row: bison-1 ran one repeat of the Turkish Text (run 1649), and Stability shows setups repeated five times.
+- The fixed copy follows the new data.
+  - Summary: bison-1 at 69.9%, between GLiDE 27B (71.1%) and the twelve setups at 66.9% to 68.7%.
+  - What we found: bison-1 scored higher than Gemma 4 31B on Reading only, and is named so.
+  - SubQ Snap Preview's routing places move one down (nineteenth, twenty-sixth, twenty-fourth, twenty-third).
+
 ## Results 8cb5ac15 (23 November 2026)
 
 - Hugging Face's SmolLM3-3B (HuggingFaceTB/SmolLM3-3B at a07cc9a, 3.08B), English reading only, on logic's shared load (vLLM v0.30.0, temperature 0; Ümit #13443, published on her "publish always", #15456). Thinking on, seeds 0, 1, 2 (runs 1625, 1627, 1630): 325, 321 and 325 of 547 right (59.4%, 58.7%, 59.4%); "I don't know" (1626) 312 (57.0%). Thinking off, seeds 0, 1, 2 (1633, 1635, 1636): 165, 164 and 165 (30.2%, 30.0%, 30.2%); "I don't know" (1634) 111 (20.3%).

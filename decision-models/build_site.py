@@ -123,7 +123,7 @@ def not_measured_note(data: Data) -> str:
 
 # The summary under the intro (fixed copy in index.html): its accuracy line, word for word as the user gave it, and the
 # most words the whole block may show; summary_checks tests both on every build.
-SUMMARY_ACCURACY = "Accuracy: Copernicus-31B and KnowLine-31B-Gen1.5 tied at 81.8%, KnowLine-31B-Gen2 at 81.2% and Turion Jev 31B at 80.1%, tied with them; REAX 1.3, Karpo Decision 31B, Gemini Decision 1 and d1-ultra, tied at 77.1% to 77.9%; Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%; GLiDE 27B at 71.1%; then twelve setups at 66.9% to 68.7%."
+SUMMARY_ACCURACY = "Accuracy: Copernicus-31B and KnowLine-31B-Gen1.5 tied at 81.8%, KnowLine-31B-Gen2 at 81.2% and Turion Jev 31B at 80.1%, tied with them; REAX 1.3, Karpo Decision 31B, Gemini Decision 1 and d1-ultra, tied at 77.1% to 77.9%; Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%; GLiDE 27B at 71.1%; bison-1 at 69.9%; then twelve setups at 66.9% to 68.7%."
 SUMMARY_WORDS = 150
 # The LLMs the Routing tab puts behind a decision model: sitebuild.site.ROUTE_LLMS (key, label, URL slug, request sizes).
 # Copy about the routing LLMs at one question per request covers only those with a run at that size.
@@ -937,13 +937,14 @@ def copy_checks(data: Data) -> list[str]:
     check("and accuracy falls 0.16 points (replay)", round(-100 * one["difference"], 2) == 0.16)
     order = sorted((run for run in decision if (run["run"], sonnet16["run"]) in cascades),
                    key=lambda run: -cascades[(run["run"], sonnet16["run"])]["held_out"]["answered"])
-    # Eighteenth since Microsoft-Decision-1.1 joined above it (18 November 2026).
-    check("SubQ Snap Preview eighteenth among decision models in front of Sonnet (16 per request)", order.index(subq) == 17)
+    # Nineteenth since bison-1 joined above it (28 November 2026).
+    check(f"SubQ Snap Preview nineteenth among decision models in front of Sonnet (16 per request): place {order.index(subq) + 1}",
+          order.index(subq) == 18)
     # Its routing places in front of Opus and Astra (Decider 27B v1.3 joined above it on 14 November 2026, d1.2-ultra
     # and, at one question per request in front of Opus, d1.2 on 16 November; SubQ Snap 1.2 at 16 per request on 18
-    # November).
-    for size, key, place, word in ((16, "opus", 25, "twenty-fifth"), (1, "opus", 25, "twenty-fifth"),
-                                   (16, "astra", 23, "twenty-third"), (1, "astra", 22, "twenty-second")):
+    # November; bison-1 on 28 November).
+    for size, key, place, word in ((16, "opus", 26, "twenty-sixth"), (1, "opus", 26, "twenty-sixth"),
+                                   (16, "astra", 24, "twenty-fourth"), (1, "astra", 23, "twenty-third")):
         frontier = data.named(key, size)["run"]
         ranked = sorted((run for run in decision if (run["run"], frontier) in cascades),
                         key=lambda run: -cascades[(run["run"], frontier)]["held_out"]["answered"])
@@ -1011,11 +1012,13 @@ def copy_checks(data: Data) -> list[str]:
     check("Summary: Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%",
           ranked[8] is sigma and percent(sigma) == "75.0" and ranked[9] is sieve and percent(sieve) == "74.2")
     check("Summary: GLiDE 27B at 71.1%", ranked[10] is glide27 and percent(glide27) == "71.1")
+    bison = data.by_name("baselabs/bison-1")
+    check("Summary: bison-1 at 69.9%", ranked[11] is bison and percent(bison) == "69.9")
     near = (with_web, glide12, decider13, glide, d3, d3_ultra, drex_v1, drex_11, mammoth, decider, decider12,
             data.by_name("d1.2-ultra"))
     check("Summary: then twelve setups (Decider v1.2 with web search, GLiDE v1.2, Decider v1.3, hosted GLiDE, d3, "
           "d3-ultra, Drex Max v1 and v1.1, Mammoth-1, Decider v1.1 and v1.2 on our DGX Spark, d1.2-ultra) at 66.9% to 68.7%",
-          {run["run"] for run in ranked[11:23]} == {run["run"] for run in near}
+          {run["run"] for run in ranked[12:24]} == {run["run"] for run in near}
           and min(percent(run) for run in near) == "66.9" and max(percent(run) for run in near) == "68.7")
     calibrated = sorted(decision, key=lambda run: run["confidence"]["ece"])
     check("Summary: calibration gap, as shipped: d1.1 had the smallest gap among decision models",

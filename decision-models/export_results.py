@@ -624,6 +624,18 @@ MODELS: dict[str, dict[str, Any]] = {
         "check before its runs allowed for it. Its card lists English only.",
         "hardware": f"1 × {GPU}; BF16",
     },
+    "baselabs/bison-1": {
+        "name": "bison-1",
+        "note": "Base Labs' released bison-1 weights (baselabs/bison-1 at bf8350b), a decision model post-trained from "
+        "Gemma 4 31B (a full fine-tune of the language model, the vision encoder frozen) that also reads images. It ran on "
+        "our hardware through Base Labs' own decision server for it (attention without the causal mask, the checkpoint's "
+        "slot readout, BF16), one request at a time. Our runner's "
+        "Base Labs route sends text only, so it is not on the Page images tab. The card mentions a trained \"I don't "
+        "know\" option; our questions offer five options, and its \"I don't know\" runs offer a sixth. Probabilities "
+        "rounded to 6 decimals by the model's own server. They sum to 1 only within that rounding, and the check before "
+        "its runs allowed for it. Its card lists English only.",
+        "hardware": f"1 × {GPU}; BF16",
+    },
     # The engine loads both parts in FP8 (block-128) on one RTX PRO 6000 Blackwell (96 GB), peak reserved memory about
     # 88.5 GiB (the model card).
     "reax13": {
@@ -1265,6 +1277,11 @@ SIZES: dict[str, dict[str, Any]] = {
                            "repo": "baselabs/mammoth-1", "commit": "61cec44",
                            "sources": ["counted from the checkpoint's safetensors, baselabs/mammoth-1@61cec44",
                                        "https://huggingface.co/baselabs/mammoth-1"], "read": READ},
+    # The card: "bison-1 is a 31B parameter decision model". The checkpoint stores its LM head apart from the embeddings.
+    "baselabs/bison-1": {"total": 32_682_375_020, "scope": "language model with its LM head + 0.58B vision encoder",
+                         "repo": "baselabs/bison-1", "commit": "bf8350b",
+                         "sources": ["counted from the checkpoint's safetensors, baselabs/bison-1@bf8350b",
+                                     "https://huggingface.co/baselabs/bison-1"], "read": "2026-11-28"},
     # Both parts score every question; the card states no count.
     "reax13": {"total": 57_359_722_272, "scope": "two full models: part G (Gemma 4 31B line, with vision encoder) + part Q "
                                                   "(Qwen3.8-27B line, with vision encoder and 255-way readout)",
@@ -2856,6 +2873,8 @@ OPTION_WORD_NOT_RUN: dict[tuple[str, str, str | None], str] = {
     "Decisions API through OpenRouter), after the option-word check; not asked with “I don't know” yet.",
     ("gliclass", "knowledgator/gliclass-v4-edge", None): "added to the Hallucination tab on 12 November 2026 (run on our "
     "GPU), after the option-word check; not asked with “I don't know” yet.",
+    ("baselabs", "baselabs/bison-1", None): "added to the Hallucination tab on 28 November 2026 (run on our GPU; Ümit "
+    "#18345), after the option-word check; not asked with “I don't know” yet.",
 }
 # The hosted GLiDE rerun (results.json `hosted_glide_rerun`): Fastino changed the hosted model after 6 October, so a new
 # five-option run with the main prompts' version replaces RERUN_REPLACES as the original run of the model's "I don't

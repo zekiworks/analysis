@@ -4,12 +4,12 @@
   "logic": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-logic.json",
    "published": true,
-   "seen": "2026-11-23",
+   "seen": "2026-11-28",
    "file": {
     "bench": "logic",
     "title": "Logic",
     "url": "https://zekiworks.github.io/analysis/logic/logic/",
-    "updated": "2026-11-22T23:00:25Z",
+    "updated": "2026-11-26T00:46:08Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 1,125 Logic questions right (accuracy 100%)"
@@ -3729,17 +3729,17 @@
      }
     ]
    },
-   "sha256": "a06a19c56a9388faae50c1562afb9874598cf085765bcfdf99ed7da50c659d7b"
+   "sha256": "c98b943fe4170bff0e053fb4552384bc4c0b076dc31d761929e2955088a45a5a"
   },
   "math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-math.json",
    "published": true,
-   "seen": "2026-11-23",
+   "seen": "2026-11-28",
    "file": {
     "bench": "math",
     "title": "Math",
     "url": "https://zekiworks.github.io/analysis/logic/math/",
-    "updated": "2026-11-22T23:00:25Z",
+    "updated": "2026-11-26T00:46:08Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 2,163 Math questions right (accuracy 100%)"
@@ -3932,6 +3932,38 @@
       "runs": [
        "math:claude-sonnet-5.5-sub_en",
        "math:claude-sonnet-5.5-sub_en_dontknow"
+      ],
+      "notes": "hosted API (the maker's service)",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "display_name": "Gemini 4 Neon",
+      "tag": "chat",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "Gemini 4 Neon (Antigravity subscription)",
+      "maker": "Google",
+      "kind": "chat",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 99.59546925566343,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9967637540453075,
+       "questions": 2163,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "math:gemini-4-neon-sub_en",
+       "math:gemini-4-neon-sub_en_dontknow"
       ],
       "notes": "hosted API (the maker's service)",
       "gpu_hours": null,
@@ -7426,22 +7458,56 @@
      }
     ]
    },
-   "sha256": "5652e2a239d3a98dc0a6de98472bb088f7d219517fd0eb8ee7e1a62cd47cfd71"
+   "sha256": "02b8e2872423f66fcf439279e99a8064b9b12a69793354d5a537128de4733a6d"
   },
   "logic-math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores.json",
    "published": true,
-   "seen": "2026-11-23",
+   "seen": "2026-11-28",
    "file": {
     "bench": "logic-math",
     "title": "Logic & Math",
     "url": "https://zekiworks.github.io/analysis/logic/",
-    "updated": "2026-11-22T23:00:25Z",
+    "updated": "2026-11-26T00:46:08Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
     },
     "models": [
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "display_name": "Gemini 4 Neon",
+      "tag": "chat",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "Gemini 4 Neon (Antigravity subscription)",
+      "maker": "Google",
+      "kind": "chat",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 98.5933698296837,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9887469586374696,
+       "questions": 3288,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "logic:gemini-4-neon-sub_en",
+       "math:gemini-4-neon-sub_en",
+       "logic:gemini-4-neon-sub_en_dontknow",
+       "math:gemini-4-neon-sub_en_dontknow"
+      ],
+      "notes": "hosted API (the maker's service)",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
      {
       "repo": null,
       "commit": null,
@@ -11284,12 +11350,12 @@
      }
     ]
    },
-   "sha256": "b11d8247b2d24651fdcf8a7c577e0e9ba34a00c81f73eaed74e701539c035381"
+   "sha256": "5cfa31166b435f61c73ed8a0d2a31705c034e79806142ffe471036d32d1db739"
   },
   "backgammon": {
    "url": "https://zekiworks.github.io/analysis/backgammon/bench-scores.json",
    "published": true,
-   "seen": "2026-11-24",
+   "seen": "2026-11-28",
    "file": {
     "bench": "backgammon",
     "models": [
@@ -12799,10 +12865,10 @@
      "zero": "0 = a random legal play's error rate in the same league (League 1: 121.1, League 2: 117.9, League 3: 117.6; late entries: the league whose field they played); below 0 = worse than a random legal play. score = 100 × (1 − error rate / Random's error rate in that league); error rate (PR) = 500 × mean GNUbg equity loss per decision"
     },
     "title": "Backgammon",
-    "updated": "2026-11-24T11:43Z",
+    "updated": "2026-11-26T00:16Z",
     "url": "https://zekiworks.github.io/analysis/backgammon/"
    },
-   "sha256": "2873b52c388ed1bd8a5685af2f13c52de003e75e6def3ca67d3a21224be5d244"
+   "sha256": "715c1bf3addea10d39898649b8fbf5b7c1a164e961f80b39ef0ab131803c947d"
   },
   "grading": {
    "url": "https://zekiworks.github.io/analysis/grading/bench-scores.json",
