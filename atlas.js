@@ -1,9 +1,11 @@
 'use strict';
 const dates=[]; // data/index.json's snapshots, its default first (init)
-// All benches last, after the five benches (Ümit #11580).
-const sections=['Reading & Grammar','Logic & Math','Backgammon','Answer Check','Toolbench','Science','All benches'];
-const pages=['decision-models/','logic/','backgammon/','grading/','tool-calling/','science/results.json','all-benches/'];
-const initialTracks=['English Reading','Logic','Risk judgement ranking','Grading','Candidate setups','Maths','Combined'];
+// All benches last, after the five benches (Ümit #11580). The thesis reading benchmark's four domains sit after
+// Toolbench (Ümit #19126, logic #19128): Coding (data domain 'programming'), Medicine, Law, Finance.
+const sections=['Reading & Grammar','Logic & Math','Backgammon','Answer Check','Toolbench','Coding','Medicine','Law','Finance','Science','All benches'];
+const thesisSections=['Coding','Medicine','Law','Finance'];
+const pages=['decision-models/','logic/','backgammon/','grading/','tool-calling/','','','','','science/results.json','all-benches/'];
+const initialTracks=['English Reading','Logic','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Maths','Combined'];
 const sourceViews=new Map(), guides=new Map();
 const data=new Map(), records=new Map(), commits=new Map();
 const originSite='https://zekiworks.github.io/analysis/';
@@ -108,7 +110,8 @@ function cohortTabs(f){
  function line(field,label,titles,values){
   return '<div class="cohortTabs" role="group" aria-label="'+label+'">'+values.map(v=>'<button data-cohort="'+field+'" data-value="'+v+'" aria-pressed="'+(s[field]===v)+'" class="'+(s[field]===v?'on':'')+'">'+safe(titles[v]||v)+'</button>').join('')+'</div>';
  }
- const types=Object.keys(typeTitles).filter(v=>v==='all'||v===s.models||f.base.some(r=>(r.modelType||'unclassified')===v));
+ // a thesis domain offers Chat models and Decision models before any of its runs are in (Ümit #19126)
+ const types=Object.keys(typeTitles).filter(v=>v==='all'||v===s.models||thesisSections.includes(s.section)&&['chat','decision'].includes(v)||f.base.some(r=>(r.modelType||'unclassified')===v));
  const available=f.base.filter(r=>s.models==='all'||(r.modelType||'unclassified')===s.models);
  const sizes=Object.keys(sizeTitles).filter(v=>v==='all'||v===s.size||['tiny','small','medium','large','efficient','workhorse','flagship','undisclosed'].includes(v)||available.some(r=>(r.modelClass||'unclassified')===v));
  // Model type first, as buttons on their own line, the size classes under it (Ümit #18991: choose Chat models or
@@ -251,6 +254,8 @@ function resultNoteText(){
  if(s.panel==='Learning pilot')return '<div class="notice neutral">Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.</div>';
  // Only an old snapshot from before Toolbench's first runs holds just the candidate roster (Ümit #12020).
  if(s.section==='Toolbench'&&!(data.get(s.snapshot)||[]).some(r=>r.section==='Toolbench'&&['Results','Pilot results'].includes(r.track)))return '<div class="notice neutral">The source records zero model runs in this snapshot. Candidates appear with their preparation status.</div>';
+ // Thesis reading: navigation before results (logic #19128: no scores until the question banks pass their checks)
+ if(thesisSections.includes(s.section)&&!(data.get(s.snapshot)||[]).some(r=>r.section===s.section)){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<div class="notice neutral"><strong>'+safe(tr('Validation in progress'))+'</strong>. '+safe(tr('Thesis reading: multiple-choice questions answered from passages of graduate theses (82 doctoral and 18 master\u2019s theses across the four domains; 98 passages translated from Turkish to English and checked, 2 written in English). This domain has 25 thesis passages and 150 candidate questions (three author banks of 50). No model scores are published until the question banks pass their final checks.'))+'</div>'}
  return '';
 }
 function readerSources(){
@@ -398,7 +403,7 @@ function resultSurface(f){
  const radio=(layout,label,icon)=>'<button aria-pressed="'+(s.layout===layout)+'" class="'+(s.layout===layout?'active':'')+'" data-layout="'+layout+'">'+ic(icon)+label+'</button>';
  let content='';
  const roster=s.section==='Toolbench'&&rows.some(r=>r.track==='Candidate setups'); // the pre-run roster's own table
- if(!n)content='<div class="empty"><strong>No records match these filters.</strong>Choose another source snapshot or reset your filters.<br><button class="textLink" data-act="reset">Reset filters</button></div>';
+ if(!n)content=thesisSections.includes(s.section)&&!f.base.length?'<div class="empty"><strong>No model scores yet.</strong>Runs start once the question banks pass their final checks.</div>':'<div class="empty"><strong>No records match these filters.</strong>Choose another source snapshot or reset your filters.<br><button class="textLink" data-act="reset">Reset filters</button></div>';
  else if(s.layout==='resources')content=usageTable(rows);
  else if(s.layout==='chart'&&!roster){
   const primary=metric(one);
