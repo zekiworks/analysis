@@ -7,10 +7,11 @@ const sections=['Reading & Grammar','Logic & Math','Graphs','Backgammon','Answer
 const thesisSections=['Coding','Medicine','Law','Finance'];
 const pages=['decision-models/','logic/','','backgammon/','grading/','tool-calling/','','','','','science/results.json','all-benches/'];
 const initialTracks=['English Reading','Logic','Chart reading','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Maths','Combined'];
-// sections opened before their scores (no rows yet): what the note above the empty table says, and the table's line
-const thesisNote='Thesis reading: multiple-choice questions answered from passages of graduate theses (82 doctoral and 18 master\u2019s theses across the four domains; 98 passages translated from Turkish to English and checked, 2 written in English). This domain has 25 thesis passages and 150 candidate questions (three author banks of 50). No model scores are published until the question banks pass their final checks.';
-const pendingSections={...Object.fromEntries(thesisSections.map(t=>[t,[thesisNote,'Runs start once the question banks pass their final checks.']])),
- Graphs:['Graphs: questions about charts from 1,620 university theses (BA, MA or PhD). The model sees one chart and answers in English; numbers count as right within a small tolerance. Main set: 6,408 questions on 2,945 charts. Hard set: 515 questions on 428 charts. Scores are published once the answer keys have been checked.','Scores appear once the answer keys have been checked.']};
+// sections opened before their scores (no rows yet): one short line, the rest behind 'What this measures →' as on
+// Tool Calling (Ümit #19253: no long text)
+const thesisNote='Multiple-choice questions answered from passages of graduate theses (82 doctoral and 18 master\u2019s theses across the four domains; 98 passages translated from Turkish to English and checked, 2 written in English). This domain has 25 thesis passages and 150 candidate questions (three author banks of 50).';
+const pendingSections={...Object.fromEntries(thesisSections.map(t=>[t,['Runs start once the question banks pass their final checks.',thesisNote]])),
+ Graphs:['Scores appear once the answer keys have been checked.','Questions about charts from 1,620 university PhD theses. The model sees one chart and answers in English; a number counts as right within a small tolerance. Main set: 6,408 questions on 2,945 charts. Hard set: 515 questions on 428 charts.']};
 const sourceViews=new Map(), guides=new Map();
 const data=new Map(), records=new Map(), commits=new Map();
 const originSite='https://zekiworks.github.io/analysis/';
@@ -247,7 +248,7 @@ function resultNote(f){
 // the picture part of Humanity's First Exam (Ümit #17787/#17820)
 sciAbout["Humanity's First Exam (pictures)"]="Google DeepMind's Humanity's First Exam, the public picture part: 64 prompts in 16 families of 4 versions, each with a picture to read, asked 6 times at the maker's settings, one prompt per request, judged like the text part. The row shows the share of right answers; the details give Family pass^4 (all 4 tries right on all 4 versions). Models whose card says they read no images are listed as 'text only'; models our route could not send pictures to are listed as not run. Provisional: judged by Gemini 4 Neon until the report's own judge (Gemini 3.1 Pro) is reachable.";
  const sciKey=s.section==='Science'?(f?.chosen||'').replace(/ \(Turkish\)$/,''):'';
- const about=sciAbout[sciKey]?'<p class="whatLink">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)(sciAbout[sciKey]))+'</p>':'';
+ const about=sciAbout[sciKey]?whatMore(sciAbout[sciKey]):'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Show the newest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
@@ -255,14 +256,16 @@ sciAbout["Humanity's First Exam (pictures)"]="Google DeepMind's Humanity's First
  return what+about+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
 }
 function resultNoteText(){
- if(s.panel==='Learning')return '<div class="notice neutral">The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.</div>';
- if(s.panel==='Learning pilot')return '<div class="notice neutral">Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.</div>';
+ if(s.panel==='Learning')return whatMore('The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.');
+ if(s.panel==='Learning pilot')return whatMore('Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.');
  // Only an old snapshot from before Toolbench's first runs holds just the candidate roster (Ümit #12020).
  if(s.section==='Toolbench'&&!(data.get(s.snapshot)||[]).some(r=>r.section==='Toolbench'&&['Results','Pilot results'].includes(r.track)))return '<div class="notice neutral">The source records zero model runs in this snapshot. Candidates appear with their preparation status.</div>';
  // Sections opened before their scores: thesis reading (logic #19128), Graphs (Ümit #19226)
- if(pendingSections[s.section]&&!(data.get(s.snapshot)||[]).some(r=>r.section===s.section)){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<div class="notice neutral"><strong>'+safe(tr('Validation in progress'))+'</strong>. '+safe(tr(pendingSections[s.section][0]))+'</div>'}
+ if(pendingSections[s.section]&&!(data.get(s.snapshot)||[]).some(r=>r.section===s.section)){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<div class="notice neutral"><strong>'+safe(tr('Validation in progress'))+'</strong>: '+safe(tr(pendingSections[s.section][0]))+'</div>'+whatMore(pendingSections[s.section][1])}
  return '';
 }
+// Every explanation of what a tab measures is folded behind one link, as Tool Calling's (Ümit #19253, #19257)
+function whatMore(text){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<details class="whatMore"><summary>'+safe(tr('What this measures →'))+'</summary><p>'+safe(tr(text))+'</p></details>'}
 function readerSources(){
  const url=pageMap()[s.panel]?.url||sourceViews.get(s.snapshot)?.[s.section]?.[s.panel];
  return url?'<p class="guideLinks">'+ext(url,'Open published page')+'</p>':'';
@@ -415,7 +418,7 @@ function resultSurface(f){
  const radio=(layout,label,icon)=>'<button aria-pressed="'+(s.layout===layout)+'" class="'+(s.layout===layout?'active':'')+'" data-layout="'+layout+'">'+ic(icon)+label+'</button>';
  let content='';
  const roster=s.section==='Toolbench'&&rows.some(r=>r.track==='Candidate setups'); // the pre-run roster's own table
- if(!n)content=pendingSections[s.section]&&!f.base.length?'<div class="empty"><strong>No model scores yet.</strong>'+safe(pendingSections[s.section][1])+'</div>':'<div class="empty"><strong>No records match these filters.</strong>Choose another source snapshot or reset your filters.<br><button class="textLink" data-act="reset">Reset filters</button></div>';
+ if(!n)content=pendingSections[s.section]&&!f.base.length?'<div class="empty"><strong>No model scores yet.</strong></div>':'<div class="empty"><strong>No records match these filters.</strong>Choose another source snapshot or reset your filters.<br><button class="textLink" data-act="reset">Reset filters</button></div>';
  else if(s.layout==='resources')content=usageTable(rows);
  else if(s.layout==='chart'&&!roster){
   const primary=metric(one);
@@ -426,7 +429,9 @@ function resultSurface(f){
   const md=s.layout==='metrics';
   const candidates=roster;
   const besideLabel=rows.find(r=>r.besideLabel)?.besideLabel;
-  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Rank¹','Model and setup',measure,s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score','Cost','Latency'];
+  // Hallucination beside the score, never in it, like Artificial Analysis (Ümit #19232/#19235, toolbench #19255)
+  const hallCol=!md&&!candidates&&rows.some(r=>has(r.hall));
+  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Rank¹','Model and setup',measure,s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score',...(hallCol?['Hallucination']:[]),'Cost','Latency'];
   const sortKey={Cost:'cost',Latency:'latency'};
   const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';if(k===null||candidates)return '<th scope="col"'+tip+'>'+safe(h)+'</th>';
    const on=s.sort===k;return '<th scope="col"'+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
@@ -439,7 +444,7 @@ function resultSurface(f){
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
     const second=measure==='Normalized score'?numCell(has(r.acc)?r.acc*100:null):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):numCell(r.norm);
     if(md)main+=usageColumns(r)+'<td>'+numCell(has(r.ece)?r.ece*100:null)+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+numCell(r.invalid)+'</td><td>'+numCell(r.abst)+'</td>';
-    else main+='<td><div class="measure"><span class="value">'+(m===null?nil:val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar"><span style="width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td><td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):nil):second)+'</td>'+usageColumns(r);
+    else main+='<td><div class="measure"><span class="value">'+(m===null?nil:val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar"><span style="width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td><td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):nil):second)+'</td>'+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':nil)+'</span></td>':'')+usageColumns(r);
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
  }
@@ -463,6 +468,7 @@ function metricEntries(r){
  ...(r.totalRequestTime?[entry('Summed request time',duration(r.totalRequestTime.seconds),r.totalRequestTime.scope)]:[]),
  ...(has(r.timingP90)?[entry('P90 request latency',duration(r.timingP90),'Per request')]:[]),
  entry('Calibration · ECE',has(r.ece)?fmtNum(r.ece*100,2)+' points':null),
+ ...(has(r.hall)?[entry('Hallucination',fmtNum(r.hall,1)+'%',r.hallLabel)]:[]),
  entry('Confidence',p(r.confidence),[r.confType,r.confSource].filter(Boolean).join(' · ')),
  entry('Invalid responses',r.invalid,'responses'),entry('Abstentions',r.abst,'responses'),entry('Risk judgement',has(r.risk)?fmtNum(r.risk,2)+' / 100':null,has(r.riskN)?fmtNum(r.riskN)+' decisions with a risk or safety tradeoff':null),
  entry('Error rate',has(r.err)?fmtNum(r.err,3)+' PR':null),...(r.lowMetric?[entry(r.lowMetric.label,has(r.lowMetric.value)?fmtNum(r.lowMetric.value,r.lowMetric.digits??2)+(r.lowMetric.unit||''):null,'lower is better')]:[]),entry('Risk interval',r.riskCI?.map(x=>fmtNum(x,2)).join(' – ')),
