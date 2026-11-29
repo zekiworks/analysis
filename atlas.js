@@ -281,9 +281,9 @@ const HEAD_HELP={"Change in risks found (percentage points, after − before)": 
 const LEARN_LABELS={"Risks found change (pp)": ["Change in risks found (percentage points, after − before)", "How much more often the model took a worthwhile risk after its own lessons than before: the share of positions where the risk pays that it took, after minus before, in percentage points. Negative means less often."], "Right safety change (pp)": ["Change in right safety plays (percentage points, after − before)", "How much more often the model correctly played safe after its own lessons than before: the share of positions where safety pays that it played safe, after minus before, in percentage points. Negative means less often."], "Risks found change · 95% interval (pp)": ["Change in risks found · 95% interval (percentage points)", null], "Right safety change · 95% interval (pp)": ["Change in right safety plays · 95% interval (percentage points)", null], "Threshold (pp)": ["Threshold (percentage points)", null], "Empty run range (pp)": ["Empty run range (percentage points)", null]};
 function metric(r){
  if(r.verdict&&has(r.learningMetrics?.['Risks found change (pp)']))return ['Change in risks found (percentage points, after − before)',r.learningMetrics['Risks found change (pp)'],' pp'];
- // a row with its own headline score (Toolbench finance choice: Decision Score, Ümit #19144): that first, the share
- // right beside it
- if(r.scoreLabel&&has(r.norm))return [r.scoreLabel,r.norm,'/100'];
+ // a share right with its own name (Toolbench finance choice: First tool right, Tasks passed); the Decision Score
+ // stands beside it, not in it: calibration stays out of the headline, as Artificial Analysis keeps it (Ümit #19200)
+ if(r.passLabel&&has(r.acc))return [r.passLabel,r.acc*100,'%'];
  if(has(r.acc))return ['Raw accuracy',r.acc*100,'%'];
  if(has(r.risk))return ['Risk judgement',r.risk,'/100'];
  if(has(r.err))return ['Error rate',r.err,' PR'];
@@ -420,8 +420,8 @@ function resultSurface(f){
  }else{
   const md=s.layout==='metrics';
   const candidates=roster;
-  const passLabel=rows.find(r=>r.scoreLabel&&r.passLabel)?.passLabel;
-  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Rank¹','Model and setup',measure,s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':passLabel&&measure!=='Raw accuracy'?passLabel:'Norm. score','Cost','Latency'];
+  const besideLabel=rows.find(r=>r.besideLabel)?.besideLabel;
+  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Rank¹','Model and setup',measure,s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score','Cost','Latency'];
   const sortKey={Cost:'cost',Latency:'latency'};
   const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';if(k===null||candidates)return '<th scope="col"'+tip+'>'+safe(h)+'</th>';
    const on=s.sort===k;return '<th scope="col"'+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
@@ -432,7 +432,7 @@ function resultSurface(f){
     if(!md)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(r.rank):nil)+'</td>';
     main+='<td>'+recButton(r)+(r.status!=='Published'?'<span class="pill mutedPill">'+safe(r.status)+'</span>':'')+'</td>';
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
-    const second=measure==='Normalized score'?numCell(has(r.acc)?r.acc*100:null):r.scoreLabel&&passLabel&&measure!=='Raw accuracy'?'<span class="value">'+(has(r.acc)?val(r.acc*100,1)+'%':nil)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):numCell(r.norm);
+    const second=measure==='Normalized score'?numCell(has(r.acc)?r.acc*100:null):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):numCell(r.norm);
     if(md)main+=usageColumns(r)+'<td>'+numCell(has(r.ece)?r.ece*100:null)+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+numCell(r.invalid)+'</td><td>'+numCell(r.abst)+'</td>';
     else main+='<td><div class="measure"><span class="value">'+(m===null?nil:val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar"><span style="width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td><td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):nil):second)+'</td>'+usageColumns(r);
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
@@ -450,7 +450,7 @@ function metricEntries(r){
  const hint=(...items)=>items.filter(Boolean).join(' · ');
  return [
  entry('Raw accuracy',p(r.acc),has(r.right)&&has(r.n)?fmtNum(r.right,2)+' / '+fmtNum(r.n,0):null),
- entry(r.scoreLabel||'Normalized score',has(r.norm)?fmtNum(r.norm,2):null,r.normLabel||'0 = chance, 100 = every answer right; below chance is negative'),
+ entry(r.besideLabel||'Normalized score',has(r.norm)?fmtNum(r.norm,2):null,r.normLabel||'0 = chance, 100 = every answer right; below chance is negative'),
  entry(r.rankType||'Published rank',r.rank),entry('Confidence interval',ciValue(r),r.ciType),
  entry('Cost',m.cost.value,hint(m.cost.scope,m.cost.unit,m.cost.basis)),
  entry('Latency',m.time.value,hint(m.time.scope,m.time.basis)),
