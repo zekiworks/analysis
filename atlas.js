@@ -111,10 +111,11 @@ function cohortTabs(f){
  const types=Object.keys(typeTitles).filter(v=>v==='all'||v===s.models||f.base.some(r=>(r.modelType||'unclassified')===v));
  const available=f.base.filter(r=>s.models==='all'||(r.modelType||'unclassified')===s.models);
  const sizes=Object.keys(sizeTitles).filter(v=>v==='all'||v===s.size||['tiny','small','medium','large','efficient','workhorse','flagship','undisclosed'].includes(v)||available.some(r=>(r.modelClass||'unclassified')===v));
- // One line (Model Atlas plan, #15323; Ümit #16227): the model type as a small menu, the size classes stay visible as
- // buttons, scrolling sideways inside their own row on a phone, so the first results show without scrolling the page
- const typePick='<label class="typePick"><span class="fieldTitle">Model type</span><select data-filter="models" aria-label="Model type">'+types.map(v=>'<option value="'+v+'"'+(s.models===v?' selected':'')+'>'+safe(titles(typeTitles,v))+'</option>').join('')+'</select></label>';
- return '<div class="cohorts"><div class="cohortLine">'+typePick+'<span class="fieldTitle">Model class</span>'+line('size','Model class',sizeTitles,sizes)+'</div></div>';
+ // Model type first, as buttons on their own line, the size classes under it (Ümit #18991: choose Chat models or
+ // Decision models, then see that kind's Tiny/Small/Medium/...); both rows scroll sideways on a phone. Replaces the
+ // one-line type menu of #16227. A section with one model type shows only the size line.
+ const typeLine=types.filter(v=>v!=='all').length>1?'<div class="cohortLine"><span class="fieldTitle">Model type</span>'+line('models','Model type',typeTitles,types)+'</div>':'';
+ return '<div class="cohorts">'+typeLine+'<div class="cohortLine"><span class="fieldTitle">Model class</span>'+line('size','Model class',sizeTitles,sizes)+'</div></div>';
 }
 function inPanel(r){
  if(s.panel==='Learning')return r.track.startsWith('Learning ·');
@@ -374,16 +375,24 @@ function resultSurface(f){
  const bgTabs=s.section==='Backgammon'&&['Results','Learning'].includes(s.panel)&&(data.get(s.snapshot)||[]).some(r=>r.section==='Backgammon'&&r.track.startsWith('Learning ·'));
  // One way to switch experiments, not a menu beside tabs that list the same ones (Ümit #12548, #12549): the section's
  // main experiments as tabs, the rest behind 'More experiments', opened while one of them is shown.
- const main=bgTabs?popular.Backgammon.filter(t=>f.tracks.includes(t)):visibleTracks;
- const extra=f.tracks.filter(t=>!main.includes(t)&&!(bgTabs&&t.startsWith('Learning ·')));
+ // Toolbench in two parts (Ümit #18988, toolbench #18993): Finance (our finance tools: Results, Harder set, the
+ // finance choice tracks, Tool-call confidence) and General tools (the public Tool choice benchmarks); the part of the
+ // shown experiment is chosen, and only that part's experiments are listed
+ const tbGeneral=['Tool choice (decision models)','Tool choice consistency'];
+ const tbPart=t=>tbGeneral.includes(t)?'general':'finance';
+ const inPart=t=>s.section!=='Toolbench'||tbPart(t)===tbPart(f.chosen);
+ const main=(bgTabs?popular.Backgammon.filter(t=>f.tracks.includes(t)):visibleTracks).filter(inPart);
+ const extra=f.tracks.filter(t=>!main.includes(t)&&!(bgTabs&&t.startsWith('Learning ·'))&&inPart(t));
+ const tbFirst=part=>[...(popular.Toolbench||[]),...f.tracks].find(t=>f.tracks.includes(t)&&tbPart(t)===part);
+ const partLine=s.section==='Toolbench'&&tbFirst('general')&&tbFirst('finance')?'<div class="trackTabs inline" role="group" aria-label="Tool calling part">'+[['finance','Finance'],['general','General tools']].map(([p,label])=>'<button data-track="'+safe(tbFirst(p))+'" aria-pressed="'+(tbPart(f.chosen)===p)+'">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)(label))+'</button>').join('')+'</div>':'';
  const tabFor=t=>bgTabs?'<button data-bg-track="'+safe(t)+'" aria-pressed="'+(s.panel==='Results'&&t===f.chosen)+'">'+safe(trackLabel(t))+'</button>'
   :'<button data-track="'+safe(t)+'" aria-pressed="'+(t===f.chosen)+'">'+safe(trackLabel(t))+'</button>';
  const more=extra.length?'<details class="moreTracks"'+(extra.includes(f.chosen)&&s.panel==='Results'||!bgTabs&&extra.includes(f.chosen)?' open':'')+'><summary>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('More experiments'))+' <span class="count">'+extra.length+'</span></summary><div class="trackTabs" role="group" aria-label="More experiments">'+extra.map(tabFor).join('')+'</div></details>':'';
  // Many experiments (Science's English and Turkish sets, its subjects) are one dropdown, not a wall of tabs (Ümit #16227)
  // Backgammon's own tabs stay tabs, on the Table row, and its other experiments are one menu (Model Atlas plan #15323)
  const bgPick=bgTabs?'<div class="trackTabs inline" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+(extra.length?'<div class="trackPick"><select data-filter="track" aria-label="More experiments"><option value=""'+(extra.includes(f.chosen)?'':' selected')+' disabled>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('More experiments'))+' ('+extra.length+')</option>'+extra.map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></div>':''):'';
- const pick=bgPick||(!bgTabs&&main.length+extra.length>4?'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
- const trackTabs=pick||(main.length+extra.length>1?'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
+ const pick=bgPick||(!bgTabs&&main.length+extra.length>4?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
+ const trackTabs=pick||(main.length+extra.length>1||partLine?partLine+'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
  const dims=key=>uniq(f.rows.map(r=>r[key]).filter(v=>v!==undefined));
  const labels=[s.section,...['lang','mode'].map(k=>dims(k).length===1?dims(k)[0]:null),dims('n').length===1&&dims('unit').length===1&&f.rows.every(r=>has(r.n))?fmtNum(dims('n')[0])+' '+(one?.unit||''):null].filter(Boolean);
  const radio=(layout,label,icon)=>'<button aria-pressed="'+(s.layout===layout)+'" class="'+(s.layout===layout?'active':'')+'" data-layout="'+layout+'">'+ic(icon)+label+'</button>';
