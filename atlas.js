@@ -370,6 +370,7 @@ function ordered(rows){
   if(key){const x=key(a),y=key(b);if(x!==null||y!==null){if(x===null)return 1;if(y===null)return -1;if(x!==y)return x-y}}
   return byMain(a,b)||i-j}).map(([r])=>r);
 }
+let liftedPick=''; // set by resultSurface: a menu shown right under the size tabs (Toolbench)
 function resultSurface(f){
  f={...f,rows:ordered(f.rows)};
  const n=f.rows.length, pageSize=10;const last=Math.max(1,Math.ceil(n/pageSize));s.page=Math.min(s.page,last);if(f.chosen)s.track=f.chosen;
@@ -399,8 +400,11 @@ function resultSurface(f){
  // Many experiments (Science's English and Turkish sets, its subjects) are one dropdown, not a wall of tabs (Ümit #16227)
  // Backgammon's own tabs stay tabs, on the Table row, and its other experiments are one menu (Model Atlas plan #15323)
  const bgPick=bgTabs?'<div class="trackTabs inline" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+(extra.length?'<div class="trackPick"><select data-filter="track" aria-label="More experiments"><option value=""'+(extra.includes(f.chosen)?'':' selected')+' disabled>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('More experiments'))+' ('+extra.length+')</option>'+extra.map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></div>':''):'';
- const pick=bgPick||(!bgTabs&&main.length+extra.length>4?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
- const trackTabs=pick||(main.length+extra.length>1||partLine?partLine+'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
+ const pickMenu=bgPick||(!bgTabs&&main.length+extra.length>4?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
+ // Toolbench: its part and experiment menu directly under the size tabs, not in the table's corner (Ümit #19193)
+ liftedPick=s.section==='Toolbench'&&!bgPick&&pickMenu?'<div class="liftedPick">'+pickMenu+'</div>':'';
+ const pick=liftedPick?'':pickMenu;
+ const trackTabs=liftedPick?'':pick||(main.length+extra.length>1||partLine?partLine+'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
  const dims=key=>uniq(f.rows.map(r=>r[key]).filter(v=>v!==undefined));
  const labels=[s.section,...['lang','mode'].map(k=>dims(k).length===1?dims(k)[0]:null),dims('n').length===1&&dims('unit').length===1&&f.rows.every(r=>has(r.n))?fmtNum(dims('n')[0])+' '+(one?.unit||''):null].filter(Boolean);
  const radio=(layout,label,icon)=>'<button aria-pressed="'+(s.layout===layout)+'" class="'+(s.layout===layout?'active':'')+'" data-layout="'+layout+'">'+ic(icon)+label+'</button>';
@@ -1121,7 +1125,7 @@ function render(){
  $('#publicationTabs').innerHTML=s.view==='results'?publicationTabs():'';
  if(!isDecisionPanel())decReturn=null;
  else if(s.view==='results'){$('#workspace').innerHTML=decisionsView();applyLanguage();decAfter();return}
- $('#workspace').innerHTML=s.view==='results'?'<div class="workgrid'+(isRecordPanel()?' single':'')+'">'+(isRecordPanel()?'':'<aside class="sidebar guideSide"><h2>Source</h2>'+renderField('Source snapshot','snapshot',dates,null)+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button></aside>')+'<div class="mainCol">'+(isRecordPanel()?cohortTabs(f)+resultNote(f)+resultSurface(f)+readerSources():reader())+'</div></div>':s.view==='compare'?compareView():draftView();
+ $('#workspace').innerHTML=s.view==='results'?'<div class="workgrid'+(isRecordPanel()?' single':'')+'">'+(isRecordPanel()?'':'<aside class="sidebar guideSide"><h2>Source</h2>'+renderField('Source snapshot','snapshot',dates,null)+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button></aside>')+'<div class="mainCol">'+(isRecordPanel()?(()=>{liftedPick='';const surface=resultSurface(f);return cohortTabs(f)+liftedPick+resultNote(f)+surface+readerSources()})():reader())+'</div></div>':s.view==='compare'?compareView():draftView();
  applyLanguage();
  if(s.view==='results'&&!isRecordPanel())showAnchor();
 }

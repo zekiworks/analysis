@@ -215,3 +215,6 @@ html.decPngPage :is(.decPlaysWrap,.decPre,.decOptions){max-height:none!important
 @media(max-width:480px){.decFacts{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr);gap:5px 10px;font-size:12.5px}}
 /* the size note next to a model's name (Ümit #17276) */
 .sizeNote{font-weight:400;color:var(--dim);font-size:.86em;white-space:nowrap}
+/* Toolbench's part and experiment menu right under the size tabs (Ümit #19193) */
+.liftedPick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}.liftedPick .trackPick{border:0;padding:0;flex:1 1 280px;min-width:0}
+@media(max-width:760px){.liftedPick .trackTabs.inline{width:100%}.liftedPick .trackPick{flex-basis:100%}}
