@@ -1,4 +1,272 @@
 {
+  "not_run": [
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "Failed the one-request tool-call check as a plain vLLM chat model (no reply within 600 s, 28 Nov), so it had no full run here. It picks options on its own decision server: see Finance choice.",
+      "requested_name": "Bison 31B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Celeris 1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Celeris 1.1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "vLLM cannot load the released weights as a chat model (its linear-attention layers have no fallback), so no tool calls. See Finance choice.",
+      "requested_name": "Chinese Decision Pointer 4B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Clef",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "small",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Clef-Flash",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "The released weights have no text-generating head, so it cannot write tool calls. See Finance choice.",
+      "requested_name": "d1-2B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "The released weights have no text-generating head, so it cannot write tool calls. See Finance choice.",
+      "requested_name": "d1-3B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "The released weights have no text-generating head, so it cannot write tool calls. See Finance choice.",
+      "requested_name": "d1-Omni-2B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Drex 2.0",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Drex Max 1.1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Drex Max v1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Gemini Decision 1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "Failed the qualification tool round trip as a plain vLLM chat model (no tool call, incoherent reply), so it had no full run here. See Finance choice.",
+      "requested_name": "GLiDE 0.8B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "Failed the one-request tool-call check as a plain vLLM chat model (byte noise, no tool call, 28 Nov), so it had no full run here. See Finance choice.",
+      "requested_name": "GLiDE 27B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "Failed the qualification tool round trip as a plain vLLM chat model (no tool call, incoherent reply), so it had no full run here. See Finance choice.",
+      "requested_name": "GLiDE 2B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "small",
+      "kind": "decision",
+      "reason": "Failed the one-request tool-call check as a plain vLLM chat model (byte noise, no tool call, 16 and 28 Nov), so it had no full run here. See Finance choice.",
+      "requested_name": "GLiDE 9B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Jev 1.13",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Jev 1.14",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "KnowLine 2B Gen1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Liquid d1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Liquid d1-ultra",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Liquid d1.1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Liquid d1.2",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Liquid d1.2-ultra",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "large",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Logits Sigma-1 Duo",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "meraGPT Decider 1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Microsoft-Decision-1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "Microsoft-Decision-1.1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Open-Jev 27B v1.1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Perplexity Decider Flash v1.3",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Perplexity Decider v1.2",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "Runs only through its maker's decision plugin, which picks options and writes no tool calls. See Finance choice.",
+      "requested_name": "StartLux v1.1 2B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision API) and writes no tool calls. See Finance choice.",
+      "requested_name": "SubQ Snap 1.2",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "vera-medium-omni",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "tiny",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Verdin-4B v1.1",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "small",
+      "kind": "decision",
+      "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
+      "requested_name": "Winnow-12B",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "Ran on both sets as a plain vLLM chat model, but 4 of its 792 attempts got no complete reply; not published yet (\u00dcmit #19436).",
+      "requested_name": "KnowLine-31B-Gen2",
+      "thinking_mode": null
+    }
+  ],
   "report_ids": [
     "f6a742942de067fc3de4686e688c564e80be956f0bbeee5b08c5f96d12e160af",
     "49054f114d4aa8ab00b0c970a466e93e09bdb8a8a2b13e094cb3f89fa4ccb6f5",
