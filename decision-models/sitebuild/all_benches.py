@@ -2057,10 +2057,13 @@ def grading_consistency(data: Data) -> str:
             'and under it (Δ conf) the mean change in the probability of the original pick. Separate from every score.</p>'
             f'<div class="zw-wide"><div class="zw-wide-box"><table class="zw-table"><thead><tr><th scope="col">Model</th>{head}</tr>'
             f'</thead><tbody>{rows}</tbody></table></div></div>'
+            # every explanation behind one closed control (Ümit #19257/#19264, grading #19285): each model's note and
+            # coverage, what was not run, the definitions; the caption and the table's per-cell flags stay visible
+            + '<details><summary>What this measures →</summary>'
             + (f'<ul class="zw-note">{notes}</ul>' if notes else "")
-            + (f'<details><summary>Not run</summary><ul>{"".join(f"<li>{esc(text)}</li>" for text in left_items)}</ul></details>' if left_items else "")
-            + f'<details><summary>What this measures</summary><ul>{defs}</ul>'
-            f'<p><a href="{esc(bench["consistency_url"])}">consistency.json</a></p></details></section>')
+            + (f'<p><strong>Not run</strong></p><ul>{"".join(f"<li>{esc(text)}</li>" for text in left_items)}</ul>'
+               if left_items else "")
+            + f'<ul>{defs}</ul><p><a href="{esc(bench["consistency_url"])}">consistency.json</a></p></details></section>')
 
 
 def grading_page(data: Data, image: str) -> str | None:
