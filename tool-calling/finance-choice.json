@@ -22,12 +22,9 @@
     ]
   ],
   "pending": [
-    "Perplexity Decider Flash v1.3",
     "Perplexity Decider 27B v1.3",
     "d3",
     "d3-ultra",
-    "StartLux v1.1 2B",
-    "KnowLine 2B Gen1",
     "Open-Jev 27B v1.1",
     "OneJev-27B",
     "Clef",
@@ -293,68 +290,6 @@
       "route": "api"
     },
     {
-      "a_cost_usd": 0.0307,
-      "a_input_tokens": 613776,
-      "a_lenient": [
-        97.5,
-        97.5,
-        97.5
-      ],
-      "a_median_ms": 231.6,
-      "a_strict": [
-        96.5,
-        96.5,
-        96.5
-      ],
-      "b_cost_usd": 0.0878,
-      "b_input_tokens": 1756198,
-      "b_median_ms": 218.0,
-      "b_steps": [
-        99.4,
-        99.4,
-        99.4
-      ],
-      "b_tasks": [
-        98.2,
-        98.2,
-        98.2
-      ],
-      "model": "SubQ Snap Preview",
-      "note": "Same pick and probability as SubQ Snap 1.2 on every question and step: the API serves one model under these names",
-      "route": "api"
-    },
-    {
-      "a_cost_usd": 0.0246,
-      "a_input_tokens": 613776,
-      "a_lenient": [
-        97.5,
-        97.5,
-        97.5
-      ],
-      "a_median_ms": 221.4,
-      "a_strict": [
-        96.5,
-        96.5,
-        96.5
-      ],
-      "b_cost_usd": 0.0702,
-      "b_input_tokens": 1756198,
-      "b_median_ms": 218.2,
-      "b_steps": [
-        99.4,
-        99.4,
-        99.4
-      ],
-      "b_tasks": [
-        98.2,
-        98.2,
-        98.2
-      ],
-      "model": "SubQ Snap 1.1",
-      "note": "Same pick and probability as SubQ Snap 1.2 on every question and step: the API serves one model under these names",
-      "route": "api"
-    },
-    {
       "a_cost_usd": 0.0246,
       "a_input_tokens": 613776,
       "a_lenient": [
@@ -382,7 +317,7 @@
         98.2
       ],
       "model": "SubQ Snap 1.2",
-      "note": null,
+      "note": "The names SubQ Snap Preview and SubQ Snap 1.1 returned the same pick and probability on every question and step: one model, shown once",
       "route": "api"
     },
     {
@@ -1003,6 +938,99 @@
       ],
       "model": "Verdin-4B v1.1",
       "note": "On compactor's card, shared with two small always-on models: times may be slower",
+      "route": "gpu"
+    },
+    {
+      "a_cost_usd": 0.0322,
+      "a_input_tokens": 610868,
+      "a_lenient": [
+        92.2,
+        92.2,
+        92.2
+      ],
+      "a_median_ms": 116.5,
+      "a_strict": [
+        89.1,
+        89.1,
+        89.1
+      ],
+      "b_cost_usd": 0.0939,
+      "b_input_tokens": 1752724,
+      "b_median_ms": 112.0,
+      "b_steps": [
+        92.4,
+        92.4,
+        92.4
+      ],
+      "b_tasks": [
+        81.3,
+        81.3,
+        81.3
+      ],
+      "model": "Perplexity Decider Flash v1.3",
+      "note": null,
+      "route": "gpu"
+    },
+    {
+      "a_cost_usd": 0.0104,
+      "a_input_tokens": 633440,
+      "a_lenient": [
+        90.4,
+        90.4,
+        90.4
+      ],
+      "a_median_ms": 38.0,
+      "a_strict": [
+        85.1,
+        85.1,
+        85.1
+      ],
+      "b_cost_usd": 0.0309,
+      "b_input_tokens": 1811878,
+      "b_median_ms": 40.5,
+      "b_steps": [
+        83.8,
+        83.8,
+        83.8
+      ],
+      "b_tasks": [
+        64.1,
+        64.1,
+        64.1
+      ],
+      "model": "StartLux v1.1 2B",
+      "note": null,
+      "route": "gpu"
+    },
+    {
+      "a_cost_usd": 0.0156,
+      "a_input_tokens": 1262904,
+      "a_lenient": [
+        80.1,
+        79.8,
+        79.8
+      ],
+      "a_median_ms": 61.3,
+      "a_strict": [
+        74.0,
+        73.7,
+        73.5
+      ],
+      "b_cost_usd": 0.0369,
+      "b_input_tokens": 3627856,
+      "b_median_ms": 44.6,
+      "b_steps": [
+        80.5,
+        80.4,
+        80.4
+      ],
+      "b_tasks": [
+        59.6,
+        59.8,
+        59.8
+      ],
+      "model": "KnowLine 2B Gen1",
+      "note": "Picks vary slightly between runs",
       "route": "gpu"
     }
   ],
