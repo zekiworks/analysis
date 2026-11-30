@@ -34,6 +34,8 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "kimi-k3.1-pro": ("Kimi K3.1 Pro", "high", "subscription (Kimi, through omp), no tools"),
          "grok-4.7": ("Grok 4.7", "high", "subscription (Grok, through omp), no tools"),
          "qwen3.8-max": ("Qwen3.8 Max", "high", "subscription (Qwen, through omp), no tools"),
+         "qwen3.8-flash": ("Qwen3.8 Flash", "high", "subscription (Qwen, through omp), no tools"),
+         "deepseek-v4.1-flash": ("DeepSeek-V4.1-Flash", "high", "subscription (through omp), no tools"),
          "qwen3.5-0.8b-think": ("Qwen3.5-0.8B", "thinking on", "our GPU, vLLM"),
          "gemma-4-12b-think": ("Gemma 4 12B", "thinking on", "our GPU, vLLM"),
          "qwen3.6-35b-a3b-think": ("Qwen3.6-35B-A3B", "thinking on", "our GPU, vLLM"),
@@ -62,7 +64,9 @@ LIST_PRICES = {"gemini-4-neon-high": (3.0, 15.0, "Google's API list price ($3 / 
                "gpt-6.2-astra": (8.0, 40.0, "OpenAI's API list price ($8 / $40 per 1M tokens, read 20 Nov 2026)"),
                "gpt-6.2-sol": (2.0, 10.0, "OpenAI's API list price ($2 / $10 per 1M tokens, read 20 Nov 2026)"),
                "kimi-k3.1-pro": (2.0, 10.0, "OpenRouter's price for Moonshot AI's endpoint ($2 / $10 per 1M tokens, read 28 Oct 2026)"),
-               "grok-4.7": (2.0, 6.0, "xAI's API list price ($2 / $6 per 1M tokens, read 28 Oct 2026)")}
+               "grok-4.7": (2.0, 6.0, "xAI's API list price ($2 / $6 per 1M tokens, read 28 Oct 2026)"),
+               "qwen3.8-flash": (0.15, 0.47, "OpenRouter's price for Alibaba's endpoint ($0.15 / $0.47 per 1M tokens, read 11 Nov 2026)"),
+               "deepseek-v4.1-flash": (0.3, 1.2, "DeepSeek's list price ($0.30 / $1.20 per 1M tokens, read 5 Nov 2026)")}
 USAGE_SAMPLE = "release-hard-v2/{stem}-usage50.jsonl"  # compactor #19968: a fixed 50 hard-set questions re-asked with usage
 EVALS = Path()  # the evals folder (main sets it)
 
