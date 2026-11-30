@@ -29796,7 +29796,16 @@
       "cost_per_1000_usd": 5.4517,
       "cost_basis": "GPU time while the run had requests in flight × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
-    },
+    }
+   }
+  },
+  {
+   "model": "qwen38-27b-bf16",
+   "name": "Qwen3.8-27B",
+   "tag": "thinking on, effort xhigh (template default) · chat",
+   "kind": "chat",
+   "route": "vLLM v0.30.0 BF16 on our GPU (logic's load, alone on one RTX PRO 6000), thinking on with no reasoning_effort sent, so the chat template's default xhigh (template line 47), temperature 1.0, top_p 0.95, top_k 20, max_tokens 60,000; its row's response_format not sent, so it answers with the line 'ANSWER: X'. The write-the-number file of the same load records no request settings",
+   "sets": {
     "math_en": {
      "run": 513,
      "fix_runs": [],
