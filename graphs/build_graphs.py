@@ -119,6 +119,47 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
             "cost_per_question_usd": cost if cost is not None else priced[0] if priced else None, "cost_basis": basis,
             "caveat": CAVEATS.get(("main" if set_name == "sample" else set_name, stem))}
 
+# Decision models on the multiple-choice versions (Ümit #19867/#19983, compactor #19860/#19886/#19991): the release folder's
+# validated items (GPT-6.2 Sol, key hidden, supported exactly the key's letter) and per model a run with the chart and one
+# without it (question and options only, the floor); a run counts once its score file exists (finished)
+MC_SETS = {"mc-hard": "release-mc-hard-v1", "mc-sample": "release-mc-s1000-v1"}
+MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni-600m": "Liquid d1-Omni-600M",
+            "d1-2b": "Liquid d1-2B"}
+
+
+def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
+    out = []
+    for set_name, release in MC_SETS.items():
+        items_file = evals.parent / release / "items.jsonl"
+        if not items_file.exists():
+            continue
+        keys = {r["id"]: r["answer_letter"] for r in map(json.loads, items_file.read_text().splitlines()) if r}
+        for score_file in sorted((evals / release).glob("*.score.json")):
+            stem = score_file.name.removesuffix(".score.json")
+            base = stem.removesuffix("-noimage")
+            if base not in MC_NAMES:
+                raise SystemExit(f"no display name for {stem}")
+            score = json.loads(score_file.read_text())
+            meta = json.loads((evals / release / f"{stem}.meta.json").read_text())
+            answers = {a["id"]: a for a in map(json.loads, (evals / release / f"{stem}.jsonl").read_text().splitlines()) if a}
+            right = sum(1 for qid, key in keys.items() if answers.get(qid, {}).get("choice") == key)
+            route = "our GPU, Liquid's d1_server (one System One request per question)"
+            cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
+            out.append({"set": set_name, "run": stem, "model": MC_NAMES[base], "kind": "decision",
+                        "setting": "question and options only, no chart" if meta.get("no_image") else "chart, question and options",
+                        "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers),
+                        "total": len(keys), "share": right / len(keys), "cut_off": None,
+                        "latency_median_s": score.get("latency_median_s"), "answer_type": None, "note": meta.get("note"),
+                        "params": None, "rescored_from_full_run": False, "calibration": score.get("calibration"),
+                        "hallucination": score.get("hallucination"),
+                        "cost_per_question_usd": cost,
+                        "cost_basis": (f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
+                                       f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "
+                                       "not an invoice)") if cost is not None else
+                        "Our GPU: the run's time could not be dated, so its GPU time is unknown",
+                        "caveat": None})
+    return out
+
 
 def main() -> int:
     global EVALS
@@ -147,6 +188,7 @@ def main() -> int:
         answers = [a for a in (json.loads(line) for line in judged.read_text().splitlines() if line.strip())
                    if a["id"] in sample_ids]
         rows.append(run_row("sample", stem, answers, 1000, evals, True, shared))
+    rows += mc_rows(evals, shared)
     feed = {"bench": "Graphs", "source": str(evals), "sets": {k: v[1] for k, v in SETS.items()},
             "sample_margin": "95% sampling margin about ±1.7 points at 90% right, up to ±2.9 at 50% (codex #19815); "
                              "answer-key uncertainty is separate",
