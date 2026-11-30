@@ -3,8 +3,10 @@
  "source": "/home/cbasaran/code/compactor/exp-grpo/bench-vision/thesis-graphs/evals",
  "sets": {
   "main": 6408,
+  "sample": 1000,
   "hard": 515
  },
+ "sample_margin": "95% sampling margin about ±1.7 points at 90% right, up to ±2.9 at 50% (codex #19815); answer-key uncertainty is separate",
  "keys_checked_by_a_person": false,
  "rows": [
   {
@@ -27,6 +29,7 @@
    },
    "note": "Claude Opus 5.5 effort high via claude --print on the Claude subscription (omp's login), no tools",
    "params": {},
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -58,6 +61,7 @@
     "top_p": 0.95,
     "top_k": 64
    },
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -80,6 +84,7 @@
    },
    "note": "GPT-6.2 Astra effort high via codex exec on the ChatGPT subscription, read-only, no tools",
    "params": {},
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -112,6 +117,7 @@
     "top_k": 0,
     "min_p": 0.0
    },
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -145,6 +151,7 @@
     "min_p": 0.0,
     "presence_penalty": 1.5
    },
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -176,6 +183,7 @@
     "top_k": 20,
     "seed": 0
    },
+   "rescored_from_full_run": false,
    "caveat": "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering."
   },
   {
@@ -198,6 +206,7 @@
    },
    "note": "Claude Opus 5.5 effort high via claude --print on the Claude subscription (omp's login), no tools",
    "params": {},
+   "rescored_from_full_run": false,
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
   },
   {
@@ -223,6 +232,7 @@
     "max_tokens": 32768,
     "temperature": 1.0
    },
+   "rescored_from_full_run": false,
    "caveat": "The hard set holds questions it failed, so its score here is harsh."
   },
   {
@@ -248,6 +258,7 @@
     "max_tokens": 32768,
     "temperature": 1.0
    },
+   "rescored_from_full_run": false,
    "caveat": "225 of the hard set's keys are its own answers, so its score here is flattering."
   },
   {
@@ -279,6 +290,7 @@
     "top_p": 0.95,
     "top_k": 64
    },
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -301,6 +313,7 @@
    },
    "note": "GPT-6.2 Astra effort high via codex exec on the ChatGPT subscription, read-only, no tools",
    "params": {},
+   "rescored_from_full_run": false,
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
   },
   {
@@ -333,6 +346,7 @@
     "top_k": 0,
     "min_p": 0.0
    },
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -366,6 +380,7 @@
     "min_p": 0.0,
     "presence_penalty": 1.5
    },
+   "rescored_from_full_run": false,
    "caveat": null
   },
   {
@@ -397,7 +412,155 @@
     "top_k": 20,
     "seed": 0
    },
+   "rescored_from_full_run": false,
    "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "claude-opus-5.5",
+   "model": "Claude Opus 5.5",
+   "setting": "high",
+   "route": "subscription (Claude), no tools",
+   "right": 924,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.924,
+   "cut_off": null,
+   "latency_median_s": 2.28,
+   "answer_type": null,
+   "note": "Claude Opus 5.5 effort high via claude --print on the Claude subscription (omp's login), no tools",
+   "params": {},
+   "rescored_from_full_run": true,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "gemma-4-31b-think",
+   "model": "Gemma 4 31B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 883,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.883,
+   "cut_off": null,
+   "latency_median_s": 16.12,
+   "answer_type": null,
+   "note": "google/gemma-4-31B-it FP8 at load, vLLM v0.30.0 (logic's flags), bariton GPU 0, thinking on, Google's sampling",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "rescored_from_full_run": true,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "gpt-6.2-astra",
+   "model": "GPT-6.2 Astra",
+   "setting": "high",
+   "route": "subscription (ChatGPT), no tools",
+   "right": 927,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.927,
+   "cut_off": null,
+   "latency_median_s": 4.34,
+   "answer_type": null,
+   "note": "GPT-6.2 Astra effort high via codex exec on the ChatGPT subscription, read-only, no tools",
+   "params": {},
+   "rescored_from_full_run": true,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "inkling-2-mini",
+   "model": "Inkling 2 Mini",
+   "setting": "thinking on (no off mode)",
+   "route": "our GPU, vLLM",
+   "right": 864,
+   "answered": 999,
+   "total": 1000,
+   "share": 0.864,
+   "cut_off": null,
+   "latency_median_s": 7.02,
+   "answer_type": null,
+   "note": "thinkingmachines/Inkling-2-Mini@ed40e7da (logic's image c2dc759f), bariton GPU 0, effort 0.9 (its default), Thinking Machines' sampling",
+   "params": {
+    "chat_template_kwargs": {
+     "reasoning_effort": 0.9
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "rescored_from_full_run": true,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "qwen3.5-4b-think",
+   "model": "Qwen3.5-4B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 835,
+   "answered": 976,
+   "total": 1000,
+   "share": 0.835,
+   "cut_off": null,
+   "latency_median_s": 14.84,
+   "answer_type": null,
+   "note": "Qwen/Qwen3.5-4B@851bf6e8 BF16, vLLM v0.30.0, bariton GPU 0, thinking on, card sampling",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": true,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "qwen3.8-27b-think",
+   "model": "Qwen3.8-27B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 874,
+   "answered": 990,
+   "total": 1000,
+   "share": 0.874,
+   "cut_off": null,
+   "latency_median_s": 12.72,
+   "answer_type": null,
+   "note": "Qwen/Qwen3.8-27B@1d4bf0f2 BF16, vLLM v0.30.0 (logic's flags, MTP), bariton GPU 0 (RTX PRO 6000), thinking on, Qwen's generation_config sampling",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 0
+   },
+   "rescored_from_full_run": true,
+   "caveat": "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering."
   }
  ]
 }

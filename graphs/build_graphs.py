@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Graphs tab feed (Ümit #19226/#19796, compactor #19800): per model, the share of questions right on the thesis-chart
-benchmark's main set (6,408 questions, 2,945 charts) and hard set (515 questions, 428 charts), from compactor's
-evals/<model>.judged.jsonl (one line per answered question, right true/false) and .meta.json (settings). An unanswered
-question (cut off, no reply) counts as wrong, as compactor's score files do. A run without a judged file is left out.
+benchmark's main set (6,408 questions, 2,945 charts), its fixed random 1,000 (release-v1-s1000, which the subscription
+models run to spare the shared subscriptions; Ümit #19793, codex #19815) and the hard set (515 questions, 428 charts),
+from compactor's evals/<model>.judged.jsonl (one line per answered question, right true/false) and .meta.json
+(settings). A model run on the full main set is also scored on the 1,000 from the same answers (no new inference), so
+every model on the sample track is compared on the same questions. An unanswered question counts as wrong, as
+compactor's score files do. A run without a judged file is left out.
 
 Usage: build_graphs.py EVALS_DIR OUT.json"""
 import json
 import sys
 from pathlib import Path
 
-SETS = {"main": ("", 6408), "hard": ("release-hard-v2/", 515)}
+SETS = {"main": ("", 6408), "sample": ("release-v1-s1000/", 1000), "hard": ("release-hard-v2/", 515)}
 # display name and setting per run file stem (compactor's meta notes)
 NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), no tools"),
          "gpt-6.2-astra": ("GPT-6.2 Astra", "high", "subscription (ChatGPT), no tools"),
@@ -27,25 +30,47 @@ CAVEATS = {("main", "qwen3.8-27b-think"): "Its own answers confirmed 3,443 of th
            ("hard", "gemini-4-hydrogen-high"): "The hard set holds questions it failed, so its score here is harsh."}
 
 
+def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: Path, rescored: bool) -> dict:
+    score_file, meta_file = folder / f"{stem}.score.json", folder / f"{stem}.meta.json"
+    score = json.loads(score_file.read_text()) if score_file.exists() else {}
+    meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
+    name, mode, route = NAMES[stem]
+    right = sum(1 for a in answers if a["right"])
+    return {"set": set_name, "run": stem, "model": name, "setting": mode, "route": route, "right": right,
+            "answered": len(answers), "total": total, "share": right / total,
+            "cut_off": None if rescored else score.get("cut_off", 0),
+            "latency_median_s": score.get("latency_median_s"),
+            "answer_type": None if rescored else score.get("answer_type"), "note": meta.get("note"),
+            "params": meta.get("params"), "rescored_from_full_run": rescored,
+            "caveat": CAVEATS.get(("main" if set_name == "sample" else set_name, stem))}
+
+
 def main() -> int:
     evals, out_path = Path(sys.argv[1]), Path(sys.argv[2])
-    rows = []
+    sample_ids = {json.loads(line)["id"] for line in (evals.parent / "release-v1-s1000/items.jsonl").read_text().splitlines()
+                  if line.strip()}
+    assert len(sample_ids) == 1000
+    rows, sampled = [], set()
     for set_name, (sub, total) in SETS.items():
         for judged in sorted((evals / sub).glob("*.judged.jsonl")):
             stem = judged.name.removesuffix(".judged.jsonl")
             if stem not in NAMES:
                 raise SystemExit(f"no display name for {stem}")
             answers = [json.loads(line) for line in judged.read_text().splitlines() if line.strip()]
-            score = json.loads((evals / sub / f"{stem}.score.json").read_text())
-            meta = json.loads((evals / sub / f"{stem}.meta.json").read_text())
-            name, mode, route = NAMES[stem]
-            right = sum(1 for a in answers if a["right"])
-            rows.append({"set": set_name, "run": stem, "model": name, "setting": mode, "route": route,
-                         "right": right, "answered": len(answers), "total": total, "share": right / total,
-                         "cut_off": score.get("cut_off", 0), "latency_median_s": score.get("latency_median_s"),
-                         "answer_type": score.get("answer_type"), "note": meta.get("note"),
-                         "params": meta.get("params"), "caveat": CAVEATS.get((set_name, stem))})
+            rows.append(run_row(set_name, stem, answers, total, evals / sub, False))
+            if set_name == "sample":
+                sampled.add(stem)
+    # a full main-set run scored on the 1,000 too, from its own answers (codex #19815)
+    for judged in sorted(evals.glob("*.judged.jsonl")):
+        stem = judged.name.removesuffix(".judged.jsonl")
+        if stem in sampled:
+            continue
+        answers = [a for a in (json.loads(line) for line in judged.read_text().splitlines() if line.strip())
+                   if a["id"] in sample_ids]
+        rows.append(run_row("sample", stem, answers, 1000, evals, True))
     feed = {"bench": "Graphs", "source": str(evals), "sets": {k: v[1] for k, v in SETS.items()},
+            "sample_margin": "95% sampling margin about ±1.7 points at 90% right, up to ±2.9 at 50% (codex #19815); "
+                             "answer-key uncertainty is separate",
             "keys_checked_by_a_person": False, "rows": rows}
     out_path.write_text(json.dumps(feed, indent=1, ensure_ascii=False) + "\n")
     for r in rows:
