@@ -138,6 +138,39 @@
   },
   {
    "set": "main",
+   "run": "gemma-4-26b-a4b-think",
+   "model": "Gemma 4 26B-A4B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 5590,
+   "answered": 6401,
+   "total": 6408,
+   "share": 0.8723470661672909,
+   "cut_off": 7,
+   "latency_median_s": 14.72,
+   "answer_type": {
+    "label": "90.8% of 1,970",
+    "number": "85.2% of 2,220",
+    "short_text": "80.5% of 1,228",
+    "yes_no": "93.0% of 990"
+   },
+   "note": "google/gemma-4-26B-A4B-it@4d7ae498, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0007050656147476957,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "main",
    "run": "gemma-4-31b-nothink",
    "model": "Gemma 4 31B",
    "setting": "thinking off",
@@ -977,6 +1010,35 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0087902,
    "cost_basis": "Estimated: subscription run, nothing billed; the mean tokens of 50 hard-set questions re-asked with usage on the same route × OpenRouter's price for Moonshot AI's endpoint ($2 / $10 per 1M tokens, read 28 Oct 2026), all input at the full input price (no cache discount)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "qwen3.8-flash",
+   "model": "Qwen3.8 Flash",
+   "setting": "high",
+   "route": "subscription (Qwen, through omp), no tools",
+   "right": 878,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.878,
+   "cut_off": 0,
+   "latency_median_s": 4.86,
+   "answer_type": {
+    "label": "91.7% of 312",
+    "number": "84.4% of 360",
+    "short_text": "81.1% of 175",
+    "yes_no": "95.4% of 153"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0006454217800000001,
+   "cost_basis": "Estimated: subscription run, nothing billed; the tokens the route reported × OpenRouter's price for Alibaba's endpoint ($0.15 / $0.47 per 1M tokens, read 11 Nov 2026), all input at the full input price (no cache discount)",
    "hallucination": null,
    "calibration": null,
    "caveat": null
@@ -2978,6 +3040,34 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 2.407017270079068e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "gemma-4-26b-a4b-think",
+   "model": "Gemma 4 26B-A4B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 856,
+   "answered": 999,
+   "total": 1000,
+   "share": 0.856,
+   "cut_off": null,
+   "latency_median_s": 14.72,
+   "answer_type": null,
+   "note": "google/gemma-4-26B-A4B-it@4d7ae498, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.0007042954119850188,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
