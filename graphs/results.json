@@ -1188,6 +1188,35 @@
   },
   {
    "set": "hard",
+   "run": "deepseek-v4.1-flash",
+   "model": "DeepSeek-V4.1-Flash",
+   "setting": "high",
+   "route": "subscription (through omp), no tools",
+   "right": 188,
+   "answered": 515,
+   "total": 515,
+   "share": 0.3650485436893204,
+   "cut_off": 0,
+   "latency_median_s": 3.16,
+   "answer_type": {
+    "label": "15.8% of 38",
+    "number": "21.0% of 81",
+    "short_text": "42.1% of 390",
+    "yes_no": "16.7% of 6"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.002197745825242718,
+   "cost_basis": "Estimated: subscription run, nothing billed; the tokens the route reported × DeepSeek's list price ($0.30 / $1.20 per 1M tokens, read 5 Nov 2026), all input at the full input price (no cache discount)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
    "run": "gemini-4-hydrogen-high",
    "model": "Gemini 4 Hydrogen",
    "setting": "high",
@@ -1340,6 +1369,39 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 3.357605177993528e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "gemma-4-26b-a4b-think",
+   "model": "Gemma 4 26B-A4B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 144,
+   "answered": 511,
+   "total": 515,
+   "share": 0.2796116504854369,
+   "cut_off": 4,
+   "latency_median_s": 46.02,
+   "answer_type": {
+    "label": "15.8% of 38",
+    "number": "11.1% of 81",
+    "short_text": "32.6% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "google/gemma-4-26B-A4B-it@4d7ae498, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0016323874755381608,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
