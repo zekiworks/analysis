@@ -122,7 +122,20 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
 # Decision models on the multiple-choice versions (Ümit #19867/#19983, compactor #19860/#19886/#19991): the release folder's
 # validated items (GPT-6.2 Sol, key hidden, supported exactly the key's letter) and per model a run with the chart and one
 # without it (question and options only, the floor); a run counts once its score file exists (finished)
-MC_SETS = {"mc-hard": "release-mc-hard-v1", "mc-sample": "release-mc-s1000-v1"}
+MC_SETS = {"mc-hard": "release-mc-hard-v1", "mc-sample": "release-mc-s1000-v1",
+           # 94 questions the chart doesn't answer (key 'Not shown in the chart') + the checked main sample with that
+           # option added (Ümit #19983, compactor #20041): hallucination and false 'not shown'
+           "mc-notshown": "release-mc-notshown-v1"}
+
+
+def share_of(text: str | None) -> dict | None:
+    """'83.0% of 94' as {'percent': 83.0, 'of': 94}; None when absent."""
+    if not text:
+        return None
+    pct, of = text.split("% of ")
+    return {"percent": float(pct), "of": int(of.replace(",", ""))}
+
+
 MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni-600m": "Liquid d1-Omni-600M",
             "d1-2b": "Liquid d1-2B"}
 
@@ -151,7 +164,12 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                         "total": len(keys), "share": right / len(keys), "cut_off": None,
                         "latency_median_s": score.get("latency_median_s"), "answer_type": None, "note": meta.get("note"),
                         "params": None, "rescored_from_full_run": False, "calibration": score.get("calibration"),
-                        "hallucination": score.get("hallucination"),
+                        "hallucination": ({"event": score["hallucination_rate"]["event"],
+                                           **share_of(score["hallucination_rate"]["value"]),
+                                           "false_not_shown": {"event": score["false_not_shown"]["event"],
+                                                               **share_of(score["false_not_shown"]["value"])},
+                                           "answerable_accuracy": share_of(score.get("answerable_accuracy"))}
+                                          if score.get("hallucination_rate") else None),
                         "cost_per_question_usd": cost,
                         "cost_basis": (f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
                                        f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "
