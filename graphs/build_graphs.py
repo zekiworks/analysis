@@ -14,7 +14,10 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-SETS = {"main": ("", 6408), "sample": ("release-v1-s1000/", 1000), "hard": ("release-hard-v2/", 515)}
+SETS = {"main": ("", 6408), "sample": ("release-v1-s1000/", 1000), "hard": ("release-hard-v2/", 515),
+        # 102 questions the chart doesn't answer + the 1,000 sample; 'not shown' allowed, a CONFIDENCE line asked for
+        # (Ümit #19983, compactor #19860/#20041)
+        "notshown": ("release-notshown-v1/", 1102)}
 # display name and setting per run file stem (compactor's meta notes)
 NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), no tools"),
          "gpt-6.2-astra": ("GPT-6.2 Astra", "high", "subscription (ChatGPT), no tools"),
@@ -31,7 +34,17 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "kimi-k3.1-pro": ("Kimi K3.1 Pro", "high", "subscription (Kimi, through omp), no tools"),
          "grok-4.7": ("Grok 4.7", "high", "subscription (Grok, through omp), no tools"),
          "qwen3.8-max": ("Qwen3.8 Max", "high", "subscription (Qwen, through omp), no tools"),
-         "qwen3.5-0.8b-think": ("Qwen3.5-0.8B", "thinking on", "our GPU, vLLM")}
+         "qwen3.5-0.8b-think": ("Qwen3.5-0.8B", "thinking on", "our GPU, vLLM"),
+         "gemma-4-12b-think": ("Gemma 4 12B", "thinking on", "our GPU, vLLM"),
+         "qwen3.6-35b-a3b-think": ("Qwen3.6-35B-A3B", "thinking on", "our GPU, vLLM"),
+         # compactor's queue (#20048); a run whose file name differs stops the rebuild with 'no display name'
+         "qwen3.5-2b-think": ("Qwen3.5-2B", "thinking on", "our GPU, vLLM"),
+         "qwen3.5-9b-think": ("Qwen3.5-9B", "thinking on", "our GPU, vLLM"),
+         "gemma-4-26b-a4b-think": ("Gemma 4 26B-A4B", "thinking on", "our GPU, vLLM"),
+         "gemma-4-e2b-think": ("Gemma 4 E2B", "thinking on", "our GPU, vLLM"),
+         "gemma-4-e4b-think": ("Gemma 4 E4B", "thinking on", "our GPU, vLLM"),
+         "lfm3-vl-2b": ("LFM3-VL-2B", "default", "our GPU, vLLM"),
+         "moondream3.1-9b": ("moondream3.1-9B", "default", "our GPU, vLLM")}
 GPU_HOUR_USD = 2.49  # the estimate Tool Calling and Reading use for one RTX PRO 6000 (toolbench #18840)
 # maker's API list price, USD per 1M input / output tokens, as decision-models/results.json 'prices' holds them
 # (Kimi K3.1 Pro and Claude Haiku 5.5: OpenRouter's price for the maker's own endpoint, the only one on record);
@@ -110,6 +123,10 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
              ("Subscription: no tokens recorded for this run, so not priced yet" if stem in LIST_PRICES else
               "Subscription: no list price on record, so not priced") if route.startswith("subscription") else
              "Our GPU: the run's end time was not kept (its answer file was rewritten later), so its GPU time is unknown")
+    if set_name == "notshown" and score.get("overall"):
+        # the judged file marks only the answerable questions; a right 'not shown' counts in the score file's overall
+        overall = share_of(score["overall"])
+        right = round(overall["percent"] * overall["of"] / 100)
     return {"set": set_name, "run": stem, "model": name, "setting": mode, "route": route, "right": right,
             "answered": len(answers), "total": total, "share": right / total,
             "cut_off": None if rescored else score.get("cut_off", 0),
@@ -117,6 +134,18 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
             "answer_type": None if rescored else score.get("answer_type"), "note": meta.get("note"),
             "params": meta.get("params"), "rescored_from_full_run": rescored,
             "cost_per_question_usd": cost if cost is not None else priced[0] if priced else None, "cost_basis": basis,
+            "hallucination": ({"event": "an answer given where the chart does not answer the question",
+                               **share_of(score["hallucination_rate"]),
+                               "false_not_shown": {"event": "'not shown' answered where the chart answers",
+                                                   **share_of(score["false_not_shown"])},
+                               "answerable_accuracy": share_of(score.get("answerable_accuracy"))}
+                              if isinstance(score.get("hallucination_rate"), str) else None),
+            # stated 0-100 confidence: calibration over the answers that gave one (n), the rest counted missing
+            "calibration": ({"confidence_source": f"the model's stated 0-100 confidence, given on {score['calibration']['n']:,} "
+                                                  f"of {total:,} answers",
+                             **{k: score["calibration"][k] for k in ("brier", "ece", "auroc")},
+                             "mean_chosen_probability": score["calibration"].get("mean_confidence")}
+                            if (score.get("calibration") or {}).get("ece") is not None and not rescored else None),
             "caveat": CAVEATS.get(("main" if set_name == "sample" else set_name, stem))}
 
 # Decision models on the multiple-choice versions (Ümit #19867/#19983, compactor #19860/#19886/#19991): the release folder's
