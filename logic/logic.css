@@ -54,7 +54,7 @@ td.probs span { white-space: nowrap; }
   .site-title { gap: .3rem; font-size: .95rem; }
   .site-leaf { width: 22px; height: 22px; }
   .site-tabs a { padding: 5px 8px 4px; font-size: .88rem; }
-  /* Six tabs (Experiments added, zeki #4836): they wrap onto a second line rather than scroll, so none is cut off. */
+  /* Seven tabs: wrap instead of scrolling, so Results and Method stay together and none is cut off. */
   .site-tabs ul { flex-wrap: wrap; overflow-x: visible; row-gap: 0; }
   .theme-switch .key { padding: 1px 6px; gap: 4px; font-size: 11.5px; }
   .view-keys-row { align-items: flex-start; }  /* the rows wrap rather than scroll sideways, so no key is cut off (zeki #4177) */
@@ -183,10 +183,6 @@ td[data-label="GPU"] { white-space: nowrap; }
 .hbar-whisker::after { right: 0; }
 .whisker-note { display: block; margin-top: .3rem; }
 .versus-icon { fill: var(--text); }
-.how-scores > summary { cursor: pointer; font-weight: 650; }
-.how-scores[open] > summary { margin-bottom: .5rem; }
-.how-scores ul { margin: .4rem 0 .6rem; padding-left: 1.2rem; }
-.how-scores li { margin: .3rem 0; }
 /* The front page's finding sections: the finding as the heading, one chart, a few sentences, one link. */
 .card.story > h2 { font-size: clamp(.95rem, 1.25vw, 1.1rem); line-height: 1.3; }
 .story > p { max-width: 62rem; }
@@ -207,7 +203,9 @@ main > .card h1, .hero-card h1 { font-size: clamp(1.05rem, 1.6vw, 1.35rem); line
 /* The leaderboard (home.leaderboard): its keys in one row, two lines of text, the rows (rank, the model with its maker dot
    and the line under it, the main score as a bar with its 95% interval), five more columns from 900 px; a row's details
    box opens on hover or focus, on a phone on a tap of the model's name (site.js). */
-.leaderboard > h2 { margin: 0 0 .4rem; }
+.leaderboard > h2 { margin: 0 0 .25rem; }
+.lb-method-link { margin: 0 0 .6rem; }
+.lb-method-link a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: .16em; }
 .lb-controls { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: 0 0 .5rem; }
 .lb-keys { display: flex; flex-wrap: wrap; gap: .25rem; }
 .lb-keys .key { min-height: 1.9rem; padding: .15rem .65rem; font-size: .82rem; }
@@ -221,6 +219,12 @@ main > .card h1, .hero-card h1 { font-size: clamp(1.05rem, 1.6vw, 1.35rem); line
 .lb-line { margin: .2rem 0 .45rem; color: var(--text-2); font-size: .86rem; max-width: 62rem; }
 .lb-rule { margin-top: .5rem; }
 .lb-provisional { margin: 0 0 .45rem; font-size: .84rem; }
+.lb-experiment { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; }
+.lb-experiment select { width: 22rem; max-width: 100%; min-width: 0; }
+@media (max-width: 640px) {
+  .lb-experiment { flex-direction: column; align-items: flex-start; width: 100%; }
+  .lb-experiment select { width: 100%; }
+}
 .js [data-lb-panel][hidden], .js [data-lb-view][hidden], .lb-empty[hidden] { display: none; }
 table.lb-table td.model { min-width: 13rem; }
 table.lb-table thead th:nth-child(2), table.lb-table thead th:nth-child(3) { text-align: left; }
@@ -239,6 +243,9 @@ tr.hl-off { display: none !important; }
 .lb-keys-label { align-self: center; margin-right: .2rem; color: var(--text-2); font-size: .82rem; }
 .lb-size { color: var(--text-2); font-size: .76rem; white-space: nowrap; margin-left: .45rem; }  /* never runs into the name (Ümit #4269) */
 .name-tag { color: var(--text-2); font-size: .76rem; font-weight: 400; white-space: nowrap; margin-left: .3rem; }  /* setting · route · snapshot (Ümit #4445) */
+@media (max-width: 640px) {
+  .name-tag { white-space: normal; overflow-wrap: anywhere; }
+}
 .lb-mark { margin-left: .1rem; font-size: .62rem; line-height: 0; letter-spacing: .02em; cursor: help; }
 table.lb-table tbody tr.lb-tier-start > td { border-top: 2px solid var(--text-2); }
 /* Ümit via zeki #4611: the class rule as one short line (thresholds open under '*'); nothing is dropped. */
@@ -323,7 +330,6 @@ table.lb-table thead th.lb-wide { white-space: normal; min-width: 4.5rem; }
   .lb-keys.lb-measures { margin: 0 0 .45rem; }
   table.board.lb-table { table-layout: auto; width: 100%; }
   table.board.lb-table td.model { min-width: 8.5rem; white-space: normal; }
-  .name-tag { white-space: normal; overflow-wrap: anywhere; }
   table.board.lb-table td.lb-score { width: 38%; min-width: 6.5rem; }
   table.board.lb-table th:first-child, table.board.lb-table td:first-child { width: 1.6rem; min-width: 0; padding-left: .15rem; padding-right: .25rem; }
   .hl-val .small { display: block; margin-left: 0; }

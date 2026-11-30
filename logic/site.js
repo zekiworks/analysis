@@ -180,14 +180,11 @@
   window.addEventListener('hashchange', go);
 })();
 
-/* The leaderboard's keys (Ümit #2980 item 4; classes and tiers, PREVIEW Ümit #4217): the part (Logic, Math, Both: one
-   panel each), the models (All, Chat models, Decision models) combined with the class (All, Tiny, Small, Medium, Large,
-   Efficient, Workhorse, Flagship: data-class; rows of another type or class go out of view, class hl-off; a class key
-   with no row of the chosen part, type and view is hidden) and All setups (every setup its own row). The # column shows
-   each tiered row's tier among the rows in view (data-tiers, computed by the build for every type and class), a line
-   above the first row of each tier after the first (class lb-tier-start); a with-web or sample row (data-untiered) shows
-   '–' and is passed over. The choice is kept in the address (?part=, ?models=, ?class=, ?setups=all) and carried by the
-   links to the test pages. Expander keys open a row's other settings. */
+/* The leaderboard controls: an Experiment select (Logic, Math, or the pooled set), model type, class and All setups.
+   Rows of another type or class go out of view (class hl-off); a class key with no row of the chosen experiment, type
+   and view is hidden. The Tier column shows each row's tier among rows in view (data-tiers, computed by the build for
+   every type and class), with a line above each later tier; with-web and sample rows show “–”. The choice is kept in
+   the address (?part=, ?models=, ?class=, ?setups=all) and carried by links to the test pages. */
 (function setupLeaderboard() {
   const board = document.getElementById('leaderboard');
   if (!board) return;
@@ -207,10 +204,13 @@
     setups: params.get('setups') === 'all',
   };
   const apply = keep => {
-    board.querySelectorAll('[data-lb-part]').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.lbPart === state.part)));
+    const experiment = board.querySelector('[data-lb-experiment]');
+    if (experiment) experiment.value = state.part;
     board.querySelectorAll('[data-lb-filter]').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.lbFilter === state.filter)));
     board.querySelectorAll('[data-lb-class]').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.lbClass === state.size)));
     board.querySelector('[data-lb-setups]')?.setAttribute('aria-pressed', String(state.setups));
+    const methodLink = board.querySelector('[data-lb-method-link]');
+    if (methodLink) methodLink.href = `method/#experiment-${state.part}`;
     const sizeRule = board.querySelector('.lb-size-rule');
     if (sizeRule) sizeRule.hidden = state.size === 'all';
     board.querySelectorAll('[data-lb-panel]').forEach(panel => {
@@ -251,10 +251,10 @@
     }
     board.dispatchEvent(new CustomEvent('lb-change'));
   };
-  // A second tap on the selected key undoes it (Ümit #3923): a part back to Logic; a models or size filter cleared to All
-  // (as on backgammon, #3925).
-  board.querySelectorAll('[data-lb-part]').forEach(k => k.addEventListener('click', () => {
-    state.part = state.part === k.dataset.lbPart && k.dataset.lbPart !== 'logic' ? 'logic' : k.dataset.lbPart; apply(true); }));
+  board.querySelector('[data-lb-experiment]')?.addEventListener('change', event => {
+    state.part = event.currentTarget.value;
+    apply(true);
+  });
   board.querySelectorAll('[data-lb-filter]').forEach(k => k.addEventListener('click', () => {
     const key = k.dataset.lbFilter;
     state.filter = state.filter !== key ? key : 'all'; apply(true); }));
