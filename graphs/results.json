@@ -2200,6 +2200,62 @@
   },
   {
    "set": "notshown",
+   "run": "gemma-4-31b-nothink",
+   "model": "Gemma 4 31B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 901,
+   "answered": 955,
+   "total": 1102,
+   "share": 0.8176043557168784,
+   "cut_off": 0,
+   "latency_median_s": 3.0,
+   "answer_type": {
+    "label": "88.5% of 312",
+    "not_shown": "70.6% of 102",
+    "number": "78.6% of 360",
+    "short_text": "76.6% of 175",
+    "yes_no": "88.9% of 153"
+   },
+   "note": "google/gemma-4-31B-it@842da379, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 8.473821989528797e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": {
+    "event": "an answer given where the chart does not answer the question",
+    "percent": 29.4,
+    "of": 102,
+    "false_not_shown": {
+     "event": "'not shown' answered where the chart answers",
+     "percent": 4.5,
+     "of": 1000
+    },
+    "answerable_accuracy": {
+     "percent": 82.9,
+     "of": 1000
+    }
+   },
+   "calibration": {
+    "confidence_source": "the model's stated 0-100 confidence, given on 1,102 of 1,102 answers",
+    "brier": 0.1731,
+    "ece": 0.1722,
+    "auroc": 0.6297,
+    "mean_chosen_probability": 0.9898
+   },
+   "caveat": null
+  },
+  {
+   "set": "notshown",
    "run": "gemma-4-e2b-nothink",
    "model": "Gemma 4 E2B",
    "setting": "thinking off",
