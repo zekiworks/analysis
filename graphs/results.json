@@ -371,6 +371,36 @@
   },
   {
    "set": "sample",
+   "run": "gemini-4-hydrogen-high",
+   "model": "Gemini 4 Hydrogen",
+   "setting": "high",
+   "route": "subscription (Google AI Ultra bridge), tools denied",
+   "right": 943,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.943,
+   "cut_off": 0,
+   "latency_median_s": 7.76,
+   "answer_type": {
+    "label": "95.5% of 312",
+    "number": "96.4% of 360",
+    "short_text": "85.1% of 175",
+    "yes_no": "97.4% of 153"
+   },
+   "note": "Can's agbench bridge (Antigravity agent harness, Google AI Ultra subscription), tools denied, fresh conversation per request",
+   "params": {
+    "max_tokens": 32768,
+    "temperature": 1.0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.014004075,
+   "cost_basis": "Estimated: subscription run, nothing billed; the tokens the route reported × Google's API list price ($1.50 / $7.50 per 1M tokens, read 12 Nov 2026), all input at the full input price (no cache discount)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
    "run": "gemini-4-neon-high",
    "model": "Gemini 4 Neon",
    "setting": "high",
@@ -1448,6 +1478,41 @@
    }
   },
   {
+   "set": "mc-hard",
+   "run": "drex-max-v1",
+   "model": "Drex Max v1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 255,
+   "answered": 356,
+   "total": 356,
+   "share": 0.7162921348314607,
+   "cut_off": null,
+   "latency_median_s": 1.098,
+   "answer_type": null,
+   "note": "nace-ai/drex-max-v1@cac65e19, Nace's drex_max loader at e206b278 through the runner's drex_max_server.py (bf16), bariton GPU 2 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3781,
+    "ece": 0.0978,
+    "auroc": 0.8772,
+    "mean_chosen_probability": 0.8069
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00019623127340823973,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 185,
+    "total": 356,
+    "share": 0.5196629213483146
+   }
+  },
+  {
    "set": "mc-sample",
    "run": "d1-2b",
    "model": "Liquid d1-2B",
@@ -1567,6 +1632,37 @@
    },
    "hallucination": null,
    "cost_per_question_usd": 0.00010572299964119125,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "drex-max-v1",
+   "model": "Drex Max v1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 884,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9515608180839612,
+   "cut_off": null,
+   "latency_median_s": 0.935,
+   "answer_type": null,
+   "note": "nace-ai/drex-max-v1@cac65e19, Nace's drex_max loader at e206b278 through the runner's drex_max_server.py (bf16), bariton GPU 2 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0672,
+    "ece": 0.0148,
+    "auroc": 0.9583,
+    "mean_chosen_probability": 0.9426
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.0001682633656261213,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
    "no_chart": null
@@ -1743,6 +1839,50 @@
     }
    },
    "cost_per_question_usd": 0.00010817855979146303,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "drex-max-v1",
+   "model": "Drex Max v1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 892,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8719452590420332,
+   "cut_off": null,
+   "latency_median_s": 0.96,
+   "answer_type": null,
+   "note": "nace-ai/drex-max-v1@cac65e19, Nace's drex_max loader at e206b278 through the runner's drex_max_server.py (bf16), bariton GPU 2 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1961,
+    "ece": 0.0434,
+    "auroc": 0.9418,
+    "mean_chosen_probability": 0.9154
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 96.8,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.2,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 95.7,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 0.00017240957966764418,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
    "no_chart": null

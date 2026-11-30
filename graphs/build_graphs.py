@@ -45,6 +45,10 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "gemma-4-e4b-think": ("Gemma 4 E4B", "thinking on", "our GPU, vLLM"),
          "lfm3-vl-2b": ("LFM3-VL-2B", "default", "our GPU, vLLM"),
          "moondream3.1-9b": ("moondream3.1-9B", "default", "our GPU, vLLM")}
+# a '<model>-nothink' run is its '<model>-think' model with thinking off, at the maker's non-thinking settings
+# (Ümit #20072/#20074, compactor #20076)
+NAMES.update({stem.removesuffix("-think") + "-nothink": (name, "thinking off", route)
+              for stem, (name, mode, route) in list(NAMES.items()) if stem.endswith("-think")})
 GPU_HOUR_USD = 2.49  # the estimate Tool Calling and Reading use for one RTX PRO 6000 (toolbench #18840)
 # maker's API list price, USD per 1M input / output tokens, as decision-models/results.json 'prices' holds them
 # (Kimi K3.1 Pro and Claude Haiku 5.5: OpenRouter's price for the maker's own endpoint, the only one on record);
@@ -166,6 +170,7 @@ def share_of(text: str | None) -> dict | None:
 
 
 MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni-600m": "Liquid d1-Omni-600M",
+            "drex-max-v1": "Drex Max v1",
             "d1-2b": "Liquid d1-2B"}
 
 
@@ -185,7 +190,8 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
             meta = json.loads((evals / release / f"{stem}.meta.json").read_text())
             answers = {a["id"]: a for a in map(json.loads, (evals / release / f"{stem}.jsonl").read_text().splitlines()) if a}
             right = sum(1 for qid, key in keys.items() if answers.get(qid, {}).get("choice") == key)
-            route = "our GPU, Liquid's d1_server (one System One request per question)"
+            route = ("our GPU, Liquid's d1_server (one System One request per question)" if base.startswith("d1") else
+                     "our GPU, the maker's own decision-model server (one request per question)")
             cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
             out.append({"set": set_name, "run": stem, "model": MC_NAMES[base], "kind": "decision",
                         "setting": "question and options only, no chart" if meta.get("no_image") else "chart, question and options",
