@@ -26,12 +26,33 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "qwen3.8-27b-think": ("Qwen3.8-27B", "thinking on", "our GPU, vLLM"),
          "claude-fable-5.2": ("Claude Fable 5.2", "high", "subscription (Claude, through omp), no tools"),
          "claude-sonnet-5.5": ("Claude Sonnet 5.5", "high", "subscription (Claude, through omp), no tools"),
+         "claude-haiku-5.5": ("Claude Haiku 5.5", "high", "subscription (Claude, through omp), no tools"),
          "gpt-6.2-sol": ("GPT-6.2 Sol", "high", "subscription (ChatGPT), no tools"),
          "kimi-k3.1-pro": ("Kimi K3.1 Pro", "high", "subscription (Kimi, through omp), no tools"),
          "grok-4.7": ("Grok 4.7", "high", "subscription (Grok, through omp), no tools"),
          "qwen3.8-max": ("Qwen3.8 Max", "high", "subscription (Qwen, through omp), no tools"),
          "qwen3.5-0.8b-think": ("Qwen3.5-0.8B", "thinking on", "our GPU, vLLM")}
 GPU_HOUR_USD = 2.49  # the estimate Tool Calling and Reading use for one RTX PRO 6000 (toolbench #18840)
+# maker's API list price, USD per 1M input / output tokens, as decision-models/results.json 'prices' holds them;
+# a subscription run that recorded its tokens is priced at these (Ümit #19889), labelled an estimate
+LIST_PRICES = {"gemini-4-neon-high": (3.0, 15.0, "Google's API list price ($3 / $15 per 1M tokens, ai.google.dev/gemini-api/docs/pricing, read 19 Nov 2026)"),
+               "gemini-4-hydrogen-high": (1.5, 7.5, "Google's API list price ($1.50 / $7.50 per 1M tokens, ai.google.dev/gemini-api/docs/pricing, read 12 Nov 2026)")}
+
+
+def token_cost(folder: Path, stem: str, answered: int) -> float | None:
+    """Estimated cost per question of a subscription run that recorded every answer's tokens: the tokens the route
+    reported × the maker's list price (LIST_PRICES). None when any answer lacks usage."""
+    answers = folder / f"{stem}.jsonl"
+    if stem not in LIST_PRICES or not answers.exists() or not answered:
+        return None
+    usage = [json.loads(line).get("usage") for line in answers.read_text().splitlines() if line.strip()]
+    if not usage or any(not u for u in usage):
+        return None
+    price_in, price_out, _ = LIST_PRICES[stem]
+    total = sum(u["prompt_tokens"] * price_in + u["completion_tokens"] * price_out for u in usage) / 1e6
+    return total / len(usage)
+
+
 # where a model helped make the answer keys (compactor #18644, #19791)
 CAVEATS = {("main", "qwen3.8-27b-think"): "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering.",
            ("hard", "gpt-6.2-astra"): "One of the three judges whose majority keyed the hard set, so its score here is flattering.",
@@ -65,16 +86,19 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
     right = sum(1 for a in answers if a["right"])
     # a sample row rescored from a full run costs what that run cost per question
     cost = gpu_cost(folder, stem, meta, route, 6408 if rescored else len(answers), shared_mtimes)
+    priced = token_cost(folder, stem, len(answers)) if cost is None else None
+    basis = (f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × ${GPU_HOUR_USD} per "
+             "GPU-hour (rental equivalent, not an invoice)" if cost is not None else
+             f"Estimated: subscription run, the tokens the route reported × {LIST_PRICES[stem][2]} (not billed)"
+             if priced is not None else
+             "Subscription: no tokens recorded, so not priced yet" if route.startswith("subscription") else None)
     return {"set": set_name, "run": stem, "model": name, "setting": mode, "route": route, "right": right,
             "answered": len(answers), "total": total, "share": right / total,
             "cut_off": None if rescored else score.get("cut_off", 0),
             "latency_median_s": score.get("latency_median_s"),
             "answer_type": None if rescored else score.get("answer_type"), "note": meta.get("note"),
             "params": meta.get("params"), "rescored_from_full_run": rescored,
-            "cost_per_question_usd": cost,
-            "cost_basis": (f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
-                           f"${GPU_HOUR_USD} per GPU-hour (not an invoice)") if cost is not None
-            else "Subscription: no per-question price" if route.startswith("subscription") else None,
+            "cost_per_question_usd": cost if cost is not None else priced, "cost_basis": basis,
             "caveat": CAVEATS.get(("main" if set_name == "sample" else set_name, stem))}
 
 

@@ -31,7 +31,7 @@
    "params": {},
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -65,7 +65,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.00044578391593841035,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -90,7 +90,7 @@
    "params": {},
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -125,7 +125,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.00038387500000000005,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -161,7 +161,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0006250026683744264,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -195,7 +195,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0008788222432959275,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering."
   },
   {
@@ -222,7 +222,59 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "claude-sonnet-5.5",
+   "model": "Claude Sonnet 5.5",
+   "setting": "high",
+   "route": "subscription (Claude, through omp), no tools",
+   "right": 895,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.895,
+   "cut_off": 0,
+   "latency_median_s": 1.58,
+   "answer_type": {
+    "label": "92.6% of 312",
+    "number": "86.4% of 360",
+    "short_text": "84.6% of 175",
+    "yes_no": "96.1% of 153"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "gpt-6.2-sol",
+   "model": "GPT-6.2 Sol",
+   "setting": "high",
+   "route": "subscription (ChatGPT), no tools",
+   "right": 919,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.919,
+   "cut_off": 0,
+   "latency_median_s": 4.15,
+   "answer_type": {
+    "label": "94.2% of 312",
+    "number": "93.3% of 360",
+    "short_text": "78.3% of 175",
+    "yes_no": "99.3% of 153"
+   },
+   "note": "GPT-6.2 Sol effort high via codex exec on the ChatGPT subscription, read-only, no tools",
+   "params": {},
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -249,7 +301,34 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "claude-haiku-5.5",
+   "model": "Claude Haiku 5.5",
+   "setting": "high",
+   "route": "subscription (Claude, through omp), no tools",
+   "right": 226,
+   "answered": 515,
+   "total": 515,
+   "share": 0.4388349514563107,
+   "cut_off": 0,
+   "latency_median_s": 3.26,
+   "answer_type": {
+    "label": "26.3% of 38",
+    "number": "24.7% of 81",
+    "short_text": "50.0% of 390",
+    "yes_no": "16.7% of 6"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -274,7 +353,7 @@
    "params": {},
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
   },
   {
@@ -301,7 +380,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -328,8 +407,8 @@
     "temperature": 1.0
    },
    "rescored_from_full_run": false,
-   "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_per_question_usd": 0.03140006796116505,
+   "cost_basis": "Estimated: subscription run, the tokens the route reported × Google's API list price ($1.50 / $7.50 per 1M tokens, ai.google.dev/gemini-api/docs/pricing, read 12 Nov 2026) (not billed)",
    "caveat": "The hard set holds questions it failed, so its score here is harsh."
   },
   {
@@ -356,8 +435,8 @@
     "temperature": 1.0
    },
    "rescored_from_full_run": false,
-   "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_per_question_usd": 0.10301845914396887,
+   "cost_basis": "Estimated: subscription run, the tokens the route reported × Google's API list price ($3 / $15 per 1M tokens, ai.google.dev/gemini-api/docs/pricing, read 19 Nov 2026) (not billed)",
    "caveat": "225 of the hard set's keys are its own answers, so its score here is flattering."
   },
   {
@@ -416,7 +495,7 @@
    "params": {},
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
   },
   {
@@ -441,7 +520,7 @@
    "params": {},
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
   },
   {
@@ -476,7 +555,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0012487678339818417,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -503,7 +582,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -539,7 +618,7 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0015359278350515467,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -593,7 +672,7 @@
    "params": {},
    "rescored_from_full_run": true,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -622,7 +701,7 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.00044578391593841035,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -642,7 +721,7 @@
    "params": {},
    "rescored_from_full_run": true,
    "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no per-question price",
+   "cost_basis": "Subscription: no tokens recorded, so not priced yet",
    "caveat": null
   },
   {
@@ -672,7 +751,7 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.00038339575530586773,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -703,7 +782,7 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.0006092020391177694,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": null
   },
   {
@@ -732,7 +811,7 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.0008677135351643779,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "caveat": "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering."
   }
  ]
