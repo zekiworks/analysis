@@ -13,10 +13,6 @@
       "skipped by \u00dcmit; its key had expired"
     ],
     [
-      "d1.3-ultra",
-      "not yet available on Liquid's API"
-    ],
-    [
       "GLiDE API",
       "Fastino account out of funds; the open GLiDE weights run on our GPU instead"
     ],
@@ -3264,6 +3260,89 @@
       "note": null,
       "params_b": 27.0,
       "route": "gpu"
+    },
+    {
+      "a_brier": 0.027,
+      "a_cost_usd": 0.031,
+      "a_ds": [
+        97.14,
+        97.14,
+        97.14
+      ],
+      "a_ece": 0.0226,
+      "a_hall": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "a_input_tokens": 737758,
+      "a_lenient": [
+        98.0,
+        98.0,
+        98.0
+      ],
+      "a_median_ms": 271.7,
+      "a_strict": [
+        97.0,
+        97.0,
+        97.0
+      ],
+      "b_brier": 0.0072,
+      "b_cost_usd": 0.0922,
+      "b_ds": [
+        97.18,
+        97.18,
+        97.18
+      ],
+      "b_ece": 0.0084,
+      "b_hall": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "b_input_tokens": 2195013,
+      "b_median_ms": 259.6,
+      "b_steps": [
+        98.8,
+        98.8,
+        98.8
+      ],
+      "b_tasks": [
+        96.5,
+        96.5,
+        96.5
+      ],
+      "class": null,
+      "hb_brier": 0.0171,
+      "hb_cost_usd": 0.0542,
+      "hb_ds": [
+        91.78,
+        91.78,
+        91.78
+      ],
+      "hb_ece": 0.0059,
+      "hb_hall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hb_input_tokens": 1291585,
+      "hb_median_ms": 266.5,
+      "hb_steps": [
+        97.8,
+        97.8,
+        97.8
+      ],
+      "hb_tasks": [
+        90.3,
+        90.3,
+        90.3
+      ],
+      "kind": "decision",
+      "model": "Liquid d1.3-ultra",
+      "note": null,
+      "params_b": null,
+      "route": "api"
     }
   ],
   "source": "\u00dcmit #18432/#18437/#18438/#18570; three-author finance tasks as option choices for decision models, A = which tool first (396 questions), B = step by step (1,182 steps), harder B = 144 harder tasks with 8 options per step (638 steps, \u00dcmit #18883); three runs per model; calibration from the probability of each pick (\u00dcmit #18975); aggregates only"
