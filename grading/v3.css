@@ -322,6 +322,12 @@ main > .more-note, main > div > .more-note { margin-bottom: 1rem; }
 .lb-progress-table td .small { overflow-wrap: anywhere; }
 .lb-table tbody tr:hover > td, .lb-table tbody tr.lb-open > td { background: var(--sunk); }
 .lb-dot { display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; border-radius: 50%; vertical-align: -.05em; }
+/* Liquid AI is black (Ümit #19681, as in its own marks); on the dark theme a black dot or bar would vanish, so there it is
+   a light grey. maker_colours.json keeps the one colour; this swaps it where a page paints it inline. */
+@media screen {
+  :root:not([data-theme="light"]) [style*="background:#111111"] { background: #d6d3cc !important; }
+  :root:not([data-theme="light"]) [style*="--c:#111111"] { --c: #d6d3cc !important; }
+}
 .lb-table td.lb-score, .lb-table th.lb-score { width: 42%; }
 /* The Leaderboard's parts, with every measure beside the score (Ümit #6706): the bar's column takes less, so the measures'
    columns hold their value and its second line in one or two lines. */
