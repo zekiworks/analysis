@@ -1127,6 +1127,36 @@
   },
   {
    "set": "mc-hard",
+   "run": "d1-3b-noimage",
+   "model": "Liquid d1-3B",
+   "kind": "decision",
+   "setting": "question and options only, no chart",
+   "no_image": true,
+   "route": "our GPU, Liquid's d1_server (one System One request per question)",
+   "right": 153,
+   "answered": 356,
+   "total": 356,
+   "share": 0.4297752808988764,
+   "cut_off": null,
+   "latency_median_s": 0.075,
+   "answer_type": null,
+   "note": "LiquidAI/d1-3B@05b80faf55536582ad5ffb2da7456f6a653acf71 through Liquid's d1_server.py (bf16), bariton GPU 0 beside the open-model graph runs",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.7099,
+    "ece": 0.1063,
+    "auroc": 0.5485,
+    "mean_chosen_probability": 0.408
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 1.1657303370786519e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null
+  },
+  {
+   "set": "mc-hard",
    "run": "d1-3b",
    "model": "Liquid d1-3B",
    "kind": "decision",
@@ -1216,6 +1246,36 @@
    "caveat": null
   },
   {
+   "set": "mc-hard",
+   "run": "d1-omni-600m",
+   "model": "Liquid d1-Omni-600M",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, Liquid's d1_server (one System One request per question)",
+   "right": 96,
+   "answered": 356,
+   "total": 356,
+   "share": 0.2696629213483146,
+   "cut_off": null,
+   "latency_median_s": 0.716,
+   "answer_type": null,
+   "note": "LiquidAI/d1-omni-600M@02b55d7076f15129e59ab3f94783f32c4b088674 through Liquid's d1_server.py (bf16), bariton GPU 0 beside the open-model graph runs",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.9018,
+    "ece": 0.234,
+    "auroc": 0.4537,
+    "mean_chosen_probability": 0.4877
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00013211610486891387,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null
+  },
+  {
    "set": "mc-sample",
    "run": "d1-3b",
    "model": "Liquid d1-3B",
@@ -1272,6 +1332,49 @@
    },
    "hallucination": null,
    "cost_per_question_usd": 0.00010572299964119125,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "d1-3b",
+   "model": "Liquid d1-3B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, Liquid's d1_server (one System One request per question)",
+   "right": 646,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.6314760508308895,
+   "cut_off": null,
+   "latency_median_s": 1.323,
+   "answer_type": null,
+   "note": "LiquidAI/d1-3B@05b80faf55536582ad5ffb2da7456f6a653acf71 through Liquid's d1_server.py (bf16), bariton GPU 0 beside the open-model graph runs",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4731,
+    "ece": 0.0427,
+    "auroc": 0.8182,
+    "mean_chosen_probability": 0.602
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 78.7,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 14.3,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 67.4,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 0.00025286738351254484,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null
   },
