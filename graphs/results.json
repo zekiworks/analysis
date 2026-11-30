@@ -639,6 +639,44 @@
   },
   {
    "set": "main",
+   "run": "qwen3.5-9b-think",
+   "model": "Qwen3.5-9B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 5598,
+   "answered": 6322,
+   "total": 6408,
+   "share": 0.8735955056179775,
+   "cut_off": 90,
+   "latency_median_s": 12.08,
+   "answer_type": {
+    "label": "91.4% of 1,970",
+    "number": "85.4% of 2,220",
+    "short_text": "79.8% of 1,228",
+    "yes_no": "93.0% of 990"
+   },
+   "note": "Qwen/Qwen3.5-9B@c2022362, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0007492143836338712,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "main",
    "run": "qwen3.6-35b-a3b-nothink",
    "model": "Qwen3.6-35B-A3B",
    "setting": "thinking off",
@@ -3615,6 +3653,39 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 3.3892530170620066e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "qwen3.5-9b-think",
+   "model": "Qwen3.5-9B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 865,
+   "answered": 990,
+   "total": 1000,
+   "share": 0.865,
+   "cut_off": null,
+   "latency_median_s": 12.08,
+   "answer_type": null,
+   "note": "Qwen/Qwen3.5-9B@c2022362, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.0007391593841032044,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
