@@ -837,6 +837,7 @@ MODELS: dict[str, dict[str, Any]] = {
     "d1.1": {"name": "Liquid d1.1"},
     "d1.2": {"name": "Liquid d1.2"},
     "d1.2-ultra": {"name": "Liquid d1.2-ultra"},
+    "d1.3-ultra": {"name": "Liquid d1.3-ultra"},
     # Google's decision model (launched 11 November 2026) through its own Decisions API.
     "gemini-decision-1": {
         "name": "Gemini Decision 1",
@@ -1107,6 +1108,10 @@ SIZES: dict[str, dict[str, Any]] = {
     # d1.2 and d1.2-ultra (16 November 2026): hosted only, no size stated.
     "d1.2": {"total": None, "sources": ["https://www.liquid.ai/blog/d1-2"], "read": "2026-11-16"},
     "d1.2-ultra": {"total": None, "sources": ["https://www.liquid.ai/blog/d1-2"], "read": "2026-11-16"},
+    # d1.3-ultra (release date 23 November 2026, served on the Liquid API from 30 November): hosted only, no size stated;
+    # Liquid's model list (GET https://api.liquid.ai/decisions/v1/models) names it, no blog post yet.
+    "d1.3-ultra": {"total": None, "sources": ["https://api.liquid.ai/decisions/v1/models",
+                                             "https://artificialanalysis.ai/decision-models/d1-3-ultra"], "read": "2026-11-30"},
     "subq-snap-preview": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": READ},
     "subq-snap-1.1": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": READ},
     "subq-snap-1.2": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": "2026-11-18"},

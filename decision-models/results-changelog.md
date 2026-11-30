@@ -2,6 +2,14 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 4ac3ddfd (30 November 2026)
+
+- Liquid AI's d1.3-ultra (on Liquid's Decisions API from 30 November, release date 23 November in Liquid's model list; toolbench #20087), hosted, one question per request, as every Liquid run. Turkish Text (run 1652): 1,688 of 2,198 right (76.8%), 44th of 151 runs, against 1,497 (68.1%) for d1.2-ultra; English (1653): 491 of 547 (89.8%); English "I don't know" (1654): 460 (84.1%), its non-hallucination rate 70.1%; Turkish "Bilmiyorum" (1655): 1,468 (66.8%); Turkish with the English word "I don't know" (1656): 1,452 (66.1%). Stability: repeats 2 to 5 of the Turkish Text (1657 to 1660) at 1,694, 1,694, 1,693 and 1,689 right. Liquid names no languages, so the Turkish leaderboards mark it as not officially supported. Cost at $0.042 per million input tokens, Artificial Analysis's listed price (Liquid's pricing page does not list d1.3-ultra yet; the same as d1.2-ultra's): $0.032 for the Turkish Text run. Size: none stated. No Page images run.
+- The fixed copy follows the new data.
+  - Summary: d1.3-ultra joins REAX 1.3, Karpo Decision 31B, Gemini Decision 1 and d1-ultra, tied at 76.8% to 77.9%; every setup below it moves one place down.
+  - SubQ Snap Preview's routing places move one down (twentieth, twenty-seventh, twenty-fifth, twenty-fourth).
+  - The highlight on holding back with "I don't know" in English: the two kinds' median rates are now 8.5% (decision models) and 7.4% (chat), so its check reads "within two points" instead of one.
+
 ## Results 73629171 (28 November 2026)
 
 - Base Labs' bison-1 (baselabs/bison-1 at bf8350b, a decision model post-trained from Gemma 4 31B; Ümit #18345, #18393) on logic's load (one RTX PRO 6000, Base Labs' decision server, BF16, one question per request; probabilities rounded to 6 places, as elephant-1's and mammoth-1's). Turkish Text (run 1648): 1,536 of 2,198 right (69.9%); English (1644): 485 of 547 (88.7%); English "I don't know" (1646): 417 (76.2%); Turkish "Bilmiyorum" (1651). Its card lists English only, so the Turkish leaderboards mark it as not officially supported. Cost at Baseten's list price for the same model ($0.10 per million input tokens).
