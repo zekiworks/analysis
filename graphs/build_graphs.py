@@ -244,6 +244,9 @@ def main() -> int:
     for set_name, (sub, total) in SETS.items():
         for judged in sorted((evals / sub).glob("*.judged.jsonl")):
             stem = judged.name.removesuffix(".judged.jsonl")
+            # a run counts once scored: the judged file is written while judging runs, the score file at its end
+            if not (evals / sub / f"{stem}.score.json").exists():
+                continue
             if stem not in NAMES:
                 raise SystemExit(f"no display name for {stem}")
             answers = [json.loads(line) for line in judged.read_text().splitlines() if line.strip()]
@@ -253,7 +256,7 @@ def main() -> int:
     # a full main-set run scored on the 1,000 too, from its own answers (codex #19815)
     for judged in sorted(evals.glob("*.judged.jsonl")):
         stem = judged.name.removesuffix(".judged.jsonl")
-        if stem in sampled:
+        if stem in sampled or not (evals / f"{stem}.score.json").exists():
             continue
         answers = [a for a in (json.loads(line) for line in judged.read_text().splitlines() if line.strip())
                    if a["id"] in sample_ids]
