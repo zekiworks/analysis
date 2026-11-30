@@ -485,6 +485,11 @@ PRICES: dict[tuple[str, str], Price] = {
     # output free.
     ("liquid", "d1.2"): Price("Liquid AI's d1.2 price", "https://www.liquid.ai/blog/d1-2", "2026-11-16", 0.02),
     ("liquid", "d1.2-ultra"): Price("Liquid AI's d1.2-ultra price", "https://www.liquid.ai/blog/d1-2", "2026-11-16", 0.042),
+    # d1.3-ultra, on the Liquid API from 30 November 2026 (release date 23 November): Liquid's pricing page does not list
+    # it yet (checked 30 Nov); Artificial Analysis lists $0.042 per million input tokens, the same as d1.2-ultra, and
+    # Liquid bills input tokens only.
+    ("liquid", "d1.3-ultra"): Price("Artificial Analysis's listed d1.3-ultra price (Liquid's own pricing page does not list it yet)",
+                                    "https://artificialanalysis.ai/decision-models/d1-3-ultra", "2026-11-30", 0.042),
     # Microsoft-Decision-1 and Inception's Mercury Decide (its paid listing, not inception/mercury-decide:free) via
     # OpenRouter: input tokens only; the one output token each answer reports is not charged.
     ("openrouter", "microsoft/microsoft-decision-1"): Price(
