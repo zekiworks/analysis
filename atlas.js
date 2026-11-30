@@ -416,9 +416,11 @@ function resultSurface(f){
  // Many experiments (Science's English and Turkish sets, its subjects) are one dropdown, not a wall of tabs (Ümit #16227)
  // Backgammon's own tabs stay tabs, on the Table row, and its other experiments are one menu (Model Atlas plan #15323)
  const bgPick=bgTabs?'<div class="trackTabs inline" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+(extra.length?'<div class="trackPick"><select data-filter="track" aria-label="More experiments"><option value=""'+(extra.includes(f.chosen)?'':' selected')+' disabled>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('More experiments'))+' ('+extra.length+')</option>'+extra.map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></div>':''):'';
- const pickMenu=bgPick||(!bgTabs&&main.length+extra.length>4?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
- // Toolbench: its part and experiment menu directly under the size tabs, not in the table's corner (Ümit #19193)
- liftedPick=s.section==='Toolbench'&&!bgPick&&pickMenu?'<div class="liftedPick">'+pickMenu+'</div>':'';
+ // Graphs uses Toolbench's menu even for its few experiments (Ümit #19829: the third tab went unseen on a phone)
+ const menuSections=['Toolbench','Graphs'];
+ const pickMenu=bgPick||(!bgTabs&&(main.length+extra.length>4||menuSections.includes(s.section)&&main.length+extra.length>1)?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
+ // Toolbench and Graphs: the experiment menu directly under the size tabs, not in the table's corner (Ümit #19193)
+ liftedPick=menuSections.includes(s.section)&&!bgPick&&pickMenu?'<div class="liftedPick">'+pickMenu+'</div>':'';
  const pick=liftedPick?'':pickMenu;
  const trackTabs=liftedPick?'':pick||(main.length+extra.length>1||partLine?partLine+'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
  const dims=key=>uniq(f.rows.map(r=>r[key]).filter(v=>v!==undefined));
