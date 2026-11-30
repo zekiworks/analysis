@@ -50,14 +50,15 @@ function renderField(title,key,values,allLabel){
 function blank(){return {ui:'en',section:sections[0],panel:'Results',track:initialTracks[0],model:'',models:'all',size:'all',language:'',mode:'',status:'',snapshot:dates[0],view:'results',layout:'table',sort:'',page:1,ids:[],detail:'',pa:'',dd:'',ds:'',dp:1,dr:'all',dc:'all',db:'all',dk:'all'}}
 const legacyLabels={"T\u00fcrk\u00e7e \u00b7 Genel":"Turkish Reading & Grammar","Metin":"Text","Yay\u0131mlanm\u0131\u015f":"Published","T\u00fcrk\u00e7e":"Turkish","T\u00fcrk\u00e7e \u00b7 Okuma":"Turkish Reading","T\u00fcrk\u00e7e \u00b7 Dil bilgisi":"Turkish Grammar","English reading":"English Reading","\u0130ngilizce":"English","Bilmiyorum \u00b7 T\u00fcrk\u00e7e":"Turkish abstention option","Se\u00e7enek dili \u00b7 T\u00fcrk\u00e7e":"Turkish option wording","\u00c7al\u0131\u015ft\u0131r\u0131lmad\u0131":"Not run","I don\u2019t know \u00b7 English":"English abstention option","Sayfa deneyi \u00b7 Metin":"Page input \u00b7 Text","Sayfa deneyi \u00b7 Yaln\u0131z g\u00f6r\u00fcnt\u00fc":"Page input \u00b7 Image only","Yaln\u0131z g\u00f6r\u00fcnt\u00fc":"Image only","Sayfa deneyi \u00b7 Metin + g\u00f6r\u00fcnt\u00fc":"Page input \u00b7 Text and image","Metin + g\u00f6r\u00fcnt\u00fc":"Text and image","Sayfa deneyi \u00b7 D chandra-ocr-2":"Page input \u00b7 D chandra-ocr-2","OCR metni":"OCR text","Sayfa deneyi \u00b7 D dots-mocr":"Page input \u00b7 D dots-mocr","Sayfa deneyi \u00b7 D surya-ocr-2":"Page input \u00b7 D surya-ocr-2","Sayfa deneyi \u00b7 D unlimited-ocr-2":"Page input \u00b7 D unlimited-ocr-2","Sayfa deneyi \u00b7 \u00c7al\u0131\u015ft\u0131r\u0131lmad\u0131":"Page input \u00b7 Not run","G\u00f6rsel deney":"Board image experiment","Lig 1":"League 1","Belirtilmemi\u015f":"Unspecified","Lig 2":"League 2","Lig 3":"League 3","Ge\u00e7 kat\u0131l\u0131m \u00b7 Lig 3":"Late entry \u00b7 League 3","Ge\u00e7 kat\u0131l\u0131m \u00b7 Lig 1":"Late entry \u00b7 League 1","v1 pozisyonlar\u0131":"v1 position set","K\u0131sa test \u00b7 Part A":"Smoke test \u00b7 Part A","Nackgammon \u00b7 \u0130lk bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 First look \u00b7 standard","Nackgammon \u00b7 \u0130lk bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 First look \u00b7 nackgammon","Nackgammon \u00b7 Son bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 Final look \u00b7 standard","Nackgammon \u00b7 Son bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 Final look \u00b7 nackgammon","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 \u0130lk bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 Late entry \u00b7 First look \u00b7 standard","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 \u0130lk bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 Late entry \u00b7 First look \u00b7 nackgammon","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 Son bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 Late entry \u00b7 Final look \u00b7 standard","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 Son bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 Late entry \u00b7 Final look \u00b7 nackgammon","Analiz durumu":"Analysis status","Analiz bekliyor":"Analysis pending","\u00d6l\u00e7\u00fclmedi":"Not measured","Tahta g\u00f6r\u00fcnt\u00fcs\u00fc":"Board image","Birle\u015fik kaynak puan\u0131":"Published combined score","Karma":"Mixed","Kapsam eksik":"Incomplete coverage","Web grounding \u00b7 turkish":"Web grounding \u00b7 Turkish","Web grounding \u00b7 english":"Web grounding \u00b7 English","Engellendi":"Blocked","Sayfa tekrar\u0131 \u00b7 B":"Page repeat \u00b7 B","Sayfa tekrar\u0131 \u00b7 C":"Page repeat \u00b7 C"};
 function fromURL(){
- let params=new URLSearchParams(location.search);
- if(!params.size){try{params=new URLSearchParams(localStorage.getItem(storeName)||'');params.delete('snapshot')}catch{}} // a return visit opens the newest snapshot; a shared link keeps its own
+ let params=new URLSearchParams(location.search),saved=false;
+ if(!params.size){try{params=new URLSearchParams(localStorage.getItem(storeName)||'');params.delete('snapshot');saved=true}catch{}} // a return visit opens the newest snapshot; a shared link keeps its own
  const st=blank();
  if(!location.search&&!params.has('ui')){try{st.ui=localStorage.getItem('hilde.language')||'en'}catch{}}
  for(const k of Object.keys(st))if(k!=='ids'&&params.has(k))st[k]=params.get(k);
- // No filter panel (Ümit #13474): always the newest snapshot, every language, input condition and run status, and no
- // model search, whatever an old link or a saved visit holds, since nothing on the page could undo them
- st.snapshot=dates[0];st.language='';st.mode='';st.status='';st.model='';
+ // A shared address restores its snapshot, experiment, filters and picks in a fresh browser (audit 30 Nov: a reopened
+ // dated link showed the newest and lost its filters); the filters show as removable chips (filterChips). A return
+ // visit without an address opens the newest snapshot without the saved visit's filters (Ümit #13474).
+ if(saved){st.language='';st.mode='';st.status='';st.model=''}
  for(const key of ['track','language','mode','status'])st[key]=legacyLabels[st[key]]||st[key];
  st.ids=uniq(params.getAll('pick').filter(x=>dates.includes(x.split(':')[0])&&/^[a-f\d]{14}$/.test(x.split(':')[1]||'')));
  if(st.ui!=='tr')st.ui='en';
@@ -88,11 +89,26 @@ const closeModal=()=>{if($('#modal').open)$('#modal').close()};
 function toast(message){const t=$('#toast');t.textContent=s.ui==='tr'?HildeI18n.translate(message):message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,2400)}
 function ext(href,label){return '<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' '+ic('external')+'</a>'}
 function snap(r){return r.id.split(':')[0]}
+// every snapshot's commit comes from data/index.json at start (init), so no link waits for a snapshot file (audit 30 Nov:
+// 411 of 412 revision links ended in /tree/undefined)
 function fileURL(r,path=r.file){return repo+commits.get(snap(r))+'/'+path}
-function sourcePage(r){return originSite+(r.page||pages[sections.indexOf(r.section)])}
+function revisionURL(day){return 'https://github.com/zekiworks/analysis/tree/'+commits.get(day)}
+// a bench with the Atlas's own Method tab (Graphs, Science, the thesis domains) links there, not to the Atlas home page
+// or a raw JSON file (audit 30 Nov)
+function benchPage(section){return ownMethods[section]?location.pathname+'?v=2&ui='+s.ui+'&section='+encodeURIComponent(section)+'&panel=Method':originSite+pages[sections.indexOf(section)]}
+function sourcePage(r){return ownMethods[r.section]?benchPage(r.section):originSite+(r.page||pages[sections.indexOf(r.section)])}
+const consoleURL='https://hilde-benchmark-atlas.richbud5.chatgpt.site/?view=console';
+// the entrance line under the title: the public data index and the snapshot file shown, and the research console
+function entryLinks(){
+ return '<a href="data/index.json" target="_blank" rel="noopener">Data</a>'+(s.snapshot?' <span class="entrySub">(<a href="data/'+safe(s.snapshot)+'.json" target="_blank" rel="noopener">this snapshot</a>)</span>':'')+'<span class="entryDot" aria-hidden="true">·</span>'+ext(consoleURL,'Research console');
+}
 function renderNav(){
  document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===s.view);b.setAttribute('aria-pressed',b.dataset.view===s.view)});
  document.querySelectorAll('.navCount').forEach(n=>n.textContent=s.ids.length||'');
+ $('#atlasHome').setAttribute('href','?v=2&ui='+s.ui);
+ $('#entryLinks').innerHTML=entryLinks();
+ // a phone shows four bench tabs at a time: a labelled menu of all twelve above them (audit 30 Nov)
+ $('#benchPick').innerHTML='<label><span>Choose benchmark</span><select data-bench>'+sections.map((name,index)=>'<option value="'+index+'"'+(name===s.section?' selected':'')+'>'+safe(name)+'</option>').join('')+'</select></label>';
  $('#sectionTabs').innerHTML=sections.map((name,index)=>{
   const selected=name===s.section;
   return '<button type="button" class="sectionTab" data-section="'+index+'" aria-pressed="'+selected+'">'+safe(name)+'</button>';
@@ -124,7 +140,21 @@ function cohortTabs(f){
  // Decision models, then see that kind's Tiny/Small/Medium/...); both rows scroll sideways on a phone. Replaces the
  // one-line type menu of #16227. A section with one model type shows only the size line.
  const typeLine=types.filter(v=>v!=='all').length>1?'<div class="cohortLine"><span class="fieldTitle">Model type</span>'+line('models','Model type',typeTitles,types)+'</div>':'';
+ // on a phone the two rows fold behind one Filters button (filterToggle) beside the experiment menu, so the first row of
+ // results comes higher (audit 30 Nov); wider screens always show them, the menu under them
  return '<div class="cohorts">'+typeLine+'<div class="cohortLine"><span class="fieldTitle">Model class</span>'+line('size','Model class',sizeTitles,sizes)+'</div></div>';
+}
+function filterToggle(){
+ const chosen=[s.models!=='all'?titles(typeTitles,s.models):'',s.size!=='all'?titles(sizeTitles,s.size):''].filter(Boolean);
+ return '<button class="outline filterToggle" data-act="filters" aria-expanded="'+filtersOpen+'">'+ic('filters')+'<span>Filters</span>'+chosen.map(v=>'<span class="filterOn">'+safe(v)+'</span>').join('')+ic('down')+'</button>';
+}
+let filtersOpen=false;
+// a shared address's model search, language, input condition and run status, each removable (audit 30 Nov)
+const filterNames={model:'Model search',language:'Language',mode:'Input condition',status:'Run status'};
+function filterChips(){
+ const on=Object.keys(filterNames).filter(k=>s[k]);
+ if(!on.length)return '';
+ return '<div class="filterChips" role="group" aria-label="Active filters">'+on.map(k=>'<button class="chip" data-clear="'+k+'" title="Remove filter"><span class="sr">Remove filter</span><span>'+filterNames[k]+'</span> <strong'+(k==='model'?' data-verbatim':'')+'>'+safe(s[k])+'</strong>'+ic('close')+'</button>').join('')+(on.length>1?'<button class="textLink" data-clear="all">Clear all</button>':'')+'</div>';
 }
 function inPanel(r){
  if(s.panel==='Learning')return r.track.startsWith('Learning ·');
@@ -200,7 +230,7 @@ function showAnchor(){
 function reader(){
  const resource=pageMap()[s.panel], url=resource?.url||sourceViews.get(s.snapshot)?.[s.section]?.[s.panel];
  if(!url)return s.panel==='Method'&&ownMethods[s.section]?ownMethodArticle():'';
- const links=ext(url,'Open published page')+(resource?.file?ext(repo+commits.get(s.snapshot)+'/'+resource.file,'Pinned source'):'');
+ const links=ext(url,'Open published page')+(resource?.file?ext(repo+commits.get(s.snapshot)+'/'+resource.file,'Source data'):'');
  const page=resource?.page?pageFile(resource.page):null;
  const groups=(page?page.groups:resource?.groups||[]).filter(g=>g.title||(g.blocks||g.text).length||g.links.length);
  const internal=new Map(Object.entries(pageMap()).map(([k,v])=>[v.url,k]));
@@ -214,7 +244,9 @@ function reader(){
 }
 // Toolbench's first results were labelled a pilot; the bench is no longer called one, in any snapshot (Ümit #11253).
 // Graphs' experiments carry their number of questions (Ümit #19865)
-function trackLabel(t){return {'Pilot results':'Our bench','Results':'Our bench','Tool choice (decision models)':'Tool choice','Finance choice A: which tool first':'Finance A: first tool','Finance choice B: step by step':'Finance B: step by step','Finance choice C: harder step by step':'Finance C: harder','Risk judgement ranking':'Risk judgement','Main set':'Main set (6,408 questions)','Main set, sample of 1,000':'Main set sample (1,000 questions)','Hard set':'Hard set (515 questions)'}[t]||t}
+// All benches' indexes are named by what they cover, from each index's own method (audit 30 Nov); Answer Check's Grading
+// names its three labels (audit 30 Nov; every snapshot with Grading has the 2,069 pairs)
+function trackLabel(t){return {'Pilot results':'Our bench','Results':'Our bench','Tool choice (decision models)':'Tool choice','Finance choice A: which tool first':'Finance A: first tool','Finance choice B: step by step':'Finance B: step by step','Finance choice C: harder step by step':'Finance C: harder','Risk judgement ranking':'Risk judgement','Main set':'Main set (6,408 questions)','Main set, sample of 1,000':'Main set sample (1,000 questions)','Hard set':'Hard set (515 questions)','Chat Combined Index v1':'Chat Combined Index v1: 5 benches, chat setups','Combined':'Combined: Turkish Reading & Grammar + Logic & Math + Backgammon','Decision Index':'Decision Index: English Reading, Logic, Math, Answer Check','Grading':'Grading: label 2,069 answer pairs (stated / conflicting / no answer)'}[t]||t}
 // Science: what each experiment is (Ümit #16331: 'exact answers must explain what they are'), shown on its Method tab
  const sciAbout={'Maths':'50 university maths problems, five options; every number changed from the source book, the answer computed again.',
   'Physics':'50 university physics problems, five options; every number changed from the source book, the answer computed again.',
@@ -267,10 +299,13 @@ const graphsMethod=[
 const scienceMethod=()=>[['What this measures','University-level problems in maths, physics, chemistry, biology, geometry and logic, 50 per subject in English and in Turkish, each with five options and every number changed from its source so the answer had to be computed again; the same problems without options (the model writes the number); the same problems with broken copies (spot the broken questions, with and without a stated confidence); and Google DeepMind\u2019s Humanity\u2019s First Exam. One row per model setup; the score is the share right. A Turkish experiment is the same as its English one in Turkish.'],...Object.entries(sciAbout)];
 const ownMethods={Graphs:()=>graphsMethod,Science:scienceMethod,...Object.fromEntries(thesisSections.map(t=>[t,()=>[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
 const methodExtras={'All benches':[['Chat Combined Index v1',trackAbout['Chat Combined Index v1']]],
- Backgammon:[['Learning','The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.'],['Learning pilot','Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.']]};
+ // grading #19933 and the audit of 30 Nov: what Grading's score is
+ 'Answer Check':[['Grading','Each model labels 2,069 triples (a machine-written English summary, a question and the reference answer) with one of three labels: the summary states the reference answer, gives a conflicting answer, or gives no answer. It is classification accuracy, not the model answering the question. The score is signed: 100 = every label right, 0 = chance, below 0 = worse than chance; Accuracy is the plain share of right labels. Invalid replies (no readable label) are counted apart from the \u2018no answer\u2019 label. Consistency is a separate experiment: the same pairs asked again in 5 request forms.']],
+ // the scale and the row rule of the original risk page (backgammon/index.html), carried into the Atlas (audit 30 Nov)
+ Backgammon:[['Risk judgement','Did the model find a worthwhile risk when risk paid, and play safe when safe was right? 100 = every call right, 50 = always plays safe; higher is better. A worthwhile risk is a risky play at least 0.001 better than the best safe play. Each score has its 95% interval. One row per model at its highest reasoning setting, never its best score; late entries included. Leagues played different positions, so close scores across leagues need not mean a real difference.'],['Learning','The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.'],['Learning pilot','Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.']]};
 function methodGroups(list){
  const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
- return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')?' open':'')+'><summary>'+safe(tr(t))+'</summary><p>'+safe(tr(x))+'</p></details>').join('');
+ return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')||s.pa.startsWith(t+' ')?' open':'')+'><summary>'+safe(tr(t))+'</summary><p>'+safe(tr(x))+'</p></details>').join('');
 }
 function ownMethodArticle(){
  return '<article class="panel guide"><div class="eyelabel">'+safe(s.section)+' · '+safe(dateLabel(s.snapshot))+'</div><h2>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Method'))+'</h2>'+methodGroups(ownMethods[s.section]())+'</article>';
@@ -283,10 +318,20 @@ function resultNote(f){
  const what=s.section==='Toolbench'&&['Results','Tool choice (decision models)'].includes(f?.chosen)?'<p class="whatLink"><a href="/analysis/tool-calling/#method">'+safe(tr('What this measures →'))+'</a></p>'
   :methodPanel?'<p class="whatLink"><button data-panel="'+methodPanel+'" data-anchor="'+safe(sciKey||f?.chosen||'')+'">'+safe(tr('What this measures →'))+'</button></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
- const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Show the newest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
+ const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Open latest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
  const from=uniq((f?.rows||[]).map(r=>r.carriedFrom).filter(Boolean));
+ // a thesis domain without scores has one compact panel (pendingPanel) holding its status and Method link
+ if(pendingOnly(f))return old;
  return what+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
+}
+function pendingOnly(f){return thesisSections.includes(s.section)&&!f?.base.length}
+// Coding, Medicine, Law and Finance before their first scores (audit 30 Nov): no table controls or empty table, one
+// compact panel with the status, what is being checked, the planned sample and the Method tab
+function pendingPanel(){
+ const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
+ const rows=[['Status',tr('Validation in progress')+': '+tr(pendingSections[s.section][0])],['What is being checked',tr('The question banks: multiple-choice questions answered from passages of graduate theses, checked before any model is run.')],['Planned sample',tr('25 thesis passages and 150 candidate questions (three author banks of 50).')]];
+ return '<div class="topline"><h2>'+safe(tr('Results'))+'</h2>'+headingActions()+'</div><div class="panel pendingPanel"><p class="pendingHead"><strong>'+safe(tr('No model scores yet.'))+'</strong></p><dl class="detailDl">'+rows.map(([k,v])=>'<dt>'+safe(tr(k))+'</dt><dd>'+safe(v)+'</dd>').join('')+'</dl><p class="whatLink"><button data-panel="Method">'+safe(tr('What this measures →'))+'</button></p></div>';
 }
 function resultNoteText(){
  // Learning's notes are on Backgammon's Method tab (methodExtras; Ümit #19865)
@@ -313,6 +358,12 @@ function branded(r,text){
  return '<span class="modelLabel" style="--family:'+color+'">'+modelLogo(r)+'<span class="modelText">'+text+sizeNote(r)+'</span></span>';
 }
 const nil='<span class="nil" aria-label="Not reported">—</span>';
+// a missing value says why (audit 30 Nov): the setup was not run; the source reports no value for a field this experiment
+// has; or the field is outside the experiment. short: a dash that names it, for the narrow rank column
+function missing(r,applies=true,short=false){
+ const why=r.status==='Not run'?'Not run':applies?'Not reported':'Not applicable';
+ return why==='Not reported'?nil:short?'<span class="nil" aria-label="'+why+'" title="'+why+'">—</span>':'<span class="nil nilWord">'+why+'</span>';
+}
 // Backgammon Learning in plain words (Ümit #14294, jevgammon #14297): the data keys keep '(pp)'; headers and details say
 // what the change is, with a hover that explains it
 const HEAD_HELP={"Change in risks found (percentage points, after − before)": "How much more often the model took a worthwhile risk after its own lessons than before: the share of positions where the risk pays that it took, after minus before, in percentage points. Negative means less often."};
@@ -390,15 +441,31 @@ function usageColumns(r,extended=false){
  return usageCell(r,m.cost,extended)+usageCell(r,m.time,extended);
 }
 function usageTable(rows){
- const table=rows.map(r=>'<tr><td>'+checkbox(r)+'</td><td>'+recButton(r)+(r.status!=='Published'?statusTag(r):'')+'</td>'+usageColumns(r,true)+'</tr>').join('');
- return '<div class="tableScroll resourceTable"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th><th>Model and setup</th><th>Cost</th><th>Latency</th></tr></thead><tbody>'+table+'</tbody></table></div>';
+ const table=rows.map(r=>'<tr><td>'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+(r.status!=='Published'?statusTag(r):'')+'</td>'+usageColumns(r,true)+'</tr>').join('');
+ return '<div class="tableScroll resourceTable"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th><th class="modelCol">Model and setup</th><th>Cost</th><th>Latency</th></tr></thead><tbody>'+table+'</tbody></table></div>';
 }
 function checkbox(r){return '<input type="checkbox" aria-label="'+safe(r.name)+' select for comparison" data-pick="'+safe(r.id)+'" '+(s.ids.includes(r.id)?'checked':'')+'>'}
 // A setup note in brackets after the name ('Turion Jev 31B (decision model, plain vLLM)') goes to the setup line, so the
 // bold name stays short on a phone (codex #16245); the record keeps its full name
 function splitName(r){const m=/^(.+?) \(([^()]+)\)$/.exec(r.name||'');return m&&!/^(open|closed)$/i.test(m[2])?[m[1],m[2]]:[r.name,null]}
 function recButton(r){const [name,note]=splitName(r);return '<button class="rowName" data-detail="'+r.id+'" aria-label="'+safe(r.name)+'">'+branded(r,safe(name))+'</button><span class="sub">'+safe([note,r.setup||r.tag||r.ref||r.track, r.seeds?r.seeds.length+' run average':null].filter(Boolean).join(' · '))+'</span>'}
-function headingActions(){return '<div class="actions">'+(s.section==='Backgammon'?'<button class="outline" data-dec-open="">'+ic('board')+' '+safe(L('Every decision'))+'</button>':'')+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button>'+(s.ids.length?'<button class="primary" data-goto="compare">'+ic('compare')+' Selected ('+s.ids.length+')</button>':'')+'</div>'}
+// Copy link follows the newest snapshot; Copy this version pins the one shown (audit 30 Nov)
+function headingActions(){return '<div class="actions">'+(s.section==='Backgammon'?'<button class="outline" data-dec-open="">'+ic('board')+' '+safe(L('Every decision'))+'</button>':'')+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button><button class="outline" data-act="version">'+ic('copy')+' Copy this version</button>'+(s.ids.length?'<button class="primary" data-goto="compare">'+ic('compare')+' Selected ('+s.ids.length+')</button>':'')+'</div>'}
+function versionURL(){const p=new URLSearchParams(serialize());p.set('snapshot',s.snapshot);return location.origin+location.pathname+'?'+p}
+// long experiment menus in groups (audit 30 Nov: Languages had 42 entries, Science 57); every track stays its own option
+const trackGroups={
+ 'Reading & Grammar':[['Vision & page input',/^Page input/],['Repeat runs',/^(Page repeat|Repeat runs)/],['English reading',/^English/],['Turkish reading & grammar',/^Turkish/],['Other',/./]],
+ 'Logic & Math':[['Vision',/^Vision ·/],['Logic and Math',/^Logic and Math$/],['Logic',/^Logic$/],['Math',/^Math$/],['Other',/./]],
+ Science:[["Humanity's First Exam",/^Humanity's First Exam/],['Maths',/^(Earlier set: )?(maths|high-school maths)/i],['Physics',/^(Earlier set: )?physics/i],['Chemistry',/^Chemistry/],['Biology',/^Biology/],['Geometry',/^Geometry/],['Logic',/^Logic/],['Other',/./]]};
+const groupOrder={'Reading & Grammar':['English reading','Turkish reading & grammar','Vision & page input','Repeat runs','Other'],'Logic & Math':['Logic','Math','Logic and Math','Vision','Other'],Science:['Maths','Physics','Chemistry','Biology','Geometry','Logic',"Humanity's First Exam",'Other']};
+function trackOptions(list,chosen){
+ const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
+ const option=t=>'<option value="'+safe(t)+'"'+(t===chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>';
+ const rules=trackGroups[s.section];
+ if(!rules)return list.map(option).join('');
+ const group=t=>rules.find(([,re])=>re.test(t))[0];
+ return groupOrder[s.section].map(g=>{const items=list.filter(t=>group(t)===g);return items.length?'<optgroup label="'+safe(tr(g))+'">'+items.map(option).join('')+'</optgroup>':''}).join('');
+}
 // Every table in one order (Ümit #12794): its main measure first (best first; an error rate lowest first), or, after a
 // click on Cost or Latency, the cheapest or fastest first; rows without the value go last, in the main order.
 function costValue(r){const rate=r.unitCost||r.setupReference?.unitCost;const v=rate?.value??r.cost;const basis=rate?.basis||r.costBasis||'';return has(v)&&!(v===0&&/subscription/i.test(basis))?v:null}
@@ -413,6 +480,7 @@ function ordered(rows){
 }
 let liftedPick=''; // set by resultSurface: a menu shown right under the size tabs (Toolbench)
 function resultSurface(f){
+ if(pendingOnly(f))return pendingPanel();
  f={...f,rows:ordered(f.rows)};
  const n=f.rows.length, pageSize=10;const last=Math.max(1,Math.ceil(n/pageSize));s.page=Math.min(s.page,last);if(f.chosen)s.track=f.chosen;
  const rows=f.rows.slice((s.page-1)*pageSize,s.page*pageSize);
@@ -434,7 +502,8 @@ function resultSurface(f){
  const main=(bgTabs?popular.Backgammon.filter(t=>f.tracks.includes(t)):visibleTracks).filter(inPart);
  const extra=f.tracks.filter(t=>!main.includes(t)&&!(bgTabs&&t.startsWith('Learning ·'))&&inPart(t));
  const tbFirst=part=>[...(popular.Toolbench||[]),...f.tracks].find(t=>f.tracks.includes(t)&&tbPart(t)===part);
- const partLine=s.section==='Toolbench'&&tbFirst('general')&&tbFirst('finance')?'<div class="trackTabs inline" role="group" aria-label="Tool calling part">'+[['finance','Finance'],['general','General tools']].map(([p,label])=>'<button data-track="'+safe(tbFirst(p))+'" aria-pressed="'+(tbPart(f.chosen)===p)+'">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)(label))+'</button>').join('')+'</div>':'';
+ // the inner part is 'Finance tools', apart from the Finance thesis bench (audit 30 Nov); its tracks keep their names
+ const partLine=s.section==='Toolbench'&&tbFirst('general')&&tbFirst('finance')?'<div class="trackTabs inline" role="group" aria-label="Tool calling part">'+[['finance','Finance tools'],['general','General tools']].map(([p,label])=>'<button data-track="'+safe(tbFirst(p))+'" aria-pressed="'+(tbPart(f.chosen)===p)+'">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)(label))+'</button>').join('')+'</div>':'';
  const tabFor=t=>bgTabs?'<button data-bg-track="'+safe(t)+'" aria-pressed="'+(s.panel==='Results'&&t===f.chosen)+'">'+safe(trackLabel(t))+'</button>'
   :'<button data-track="'+safe(t)+'" aria-pressed="'+(t===f.chosen)+'">'+safe(trackLabel(t))+'</button>';
  const more=extra.length?'<details class="moreTracks"'+(extra.includes(f.chosen)&&s.panel==='Results'||!bgTabs&&extra.includes(f.chosen)?' open':'')+'><summary>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('More experiments'))+' <span class="count">'+extra.length+'</span></summary><div class="trackTabs" role="group" aria-label="More experiments">'+extra.map(tabFor).join('')+'</div></details>':'';
@@ -444,7 +513,7 @@ function resultSurface(f){
  // every bench but Backgammon (its own tabs, above) uses Toolbench's menu, even for a few experiments: tabs ran off a
  // phone's screen (Ümit #19829, #19853)
  const menuSections=sections.filter(x=>x!=='Backgammon');
- const pickMenu=bgPick||(!bgTabs&&(main.length+extra.length>4||menuSections.includes(s.section)&&main.length+extra.length>1)?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
+ const pickMenu=bgPick||(!bgTabs&&(main.length+extra.length>4||menuSections.includes(s.section)&&main.length+extra.length>1)?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+trackOptions([...main,...extra],f.chosen)+'</select></label></div>':'');
  // the experiment menu directly under the size tabs, not in the table's corner (Ümit #19193)
  liftedPick=menuSections.includes(s.section)&&!bgPick&&pickMenu?'<div class="liftedPick">'+pickMenu+'</div>':'';
  const pick=liftedPick?'':pickMenu;
@@ -454,7 +523,7 @@ function resultSurface(f){
  const radio=(layout,label,icon)=>'<button aria-pressed="'+(s.layout===layout)+'" class="'+(s.layout===layout?'active':'')+'" data-layout="'+layout+'">'+ic(icon)+label+'</button>';
  let content='';
  const roster=s.section==='Toolbench'&&rows.some(r=>r.track==='Candidate setups'); // the pre-run roster's own table
- if(!n)content=pendingSections[s.section]&&!f.base.length?'<div class="empty"><strong>No model scores yet.</strong></div>':'<div class="empty"><strong>No records match these filters.</strong>Choose another source snapshot or reset your filters.<br><button class="textLink" data-act="reset">Reset filters</button></div>';
+ if(!n)content='<div class="empty"><strong>No records match these filters.</strong>Choose another source snapshot or reset your filters.<br><button class="textLink" data-act="reset">Reset filters</button></div>';
  else if(s.layout==='resources')content=usageTable(rows);
  else if(s.layout==='chart'&&!roster){
   const primary=metric(one);
@@ -469,25 +538,30 @@ function resultSurface(f){
   const hallCol=!md&&!candidates&&rows.some(r=>has(r.hall));
   // a 'Norm. score' that only repeats the share right (Toolbench's Harder set: 66% beside 66) is left out (toolbench #19437)
   const sameNorm=(measure==='Raw accuracy'&&!besideLabel&&s.panel!=='Learning'&&rows.every(r=>!has(r.norm)||!has(r.acc)||Math.abs(r.norm-r.acc*100)<0.05))||(s.panel!=='Learning'&&rows.some(r=>r.indexLabel)&&rows.every(r=>r.indexLabel||!has(r.norm)));
-  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Rank¹','Model and setup',measure,...(sameNorm?[]:[s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score']),...(hallCol?['Hallucination']:[]),'Cost','Latency'];
+  // the permanent column is the source's rank, ties and all; the active sort is named apart, in the strip above (audit 30 Nov)
+  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Published rank¹','Model and setup',measure,...(sameNorm?[]:[s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score']),...(hallCol?['Hallucination']:[]),'Cost','Latency'];
   const sortKey={Cost:'cost',Latency:'latency'};
-  const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';if(k===null||candidates)return '<th scope="col"'+tip+'>'+safe(h)+'</th>';
-   const on=s.sort===k;return '<th scope="col"'+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
+  // a missing value: Not run, Not reported (another row of this experiment has the field) or Not applicable (none has)
+  const cell=(r,v,key)=>has(v)?'<span class="value">'+safe(fmtNum(v,1))+'</span>':missing(r,f.rows.some(x=>has(x[key])));
+  const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';const cls=['Model and setup','Candidate and setup'].includes(h)?' class="modelCol"':h==='Published rank¹'?' class="rankCol"':'';if(k===null||candidates)return '<th scope="col"'+cls+tip+'>'+safe(h)+'</th>';
+   const on=s.sort===k;return '<th scope="col"'+cls+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
   content='<div class="tableScroll"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
     const [label,m,u]=metric(r);
-    if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td>'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
+    if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
     let main='<td class="checkCol">'+checkbox(r)+'</td>';
-    if(!md)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(r.rank):nil)+'</td>';
-    main+='<td>'+recButton(r)+(r.status!=='Published'?'<span class="pill mutedPill">'+safe(r.status)+'</span>':'')+'</td>';
+    if(!md)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(r.rank):missing(r,true,true))+'</td>';
+    main+='<td class="modelCol">'+recButton(r)+(r.status!=='Published'?'<span class="pill mutedPill">'+safe(r.status)+'</span>':'')+'</td>';
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
-    const second=measure==='Normalized score'?numCell(has(r.acc)?r.acc*100:null):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):numCell(r.norm);
-    if(md)main+=usageColumns(r)+'<td>'+numCell(has(r.ece)?r.ece*100:null)+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+numCell(r.invalid)+'</td><td>'+numCell(r.abst)+'</td>';
-    else main+='<td><div class="measure"><span class="value">'+(m===null?nil:val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar"><span style="width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):nil):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':nil)+'</span></td>':'')+usageColumns(r);
+    const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
+    if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
+    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar"><span style="width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
  }
  const heading=s.section==='Toolbench'?(roster?'Candidate setups':'Results'):s.panel==='Learning'?'Learning results':s.panel==='Learning pilot'?'Learning pilot results':'Experiment results';
- return '<div class="topline"><h2>'+heading+' <span class="count">'+fmtNum(n,0)+'</span></h2>'+headingActions()+'</div><div class="panel"><div class="panelTools"><div class="toggleGroup">'+radio('table','Table','table')+radio('resources','Cost & latency','clock')+(s.section==='Toolbench'?'':radio('chart','Chart','chart')+radio('metrics','Metrics','filters'))+'</div>'+(pick||'')+'</div>'+(pick?'':trackTabs)+'<div class="contextStrip"><span class="dot"></span>'+labels.map(safe).join('<span class="divider">/</span>')+'</div>'+content+(n?'<div class="pager"><span>'+((s.page-1)*pageSize+1)+'–'+Math.min(s.page*pageSize,n)+' / '+fmtNum(n,0)+' records</span><div class="actions"><button class="square" data-page="-1" aria-label="Previous page" '+(s.page===1?'disabled':'')+'>'+ic('left')+'</button><span>'+s.page+' / '+last+'</span><button class="square" data-page="1" aria-label="Next page" '+(s.page===last?'disabled':'')+'>'+ic('right')+'</button></div></div>':'')+'</div><p class="smallnote">'+(roster?'Select a candidate to inspect its eligibility and source.':'¹ Published rank or statistical tier. A dash means no value is reported. Select a model to inspect its method and units.')+'</p>'
+ const lower=one&&(measure==='Error rate'||one.lowMetric);
+ const sortNote=n&&!roster?'<span class="sortNote"><span>Sorted by</span>: <strong>'+safe(s.sort==='cost'?'Cost':s.sort==='latency'?'Latency':measure)+'</strong> · <span>'+(s.sort==='cost'?'lowest first':s.sort==='latency'?'fastest first':lower?'lowest first':'highest first')+'</span></span>':'';
+ return '<div class="topline"><h2 id="resultsHeading" tabindex="-1">'+heading+' <span class="count">'+fmtNum(n,0)+'</span></h2>'+headingActions()+'</div><div class="panel"><div class="panelTools"><div class="toggleGroup">'+radio('table','Table','table')+radio('resources','Cost & latency','clock')+(s.section==='Toolbench'?'':radio('chart','Chart','chart')+radio('metrics','Metrics','filters'))+'</div>'+(pick||'')+'</div>'+(pick?'':trackTabs)+'<div class="contextStrip"><span class="dot"></span>'+labels.map(safe).join('<span class="divider">/</span>')+sortNote+'</div>'+content+(n?'<div class="pager"><span>'+((s.page-1)*pageSize+1)+'–'+Math.min(s.page*pageSize,n)+' / '+fmtNum(n,0)+' records</span><div class="actions"><button class="square" data-page="-1" aria-label="Previous page" '+(s.page===1?'disabled':'')+'>'+ic('left')+'</button><span>'+s.page+' / '+last+'</span><button class="square" data-page="1" aria-label="Next page" '+(s.page===last?'disabled':'')+'>'+ic('right')+'</button></div></div>':'')+'</div><p class="smallnote">'+(roster?'Select a candidate to inspect its eligibility and source.':'¹ Published rank or statistical tier, as the source gives it, ties included; it does not follow the sort. A dash means the source reports no value. Select a model to inspect its method and units.')+'</p>'
 }
 function selected(){return s.ids.map(id=>records.get(id)).filter(Boolean)}
 function statusTag(r){return '<span class="pill '+(r.status==='Published'?'':'mutedPill')+'">'+safe(r.status)+'</span>'}
@@ -513,15 +587,23 @@ function metricEntries(r){
  entry(r.section==='Backgammon'?'Brier':'Chosen-answer Brier',has(r.brier)?fmtNum(r.brier,4):null),entry('AUROC',has(r.auroc)?fmtNum(r.auroc,4):null),
  entry('Decision Score',has(r.decisionScore)?fmtNum(r.decisionScore,2):null),entry('Exact match',p(r.exact)),...Object.entries(r.extraMetrics||{}).map(([k,v])=>{const labels={wrong_answer_recall:'Wrong answer recall',false_alarm_rate:'False alarm rate',gpu_seconds_per_1000:'GPU seconds / 1,000 requests',latency_s_p90:'P90 latency (s)',non_hallucination:'Non-hallucination (abstained of answers not right)',seed_min:'Lowest run accuracy',seed_max:'Highest run accuracy',run_cost_usd:'Modeled GPU cost of the whole run (not an invoice)'};return entry(labels[k]||k,typeof v==='string'?v:k==='run_cost_usd'?'$'+fmtNum(v,4)+' USD':k.endsWith('recall')||k.endsWith('rate')||['non_hallucination','seed_min','seed_max'].includes(k)?p(v):fmtNum(v,3))}),...Object.entries(r.learningMetrics||{}).map(([label,v])=>entry(LEARN_LABELS[label]?.[0]??label,typeof v==='number'?fmtNum(v,3):v,LEARN_LABELS[label]?.[1])),entry('Published improvement verdict',r.verdict),entry('Confidence ≥ 0.99',r.sure?fmtNum(r.sure.answers)+' answers · '+fmtNum(r.sure.wrong)+' incorrect':null)
  ]}
-function sourceLinks(r){return '<div class="sourceLinks">'+ext(sourcePage(r),'Benchmark page')+ext(fileURL(r),'Pinned source')+(r.additionalSource?ext(fileURL(r,r.additionalSource),'Metric source'):'')+(r.normSource&&has(r.norm)?ext(fileURL(r,r.normSource),'Score source'):'')+(r.rankSource?ext(fileURL(r,r.rankSource),'Source table'):'')+uniq([...(r.performanceSources||[]),r.unitCost?.file,r.setupReference?.unitCost?.file,r.setupReference?.file].filter(f=>f&&![r.file,r.rankSource,r.additionalSource].includes(f))).map(f=>ext(fileURL(r,f),'Cost and timing source')).join('')+'</div>'}
+// the three destinations of a record (audit 30 Nov): its bench's page, the source file at the snapshot's commit, and that
+// commit's whole tree
+function sourceLinks(r){return '<div class="sourceLinks">'+ext(sourcePage(r),'Benchmark page')+ext(fileURL(r),'Source data')+ext(revisionURL(snap(r)),'Exact revision')+(r.additionalSource?ext(fileURL(r,r.additionalSource),'Metric source'):'')+(r.normSource&&has(r.norm)?ext(fileURL(r,r.normSource),'Score source'):'')+(r.rankSource?ext(fileURL(r,r.rankSource),'Source table'):'')+uniq([...(r.performanceSources||[]),r.unitCost?.file,r.setupReference?.unitCost?.file,r.setupReference?.file].filter(f=>f&&![r.file,r.rankSource,r.additionalSource].includes(f))).map(f=>ext(fileURL(r,f),'Cost and timing source')).join('')+'</div>'}
 function detailsDl(r){
- const missing=metricEntries(r).filter(e=>!has(e.value)).map(e=>e.label);
+ // a field this experiment reports for another setup is Not reported here; one no setup of it reports is Not applicable;
+ // a setup that was not run has neither (audit 30 Nov: a reading record listed risk judgement as unknown)
+ const peers=(data.get(snap(r))||[]).filter(x=>x.section===r.section&&x.track===r.track&&x.id!==r.id);
+ const reported=new Set(peers.flatMap(x=>metricEntries(x).filter(e=>has(e.value)).map(e=>e.label)));
+ const empty=metricEntries(r).filter(e=>!has(e.value)).map(e=>e.label);
+ const absent=empty.filter(l=>reported.has(l)),outside=empty.filter(l=>!reported.has(l));
  const [,m,u]=metric(r);
  const fields=[
  ['Model type',typeTitles[r.modelType]||'Unclassified'],['Model class',sizeTitles[r.modelClass]||'Unclassified'], ['Method',r.method||'The source does not specify a method for this record.'],['Sample',has(r.n)?fmtNum(r.n)+' '+r.unit:r.components?'Reading, Logic & Math and Backgammon use separate samples.':'Not specified by the source.'],
  [r.when||'Experiment date',r.date||'Not specified by the source.'],['Run status',r.status+(r.why?' · '+r.why:'')],
  ['Verified findings',r.status!=='Published'?'This status has no confirmed finding.':r.verdict?'Published improvement verdict: '+r.verdict+'.':m!==null?metric(r)[0]+' '+fmtNum(m,3)+u+'. Observation reported by the source.':'No numeric outcome is published for this record.'],
- ['Unknown fields',missing.length?missing.join(', '):'All displayed measures are present in the source.'],['Tentative findings and source notes',r.status==='Provisional'?'The source marks this result as provisional.':r.tent||'The source does not flag a tentative finding.'],
+ r.status==='Not run'?['Not run',absent.length?absent.join(', '):'This setup was not run.']:['Not reported',absent.length?absent.join(', '):'Every measure of this experiment has a value.'],
+ ...(outside.length?[['Not applicable',outside.join(', ')]]:[]),['Tentative findings and source notes',r.status==='Provisional'?'The source marks this result as provisional.':r.tent||'The source does not flag a tentative finding.'],
  ['Method limitations',r.limit||'The source gives no additional method limitation for this record.'],
  ['Version and record',[dateLabel(snap(r)),r.version,r.ref].filter(Boolean).join(' · ')]
  ];
@@ -531,20 +613,44 @@ function detailsDl(r){
 }
 function metricGrid(r,full){const entries=metricEntries(r);return '<div class="metricGrid">'+entries.filter(e=>full||has(e.value)||['Cost','Latency'].includes(e.label)).map(e=>'<div class="metricBlock"><div class="metricLabel">'+safe(e.label)+'</div><div class="metricData">'+(has(e.value)?safe(e.value):['Cost','Latency'].includes(e.label)?safe(unavailable(r)):nil)+(e.hint&&has(e.value)?'<span class="sub">'+safe(e.hint)+'</span>':'')+'</div></div>').join('')+'</div>'}
 function earlier(r){return [...records.values()].filter(x=>x.match===r.match&&x.id!==r.id).sort((a,b)=>a.id.localeCompare(b.id))}
-function historyButtons(r){const list=earlier(r);return '<p class="fieldTitle">Other snapshots of this record</p><div class="historyList">'+(list.length?list.map(x=>'<button class="outline" data-history="'+x.id+'" data-origin="'+r.id+'">'+ic('compare')+safe(dateLabel(snap(x)))+'</button>').join(''):'<span class="unavailable">No matching record was found in the other snapshots.</span>')+'</div>'}
+// Record history on demand (audit 30 Nov: opening one record fetched every snapshot, about 16 MB each): the record shows at
+// once; History, when opened, loads the snapshot before the record's, and any other only when the reader picks it.
+// 'Loading history', 'No earlier record' and 'Could not load history' are distinct states.
+const historyState=new Map(), historyPicked=new Map(); // record id -> 'loading' | 'error'; record id -> snapshot the reader picked
+function historyBox(r,open){return '<details class="historyBox" data-history-of="'+safe(r.id)+'"'+(open?' open':'')+'><summary>History</summary><div class="historyBody">'+(open?historyBody(r):'')+'</div></details>'}
+function historyBody(r){
+ const at=dates.indexOf(snap(r)),older=dates.slice(at+1),checked=older.filter(v=>data.has(v)),state=historyState.get(r.id);
+ const list=earlier(r),before=list.filter(x=>dates.indexOf(snap(x))>at),picked=historyPicked.get(r.id);
+ const status=state==='loading'?'<p class="historyStatus" role="status">Loading history</p>':state==='error'?'<p class="historyStatus historyError" role="status">Could not load history</p>':before.length?(picked&&data.has(picked)&&!list.some(x=>snap(x)===picked)?'<p class="historyStatus" role="status"><span>Not in the snapshot checked</span>: '+safe(dateLabel(picked))+'</p>':''):'<p class="historyStatus" role="status">No earlier record</p>'+(checked.length?'<p class="smallnote"><span>Snapshots checked</span>: '+safe(checked.length>3?checked.slice(0,3).map(dateLabel).join(', ')+' … ('+checked.length+')':checked.map(dateLabel).join(', '))+'</p>':'');
+ const buttons=list.length?'<div class="historyList">'+list.map(x=>'<button class="outline" data-history="'+x.id+'" data-origin="'+r.id+'">'+ic('compare')+safe(dateLabel(snap(x)))+'</button>').join('')+'</div>':'';
+ const unread=older.filter(v=>!data.has(v));
+ const pick=unread.length&&state!=='loading'?'<label class="historyPick"><span>Check another snapshot</span><select data-history-pick="'+safe(r.id)+'"><option value="" selected disabled>Choose a snapshot</option>'+unread.map(v=>'<option value="'+safe(v)+'">'+safe(dateLabel(v))+'</option>').join('')+'</select></label>':'';
+ return status+buttons+pick;
+}
+function historyDraw(r){
+ const d=document.querySelector('details.historyBox[data-history-of="'+CSS.escape(r.id)+'"]');
+ if(d?.open){d.querySelector('.historyBody').innerHTML=historyBody(r);HildeI18n.localize(d,s.ui)}
+}
+async function historyLoad(r,day){
+ historyState.set(r.id,'loading');historyDraw(r);
+ try{await loadSnapshot(day);historyState.delete(r.id)}catch{historyState.set(r.id,'error')}
+ historyDraw(r);
+}
+document.addEventListener('toggle',e=>{
+ const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.open||!d.dataset.historyOf)return;
+ const r=records.get(d.dataset.historyOf);if(!r)return;
+ const prev=dates[dates.indexOf(snap(r))+1];
+ if(prev&&!data.has(prev)&&historyState.get(r.id)!=='loading')historyLoad(r,prev);else historyDraw(r);
+},true);
 function showDetail(r,open=true){
  s.detail=r.id;persist();
- const body=$('.dialogBody'),kept=!open&&body.querySelector('details.modelPageBox')?.open; // a redraw (other snapshots loaded) keeps an opened setup page open
- body.innerHTML='<div class="drawerHead"><div><span class="eyelabel">'+safe(r.section)+'</span><h2>'+branded(r,safe(r.name))+'</h2></div><button class="square" data-act="close" aria-label="Close">'+ic('close')+'</button></div><div class="tagLine">'+statusTag(r)+'<span class="pill">'+safe(r.lang)+'</span><span class="pill">'+safe(r.mode)+'</span></div><p class="drawerMeta">'+[r.track,r.setup||r.tag,dateLabel(snap(r))].map(safe).join(' / ')+'</p>'+metricGrid(r,false)+detailsDl(r)+sourceLinks(r)+historyButtons(r)+'<div class="modalFooter"><button class="primary" data-toggle-detail="'+r.id+'">'+ic('compare')+(s.ids.includes(r.id)?'Remove from selection':'Add to comparison')+'</button><button class="outline" data-act="share">'+ic('link')+' Copy record link</button></div>';
+ const body=$('.dialogBody'),kept=!open&&body.querySelector('details.modelPageBox')?.open,history=!open&&body.querySelector('details.historyBox')?.open; // a redraw keeps an opened setup page and history open
+ body.innerHTML='<div class="drawerHead"><div><span class="eyelabel">'+safe(r.section)+'</span><h2>'+branded(r,safe(r.name))+'</h2></div><button class="square" data-act="close" aria-label="Close">'+ic('close')+'</button></div><div class="tagLine">'+statusTag(r)+'<span class="pill">'+safe(r.lang)+'</span><span class="pill">'+safe(r.mode)+'</span></div><p class="drawerMeta">'+[r.track,r.setup||r.tag,dateLabel(snap(r))].map(safe).join(' / ')+'</p>'+metricGrid(r,false)+detailsDl(r)+sourceLinks(r)+historyBox(r,history)+'<div class="modalFooter"><button class="primary" data-toggle-detail="'+r.id+'">'+ic('compare')+(s.ids.includes(r.id)?'Remove from selection':'Add to comparison')+'</button><button class="outline" data-act="share">'+ic('link')+' Copy record link</button></div>';
  body.querySelector('.modalFooter')?.insertAdjacentHTML('afterbegin',decEntry(r));
  body.querySelector('.modalFooter')?.insertAdjacentHTML('beforebegin',modelPageBox(r));
  if(kept){const d=body.querySelector('details.modelPageBox');if(d)d.open=true}
  HildeI18n.localize(body,s.ui);
  if(open&&!$('#modal').open)$('#modal').showModal();
- // the record's other snapshots: load them once, then redraw the box if it still shows this record
- const missing=dates.filter(v=>!data.has(v));
- const had=data.size;
- if(missing.length)Promise.all(missing.map(v=>loadSnapshot(v).catch(()=>{}))).then(()=>{if(data.size>had&&$('#modal').open&&s.detail===r.id)showDetail(r,false)});
 }
 function comparable(list){
  if(list.length<2)return 'single';
@@ -1174,13 +1280,13 @@ function render(){
  $('#publicationTabs').innerHTML=s.view==='results'?publicationTabs():'';
  if(!isDecisionPanel())decReturn=null;
  else if(s.view==='results'){$('#workspace').innerHTML=decisionsView();applyLanguage();decAfter();return}
- $('#workspace').innerHTML=s.view==='results'?'<div class="workgrid'+(isRecordPanel()?' single':'')+'">'+(isRecordPanel()?'':'<aside class="sidebar guideSide"><h2>Source</h2>'+renderField('Source snapshot','snapshot',dates,null)+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button></aside>')+'<div class="mainCol">'+(isRecordPanel()?(()=>{liftedPick='';const surface=resultSurface(f);return cohortTabs(f)+liftedPick+resultNote(f)+surface+readerSources()})():reader())+'</div></div>':s.view==='compare'?compareView():draftView();
+ $('#workspace').innerHTML=s.view==='results'?'<div class="workgrid'+(isRecordPanel()?' single':'')+'">'+(isRecordPanel()?'':'<aside class="sidebar guideSide"><h2>Source</h2>'+renderField('Source snapshot','snapshot',dates,null)+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button><button class="outline" data-act="version">'+ic('copy')+' Copy this version</button>'+(s.snapshot!==dates[0]?'<button class="outline" data-newest="1">'+ic('clock')+' Open latest</button>':'')+'</aside>')+'<div class="mainCol">'+(isRecordPanel()?(()=>{liftedPick='';const surface=resultSurface(f);return '<div class="filterArea'+(filtersOpen?' open':'')+'">'+cohortTabs(f)+'<div class="pickRow">'+filterToggle()+liftedPick+'</div></div>'+filterChips()+resultNote(f)+surface+readerSources()})():reader())+'</div></div>':s.view==='compare'?compareView():draftView();
  applyLanguage();
  if(s.view==='results'&&!isRecordPanel())showAnchor();
 }
 function sourceDialog(){
- const list=dates.map(v=>'<li><span>'+dateLabel(v)+'</span><span>'+ext('data/'+v+'.json','Atlas JSON')+' · '+ext('https://github.com/zekiworks/analysis/tree/'+commits.get(v),'Source revision')+'</span></li>').join('');
- $('.dialogBody').innerHTML='<div class="drawerHead"><div><span class="eyelabel">Hilde Research</span><h2>Sources</h2></div><button class="square" data-act="close" aria-label="Close">'+ic('close')+'</button></div><p class="sourceNote">Each observation links to an immutable source file and the published benchmark. Dates identify source snapshots.</p><ul class="sourceList">'+sections.map((v,i)=>'<li><strong>'+safe(v)+'</strong>'+ext(originSite+pages[i],'Benchmark page')+'</li>').join('')+'</ul><h3>Source snapshots</h3><p class="sourceNote"><a href="data/index.json" target="_blank">Public JSON index for agents</a></p><ul class="sourceList">'+list+'</ul><p class="sourceNote">Snapshot coverage varies by date. Select a snapshot to see its published records.</p>';
+ const list=dates.map(v=>'<li><span>'+dateLabel(v)+'</span><span>'+ext('data/'+v+'.json','Atlas JSON')+' · '+ext(revisionURL(v),'Exact revision')+'</span></li>').join('');
+ $('.dialogBody').innerHTML='<div class="drawerHead"><div><span class="eyelabel">Hilde Research</span><h2>Sources</h2></div><button class="square" data-act="close" aria-label="Close">'+ic('close')+'</button></div><p class="sourceNote">Each observation links to an immutable source file and the published benchmark. Dates identify source snapshots.</p><ul class="sourceList">'+sections.map(v=>'<li><strong>'+safe(v)+'</strong>'+ext(benchPage(v),'Benchmark page')+'</li>').join('')+'</ul><h3>Source snapshots</h3><p class="sourceNote"><a href="data/index.json" target="_blank">Public JSON index for agents</a></p><ul class="sourceList">'+list+'</ul><p class="sourceNote">Snapshot coverage varies by date. Select a snapshot to see its published records.</p>';
  HildeI18n.localize($('.dialogBody'),s.ui);
  $('#modal').showModal()
 }
@@ -1191,14 +1297,19 @@ async function copy(t){
  const el=document.createElement('textarea');el.value=t;($('#modal').open?$('.dialogBody'):document.body).append(el);el.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok){el.remove();toast('Copied.')}else{el.setAttribute('aria-label','Text to copy');toast('Text selected. Use your device’s copy command.')}
  }
 }
+function chooseBench(index){s.panel='Results';s.pa='';s.section=sections[index];s.track=initialTracks[index];s.models='all';s.size='all';s.page=1;openView('results')} // a type or class chosen on another bench need not exist here
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ // a redraw replaces the pressed button: focus moves to its new copy (the selected bench tab, panel, experiment...), not
+ // to the page (audit 30 Nov: Enter on a bench tab left focus on the body)
+ const again=b.matches('[data-section],[data-panel],[data-cohort],[data-track],[data-bg-track],[data-layout],[data-sort],[data-page]')?[...b.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-anchor').map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join(''):'';
+ if(again)setTimeout(()=>{if(!b.isConnected)document.querySelector(again)?.focus({preventScroll:true})});
  if(decClick(b))return;
  if(d.view||d.goto)return openView(d.view||d.goto);
  if(d.panel){s.panel=d.panel;s.pa=d.anchor||'';s.track='';s.page=1;openView('results');return}
- if(d.newest){const sel=$('select[data-filter="snapshot"]');if(sel){sel.value=dates[0];sel.dispatchEvent(new Event('change',{bubbles:true}))}return}
- if(has(d.section)){s.panel='Results';s.pa='';s.section=sections[+d.section];s.track=initialTracks[+d.section];s.models='all';s.size='all';s.page=1;openView('results');return} // a type or class chosen on another bench need not exist here
+ if(d.newest){s.snapshot=dates[0];s.page=1;render();persist(true);return}
+ if(has(d.section)){chooseBench(+d.section);return}
  if(d.ui){
   if(d.ui===s.ui)return;
   s.ui=d.ui==='tr'?'tr':'en';
@@ -1210,6 +1321,9 @@ document.addEventListener('click',e=>{
  if(d.track){s.track=d.track;s.page=1;render();persist(true);return}
  if(d.bgTrack){s.panel='Results';s.track=d.bgTrack;s.page=1;openView('results');return}
  if(d.act==='share'){persist();copy(location.href);return}
+ if(d.act==='version'){persist();copy(versionURL());return}
+ if(d.act==='filters'){filtersOpen=!filtersOpen;b.setAttribute('aria-expanded',filtersOpen);b.closest('.filterArea')?.classList.toggle('open',filtersOpen);return}
+ if(d.clear){for(const k of d.clear==='all'?Object.keys(filterNames):[d.clear])s[k]='';s.page=1;render();persist(true);setTimeout(()=>($('.filterChips .chip')||$('#resultsHeading'))?.focus({preventScroll:true}));return}
  if(d.act==='reset'){const keep={ui:s.ui,ids:s.ids,section:s.section,view:s.view,panel:s.panel};Object.assign(s,blank(),keep);s.track=initialTracks[sections.indexOf(s.section)];render();persist(true);return}
  if(d.act==='close'){closeModal();return}
  if(b.id==='sourcesBtn'){sourceDialog();return}
@@ -1225,6 +1339,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.dec){decSet(el.dataset.dec,el.value);return}
+ if('bench' in el.dataset){chooseBench(+el.value);$('#benchPick select')?.focus();return}
+ if(el.dataset.historyPick){const r=records.get(el.dataset.historyPick);if(r&&el.value){historyPicked.set(r.id,el.value);historyLoad(r,el.value)}return}
  if(el.dataset.filter){s[el.dataset.filter]=el.value;s.page=1;render();persist(true)}
  if(el.dataset.pick){togglePick(el.dataset.pick);render();persist()}
 });
@@ -1235,9 +1351,11 @@ document.addEventListener('input',e=>{
 $('#modal').addEventListener('close',()=>{if(s.detail){s.detail='';persist()}});
 $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const q=e.target.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)closeModal()}});
 window.addEventListener('popstate',()=>{const next=fromURL();if($('#modal').open)$('#modal').close();s=next;render();if(records.has(s.detail))showDetail(records.get(s.detail))});
+// the centered title is the Atlas's home: Results of the first bench, newest snapshot, no filters (audit 30 Nov)
+$('#atlasHome').addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const ui=s.ui;closeModal();s=blank();s.ui=ui;render();persist(true)});
 function applyLanguage(){
  document.documentElement.lang=s.ui;
- document.title=s.ui==='tr'?'Model Atlası':'Model Atlas';  // Ümit #12533-#12538: the site is Model Atlas
+ document.title='Model Atlas'; // the product name in both languages (Ümit #12533-#12538; audit 30 Nov)
  document.querySelectorAll('[data-ui]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===s.ui));
  HildeI18n.localize(document.body,s.ui);
 }
@@ -1248,7 +1366,7 @@ function chooseTheme(theme){
 }
 const loading=new Map();
 function loadSnapshot(day){
- if(!loading.has(day))loading.set(day,(async()=>{const res=await fetch('data/'+day+'.json');if(!res.ok)throw Error(day);const json=await res.json();const views=await fetch('data/views/'+day+'.json');if(views.ok)guides.set(day,await views.json());sourceViews.set(day,json.sourceViews||{});commits.set(day,json.commit);json.rows.forEach(r=>records.set(r.id,r));data.set(day,json.rows)})());
+ if(!loading.has(day))loading.set(day,(async()=>{const res=await fetch('data/'+day+'.json');if(!res.ok)throw Error(day);const json=await res.json();const views=await fetch('data/views/'+day+'.json');if(views.ok)guides.set(day,await views.json());sourceViews.set(day,json.sourceViews||{});commits.set(day,json.commit);json.rows.forEach(r=>records.set(r.id,r));data.set(day,json.rows)})().catch(e=>{loading.delete(day);throw e})); // a failed load can be tried again
  return loading.get(day);
 }
 async function init(){
@@ -1258,13 +1376,13 @@ async function init(){
  try{
  const index=await (await fetch('data/index.json',{cache:'no-cache'})).json();
  dates.push(index.defaultSnapshot,...index.snapshots.map(x=>x.version).filter(v=>v!==index.defaultSnapshot));
+ for(const x of index.snapshots)if(x.commit)commits.set(x.version,x.commit);
  s=fromURL(); // again, now that the snapshot list is known (a link's snapshot and picks are checked against it)
  // The shown snapshot (and those a shared link's picks name) first, the rest after the first render: each is ~4 MB.
  const wanted=uniq([s.snapshot,...[...s.ids,s.detail].filter(Boolean).map(id=>id.split(':')[0])].filter(v=>dates.includes(v)));
  await Promise.all(wanted.map(loadSnapshot));
  s.ids=s.ids.filter(id=>records.has(id));if(!records.has(s.detail))s.detail='';render();persist();if(s.detail)showDetail(records.get(s.detail));
- // The others load only when wanted: a snapshot chosen in the list (render) or a record's history (showDetail). With
- // a snapshot after each publication, loading them all up front fetched over 100 MB on every visit.
+ // The others load only when wanted: a snapshot chosen in the list (render) or one a record's History opens.
  }catch{$('#workspace').innerHTML='<div class="panel empty"><strong>Source snapshots could not be loaded.</strong><p>Check your connection and try again.</p><button class="outline" id="retry">Reload</button></div>';HildeI18n.localize($('#workspace'),s.ui);$('#retry').onclick=()=>location.reload()}
 }
 init();

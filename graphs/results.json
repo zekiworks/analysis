@@ -381,8 +381,8 @@
     "thinking": "high"
    },
    "rescored_from_full_run": false,
-   "cost_per_question_usd": null,
-   "cost_basis": "Subscription: no tokens recorded for this run, so not priced yet",
+   "cost_per_question_usd": 0.000486104,
+   "cost_basis": "Estimated: subscription run, nothing billed; the mean tokens of 50 hard-set questions re-asked with usage on the same route × OpenRouter's price for Anthropic's endpoint ($0.10 / $0.50 per 1M tokens, read 10 Nov 2026), all input at the full input price (no cache discount)",
    "caveat": null
   },
   {
@@ -576,6 +576,33 @@
    "cost_per_question_usd": 0.01374816,
    "cost_basis": "Estimated: subscription run, nothing billed; the mean tokens of 50 hard-set questions re-asked with usage on the same route × OpenAI's API list price ($2 / $10 per 1M tokens, read 20 Nov 2026), all input at the full input price (no cache discount)",
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
+  },
+  {
+   "set": "hard",
+   "run": "grok-4.7",
+   "model": "Grok 4.7",
+   "setting": "high",
+   "route": "subscription (Grok, through omp), no tools",
+   "right": 170,
+   "answered": 515,
+   "total": 515,
+   "share": 0.3300970873786408,
+   "cut_off": 0,
+   "latency_median_s": 18.51,
+   "answer_type": {
+    "label": "15.8% of 38",
+    "number": "4.9% of 81",
+    "short_text": "40.5% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.02332992,
+   "cost_basis": "Estimated: subscription run, nothing billed; the mean tokens of 50 hard-set questions re-asked with usage on the same route × xAI's API list price ($2 / $6 per 1M tokens, read 28 Oct 2026), all input at the full input price (no cache discount)",
+   "caveat": null
   },
   {
    "set": "hard",
