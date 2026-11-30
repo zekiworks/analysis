@@ -171,7 +171,10 @@ def share_of(text: str | None) -> dict | None:
 
 MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni-600m": "Liquid d1-Omni-600M",
             "drex-max-v1": "Drex Max v1",
-            "d1-2b": "Liquid d1-2B"}
+            "d1-2b": "Liquid d1-2B", "liquid-d1.3-ultra": "Liquid d1.3-ultra"}
+# decision models run through their maker's API: priced at the list price on the input tokens each request reported
+# (output is free on Liquid's Decisions API) (compactor #20092)
+MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)")}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
@@ -190,9 +193,15 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
             meta = json.loads((evals / release / f"{stem}.meta.json").read_text())
             answers = {a["id"]: a for a in map(json.loads, (evals / release / f"{stem}.jsonl").read_text().splitlines()) if a}
             right = sum(1 for qid, key in keys.items() if answers.get(qid, {}).get("choice") == key)
-            route = ("our GPU, Liquid's d1_server (one System One request per question)" if base.startswith("d1") else
+            api = MC_API_PRICES.get(base)
+            route = ("Liquid's Decisions API (one request per question)" if api else
+                     "our GPU, Liquid's d1_server (one System One request per question)" if base.startswith("d1") else
                      "our GPU, the maker's own decision-model server (one request per question)")
-            cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
+            if api:
+                tokens = [(a.get("usage") or {}).get("input_tokens") for a in answers.values()]
+                cost = (sum(tokens) / len(tokens) * api[0] / 1e6) if tokens and None not in tokens else None
+            else:
+                cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
             out.append({"set": set_name, "run": stem, "model": MC_NAMES[base], "kind": "decision",
                         "setting": "question and options only, no chart" if meta.get("no_image") else "chart, question and options",
                         "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers),
@@ -206,10 +215,12 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                            "answerable_accuracy": share_of(score.get("answerable_accuracy"))}
                                           if score.get("hallucination_rate") else None),
                         "cost_per_question_usd": cost,
-                        "cost_basis": (f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
+                        "cost_basis": (f"{api[1]}, on the input tokens the API reported" if api and cost is not None else
+                                       "API: the run kept no token counts" if api else
+                                       f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
                                        f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "
-                                       "not an invoice)") if cost is not None else
-                        "Our GPU: the run's time could not be dated, so its GPU time is unknown",
+                                       "not an invoice)" if cost is not None else
+                                       "Our GPU: the run's time could not be dated, so its GPU time is unknown"),
                         "caveat": None})
     # one row per model (Ümit #20074: no double rows): the run without the chart goes into its chart row's details
     floors = {(r["set"], r["model"]): r for r in out if r["no_image"]}
