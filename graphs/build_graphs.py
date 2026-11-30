@@ -205,7 +205,13 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                        "not an invoice)") if cost is not None else
                         "Our GPU: the run's time could not be dated, so its GPU time is unknown",
                         "caveat": None})
-    return out
+    # one row per model (Ümit #20074: no double rows): the run without the chart goes into its chart row's details
+    floors = {(r["set"], r["model"]): r for r in out if r["no_image"]}
+    rows = [r for r in out if not r["no_image"]]
+    for r in rows:
+        floor = floors.get((r["set"], r["model"]))
+        r["no_chart"] = {"right": floor["right"], "total": floor["total"], "share": floor["share"]} if floor else None
+    return rows
 
 
 def main() -> int:
