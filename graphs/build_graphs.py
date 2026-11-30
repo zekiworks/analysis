@@ -66,6 +66,7 @@ LIST_PRICES = {"gemini-4-neon-high": (3.0, 15.0, "Google's API list price ($3 / 
                "kimi-k3.1-pro": (2.0, 10.0, "OpenRouter's price for Moonshot AI's endpoint ($2 / $10 per 1M tokens, read 28 Oct 2026)"),
                "grok-4.7": (2.0, 6.0, "xAI's API list price ($2 / $6 per 1M tokens, read 28 Oct 2026)"),
                "qwen3.8-flash": (0.15, 0.47, "OpenRouter's price for Alibaba's endpoint ($0.15 / $0.47 per 1M tokens, read 11 Nov 2026)"),
+               "qwen3.8-max": (2.0, 6.0, "Alibaba Cloud Model Studio's international list price ($2 / $6 per 1M tokens, https://www.alibabacloud.com/help/en/model-studio/model-pricing, read 30 Nov 2026)"),
                "deepseek-v4.1-flash": (0.3, 1.2, "DeepSeek's list price ($0.30 / $1.20 per 1M tokens, read 5 Nov 2026)")}
 USAGE_SAMPLE = "release-hard-v2/{stem}-usage50.jsonl"  # compactor #19968: a fixed 50 hard-set questions re-asked with usage
 EVALS = Path()  # the evals folder (main sets it)
