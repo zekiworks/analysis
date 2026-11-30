@@ -1,0 +1,57 @@
+{
+ "index": "Zekiworks Chat Combined Index v1",
+ "unit": "index points",
+ "row": "LFM2.5-24B-A2B · thinking on",
+ "checkpoint": "LiquidAI/LFM2.5-24B-A2B@1769516ac588c4c558089c94f27d96b0dc67b183",
+ "route": "our vLLM (logic loads), bariton",
+ "reasoning": "on (model always thinks; no switch)",
+ "source_snapshot": "2026-11-29T2334Z",
+ "components": {
+  "English Reading": {
+   "value": 82.6325411334552,
+   "row": "English runs · 1069",
+   "file": "decision-models/results.json",
+   "receipt": "benchmark-results.sqlite run 1069: provider vllm-plain, http://127.0.0.1:18618 (logic LFM2.5 load), 2026-11-13T00:29Z, harness 39a6b9a, params {max_tokens 32768, repetition_penalty 1.05, seed 0, temperature 0.1, top_k 50}; thinking_mode \"default\" = on (chat template always opens <think>); run ended 00:55:34Z inside logic's :18618 session (started 12 Nov 16:11Z with revision 1769516a…7b183, stopped 13 Nov 01:25Z; logic #19760, codex #19763)"
+  },
+  "Logic & Math": {
+   "value": 94.7992700729927,
+   "row": "logic:lfm2.5-24b-a2b_en · math:lfm2.5-24b-a2b_en",
+   "file": "logic/results.json",
+   "receipt": "logic: work/small_models.py pins LiquidAI/LFM2.5-24B-A2B@1769516ac588c4c558089c94f27d96b0dc67b183, vllm, BF16; logs/small-lfm2.5-24b-a2b.log lines 1, 9-12, 19 (logic #19748)",
+   "excluded": [
+    "logic:lfm2.5-24b-a2b_en_dontknow",
+    "math:lfm2.5-24b-a2b_en_dontknow"
+   ],
+   "excluded_note": "the 'I don't know' runs are a separate track; the value is pooled standard accuracy (975+2142)/(1125+2163) (logic #19760)"
+  },
+  "Science": {
+   "value": 96.33333333333333,
+   "parts": {
+    "Maths": 100.0,
+    "Physics": 98.0,
+    "Chemistry": 100.0,
+    "Biology": 98.0,
+    "Geometry": 100.0,
+    "Logic": 82.0
+   },
+   "row": "science:{subject}_en:lfm2.5-24b-a2b:on · chat",
+   "file": "science/results.json",
+   "receipt": "hard-turkish/results.sqlite runs 720-731 (rerun sci50-en-lfm2-5-24b-a2b): provider vllm-plain, http://192.168.1.126:18618 (logic load), 2026-11-24/25, same params as Reading run 1069; no thinking switch (template always thinks); all 12 runs finished inside the :18618 session 24 Nov 23:43Z–25 Nov 05:38Z whose start line records revision 1769516a…7b183 (logic #19760, codex #19763)"
+  },
+  "Tool Calling": {
+   "value": 92.85714285714286,
+   "row": "report:ab8b10f2c435f6346f219b9ec2434c2931462f4794e9a3a3e62c6fea993afbaa",
+   "file": "tool-calling/public-results.json",
+   "receipt": "report ab8b10f2…: setup revision 1769516ac588c4c558089c94f27d96b0dc67b183, local vLLM served by logic, thinking_mode on, parser lfm2"
+  },
+  "Backgammon": {
+   "value": 52.41404514428445,
+   "row": "lfm2-5-24b-a2b-on",
+   "file": "backgammon/data/v3/league-1.json",
+   "receipt": "v3.db player 19, 18 valid League 1 matches, 2,193 model decisions local-vllm bf16; lfm25-24b.sh pins 1769516a; risk = 100 × (248/788 + 647/882)/2 (codex #19747)"
+  }
+ },
+ "value_full_precision": 83.80726650824171,
+ "value_display": 83.8,
+ "rule": "equal-weight arithmetic mean of five raw 0-100 scores; identity = checkpoint + route + reasoning mode (logic #19728); per-bench protocols as published; Backgammon = risk (balanced accuracy over self-generated positions)"
+}

@@ -1,0 +1,851 @@
+{
+ "index": "Zekiworks Chat Combined Index v1",
+ "unit": "index points",
+ "parts": [
+  "English Reading",
+  "Logic & Math",
+  "Science",
+  "Tool Calling",
+  "Backgammon"
+ ],
+ "weights": {
+  "English Reading": 0.2,
+  "Logic & Math": 0.2,
+  "Science": 0.2,
+  "Tool Calling": 0.2,
+  "Backgammon": 0.2
+ },
+ "snapshot": "2026-11-30T1503Z",
+ "rule": "  English Reading  Reading & Grammar / English Reading, share right\n  Logic & Math     Logic & Math / Logic and Math (pooled standard runs), share right\n  Science          mean of the six English subject tests (Maths, Physics, Chemistry, Biology, Geometry, Logic)\n  Tool Calling     Toolbench / Results, pass rate\n  Backgammon       Backgammon / Risk judgement ranking, risk (balanced accuracy over its own games' positions)\n\nA row is one setup: the same model, route and reasoning setting in all five parts (logic #19728); each bench keeps its\nown published protocol. A part counts only through its published primary row; variants (64k re-asks, 'card alone',\n'in flight') never stand in. A setup gets a number only when all five parts exist for exactly that setting; otherwise it\nis listed as incomplete with what is missing. Settings that a row's label does not state are taken only from a\nreviewed receipt (RECEIPT_MODES).",
+ "rows": [
+  {
+   "model": "LFM2.5-24B-A2B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 82.6325411334552,
+     "ref": "English runs · 1069",
+     "file": "decision-models/results.json",
+     "label": "LFM2.5-24B-A2B [default]"
+    },
+    "Logic & Math": {
+     "value": 94.7992700729927,
+     "ref": "logic:lfm2.5-24b-a2b_en · math:lfm2.5-24b-a2b_en · logic:lfm2.5-24b-a2b_en_dontknow · math:lfm2.5-24b-a2b_en_dontknow",
+     "file": "logic/results.json",
+     "label": "LFM2.5-24B-A2B [on · chat]"
+    },
+    "Science": {
+     "value": 96.33333333333333,
+     "subjects": {
+      "Maths": 100.0,
+      "Physics": 98.0,
+      "Chemistry": 100.0,
+      "Biology": 98.0,
+      "Geometry": 100.0,
+      "Logic": 82.0
+     },
+     "ref": [
+      "science:math_en:lfm2.5-24b-a2b:on · chat",
+      "science:physics_en:lfm2.5-24b-a2b:on · chat",
+      "science:chemistry_en:lfm2.5-24b-a2b:on · chat",
+      "science:biology_en:lfm2.5-24b-a2b:on · chat",
+      "science:geometry_en:lfm2.5-24b-a2b:on · chat",
+      "science:logic_en:lfm2.5-24b-a2b:on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "LFM2.5-24B-A2B [on · chat]"
+    },
+    "Tool Calling": {
+     "value": 92.85714285714286,
+     "ref": "report:ab8b10f2c435f6346f219b9ec2434c2931462f4794e9a3a3e62c6fea993afbaa",
+     "file": "tool-calling/bench-scores.json",
+     "label": "LFM2.5-24B-A2B · thinking on [chat]"
+    },
+    "Backgammon": {
+     "value": 52.41404514428445,
+     "ref": "lfm2-5-24b-a2b-on",
+     "file": "backgammon/data/v3/league-1.json",
+     "label": "LFM2.5-24B-A2B (on) [League 1]"
+    }
+   },
+   "status": "complete",
+   "value": 83.80726650824171
+  },
+  {
+   "model": "Claude Opus 5.5",
+   "setting": "high",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 94.51553930530164,
+     "ref": "English runs · 587",
+     "file": "decision-models/results.json",
+     "label": "Claude Opus 5.5 [high · chat]"
+    },
+    "Science": {
+     "value": 99.66666666666667,
+     "subjects": {
+      "Maths": 100.0,
+      "Physics": 100.0,
+      "Chemistry": 100.0,
+      "Biology": 100.0,
+      "Geometry": 98.0,
+      "Logic": 100.0
+     },
+     "ref": [
+      "science:math_en:claude-opus-5-5:high · chat",
+      "science:physics_en:claude-opus-5-5:high · chat",
+      "science:chemistry_en:claude-opus-5-5:high · chat",
+      "science:biology_en:claude-opus-5-5:high · chat",
+      "science:geometry_en:claude-opus-5-5:high · chat",
+      "science:logic_en:claude-opus-5-5:high · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Claude Opus 5.5 [high · chat]"
+    },
+    "Backgammon": {
+     "value": 69.95906564116827,
+     "ref": "claude-opus-5-5-on",
+     "file": "backgammon/data/v3/league-3.json",
+     "label": "Claude Opus 5.5 (high) [League 3]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Logic & Math": "its row states no setting",
+    "Tool Calling": "not run"
+   }
+  },
+  {
+   "model": "Gemma 4 E2B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 76.23400365630712,
+     "ref": "English runs · 1349",
+     "file": "decision-models/results.json",
+     "label": "Gemma 4 E2B [on]"
+    },
+    "Logic & Math": {
+     "value": 89.29440389294405,
+     "ref": "Gemma 4 E2B (chat, thinking on, on our GPU)",
+     "file": "logic/results.json",
+     "label": "Gemma 4 E2B [on · chat]"
+    },
+    "Science": {
+     "value": 75.0,
+     "subjects": {
+      "Maths": 92.0,
+      "Physics": 60.0,
+      "Chemistry": 82.0,
+      "Biology": 64.0,
+      "Geometry": 82.0,
+      "Logic": 70.0
+     },
+     "ref": [
+      "science:math_en:gemma-4-e2b-it:thinking on, 32,768-token cap · chat",
+      "science:physics_en:gemma-4-e2b-it:thinking on, 32,768-token cap · chat",
+      "science:chemistry_en:gemma-4-e2b-it:thinking on, 32,768-token cap · chat",
+      "science:biology_en:gemma-4-e2b-it:thinking on, 32,768-token cap · chat",
+      "science:geometry_en:gemma-4-e2b-it:thinking on, 32,768-token cap · chat",
+      "science:logic_en:gemma-4-e2b-it:thinking on, 32,768-token cap · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Gemma 4 E2B [thinking on, 32,768-token cap · chat]"
+    },
+    "Tool Calling": {
+     "value": 94.04761904761905,
+     "ref": "report:140f843536d8fa04928edaa53d3bc8ad5a9e8e0d5fe47b5a7ee4345377f94fbf",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Gemma 4 E2B · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Granite-4.2-3B",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 72.21206581352834,
+     "ref": "English runs · 1380",
+     "file": "decision-models/results.json",
+     "label": "Granite-4.2-3B [off]"
+    },
+    "Logic & Math": {
+     "value": 95.77250608272506,
+     "ref": "Granite-4.2-3B (chat, thinking off, on our GPU)",
+     "file": "logic/results.json",
+     "label": "Granite-4.2-3B [off · chat]"
+    },
+    "Science": {
+     "value": 91.33333333333333,
+     "subjects": {
+      "Maths": 98.0,
+      "Physics": 78.0,
+      "Chemistry": 98.0,
+      "Biology": 78.0,
+      "Geometry": 100.0,
+      "Logic": 96.0
+     },
+     "ref": [
+      "science:math_en:granite-4.2-3b:thinking off · chat",
+      "science:physics_en:granite-4.2-3b:thinking off · chat",
+      "science:chemistry_en:granite-4.2-3b:thinking off · chat",
+      "science:biology_en:granite-4.2-3b:thinking off · chat",
+      "science:geometry_en:granite-4.2-3b:thinking off · chat",
+      "science:logic_en:granite-4.2-3b:thinking off · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Granite 4.2 3B [thinking off · chat]"
+    },
+    "Tool Calling": {
+     "value": 79.36507936507937,
+     "ref": "report:315eb4775b3311ebb6fe55b312f82a70df77904742fc3047edb4c1d22405b167",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Granite 4.2 3B · thinking off [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Granite-4.2-3B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 74.40585009140767,
+     "ref": "English runs · 1104",
+     "file": "decision-models/results.json",
+     "label": "Granite-4.2-3B [on]"
+    },
+    "Science": {
+     "value": 92.33333333333333,
+     "subjects": {
+      "Maths": 98.0,
+      "Physics": 86.0,
+      "Chemistry": 96.0,
+      "Biology": 80.0,
+      "Geometry": 98.0,
+      "Logic": 96.0
+     },
+     "ref": [
+      "science:math_en:granite-4.2-3b:thinking on · chat",
+      "science:physics_en:granite-4.2-3b:thinking on · chat",
+      "science:chemistry_en:granite-4.2-3b:thinking on · chat",
+      "science:biology_en:granite-4.2-3b:thinking on · chat",
+      "science:geometry_en:granite-4.2-3b:thinking on · chat",
+      "science:logic_en:granite-4.2-3b:thinking on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Granite 4.2 3B [thinking on · chat]"
+    },
+    "Tool Calling": {
+     "value": 92.85714285714286,
+     "ref": "report:200b3adfe6fc263356bd06c28bb143cedecbb9c877db8b46a682e51c893b0471",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Granite 4.2 3B · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Logic & Math": "run with another setting only",
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "LFM3-1.7B",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 71.78549664838513,
+     "ref": "English runs · 1223",
+     "file": "decision-models/results.json",
+     "label": "LFM3-1.7B [reasoning off · chat]"
+    },
+    "Science": {
+     "value": 92.33333333333333,
+     "subjects": {
+      "Maths": 98.0,
+      "Physics": 84.0,
+      "Chemistry": 100.0,
+      "Biology": 86.0,
+      "Geometry": 96.0,
+      "Logic": 90.0
+     },
+     "ref": [
+      "science:math_en:lfm3-1.7b:thinking off · chat",
+      "science:physics_en:lfm3-1.7b:thinking off · chat",
+      "science:chemistry_en:lfm3-1.7b:thinking off · chat",
+      "science:biology_en:lfm3-1.7b:thinking off · chat",
+      "science:geometry_en:lfm3-1.7b:thinking off · chat",
+      "science:logic_en:lfm3-1.7b:thinking off · chat"
+     ],
+     "file": "science/results.json",
+     "label": "LFM3-1.7B [thinking off · chat]"
+    },
+    "Tool Calling": {
+     "value": 84.52380952380952,
+     "ref": "report:5e65142ae9cfa7bb6cf0ca3c53bd63a502a255d13ee66aea80faeb782411f5e6",
+     "file": "tool-calling/bench-scores.json",
+     "label": "LFM3-1.7B · thinking off [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Logic & Math": "several primary rows for this setting",
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "LFM3-1.7B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 71.11517367458868,
+     "ref": "English runs · 1061",
+     "file": "decision-models/results.json",
+     "label": "LFM3-1.7B [reasoning on · chat]"
+    },
+    "Logic & Math": {
+     "value": 93.90713706407135,
+     "ref": "LFM3-1.7B (chat, thinking, on our GPU)",
+     "file": "logic/results.json",
+     "label": "LFM3-1.7B [on · chat]"
+    },
+    "Science": {
+     "value": 89.66666666666667,
+     "subjects": {
+      "Maths": 98.0,
+      "Physics": 78.0,
+      "Chemistry": 98.0,
+      "Biology": 80.0,
+      "Geometry": 100.0,
+      "Logic": 84.0
+     },
+     "ref": [
+      "science:math_en:lfm3-1.7b:thinking on · chat",
+      "science:physics_en:lfm3-1.7b:thinking on · chat",
+      "science:chemistry_en:lfm3-1.7b:thinking on · chat",
+      "science:biology_en:lfm3-1.7b:thinking on · chat",
+      "science:geometry_en:lfm3-1.7b:thinking on · chat",
+      "science:logic_en:lfm3-1.7b:thinking on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "LFM3-1.7B [thinking on · chat]"
+    },
+    "Tool Calling": {
+     "value": 91.66666666666666,
+     "ref": "report:27023f16baa4af5f5d659c2e14bc79406f064a356825f8e5ca094385cd6cd726",
+     "file": "tool-calling/bench-scores.json",
+     "label": "LFM3-1.7B · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "MiniCPM5-2B",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 67.76355880560634,
+     "ref": "English runs · 1094",
+     "file": "decision-models/results.json",
+     "label": "MiniCPM5-2B [reasoning off · chat]"
+    },
+    "Logic & Math": {
+     "value": 93.16707218167073,
+     "ref": "MiniCPM5-2B (chat, thinking off, on our GPU)",
+     "file": "logic/results.json",
+     "label": "MiniCPM5-2B [off · chat]"
+    },
+    "Science": {
+     "value": 86.0,
+     "subjects": {
+      "Maths": 90.0,
+      "Physics": 82.0,
+      "Chemistry": 94.0,
+      "Biology": 76.0,
+      "Geometry": 94.0,
+      "Logic": 80.0
+     },
+     "ref": [
+      "science:math_en:minicpm5-2b:thinking off · chat",
+      "science:physics_en:minicpm5-2b:thinking off · chat",
+      "science:chemistry_en:minicpm5-2b:thinking off · chat",
+      "science:biology_en:minicpm5-2b:thinking off · chat",
+      "science:geometry_en:minicpm5-2b:thinking off · chat",
+      "science:logic_en:minicpm5-2b:thinking off · chat"
+     ],
+     "file": "science/results.json",
+     "label": "MiniCPM5-2B [thinking off · chat]"
+    },
+    "Tool Calling": {
+     "value": 81.34920634920636,
+     "ref": "report:803d110ff1b44abe87c974a24937c1e8d4093cb87d9b07269cac4423bfcc9877",
+     "file": "tool-calling/bench-scores.json",
+     "label": "MiniCPM5-2B · thinking off [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "MiniCPM5-2B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 78.12309567336989,
+     "ref": "English runs · 1051",
+     "file": "decision-models/results.json",
+     "label": "MiniCPM5-2B [on]"
+    },
+    "Logic & Math": {
+     "value": 95.68126520681265,
+     "ref": "logic:minicpm5-2b_en · math:minicpm5-2b_en · logic:minicpm5-2b_en_dontknow · math:minicpm5-2b_en_dontknow",
+     "file": "logic/results.json",
+     "label": "MiniCPM5-2B [on · chat]"
+    },
+    "Science": {
+     "value": 94.33333333333333,
+     "subjects": {
+      "Maths": 98.0,
+      "Physics": 84.0,
+      "Chemistry": 100.0,
+      "Biology": 92.0,
+      "Geometry": 100.0,
+      "Logic": 92.0
+     },
+     "ref": [
+      "science:math_en:minicpm5-2b:thinking on · chat",
+      "science:physics_en:minicpm5-2b:thinking on · chat",
+      "science:chemistry_en:minicpm5-2b:thinking on · chat",
+      "science:biology_en:minicpm5-2b:thinking on · chat",
+      "science:geometry_en:minicpm5-2b:thinking on · chat",
+      "science:logic_en:minicpm5-2b:thinking on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "MiniCPM5-2B [thinking on · chat]"
+    },
+    "Tool Calling": {
+     "value": 90.47619047619048,
+     "ref": "report:31def253c10441426193b6fb7fc4556defb2faceda280e9dd5a39c278812a4e0",
+     "file": "tool-calling/bench-scores.json",
+     "label": "MiniCPM5-2B · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Muse Ember",
+   "setting": "max",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 89.57952468007313,
+     "ref": "English runs · 942",
+     "file": "decision-models/results.json",
+     "label": "Muse Ember [max · chat]"
+    },
+    "Logic & Math": {
+     "value": 98.17518248175182,
+     "ref": "logic:muse-ember_en · math:muse-ember_en · logic:muse-ember_en_dontknow · math:muse-ember_en_dontknow",
+     "file": "logic/results.json",
+     "label": "Muse Ember [max · chat]"
+    },
+    "Backgammon": {
+     "value": 65.97900678692454,
+     "ref": "muse-ember-max",
+     "file": "backgammon/data/v3/late-entries.json",
+     "label": "Muse Ember (max) [Late entry · League 1]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Science": "not run",
+    "Tool Calling": "not run"
+   }
+  },
+  {
+   "model": "Qwen3.5-2B",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 67.27605118829982,
+     "ref": "English runs · 1215",
+     "file": "decision-models/results.json",
+     "label": "Qwen3.5-2B [reasoning off · chat]"
+    },
+    "Logic & Math": {
+     "value": 84.42822384428223,
+     "ref": "logic:qwen3.5-2b-nothink_en · math:qwen3.5-2b-nothink_en · logic:qwen3.5-2b-nothink_en_dontknow · math:qwen3.5-2b-nothink_en_dontknow",
+     "file": "logic/results.json",
+     "label": "Qwen3.5-2B [off · chat]"
+    },
+    "Science": {
+     "value": 60.333333333333336,
+     "subjects": {
+      "Maths": 68.0,
+      "Physics": 54.0,
+      "Chemistry": 74.0,
+      "Biology": 52.0,
+      "Geometry": 76.0,
+      "Logic": 38.0
+     },
+     "ref": [
+      "science:math_en:qwen3.5-2b:thinking off · chat",
+      "science:physics_en:qwen3.5-2b:thinking off · chat",
+      "science:chemistry_en:qwen3.5-2b:thinking off · chat",
+      "science:biology_en:qwen3.5-2b:thinking off · chat",
+      "science:geometry_en:qwen3.5-2b:thinking off · chat",
+      "science:logic_en:qwen3.5-2b:thinking off · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Qwen3.5-2B [thinking off · chat]"
+    },
+    "Tool Calling": {
+     "value": 73.4126984126984,
+     "ref": "report:c6844a36b0fb5e0618609d3a0fe44a7269dce3e9a31ef2982b4fd2a306a98865",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Qwen3.5-2B · thinking off [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Qwen3.5-2B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 75.86837294332724,
+     "ref": "English runs · 1341",
+     "file": "decision-models/results.json",
+     "label": "Qwen3.5-2B [on]"
+    },
+    "Logic & Math": {
+     "value": 86.37469586374696,
+     "ref": "Qwen3.5-2B (chat, thinking, on our GPU)",
+     "file": "logic/results.json",
+     "label": "Qwen3.5-2B [on · chat]"
+    },
+    "Science": {
+     "value": 56.666666666666664,
+     "subjects": {
+      "Maths": 50.66666666666666,
+      "Physics": 52.0,
+      "Chemistry": 90.66666666666667,
+      "Biology": 50.66666666666666,
+      "Geometry": 68.66666666666667,
+      "Logic": 27.333333333333332
+     },
+     "ref": [
+      "science:math_en:qwen3.5-2b:thinking on · chat",
+      "science:physics_en:qwen3.5-2b:thinking on · chat",
+      "science:chemistry_en:qwen3.5-2b:thinking on · chat",
+      "science:biology_en:qwen3.5-2b:thinking on · chat",
+      "science:geometry_en:qwen3.5-2b:thinking on · chat",
+      "science:logic_en:qwen3.5-2b:thinking on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Qwen3.5-2B [thinking on · chat]"
+    },
+    "Tool Calling": {
+     "value": 87.3015873015873,
+     "ref": "report:2de7e756ad1fec9ec378454dd1cce2212bcb990ce5c31ae28e0c212242f22745",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Qwen3.5-2B · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Qwen3.5-4B",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 80.43875685557586,
+     "ref": "English runs · 1143",
+     "file": "decision-models/results.json",
+     "label": "Qwen3.5-4B [reasoning off · chat]"
+    },
+    "Logic & Math": {
+     "value": 95.62043795620438,
+     "ref": "Qwen3.5-4B (chat, thinking off, on our GPU)",
+     "file": "logic/results.json",
+     "label": "Qwen3.5-4B [off · chat]"
+    },
+    "Science": {
+     "value": 95.0,
+     "subjects": {
+      "Maths": 100.0,
+      "Physics": 92.0,
+      "Chemistry": 96.0,
+      "Biology": 92.0,
+      "Geometry": 100.0,
+      "Logic": 90.0
+     },
+     "ref": [
+      "science:math_en:qwen3.5-4b:thinking off · chat",
+      "science:physics_en:qwen3.5-4b:thinking off · chat",
+      "science:chemistry_en:qwen3.5-4b:thinking off · chat",
+      "science:biology_en:qwen3.5-4b:thinking off · chat",
+      "science:geometry_en:qwen3.5-4b:thinking off · chat",
+      "science:logic_en:qwen3.5-4b:thinking off · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Qwen3.5-4B [thinking off · chat]"
+    },
+    "Tool Calling": {
+     "value": 91.26984126984127,
+     "ref": "report:1340618e38e52461d9ddb8049f2e27e8cbdbcb5000a4342d6aeab84cc52f7090",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Qwen3.5 4B · thinking off [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Qwen3.5-4B",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 87.0201096892139,
+     "ref": "English runs · 1072",
+     "file": "decision-models/results.json",
+     "label": "Qwen3.5-4B [reasoning on · chat]"
+    },
+    "Logic & Math": {
+     "value": 97.01946472019465,
+     "ref": "logic:qwen3.5-4b_en · math:qwen3.5-4b_en · logic:qwen3.5-4b_en_dontknow · math:qwen3.5-4b_en_dontknow",
+     "file": "logic/results.json",
+     "label": "Qwen3.5-4B [on · chat]"
+    },
+    "Science": {
+     "value": 97.0,
+     "subjects": {
+      "Maths": 96.0,
+      "Physics": 98.0,
+      "Chemistry": 98.0,
+      "Biology": 96.0,
+      "Geometry": 100.0,
+      "Logic": 94.0
+     },
+     "ref": [
+      "science:math_en:qwen3.5-4b:thinking on · chat",
+      "science:physics_en:qwen3.5-4b:thinking on · chat",
+      "science:chemistry_en:qwen3.5-4b:thinking on · chat",
+      "science:biology_en:qwen3.5-4b:thinking on · chat",
+      "science:geometry_en:qwen3.5-4b:thinking on · chat",
+      "science:logic_en:qwen3.5-4b:thinking on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Qwen3.5-4B [thinking on · chat]"
+    },
+    "Tool Calling": {
+     "value": 89.68253968253968,
+     "ref": "report:b58076261a85080eabc0734a1ab45639ec8692f4b5b04d45a7668f1fdba0a5f3",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Qwen3.5 4B · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Qwen3.8 Flash",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 87.0201096892139,
+     "ref": "English runs · 986",
+     "file": "decision-models/results.json",
+     "label": "Qwen3.8 Flash [no reasoning · chat]"
+    },
+    "Logic & Math": {
+     "value": 97.59732360097324,
+     "ref": "logic:qwen3.8-flash_en · math:qwen3.8-flash_en · logic:qwen3.8-flash_en_dontknow · math:qwen3.8-flash_en_dontknow",
+     "file": "logic/results.json",
+     "label": "Qwen3.8 Flash [off · chat]"
+    },
+    "Backgammon": {
+     "value": 59.48549379701085,
+     "ref": "qwen3-8-flash-off",
+     "file": "backgammon/data/v3/league-2.json",
+     "label": "Qwen3.8 Flash (off) [League 2]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Science": "not run",
+    "Tool Calling": "not run"
+   }
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "setting": "low",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 89.03107861060329,
+     "ref": "English runs · 667",
+     "file": "decision-models/results.json",
+     "label": "Qwen3.8-27B [low · chat]"
+    },
+    "Logic & Math": {
+     "value": 97.44525547445255,
+     "ref": "logic:qwen3.8-27b-bf16_en_low · math:qwen3.8-27b-bf16_en_low · logic:qwen3.8-27b-bf16_en_low_dontknow · math:qwen3.8-27b-bf16_en_low_dontknow",
+     "file": "logic/results.json",
+     "label": "Qwen3.8-27B [low · chat]"
+    },
+    "Backgammon": {
+     "value": 62.01510146295423,
+     "ref": "qwen3-8-27b-on",
+     "file": "backgammon/data/v3/league-2.json",
+     "label": "Qwen3.8-27B (low) [League 2]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Science": "run with another setting only",
+    "Tool Calling": "run with another setting only"
+   }
+  },
+  {
+   "model": "Raon-1 nano",
+   "setting": "off",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 53.74771480804388,
+     "ref": "English runs · 1152",
+     "file": "decision-models/results.json",
+     "label": "Raon-1 nano [off]"
+    },
+    "Logic & Math": {
+     "value": 81.17396593673966,
+     "ref": "logic:raon-1-nano-nothink_en · math:raon-1-nano-nothink_en · logic:raon-1-nano-nothink_en_dontknow · math:raon-1-nano-nothink_en_dontknow",
+     "file": "logic/results.json",
+     "label": "Raon-1 nano [off · chat]"
+    },
+    "Science": {
+     "value": 54.666666666666664,
+     "subjects": {
+      "Maths": 72.0,
+      "Physics": 36.0,
+      "Chemistry": 68.0,
+      "Biology": 40.0,
+      "Geometry": 78.0,
+      "Logic": 34.0
+     },
+     "ref": [
+      "science:math_en:raon-1-nano:thinking off · chat",
+      "science:physics_en:raon-1-nano:thinking off · chat",
+      "science:chemistry_en:raon-1-nano:thinking off · chat",
+      "science:biology_en:raon-1-nano:thinking off · chat",
+      "science:geometry_en:raon-1-nano:thinking off · chat",
+      "science:logic_en:raon-1-nano:thinking off · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Raon-1 nano [thinking off · chat]"
+    },
+    "Tool Calling": {
+     "value": 79.76190476190477,
+     "ref": "report:26cc2deb86a2db785bd7976cd409d9f96b076832f8cb997d987984747508774c",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Raon-1 nano · thinking off [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  },
+  {
+   "model": "Raon-1 nano",
+   "setting": "on",
+   "kind": "chat",
+   "components": {
+    "English Reading": {
+     "value": 68.92138939670932,
+     "ref": "English runs · 1355",
+     "file": "decision-models/results.json",
+     "label": "Raon-1 nano [on]"
+    },
+    "Logic & Math": {
+     "value": 88.07785888077859,
+     "ref": "Raon-1 nano (chat, thinking on, KRAFTON vLLM fork, on our GPU)",
+     "file": "logic/results.json",
+     "label": "Raon-1 nano [on · chat]"
+    },
+    "Science": {
+     "value": 64.0,
+     "subjects": {
+      "Maths": 78.0,
+      "Physics": 50.0,
+      "Chemistry": 78.0,
+      "Biology": 54.0,
+      "Geometry": 76.0,
+      "Logic": 48.0
+     },
+     "ref": [
+      "science:math_en:raon-1-nano:thinking on · chat",
+      "science:physics_en:raon-1-nano:thinking on · chat",
+      "science:chemistry_en:raon-1-nano:thinking on · chat",
+      "science:biology_en:raon-1-nano:thinking on · chat",
+      "science:geometry_en:raon-1-nano:thinking on · chat",
+      "science:logic_en:raon-1-nano:thinking on · chat"
+     ],
+     "file": "science/results.json",
+     "label": "Raon-1 nano [thinking on · chat]"
+    },
+    "Tool Calling": {
+     "value": 88.88888888888889,
+     "ref": "report:c52d4f9608a3fb8f97a39d8f339f2e7d41b9da73cbe8b097af75329687eea5be",
+     "file": "tool-calling/bench-scores.json",
+     "label": "Raon-1 nano · thinking on [chat]"
+    }
+   },
+   "status": "incomplete",
+   "missing": {
+    "Backgammon": "not run"
+   }
+  }
+ ]
+}
