@@ -108,6 +108,67 @@
   },
   {
    "set": "main",
+   "run": "gemma-4-e2b-nothink",
+   "model": "Gemma 4 E2B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 3565,
+   "answered": 6408,
+   "total": 6408,
+   "share": 0.5563358302122348,
+   "cut_off": 0,
+   "latency_median_s": 0.37,
+   "answer_type": {
+    "label": "57.6% of 1,970",
+    "number": "56.6% of 2,220",
+    "short_text": "51.3% of 1,228",
+    "yes_no": "55.1% of 990"
+   },
+   "note": "google/gemma-4-E2B-it@4adf1574, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 9.714419475655433e-06,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "main",
+   "run": "gemma-4-e4b-nothink",
+   "model": "Gemma 4 E4B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 86,
+   "answered": 142,
+   "total": 6408,
+   "share": 0.013420724094881398,
+   "cut_off": 0,
+   "latency_median_s": null,
+   "answer_type": null,
+   "note": "google/gemma-4-E4B-it@4ecc2ba6, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0005552816901408452,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "main",
    "run": "gpt-6.2-astra",
    "model": "GPT-6.2 Astra",
    "setting": "high",
@@ -835,6 +896,39 @@
   },
   {
    "set": "hard",
+   "run": "gemma-4-e2b-nothink",
+   "model": "Gemma 4 E2B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 77,
+   "answered": 515,
+   "total": 515,
+   "share": 0.14951456310679612,
+   "cut_off": 0,
+   "latency_median_s": 0.23,
+   "answer_type": {
+    "label": "15.8% of 38",
+    "number": "4.9% of 81",
+    "short_text": "16.7% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "google/gemma-4-E2B-it@4adf1574, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 6.715210355987056e-06,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
    "run": "gpt-6.2-astra",
    "model": "GPT-6.2 Astra",
    "setting": "high",
@@ -1060,6 +1154,44 @@
   },
   {
    "set": "hard",
+   "run": "qwen3.5-4b-nothink",
+   "model": "Qwen3.5-4B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 107,
+   "answered": 515,
+   "total": 515,
+   "share": 0.20776699029126214,
+   "cut_off": 0,
+   "latency_median_s": 0.85,
+   "answer_type": {
+    "label": "23.7% of 38",
+    "number": "11.1% of 81",
+    "short_text": "22.3% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "Qwen/Qwen3.5-4B@851bf6e8, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 2.6860841423948224e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
    "run": "qwen3.5-4b-think",
    "model": "Qwen3.5-4B",
    "setting": "thinking on",
@@ -1216,6 +1348,59 @@
   },
   {
    "set": "notshown",
+   "run": "gemma-4-e2b-nothink",
+   "model": "Gemma 4 E2B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 503,
+   "answered": 921,
+   "total": 1102,
+   "share": 0.45644283121597096,
+   "cut_off": 0,
+   "latency_median_s": 0.41,
+   "answer_type": {
+    "label": "54.2% of 312",
+    "not_shown": "38.2% of 102",
+    "number": "50.8% of 360",
+    "short_text": "32.6% of 175",
+    "yes_no": "35.9% of 153"
+   },
+   "note": "google/gemma-4-E2B-it@4adf1574, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 1.2766920014477019e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": {
+    "event": "an answer given where the chart does not answer the question",
+    "percent": 61.8,
+    "of": 102,
+    "false_not_shown": {
+     "event": "'not shown' answered where the chart answers",
+     "percent": 7.9,
+     "of": 1000
+    },
+    "answerable_accuracy": {
+     "percent": 46.4,
+     "of": 1000
+    }
+   },
+   "calibration": {
+    "confidence_source": "the model's stated 0-100 confidence, given on 1,018 of 1,102 answers",
+    "brier": 0.5371,
+    "ece": 0.5384,
+    "auroc": 0.5298,
+    "mean_chosen_probability": 0.9816
+   },
+   "caveat": null
+  },
+  {
+   "set": "notshown",
    "run": "qwen3.5-0.8b-think",
    "model": "Qwen3.5-0.8B",
    "setting": "thinking on",
@@ -1331,6 +1516,64 @@
    "caveat": null
   },
   {
+   "set": "notshown",
+   "run": "qwen3.5-4b-nothink",
+   "model": "Qwen3.5-4B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 797,
+   "answered": 936,
+   "total": 1102,
+   "share": 0.7232304900181489,
+   "cut_off": 0,
+   "latency_median_s": 0.88,
+   "answer_type": {
+    "label": "79.5% of 312",
+    "not_shown": "48.0% of 102",
+    "number": "74.4% of 360",
+    "short_text": "62.9% of 175",
+    "yes_no": "79.7% of 153"
+   },
+   "note": "Qwen/Qwen3.5-4B@851bf6e8, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 4.138176638176639e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": {
+    "event": "an answer given where the chart does not answer the question",
+    "percent": 52.0,
+    "of": 102,
+    "false_not_shown": {
+     "event": "'not shown' answered where the chart answers",
+     "percent": 6.3,
+     "of": 1000
+    },
+    "answerable_accuracy": {
+     "percent": 74.8,
+     "of": 1000
+    }
+   },
+   "calibration": {
+    "confidence_source": "the model's stated 0-100 confidence, given on 1,075 of 1,102 answers",
+    "brier": 0.2512,
+    "ece": 0.248,
+    "auroc": 0.6376,
+    "mean_chosen_probability": 0.9592
+   },
+   "caveat": null
+  },
+  {
    "set": "sample",
    "run": "claude-opus-5.5",
    "model": "Claude Opus 5.5",
@@ -1406,6 +1649,62 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.00044578391593841035,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "gemma-4-e2b-nothink",
+   "model": "Gemma 4 E2B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 554,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.554,
+   "cut_off": null,
+   "latency_median_s": 0.37,
+   "answer_type": null,
+   "note": "google/gemma-4-E2B-it@4adf1574, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": true,
+   "cost_per_question_usd": 9.714419475655433e-06,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "gemma-4-e4b-nothink",
+   "model": "Gemma 4 E4B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 9,
+   "answered": 16,
+   "total": 1000,
+   "share": 0.009,
+   "cut_off": null,
+   "latency_median_s": null,
+   "answer_type": null,
+   "note": "google/gemma-4-E4B-it@4ecc2ba6, vLLM v0.30.0, bariton GPU 2 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": true,
+   "cost_per_question_usd": 1.2304931335830215e-05,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
