@@ -30,6 +30,8 @@
    "note": "Claude Opus 5.5 effort high via claude --print on the Claude subscription (omp's login), no tools",
    "params": {},
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": null
   },
   {
@@ -62,6 +64,8 @@
     "top_k": 64
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.00044578391593841035,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -85,6 +89,8 @@
    "note": "GPT-6.2 Astra effort high via codex exec on the ChatGPT subscription, read-only, no tools",
    "params": {},
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": null
   },
   {
@@ -118,6 +124,8 @@
     "min_p": 0.0
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.00038387500000000005,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -152,6 +160,8 @@
     "presence_penalty": 1.5
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0006250026683744264,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -184,7 +194,63 @@
     "seed": 0
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0008788222432959275,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering."
+  },
+  {
+   "set": "sample",
+   "run": "claude-fable-5.2",
+   "model": "Claude Fable 5.2",
+   "setting": "high",
+   "route": "subscription (Claude, through omp), no tools",
+   "right": 953,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.953,
+   "cut_off": 0,
+   "latency_median_s": 1.28,
+   "answer_type": {
+    "label": "96.5% of 312",
+    "number": "96.4% of 360",
+    "short_text": "87.4% of 175",
+    "yes_no": "99.3% of 153"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "claude-fable-5.2",
+   "model": "Claude Fable 5.2",
+   "setting": "high",
+   "route": "subscription (Claude, through omp), no tools",
+   "right": 300,
+   "answered": 515,
+   "total": 515,
+   "share": 0.5825242718446602,
+   "cut_off": 0,
+   "latency_median_s": 2.59,
+   "answer_type": {
+    "label": "28.9% of 38",
+    "number": "35.8% of 81",
+    "short_text": "66.2% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
+   "caveat": null
   },
   {
    "set": "hard",
@@ -207,7 +273,36 @@
    "note": "Claude Opus 5.5 effort high via claude --print on the Claude subscription (omp's login), no tools",
    "params": {},
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
+  },
+  {
+   "set": "hard",
+   "run": "claude-sonnet-5.5",
+   "model": "Claude Sonnet 5.5",
+   "setting": "high",
+   "route": "subscription (Claude, through omp), no tools",
+   "right": 262,
+   "answered": 515,
+   "total": 515,
+   "share": 0.5087378640776699,
+   "cut_off": 0,
+   "latency_median_s": 1.91,
+   "answer_type": {
+    "label": "31.6% of 38",
+    "number": "19.8% of 81",
+    "short_text": "59.5% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
+   "caveat": null
   },
   {
    "set": "hard",
@@ -233,6 +328,8 @@
     "temperature": 1.0
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": "The hard set holds questions it failed, so its score here is harsh."
   },
   {
@@ -259,6 +356,8 @@
     "temperature": 1.0
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": "225 of the hard set's keys are its own answers, so its score here is flattering."
   },
   {
@@ -291,6 +390,8 @@
     "top_k": 64
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": null,
    "caveat": null
   },
   {
@@ -314,6 +415,33 @@
    "note": "GPT-6.2 Astra effort high via codex exec on the ChatGPT subscription, read-only, no tools",
    "params": {},
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
+   "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
+  },
+  {
+   "set": "hard",
+   "run": "gpt-6.2-sol",
+   "model": "GPT-6.2 Sol",
+   "setting": "high",
+   "route": "subscription (ChatGPT), no tools",
+   "right": 278,
+   "answered": 515,
+   "total": 515,
+   "share": 0.5398058252427185,
+   "cut_off": 0,
+   "latency_median_s": 5.17,
+   "answer_type": {
+    "label": "26.3% of 38",
+    "number": "35.8% of 81",
+    "short_text": "60.5% of 390",
+    "yes_no": "50.0% of 6"
+   },
+   "note": "GPT-6.2 Sol effort high via codex exec on the ChatGPT subscription, read-only, no tools",
+   "params": {},
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": "One of the three judges whose majority keyed the hard set, so its score here is flattering."
   },
   {
@@ -347,6 +475,35 @@
     "min_p": 0.0
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0012487678339818417,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "kimi-k3.1-pro",
+   "model": "Kimi K3.1 Pro",
+   "setting": "high",
+   "route": "subscription (Kimi, through omp), no tools",
+   "right": 217,
+   "answered": 514,
+   "total": 515,
+   "share": 0.42135922330097086,
+   "cut_off": 0,
+   "latency_median_s": 10.14,
+   "answer_type": {
+    "label": "10.5% of 38",
+    "number": "18.5% of 81",
+    "short_text": "50.3% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "omp -p --no-tools --no-session, thinking high, the provider's subscription login (omp), chart attached as a file",
+   "params": {
+    "thinking": "high"
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": null
   },
   {
@@ -381,6 +538,8 @@
     "presence_penalty": 1.5
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0015359278350515467,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -413,6 +572,8 @@
     "seed": 0
    },
    "rescored_from_full_run": false,
+   "cost_per_question_usd": null,
+   "cost_basis": null,
    "caveat": null
   },
   {
@@ -431,6 +592,8 @@
    "note": "Claude Opus 5.5 effort high via claude --print on the Claude subscription (omp's login), no tools",
    "params": {},
    "rescored_from_full_run": true,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": null
   },
   {
@@ -458,6 +621,8 @@
     "top_k": 64
    },
    "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.00044578391593841035,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -476,6 +641,8 @@
    "note": "GPT-6.2 Astra effort high via codex exec on the ChatGPT subscription, read-only, no tools",
    "params": {},
    "rescored_from_full_run": true,
+   "cost_per_question_usd": null,
+   "cost_basis": "Subscription: no per-question price",
    "caveat": null
   },
   {
@@ -504,6 +671,8 @@
     "min_p": 0.0
    },
    "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.00038339575530586773,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -533,6 +702,8 @@
     "presence_penalty": 1.5
    },
    "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.0006092020391177694,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": null
   },
   {
@@ -560,6 +731,8 @@
     "seed": 0
    },
    "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.0008677135351643779,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (not an invoice)",
    "caveat": "Its own answers confirmed 3,443 of the 6,408 keys, so its score here is flattering."
   }
  ]

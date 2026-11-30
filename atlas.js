@@ -140,6 +140,8 @@ function panelNames(){
  if(s.section==='Backgammon'){
   for(const v of ['Learning pilot','Clear risk','Close choices','Nackgammon','Disagreements','Phases','Compare plays','Leagues','Matches'])if(pageMap()[v]||(v==='Close choices'&&(data.get(s.snapshot)||[]).some(r=>r.track.startsWith('Close choices'))))names.push(v);
  }
+ // a bench without a published method page gets the Atlas's own Method tab (Ümit #19853)
+ if(ownMethods[s.section]&&!names.includes('Method'))names.push('Method');
  return ['Results',...new Set(names)];
 }
 function isRecordPanel(){return ['Results','Vision','Learning','Learning pilot','Close choices','Nackgammon'].includes(s.panel)}
@@ -197,7 +199,7 @@ function showAnchor(){
 }
 function reader(){
  const resource=pageMap()[s.panel], url=resource?.url||sourceViews.get(s.snapshot)?.[s.section]?.[s.panel];
- if(!url)return '';
+ if(!url)return s.panel==='Method'&&ownMethods[s.section]?ownMethodArticle():'';
  const links=ext(url,'Open published page')+(resource?.file?ext(repo+commits.get(s.snapshot)+'/'+resource.file,'Pinned source'):'');
  const page=resource?.page?pageFile(resource.page):null;
  const groups=(page?page.groups:resource?.groups||[]).filter(g=>g.title||(g.blocks||g.text).length||g.links.length);
@@ -208,14 +210,12 @@ function reader(){
   if(!g.title)return pageGroup(g,internal);
   return page?'<details class="guideItem" data-page-group="'+i+'" '+(first?'open data-drawn="1"':'')+(first&&s.pa&&i===target?' data-anchor-target':'')+'><summary>'+safe(g.title)+'</summary><div class="pageGroupBody">'+(first?pageGroup(g,internal):'')+'</div></details>':'<details class="guideItem" '+(first?'open':'')+'><summary>'+safe(g.title)+'</summary>'+pageGroup(g,internal)+'</details>';
  }).join('');
- return '<article class="panel guide"><div class="eyelabel">'+safe(s.section)+' · '+safe(dateLabel(s.snapshot))+'</div><h2>'+safe(resource?.title||s.panel)+'</h2><div class="guideLinks">'+links+'</div>'+(s.ui==='tr'?'<p class="sourceNote">Yayımlanmış kaynaktan alıntılar İngilizcedir.</p>':'')+'<div data-verbatim lang="en">'+body+'</div></article>';
+ return '<article class="panel guide"><div class="eyelabel">'+safe(s.section)+' · '+safe(dateLabel(s.snapshot))+'</div><h2>'+safe(resource?.title||s.panel)+'</h2><div class="guideLinks">'+links+'</div>'+(s.ui==='tr'?'<p class="sourceNote">Yayımlanmış kaynaktan alıntılar İngilizcedir.</p>':'')+'<div data-verbatim lang="en">'+body+'</div>'+(['Method','Methodology'].includes(s.panel)&&methodExtras[s.section]?methodGroups(methodExtras[s.section]):'')+'</article>';
 }
 // Toolbench's first results were labelled a pilot; the bench is no longer called one, in any snapshot (Ümit #11253).
-function trackLabel(t){return {'Pilot results':'Our bench','Results':'Our bench','Tool choice (decision models)':'Tool choice','Finance choice A: which tool first':'Finance A: first tool','Finance choice B: step by step':'Finance B: step by step','Finance choice C: harder step by step':'Finance C: harder','Risk judgement ranking':'Risk judgement'}[t]||t}
-function resultNote(f){
- // Toolbench: one small link to what each tab measures, on Toolbench's page, its Methodology (#method); no explanation on the tabs (Ümit #12107, #12121).
- const what=s.section==='Toolbench'&&['Results','Tool choice (decision models)'].includes(f?.chosen)?'<p class="whatLink"><a href="/analysis/tool-calling/#method">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('What this measures →'))+'</a></p>':'';
- // Science: one line on what the chosen experiment is (Ümit #16331: 'exact answers must explain what they are')
+// Graphs' experiments carry their number of questions (Ümit #19865)
+function trackLabel(t){return {'Pilot results':'Our bench','Results':'Our bench','Tool choice (decision models)':'Tool choice','Finance choice A: which tool first':'Finance A: first tool','Finance choice B: step by step':'Finance B: step by step','Finance choice C: harder step by step':'Finance C: harder','Risk judgement ranking':'Risk judgement','Main set':'Main set (6,408 questions)','Main set, sample of 1,000':'Main set sample (1,000 questions)','Hard set':'Hard set (515 questions)'}[t]||t}
+// Science: what each experiment is (Ümit #16331: 'exact answers must explain what they are'), shown on its Method tab
  const sciAbout={'Maths':'50 university maths problems, five options; every number changed from the source book, the answer computed again.',
   'Physics':'50 university physics problems, five options; every number changed from the source book, the answer computed again.',
   'High-school maths':'32 high-school maths questions (a national olympiad\'s first stage, 2026), five options.',
@@ -247,31 +247,55 @@ function resultNote(f){
  for(const t of ['Maths','Physics','Geometry','Chemistry','Biology','Logic'])sciAbout[t+': broken questions with confidence']='The same broken test as "'+t+': spot the broken questions", asked again one question per request, each answer with how sure the model is (0 to 100). The row shows the share right; details give mean confidence when right and when wrong, how often the model was sure (80 or more) and wrong, on a broken and on a sound question, calibration error and AUROC. A separate run from the published one.';
 // the picture part of Humanity's First Exam (Ümit #17787/#17820)
 sciAbout["Humanity's First Exam (pictures)"]="Google DeepMind's Humanity's First Exam, the public picture part: 64 prompts in 16 families of 4 versions, each with a picture to read, asked 6 times at the maker's settings, one prompt per request, judged like the text part. The row shows the share of right answers; the details give Family pass^4 (all 4 tries right on all 4 versions). Models whose card says they read no images are listed as 'text only'; models our route could not send pictures to are listed as not run. Provisional: judged by Gemini 4 Neon until the report's own judge (Gemini 3.1 Pro) is reachable.";
- const sciKey=s.section==='Science'?(f?.chosen||'').replace(/ \(Turkish\)$/,''):'';
- // the combined index's own explanation, folded like every tab's (logic #19774)
+// the combined index's and Graphs' experiments' own explanations (logic #19774; Ümit #19796)
  const trackAbout={'Chat Combined Index v1':"Zekiworks Chat Combined Index v1, in index points: for each chat setup, the plain mean of five 0–100 scores: English Reading (share right), Logic & Math (pooled standard runs), Science (mean of the six English subject tests), Tool Calling (Results pass rate) and Backgammon (risk score). All five come from the same model, route and reasoning setting; each bench keeps its own published protocol. A setup that lacks a part, or ran it only with another setting, is listed as incomplete with what is missing, never estimated. Backgammon's risk score is computed over positions from each model's own games and sits lower (about 50–65) than the other parts, so it spreads the index most. Broken-question, confidence, harder and thesis tracks are not part of it. Not Artificial Analysis's index."};
  trackAbout['Main set']='6,408 questions about 2,945 charts from 1,620 university PhD theses; the model sees one chart and answers in English. A number counts as right within a small tolerance, other answers by meaning; an unanswered question counts as wrong. A question was kept only where a second model reading the chart alone gave the same answer (Qwen3.8-27B for 3,443, Gemini 4 Hydrogen for 2,965), so Qwen3.8-27B\u2019s own score here is flattering. No answer key has been checked by a person yet.';
- trackAbout['Hard set']='515 questions about 428 charts where neither checker agreed; keyed by the majority of three judges (GPT-6.2 Astra, GPT-6.2 Sol, Claude Opus 5.5), and 225 of the keys are Gemini 4 Neon\u2019s answers. Those models\u2019 scores here are flattering, Gemini 4 Hydrogen\u2019s harsh (the set holds questions it failed); Inkling 2 Mini, Gemma 4 31B and Qwen3.5-4B are neutral. No answer key has been checked by a person yet.';
  trackAbout['Main set, sample of 1,000']='A fixed random 1,000 of the main set\u2019s 6,408 questions. The subscription models run only these, to spare the shared subscriptions; models run on the full set are scored on the same 1,000 from their own answers, so every row here answered the same questions. 95% sampling margin about \u00b11.7 points at 90% right, up to \u00b12.9 at 50%; answer-key uncertainty is separate. No answer key has been checked by a person yet.';
- const aboutText=sciAbout[sciKey]||(['All benches','Graphs'].includes(s.section)?trackAbout[f?.chosen]:'');
- const about=aboutText?whatMore(aboutText):'';
+// Every explanation lives on its bench's Method tab, never above the results; the table shows only the link
+// 'What this measures →' to it, as Tool Calling does (Ümit #19853, #19865). Benches without a published method
+// page get the Atlas's own Method tab; benches with one get the Atlas's extra sections added to it.
+const graphsMethod=[
+ ['What this measures','Can a model read a chart from a university thesis and answer a question about it? Every question shows one chart from one of 1,620 PhD theses and asks about something a reader can see on it: a value, a label, a count, a trend or a comparison. Most charts are in Turkish and keep their labels as printed; the model answers in English, one question per request, without tools.'],
+ ['Main set (6,408 questions)',trackAbout['Main set']],
+ ['Hard set (515 questions)','515 questions about 428 charts. The thesis text answers each of them, but neither chart reader (Qwen3.8-27B, Gemini 4 Hydrogen) gave the thesis\u2019s answer. Three judges (GPT-6.2 Astra, GPT-6.2 Sol, Claude Opus 5.5) then saw the chart, its caption, the thesis sentence and four unlabelled candidate answers (the thesis\u2019s and three models\u2019). A question was kept only when 2 of the 3 said the chart itself answers it and agreed on one candidate, which became the key; 102 were dropped as not answerable from the chart and 8 for lack of a majority. 225 of the keys are Gemini 4 Neon\u2019s answers. Answers taken from a model are scored by meaning.'],
+ ['How the hard set differs from the main set','The main set keeps the questions two readers agree on, so good models get 84\u201395% of them right. The hard set is what those readers missed: dense charts, small or overlapping labels, values read between axis lines, so the same models get 25\u201359%. The two sets share no question, and their scores are not comparable with each other: compare models within one set.'],
+ ['Main set, sample of 1,000',trackAbout['Main set, sample of 1,000']],
+ ['Scoring','A number counts as right within the question\u2019s tolerance (else \u00b15%); labels, yes/no and short text are judged by meaning. An unanswered or cut-off question counts as wrong. The row shows the share right; the details give the share right by answer type (number, label, yes/no, short text).'],
+ ['Models that helped make the keys','Qwen3.8-27B\u2019s answers confirmed 3,443 of the main-set keys; GPT-6.2 Astra, GPT-6.2 Sol and Claude Opus 5.5 were the hard-set judges, and 225 hard-set keys are Gemini 4 Neon\u2019s own answers. Their scores on those sets are flattering, and Gemini 4 Hydrogen\u2019s on the hard set is harsh (the set holds questions it failed); each such row says so. No answer key has been checked by a person yet.'],
+ ['Cost and latency','Runs on our GPUs: estimated GPU cost per question, one RTX PRO 6000 from the run\u2019s start to its last answer \u00d7 $2.49 per GPU-hour, divided by the questions (not an invoice). Runs through subscriptions (ChatGPT, Claude, Google AI Ultra, Kimi, Grok, Qwen) have no per-question price and show \u2018Subscription\u2019. Latency is the median time per question.'],
+ ['Coming next','A \u2018not shown\u2019 and confidence pass of 1,102 questions (the 102 the chart does not answer and the 1,000-question sample): how often a model answers where the chart shows nothing (hallucination), how often it wrongly says \u2018not shown\u2019, and how well a stated 0\u2013100 confidence matches its hit rate (calibration). A multiple-choice version for decision models that read images. More small and medium open models.']];
+const scienceMethod=()=>[['What this measures','University-level problems in maths, physics, chemistry, biology, geometry and logic, 50 per subject in English and in Turkish, each with five options and every number changed from its source so the answer had to be computed again; the same problems without options (the model writes the number); the same problems with broken copies (spot the broken questions, with and without a stated confidence); and Google DeepMind\u2019s Humanity\u2019s First Exam. One row per model setup; the score is the share right. A Turkish experiment is the same as its English one in Turkish.'],...Object.entries(sciAbout)];
+const ownMethods={Graphs:()=>graphsMethod,Science:scienceMethod,...Object.fromEntries(thesisSections.map(t=>[t,()=>[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
+const methodExtras={'All benches':[['Chat Combined Index v1',trackAbout['Chat Combined Index v1']]],
+ Backgammon:[['Learning','The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.'],['Learning pilot','Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.']]};
+function methodGroups(list){
+ const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
+ return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')?' open':'')+'><summary>'+safe(tr(t))+'</summary><p>'+safe(tr(x))+'</p></details>').join('');
+}
+function ownMethodArticle(){
+ return '<article class="panel guide"><div class="eyelabel">'+safe(s.section)+' · '+safe(dateLabel(s.snapshot))+'</div><h2>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Method'))+'</h2>'+methodGroups(ownMethods[s.section]())+'</article>';
+}
+function resultNote(f){
+ // Toolbench's two first tabs: the link to its own page's method (Ümit #12107, #12121); every other tab: the link to
+ // its bench's Method tab, opened at the chosen experiment (Ümit #19853, #19865)
+ const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m, sciKey=s.section==='Science'?(f?.chosen||'').replace(/ \(Turkish\)$/,''):'';
+ const methodPanel=['Method','Methodology'].find(p=>panelNames().includes(p));
+ const what=s.section==='Toolbench'&&['Results','Tool choice (decision models)'].includes(f?.chosen)?'<p class="whatLink"><a href="/analysis/tool-calling/#method">'+safe(tr('What this measures →'))+'</a></p>'
+  :methodPanel?'<p class="whatLink"><button data-panel="'+methodPanel+'" data-anchor="'+safe(sciKey||f?.chosen||'')+'">'+safe(tr('What this measures →'))+'</button></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Show the newest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
  const from=uniq((f?.rows||[]).map(r=>r.carriedFrom).filter(Boolean));
- return what+about+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
+ return what+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
 }
 function resultNoteText(){
- if(s.panel==='Learning')return whatMore('The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.');
- if(s.panel==='Learning pilot')return whatMore('Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.');
+ // Learning's notes are on Backgammon's Method tab (methodExtras; Ümit #19865)
  // Only an old snapshot from before Toolbench's first runs holds just the candidate roster (Ümit #12020).
  if(s.section==='Toolbench'&&!(data.get(s.snapshot)||[]).some(r=>r.section==='Toolbench'&&['Results','Pilot results'].includes(r.track)))return '<div class="notice neutral">The source records zero model runs in this snapshot. Candidates appear with their preparation status.</div>';
  // Sections opened before their scores: thesis reading (logic #19128), Graphs (Ümit #19226)
- if(pendingSections[s.section]&&!(data.get(s.snapshot)||[]).some(r=>r.section===s.section)){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<div class="notice neutral"><strong>'+safe(tr('Validation in progress'))+'</strong>: '+safe(tr(pendingSections[s.section][0]))+'</div>'+whatMore(pendingSections[s.section][1])}
+ if(pendingSections[s.section]&&!(data.get(s.snapshot)||[]).some(r=>r.section===s.section)){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<div class="notice neutral"><strong>'+safe(tr('Validation in progress'))+'</strong>: '+safe(tr(pendingSections[s.section][0]))+'</div>'}
  return '';
 }
-// Every explanation of what a tab measures is folded behind one link, as Tool Calling's (Ümit #19253, #19257)
-function whatMore(text){const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;return '<details class="whatMore"><summary>'+safe(tr('What this measures →'))+'</summary><p>'+safe(tr(text))+'</p></details>'}
 function readerSources(){
  const url=pageMap()[s.panel]?.url||sourceViews.get(s.snapshot)?.[s.section]?.[s.panel];
  return url?'<p class="guideLinks">'+ext(url,'Open published page')+'</p>':'';
@@ -324,6 +348,7 @@ function money(amount,upper){
 }
 function unavailable(r){
  if(r.status==='Not run'||r.status==='Text only')return r.status; // 'Text only': a model that reads no images (Ümit #18190)
+ if(r.costNote)return r.costNote; // Graphs: a subscription run has no per-question price (Ümit #19855)
  if(r.section==='All benches'&&r.track==='Combined')return 'No combined measure';
  return 'Not reported';
 }
@@ -416,10 +441,11 @@ function resultSurface(f){
  // Many experiments (Science's English and Turkish sets, its subjects) are one dropdown, not a wall of tabs (Ümit #16227)
  // Backgammon's own tabs stay tabs, on the Table row, and its other experiments are one menu (Model Atlas plan #15323)
  const bgPick=bgTabs?'<div class="trackTabs inline" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+(extra.length?'<div class="trackPick"><select data-filter="track" aria-label="More experiments"><option value=""'+(extra.includes(f.chosen)?'':' selected')+' disabled>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('More experiments'))+' ('+extra.length+')</option>'+extra.map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></div>':''):'';
- // Graphs uses Toolbench's menu even for its few experiments (Ümit #19829: the third tab went unseen on a phone)
- const menuSections=['Toolbench','Graphs'];
+ // every bench but Backgammon (its own tabs, above) uses Toolbench's menu, even for a few experiments: tabs ran off a
+ // phone's screen (Ümit #19829, #19853)
+ const menuSections=sections.filter(x=>x!=='Backgammon');
  const pickMenu=bgPick||(!bgTabs&&(main.length+extra.length>4||menuSections.includes(s.section)&&main.length+extra.length>1)?partLine+'<div class="trackPick"><label><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Experiment'))+'</span> <select data-filter="track" aria-label="Experiment">'+[...main,...extra].map(t=>'<option value="'+safe(t)+'"'+(t===f.chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>').join('')+'</select></label></div>':'');
- // Toolbench and Graphs: the experiment menu directly under the size tabs, not in the table's corner (Ümit #19193)
+ // the experiment menu directly under the size tabs, not in the table's corner (Ümit #19193)
  liftedPick=menuSections.includes(s.section)&&!bgPick&&pickMenu?'<div class="liftedPick">'+pickMenu+'</div>':'';
  const pick=liftedPick?'':pickMenu;
  const trackTabs=liftedPick?'':pick||(main.length+extra.length>1||partLine?partLine+'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
