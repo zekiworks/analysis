@@ -498,3 +498,13 @@ a.zw-calc-key { font-size: .7rem; }
   .zw-filters.zw-filters-open { margin-bottom: .5rem; }
 }
 @media print { .zw-filterbar, .zw-filters, .zw-measures, .zw-viewkeys, .zw-showall { display: none !important; } }
+/* Answer Check in Tool Calling's page format (Ümit #19853/#19865, grading #19872): Results / Method, the Experiment
+   menu under the model keys, and the one purple link to what the shown experiment measures */
+.ac-sections { margin: .2rem 0 .6rem; }
+.ac-experiment { align-items: center; margin: .35rem 0; }
+.ac-experiment select { min-width: 0; max-width: 100%; font: inherit; font-size: .86rem; padding: .3rem .5rem;
+  border: 1px solid var(--zw-edge); border-radius: 6px; background: var(--zw-panel); color: var(--zw-text); }
+.ac-what { margin: .3rem 0 .7rem; font-size: .86rem; }
+.ac-what a { color: #76495b; text-decoration: underline; text-underline-offset: 3px; }
+@media screen { :root:not([data-theme="light"]) .ac-what a { color: #d7a7bd; } }
+.ac-method h3 { margin: 1rem 0 .3rem; font-size: 1rem; }

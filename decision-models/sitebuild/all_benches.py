@@ -1228,8 +1228,8 @@ class GradingBench(ui.Bench):
         return self.data.by_key[GRADING]["label"]
 
     def scope(self, part: str | None) -> str:
-        return (f"{bp.count(GRADING_PAIRS)} pairs of a machine-written English summary, a question and its reference "
-                f"answer · 3 labels · {UNIT}")
+        # one short line; what the pairs are and how the score is made is on the Method page (Ümit #19853, grading #19872)
+        return f"{bp.count(GRADING_PAIRS)} pairs · score 100 = perfect, 0 = chance, below 0 = worse than chance"
 
     def shortcuts(self) -> tuple[str, list[tuple[str, dict[str, str]]]]:
         # The small models as two tabs in the kit's key style, outside the Filters (Ümit via Zeki #8335; labels grading
@@ -1480,7 +1480,7 @@ class GradingBench(ui.Bench):
         bench = self.data.by_key[GRADING]
         return [f'{bp.count(GRADING_PAIRS)} pairs per model · updated {esc(bp.long_date(bench["bench"]["updated"]))} · '
                 f'<a href="{esc(bench["feed"])}">bench-scores.json</a> · <a href="{esc(bench["metrics_url"])}">metrics.json</a>'
-                f' · <a href="{self.up}{METHOD}#grading">Methodology</a>']
+                f' · <a href="{GRADING_METHOD}#grading">Method</a>']
 
 
 def filter_keys(data: Data, models: Any) -> str:
@@ -2018,15 +2018,17 @@ CONSISTENCY_FORMS = (("control", "Same again"), ("order1", "Options reordered (1
                      ("names", "Option keys renamed"), ("dontknow", "'Not stated' reworded"))
 
 
-def grading_consistency(data: Data) -> str:
-    """Answer Check's consistency table (Ümit #12211; compactor #12608, accepted by Zeki #12606 and grading #12607) under
-    its results, as the Reading and Tool choice pages show theirs: per model and form the flip rate and the mean
-    confidence change, each model's note and coverage, what was not run, and the file's definitions. Empty until the file
-    is live; stops the build when it was made for another bench-scores.json than the one the page shows."""
+def grading_consistency(data: Data) -> tuple[str, str]:
+    """Answer Check's consistency (Ümit #12211; compactor #12608, accepted by Zeki #12606 and grading #12607): the table
+    of its Experiment page, per model and form the flip rate and the mean confidence change, a form that did not reach
+    the model as defined showing that text in its cell; and its Method section: what the table shows, each model's note
+    and coverage, what was not run, the file's definitions (Ümit #19853/#19865, grading #19872: every explanation on the
+    Method page, none above the results). Both empty until the file is live; stops the build when it was made for
+    another bench-scores.json than the one the page shows."""
     bench = data.by_key[GRADING]
     file = bench.get("consistency")
     if not file:
-        return ""
+        return "", ""
     if file["feed_sha256"] != bench["feed_sha256"]:
         raise SystemExit(f"grading consistency: made for bench-scores.json {file['feed_sha256']}, the build read {bench['feed_sha256']}")
     missing = sorted(f"{row['label']}: {form}" for row in file["models"] for form, _ in CONSISTENCY_FORMS if form not in row["forms"])
@@ -2052,26 +2054,58 @@ def grading_consistency(data: Data) -> str:
     left_items += [f"{names.get(model, model)}: {text}" for model, text in (left.get("models") or {}).items()]
     defs = "".join(f'<li><strong>{esc(key.replace("_", " "))}</strong>: {esc(text)}</li>'
                    for key, text in (file.get("definitions") or {}).items())
-    return (f'<section class="zw-block" id="consistency"><h2>Consistency</h2>'
-            f'<p class="zw-scope">Share of the {GRADING_PAIRS:,} pairs whose answer changes when the request changes form, '
-            'and under it (Δ conf) the mean change in the probability of the original pick. Separate from every score.</p>'
-            f'<div class="zw-wide"><div class="zw-wide-box"><table class="zw-table"><thead><tr><th scope="col">Model</th>{head}</tr>'
-            f'</thead><tbody>{rows}</tbody></table></div></div>'
-            # every explanation behind one closed control (Ümit #19257/#19264, grading #19285): each model's note and
-            # coverage, what was not run, the definitions; the caption and the table's per-cell flags stay visible
-            + '<details><summary>What this measures →</summary>'
-            + (f'<ul class="zw-note">{notes}</ul>' if notes else "")
-            + (f'<p><strong>Not run</strong></p><ul>{"".join(f"<li>{esc(text)}</li>" for text in left_items)}</ul>'
-               if left_items else "")
-            + f'<ul>{defs}</ul><p><a href="{esc(bench["consistency_url"])}">consistency.json</a></p></details></section>')
+    table = (f'<section class="zw-block" id="consistency"><h2>Consistency</h2>'
+             '<p class="zw-scope">Flip rate per request form, lower is steadier · under it Δ conf</p>'
+             f'<div class="zw-wide"><div class="zw-wide-box"><table class="zw-table"><thead><tr><th scope="col">Model</th>{head}</tr>'
+             f'</thead><tbody>{rows}</tbody></table></div></div></section>')
+    method = (f'<h2 id="consistency">Consistency</h2><p>For each model, the share of the {GRADING_PAIRS:,} pairs whose '
+              'answer changes when the request changes form (the same request again, the options reordered twice, the '
+              'option keys renamed, the \u2018not stated\u2019 option reworded), and under it (\u0394 conf) the mean change '
+              'in the probability of the original pick. Separate from every score. A cell that shows words instead of a '
+              'number is a form that did not reach the model as defined.</p>'
+              + (f'<h3>Per model</h3><ul>{notes}</ul>' if notes else "")
+              + (f'<h3>Not run</h3><ul>{"".join(f"<li>{esc(text)}</li>" for text in left_items)}</ul>' if left_items else "")
+              + f'<h3>Definitions</h3><ul>{defs}</ul><p><a href="{esc(bench["consistency_url"])}">consistency.json</a></p>')
+    return table, method
 
 
-def grading_page(data: Data, image: str) -> str | None:
-    """Grading's own page (Ümit #6420, Zeki #6424), at /analysis/grading/ beside its files, its tab in the suite strip,
-    on the shared kit (GradingBench, zw_ui v2.6) in the look of the Reading, Logic & Math and Backgammon pages (Ümit
-    #6674): its key rows, its ranked table with every measure and a line under it with its count, date and files, no
-    paragraphs; a model's name opens its box, its page on All benches from the box; the footer's Methodology All benches'
-    Grading section. None until Grading's files are live (bench-scores.json and metrics.json)."""
+GRADING_METHOD = "method/"
+GRADING_EXPERIMENTS = (("", f"Answer Check ({GRADING_PAIRS:,} pairs)", "grading"),
+                       ("consistency/", f"Consistency ({GRADING_PAIRS:,} pairs \u00d7 5 request forms)", "consistency"))
+
+
+def grading_nav(path: str) -> str:
+    """Answer Check's two sections, Results and Method, as Tool Calling's page shows them (Ümit #19853, grading #19872),
+    from the page at path ("", "consistency/" or "method/")."""
+    root, current = rel(path, ""), ' aria-current="page"'
+    on_method = path == GRADING_METHOD
+    return ('<nav class="zw-nav ac-sections" aria-label="Sections"><ul>'
+            f'<li><a href="{root or "./"}"{"" if on_method else current}>Results</a></li>'
+            f'<li><a href="{root}{GRADING_METHOD}"{current if on_method else ""}>Method</a></li></ul></nav>')
+
+
+def grading_experiment(path: str) -> str:
+    """The Experiment menu (a drop-down, not tabs) and under it the one link to what the shown experiment measures, on
+    the Method page (Ümit #19853/#19865); without JavaScript the menu's choices are links."""
+    root = rel(path, "")
+    options = "".join(f'<option value="{root or "./"}{target}"{" selected" if target == path else ""}>{esc(label)}</option>'
+                      for target, label, _ in GRADING_EXPERIMENTS)
+    links = " · ".join(f'<a href="{root or "./"}{target}">{esc(label)}</a>' for target, label, _ in GRADING_EXPERIMENTS)
+    anchor = next(anchor for target, _, anchor in GRADING_EXPERIMENTS if target == path)
+    return ('<div class="zw-row ac-experiment"><label class="zw-row-label" for="ac-experiment">Experiment</label>'
+            f'<select id="ac-experiment" onchange="location.href=this.value">{options}</select>'
+            f'<noscript><p>{links}</p></noscript></div>'
+            f'<p class="ac-what"><a href="{root}{GRADING_METHOD}#{anchor}">What this measures \u2192</a></p>')
+
+
+def grading_page(data: Data, image: str) -> dict[str, str] | None:
+    """Grading's own pages (Ümit #6420, Zeki #6424) at /analysis/grading/ beside its files, its tab in the suite strip, on
+    the shared kit (GradingBench, zw_ui v2.6) in the look of the Reading, Logic & Math and Backgammon pages (Ümit #6674).
+    As Tool Calling's page (Ümit #19853/#19865, grading #19872): Results and Method; under the model type and class keys
+    the Experiment menu (Answer Check, Consistency) and the one link 'What this measures →' to the Method page, no
+    explanation above a table. Pages, by path under grading/: "" (Answer Check's ranked table), "consistency/",
+    "method/" (Answer Check's Methodology section of All benches, then Consistency's). None until Grading's files are
+    live (bench-scores.json and metrics.json)."""
     metrics = grading_metrics(data)
     if metrics is None:
         return None
@@ -2079,13 +2113,38 @@ def grading_page(data: Data, image: str) -> str | None:
     up = posixpath.relpath(suite_path(data.site), GRADING_HOME) + "/"
     models = [model for model in data.models.values() if GRADING in model["scores"]]
     name = data.by_key[GRADING]["label"]
-    body = (f'<h1 class="visually-hidden" id="top">{esc(name)}</h1>' + ui.results(GradingBench(data, models, metrics, up))
-            + grading_consistency(data))
-    footer = (f'<nav class="footer-links" aria-label="Site"><a href="./">{esc(name)}</a> · <a href="{up}{METHOD}#grading">'
-              f'Methodology</a> · <a href="{up}">{TITLE}</a></nav>')
-    return frame(data, "", name, f"{name}: does the text give this answer? Each model's score from 0 (chance) to 100 "
-                 f"(perfect) on {GRADING_PAIRS:,} pairs.", body, image, home=home, here=GRADING_HOME, name=name,
-                 footer=footer, scripts=("zw-ui.js",), styles=("zw-ui.css",), kit=True)
+    table, consistency_method = grading_consistency(data)
+    kit = ui.results(GradingBench(data, models, metrics, up))
+    # the Experiment menu and the link under the model type and class keys, above the Measure keys (grading #19872)
+    marker = '<div class="zw-row zw-measures"'
+    if kit.count(marker) != 1:
+        raise SystemExit("grading page: the kit's Measure row is not where the Experiment menu goes")
+    kit = kit.replace(marker, grading_experiment("") + marker)
+    footer = lambda path: (f'<nav class="footer-links" aria-label="Site"><a href="{rel(path, "") or "./"}">{esc(name)}</a> · '  # noqa: E731
+                           f'<a href="{rel(path, "")}{GRADING_METHOD}">Method</a> · <a href="{rel(path, "")}{up}">{TITLE}</a></nav>')
+    pages = {"": frame(data, "", name, f"{name}: does the text give this answer? Each model's score from 0 (chance) to "
+                       f"100 (perfect) on {GRADING_PAIRS:,} pairs.", grading_nav("")
+                       + f'<h1 class="visually-hidden" id="top">{esc(name)}</h1>' + kit,
+                       image, home=home, here=GRADING_HOME, name=name, footer=footer(""), scripts=("zw-ui.js",),
+                       styles=("zw-ui.css",), kit=True)}
+    if table:
+        path = "consistency/"
+        pages[path] = frame(data, path, f"{name}: consistency", f"{name}: how often each model's answer changes when "
+                            "the request changes form.", grading_nav(path)
+                            + f'<h1 class="visually-hidden" id="top">{esc(name)}: consistency</h1>'
+                            + f'<div class="zw-block">{grading_experiment(path)}</div>' + table,
+                            image, home=home, here=GRADING_HOME, name=name, footer=footer(path), scripts=("zw-ui.js",),
+                            styles=("zw-ui.css",), kit=True)
+    method_body = (grading_nav(GRADING_METHOD) + f'<h1 class="visually-hidden" id="top">{esc(name)}: method</h1>'
+                   + '<section class="zw-block ac-method">'
+                   + f'<p>{bp.count(GRADING_PAIRS)} pairs of a machine-written English summary, a question and its '
+                   'reference answer, with 3 labels; each model\u2019s score runs from 0 (chance) to 100 (perfect) and '
+                   'is below 0 when it does worse than chance.</p>'
+                   + grading_section(data) + consistency_method + "</section>")
+    pages[GRADING_METHOD] = frame(data, GRADING_METHOD, f"{name}: method", f"How {name} is measured.", method_body, image,
+                                  home=home, here=GRADING_HOME, name=name, footer=footer(GRADING_METHOD),
+                                  scripts=("zw-ui.js",), styles=("zw-ui.css",), kit=True)
+    return pages
 
 
 def suite_path(site: Site) -> str:
@@ -2271,5 +2330,6 @@ def build(site: Site) -> dict[str, str]:
     return {OUT + PATH: page(data, image), OUT + METHOD: method_page(data, image), OUT + SNAPSHOT_COPY: data.snapshot,
             SNAPSHOT: data.snapshot, **{OUT + name: (ROOT / name).read_text(encoding="utf-8") for name in ASSETS},
             OLD_PATH: redirect(site, OLD_PATH, PATH), OLD_METHOD: redirect(site, OLD_METHOD, METHOD),
-            **({GRADING_OUT: grading, **{GRADING_OUT + name: (ROOT / name).read_text(encoding="utf-8") for name in GRADING_ASSETS}}
+            **({**{GRADING_OUT + path: html for path, html in grading.items()},
+                **{GRADING_OUT + name: (ROOT / name).read_text(encoding="utf-8") for name in GRADING_ASSETS}}
                if grading else {})}
