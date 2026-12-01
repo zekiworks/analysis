@@ -415,6 +415,8 @@ function priceBasis(basis){
  if(t.includes('subscription')&&/(list|equivalent|priced as the api|estimate)/.test(t))return 'Estimated: subscription at API list price';
  if(t.includes('subscription'))return 'Subscription';
  if(/gpu|nvidia|runpod/.test(t))return 'Estimated GPU cost';
+ // What the provider's API reported it charged, where no list price exists: never 'API list price' (Zeki #20371)
+ if(t.startsWith('provider-reported charge'))return 'Provider-reported charge';
  if(/provider price × reported usage/.test(t))return 'Price × reported usage';
  if(/list price|list-price/.test(t))return 'API list price';
  if(/billed total/.test(t))return 'Reported billed total';
