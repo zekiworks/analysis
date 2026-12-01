@@ -3344,6 +3344,59 @@
   },
   {
    "set": "notshown",
+   "run": "mimo-v2.6-distill-qwen-9b-nothink",
+   "model": "MiMo-V2.6-Distill-Qwen-9B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 660,
+   "answered": 964,
+   "total": 1102,
+   "share": 0.5989110707803993,
+   "cut_off": 1,
+   "latency_median_s": 1.65,
+   "answer_type": {
+    "label": "67.6% of 312",
+    "not_shown": "12.7% of 102",
+    "number": "61.1% of 360",
+    "short_text": "57.1% of 175",
+    "yes_no": "75.8% of 153"
+   },
+   "note": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B@4ebd5043, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.00018941908713692948,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": {
+    "event": "an answer given where the chart does not answer the question",
+    "percent": 87.3,
+    "of": 102,
+    "false_not_shown": {
+     "event": "'not shown' answered where the chart answers",
+     "percent": 2.1,
+     "of": 1000
+    },
+    "answerable_accuracy": {
+     "percent": 64.7,
+     "of": 1000
+    }
+   },
+   "calibration": {
+    "confidence_source": "the model's stated 0-100 confidence, given on 1,021 of 1,102 answers",
+    "brier": 0.3387,
+    "ece": 0.3378,
+    "auroc": 0.6344,
+    "mean_chosen_probability": 0.9198
+   },
+   "caveat": null
+  },
+  {
+   "set": "notshown",
    "run": "mimo-v2.6-distill-qwen-9b-think",
    "model": "MiMo-V2.6-Distill-Qwen-9B",
    "setting": "thinking on",
