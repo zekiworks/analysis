@@ -10605,6 +10605,21 @@
    "kind": "decision",
    "route": "on our GPU (logic's load, RTX PRO 6000), Base Labs' own server; one question per request",
    "sets": {
+    "tubitak_en": {
+     "run": 1555,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 7,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.07,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 2,
+      "cost_per_1000_usd": 0.0432,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
     "math_en": {
      "run": 1343,
      "fix_runs": [],
@@ -18060,6 +18075,1059 @@
       "in_flight": 1,
       "gpu_seconds": 3,
       "cost_per_1000_usd": 0.0301,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    }
+   }
+  },
+  {
+   "model": "pplx-decider-v1.3",
+   "name": "Perplexity Decider 27B v1.3",
+   "tag": "decision",
+   "kind": "decision",
+   "route": "on our GPU (logic's load, RTX PRO 6000), Perplexity's open weights on its decision server; one question per request",
+   "sets": {
+    "textbook_en": {
+     "run": 1537,
+     "date": "2026-12-01",
+     "questions": 50,
+     "right": 18,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 7,
+      "cost_per_1000_usd": 0.0968,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "tubitak_en": {
+     "run": 1538,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 10,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.1,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 3,
+      "cost_per_1000_usd": 0.0648,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "broken_en": {
+     "run": 1539,
+     "date": "2026-12-01",
+     "questions": 92,
+     "right": 23,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.0977,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "intact": 50,
+     "intact_right": 18,
+     "broken": 42,
+     "broken_caught": 5,
+     "flawed_on_intact": 6
+    },
+    "textbook_maths_en": {
+     "run": 1537,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 7,
+      "cost_per_1000_usd": 0.0968,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 9,
+     "no_letter": 0
+    },
+    "textbook_physics_en": {
+     "run": 1537,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 7,
+      "cost_per_1000_usd": 0.0968,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 9,
+     "no_letter": 0
+    },
+    "broken_maths_en": {
+     "run": 1539,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.0977,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 14,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 9,
+     "broken": 21,
+     "broken_caught": 5,
+     "flawed_on_intact": 5
+    },
+    "broken_physics_en": {
+     "run": 1539,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.0977,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 9,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 9,
+     "broken": 21,
+     "broken_caught": 0,
+     "flawed_on_intact": 1
+    },
+    "math_en": {
+     "run": 1525,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 20,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "math_broken_en": {
+     "run": 1531,
+     "fix_runs": [],
+     "questions": 92,
+     "date": "2026-12-01",
+     "right": 28,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 20,
+     "broken": 42,
+     "broken_caught": 8,
+     "flawed_on_intact": 5,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.0977,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "physics_en": {
+     "run": 1526,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 18,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 7,
+      "cost_per_1000_usd": 0.0968,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "physics_broken_en": {
+     "run": 1532,
+     "fix_runs": [],
+     "questions": 93,
+     "date": "2026-12-01",
+     "right": 19,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 18,
+     "broken": 43,
+     "broken_caught": 1,
+     "flawed_on_intact": 2,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 14,
+      "cost_per_1000_usd": 0.1041,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "chemistry_en": {
+     "run": 1527,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 16,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 7,
+      "cost_per_1000_usd": 0.0968,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "chemistry_broken_en": {
+     "run": 1533,
+     "fix_runs": [],
+     "questions": 95,
+     "date": "2026-12-01",
+     "right": 17,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 15,
+     "broken": 45,
+     "broken_caught": 2,
+     "flawed_on_intact": 1,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 15,
+      "cost_per_1000_usd": 0.1092,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "biology_en": {
+     "run": 1528,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 21,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "biology_broken_en": {
+     "run": 1534,
+     "fix_runs": [],
+     "questions": 88,
+     "date": "2026-12-01",
+     "right": 22,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 22,
+     "broken": 38,
+     "broken_caught": 0,
+     "flawed_on_intact": 2,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.1022,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "geometry_en": {
+     "run": 1529,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 18,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.1,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "geometry_broken_en": {
+     "run": 1535,
+     "fix_runs": [],
+     "questions": 98,
+     "date": "2026-12-01",
+     "right": 19,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 18,
+     "broken": 48,
+     "broken_caught": 1,
+     "flawed_on_intact": 2,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 14,
+      "cost_per_1000_usd": 0.0988,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "logic_en": {
+     "run": 1530,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 13,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "logic_broken_en": {
+     "run": 1536,
+     "fix_runs": [],
+     "questions": 69,
+     "date": "2026-12-01",
+     "right": 11,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 9,
+     "broken": 19,
+     "broken_caught": 2,
+     "flawed_on_intact": 6,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 10,
+      "cost_per_1000_usd": 0.1002,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    }
+   }
+  },
+  {
+   "model": "clef",
+   "name": "Clef",
+   "tag": "decision",
+   "kind": "decision",
+   "route": "on our GPU (logic's load, RTX PRO 6000), Clef's own server; one question per request",
+   "sets": {
+    "textbook_en": {
+     "run": 1552,
+     "date": "2026-12-01",
+     "questions": 50,
+     "right": 21,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "tubitak_en": {
+     "run": 1553,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 10,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 5,
+      "cost_per_1000_usd": 0.1081,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "broken_en": {
+     "run": 1554,
+     "date": "2026-12-01",
+     "questions": 92,
+     "right": 23,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 17,
+      "cost_per_1000_usd": 0.1278,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "intact": 50,
+     "intact_right": 23,
+     "broken": 42,
+     "broken_caught": 0,
+     "flawed_on_intact": 0
+    },
+    "textbook_maths_en": {
+     "run": 1552,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 13,
+     "no_letter": 0
+    },
+    "textbook_physics_en": {
+     "run": 1552,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 8,
+     "no_letter": 0
+    },
+    "broken_maths_en": {
+     "run": 1554,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 17,
+      "cost_per_1000_usd": 0.1278,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 14,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 14,
+     "broken": 21,
+     "broken_caught": 0,
+     "flawed_on_intact": 0
+    },
+    "broken_physics_en": {
+     "run": 1554,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 17,
+      "cost_per_1000_usd": 0.1278,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 9,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 9,
+     "broken": 21,
+     "broken_caught": 0,
+     "flawed_on_intact": 0
+    },
+    "math_en": {
+     "run": 1540,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 29,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "math_broken_en": {
+     "run": 1546,
+     "fix_runs": [],
+     "questions": 92,
+     "date": "2026-12-01",
+     "right": 27,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 27,
+     "broken": 42,
+     "broken_caught": 0,
+     "flawed_on_intact": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 17,
+      "cost_per_1000_usd": 0.1278,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "physics_en": {
+     "run": 1541,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 18,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "physics_broken_en": {
+     "run": 1547,
+     "fix_runs": [],
+     "questions": 93,
+     "date": "2026-12-01",
+     "right": 16,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 16,
+     "broken": 43,
+     "broken_caught": 0,
+     "flawed_on_intact": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 18,
+      "cost_per_1000_usd": 0.1339,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "chemistry_en": {
+     "run": 1542,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 20,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.17,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "chemistry_broken_en": {
+     "run": 1548,
+     "fix_runs": [],
+     "questions": 95,
+     "date": "2026-12-01",
+     "right": 22,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 22,
+     "broken": 45,
+     "broken_caught": 0,
+     "flawed_on_intact": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 18,
+      "cost_per_1000_usd": 0.1311,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "biology_en": {
+     "run": 1543,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 19,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.17,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "biology_broken_en": {
+     "run": 1549,
+     "fix_runs": [],
+     "questions": 88,
+     "date": "2026-12-01",
+     "right": 22,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 21,
+     "broken": 38,
+     "broken_caught": 1,
+     "flawed_on_intact": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 16,
+      "cost_per_1000_usd": 0.1258,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "geometry_en": {
+     "run": 1544,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 11,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.16,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.1245,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "geometry_broken_en": {
+     "run": 1550,
+     "fix_runs": [],
+     "questions": 98,
+     "date": "2026-12-01",
+     "right": 13,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 12,
+     "broken": 48,
+     "broken_caught": 1,
+     "flawed_on_intact": 1,
+     "timing": {
+      "median_s_per_problem": 0.17,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 18,
+      "cost_per_1000_usd": 0.127,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "logic_en": {
+     "run": 1545,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 16,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.17,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 8,
+      "cost_per_1000_usd": 0.1107,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "logic_broken_en": {
+     "run": 1551,
+     "fix_runs": [],
+     "questions": 69,
+     "date": "2026-12-01",
+     "right": 18,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 16,
+     "broken": 19,
+     "broken_caught": 2,
+     "flawed_on_intact": 1,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.1303,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    }
+   }
+  },
+  {
+   "model": "clef-omni",
+   "name": "Clef-Omni",
+   "tag": "decision",
+   "kind": "decision",
+   "route": "on our GPU (logic's load, RTX PRO 6000), Clef's own server; one question per request",
+   "sets": {
+    "textbook_en": {
+     "run": 1522,
+     "date": "2026-12-01",
+     "questions": 50,
+     "right": 23,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "tubitak_en": {
+     "run": 1523,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 10,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.13,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 4,
+      "cost_per_1000_usd": 0.0865,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "broken_en": {
+     "run": 1524,
+     "date": "2026-12-01",
+     "questions": 92,
+     "right": 31,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 11,
+      "cost_per_1000_usd": 0.0827,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "intact": 50,
+     "intact_right": 19,
+     "broken": 42,
+     "broken_caught": 12,
+     "flawed_on_intact": 12
+    },
+    "textbook_maths_en": {
+     "run": 1522,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 14,
+     "no_letter": 0
+    },
+    "textbook_physics_en": {
+     "run": 1522,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 9,
+     "no_letter": 0
+    },
+    "broken_maths_en": {
+     "run": 1524,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 11,
+      "cost_per_1000_usd": 0.0827,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 20,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 11,
+     "broken": 21,
+     "broken_caught": 9,
+     "flawed_on_intact": 8
+    },
+    "broken_physics_en": {
+     "run": 1524,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 11,
+      "cost_per_1000_usd": 0.0827,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 11,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 8,
+     "broken": 21,
+     "broken_caught": 3,
+     "flawed_on_intact": 4
+    },
+    "math_en": {
+     "run": 1510,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 27,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "math_broken_en": {
+     "run": 1516,
+     "fix_runs": [],
+     "questions": 92,
+     "date": "2026-12-01",
+     "right": 39,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 20,
+     "broken": 42,
+     "broken_caught": 19,
+     "flawed_on_intact": 14,
+     "timing": {
+      "median_s_per_problem": 0.15,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 15,
+      "cost_per_1000_usd": 0.1128,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "physics_en": {
+     "run": 1511,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 15,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "physics_broken_en": {
+     "run": 1517,
+     "fix_runs": [],
+     "questions": 93,
+     "date": "2026-12-01",
+     "right": 17,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 14,
+     "broken": 43,
+     "broken_caught": 3,
+     "flawed_on_intact": 6,
+     "timing": {
+      "median_s_per_problem": 0.12,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 13,
+      "cost_per_1000_usd": 0.0967,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "chemistry_en": {
+     "run": 1512,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 17,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "chemistry_broken_en": {
+     "run": 1518,
+     "fix_runs": [],
+     "questions": 95,
+     "date": "2026-12-01",
+     "right": 20,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 15,
+     "broken": 45,
+     "broken_caught": 5,
+     "flawed_on_intact": 4,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 11,
+      "cost_per_1000_usd": 0.0801,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "biology_en": {
+     "run": 1513,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 22,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "biology_broken_en": {
+     "run": 1519,
+     "fix_runs": [],
+     "questions": 88,
+     "date": "2026-12-01",
+     "right": 19,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 19,
+     "broken": 38,
+     "broken_caught": 0,
+     "flawed_on_intact": 3,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 11,
+      "cost_per_1000_usd": 0.0865,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "geometry_en": {
+     "run": 1514,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 18,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 6,
+      "cost_per_1000_usd": 0.083,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "geometry_broken_en": {
+     "run": 1520,
+     "fix_runs": [],
+     "questions": 98,
+     "date": "2026-12-01",
+     "right": 27,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 18,
+     "broken": 48,
+     "broken_caught": 9,
+     "flawed_on_intact": 7,
+     "timing": {
+      "median_s_per_problem": 0.14,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 14,
+      "cost_per_1000_usd": 0.0988,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "logic_en": {
+     "run": 1515,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-01",
+     "right": 16,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.13,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 7,
+      "cost_per_1000_usd": 0.0968,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "logic_broken_en": {
+     "run": 1521,
+     "fix_runs": [],
+     "questions": 69,
+     "date": "2026-12-01",
+     "right": 16,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 13,
+     "broken": 19,
+     "broken_caught": 3,
+     "flawed_on_intact": 7,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 9,
+      "cost_per_1000_usd": 0.0902,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
