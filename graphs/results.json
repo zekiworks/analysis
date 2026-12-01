@@ -473,6 +473,44 @@
   },
   {
    "set": "main",
+   "run": "ornith-1.5-9b-think",
+   "model": "Ornith-1.5-9B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 5534,
+   "answered": 6407,
+   "total": 6408,
+   "share": 0.8636079900124844,
+   "cut_off": 1,
+   "latency_median_s": 3.2,
+   "answer_type": {
+    "label": "89.9% of 1,970",
+    "number": "85.2% of 2,220",
+    "short_text": "78.6% of 1,228",
+    "yes_no": "91.4% of 990"
+   },
+   "note": "ornith-ai/Ornith-1.5-9B@489cb979, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0001239321575360283,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "main",
    "run": "qwen3.5-0.8b-nothink",
    "model": "Qwen3.5-0.8B",
    "setting": "thinking off",
@@ -1956,6 +1994,44 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0006030258899676377,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "ornith-1.5-9b-think",
+   "model": "Ornith-1.5-9B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 161,
+   "answered": 515,
+   "total": 515,
+   "share": 0.312621359223301,
+   "cut_off": 0,
+   "latency_median_s": 5.47,
+   "answer_type": {
+    "label": "18.4% of 38",
+    "number": "8.6% of 81",
+    "short_text": "37.2% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "ornith-ai/Ornith-1.5-9B@489cb979, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0002444336569579288,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
@@ -4133,6 +4209,39 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.00030071525176862256,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "ornith-1.5-9b-think",
+   "model": "Ornith-1.5-9B",
+   "setting": "thinking on",
+   "route": "our GPU, vLLM",
+   "right": 840,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.84,
+   "cut_off": null,
+   "latency_median_s": 3.2,
+   "answer_type": null,
+   "note": "ornith-ai/Ornith-1.5-9B@489cb979, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": true,
+   "cost_per_question_usd": 0.00012391281731169372,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,

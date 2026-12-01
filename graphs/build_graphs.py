@@ -47,7 +47,12 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "gemma-4-e4b-think": ("Gemma 4 E4B", "thinking on", "our GPU, vLLM"),
          # llama.cpp from Liquid's BF16 GGUF + mmproj: vLLM v0.30.0 can't load LFM3 (compactor #20358)
          "lfm3-vl-2b": ("LFM3-VL-2B", "default", "our GPU, llama.cpp (BF16)"),
-         "moondream3.1-9b": ("moondream3.1-9B", "default", "our GPU, vLLM")}
+         "moondream3.1-9b": ("moondream3.1-9B", "default", "our GPU, vLLM"),
+         # phone-scale image readers from Artificial Analysis' mobile ranking (Ümit #20321, compactor #20334)
+         "ornith-1.5-9b-think": ("Ornith-1.5-9B", "thinking on", "our GPU, vLLM"),
+         "mimo-v2.6-distill-qwen-9b-think": ("MiMo-V2.6-Distill-Qwen-9B", "thinking on", "our GPU, vLLM"),
+         "nemotron-3.5-bolt-e4b-think": ("Nemotron 3.5 Bolt E4B (Q4_K_M)", "thinking on", "our GPU, llama.cpp (4-bit)"),
+         "nemotron-3.5-bolt-e4b": ("Nemotron 3.5 Bolt E4B (Q4_K_M)", "default", "our GPU, llama.cpp (4-bit)")}
 # a '<model>-nothink' run is its '<model>-think' model with thinking off, at the maker's non-thinking settings
 # (Ümit #20072/#20074, compactor #20076)
 NAMES.update({stem.removesuffix("-think") + "-nothink": (name, "thinking off", route)
