@@ -70,6 +70,7 @@ LIST_PRICES = {"gemini-4-neon-high": (3.0, 15.0, "Google's API list price ($3 / 
                "deepseek-v4.1-flash": (0.3, 1.2, "DeepSeek's list price ($0.30 / $1.20 per 1M tokens, read 5 Nov 2026)")}
 USAGE_SAMPLE = "release-hard-v2/{stem}-usage50.jsonl"  # compactor #19968: a fixed 50 hard-set questions re-asked with usage
 EVALS = Path()  # the evals folder (main sets it)
+WINDOWS: dict[tuple[str, str], float] = {}  # (run, release folder) -> USD per question, compactor #20303 (main sets it)
 
 
 def token_cost(evals: Path, folder: Path, stem: str) -> tuple[float, str] | None:
@@ -124,14 +125,24 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
     right = sum(1 for a in answers if a["right"])
     # a sample row rescored from a full run costs what that run cost per question
     cost = gpu_cost(folder, stem, meta, route, 6408 if rescored else len(answers), shared_mtimes)
-    priced = token_cost(EVALS, folder, stem) if cost is None else None
+    windowed = None
+    if cost is None and route.startswith("our GPU"):
+        # compactor's logged GPU window per run (#20303): load to scoring, so an upper estimate
+        release = "release-v1" if folder == EVALS else folder.name
+        windowed = WINDOWS.get((stem, release))
+    priced = token_cost(EVALS, folder, stem) if cost is None and windowed is None else None
     basis = (f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × ${GPU_HOUR_USD} per "
              "GPU-hour (rental equivalent, not an invoice)" if cost is not None else
+             f"Estimated GPU cost: one RTX PRO 6000 from the model's load to the set's scoring (compactor's logged run "
+             f"window, so an upper estimate that includes loading) × ${GPU_HOUR_USD} per GPU-hour (rental equivalent, "
+             "not an invoice)" if windowed is not None else
              f"Estimated: subscription run, nothing billed; {priced[1]} × {LIST_PRICES[stem][2]}, all input at the "
              "full input price (no cache discount)" if priced is not None else
              ("Subscription: no tokens recorded for this run, so not priced yet" if stem in LIST_PRICES else
               "Subscription: no list price on record, so not priced") if route.startswith("subscription") else
              "Our GPU: the run's end time was not kept (its answer file was rewritten later), so its GPU time is unknown")
+    if cost is None and windowed is not None:
+        cost = windowed
     if set_name == "notshown" and score.get("overall"):
         # the judged file marks only the answerable questions; a right 'not shown' counts in the score file's overall
         overall = share_of(score["overall"])
@@ -237,9 +248,13 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
 
 
 def main() -> int:
-    global EVALS
+    global EVALS, WINDOWS
     evals, out_path = Path(sys.argv[1]), Path(sys.argv[2])
     EVALS = evals
+    windows = evals / "gpu-run-windows.json"
+    if windows.exists():
+        WINDOWS = {(run["model"], run["release"]): run["usd_per_1000_at_2.49_per_gpu_hour"] / 1000
+                   for run in json.loads(windows.read_text())["runs"]}
     sample_ids = {json.loads(line)["id"] for line in (evals.parent / "release-v1-s1000/items.jsonl").read_text().splitlines()
                   if line.strip()}
     assert len(sample_ids) == 1000
