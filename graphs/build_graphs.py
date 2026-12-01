@@ -45,7 +45,8 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "gemma-4-26b-a4b-think": ("Gemma 4 26B-A4B", "thinking on", "our GPU, vLLM"),
          "gemma-4-e2b-think": ("Gemma 4 E2B", "thinking on", "our GPU, vLLM"),
          "gemma-4-e4b-think": ("Gemma 4 E4B", "thinking on", "our GPU, vLLM"),
-         "lfm3-vl-2b": ("LFM3-VL-2B", "default", "our GPU, vLLM"),
+         # llama.cpp from Liquid's BF16 GGUF + mmproj: vLLM v0.30.0 can't load LFM3 (compactor #20358)
+         "lfm3-vl-2b": ("LFM3-VL-2B", "default", "our GPU, llama.cpp (BF16)"),
          "moondream3.1-9b": ("moondream3.1-9B", "default", "our GPU, vLLM")}
 # a '<model>-nothink' run is its '<model>-think' model with thinking off, at the maker's non-thinking settings
 # (Ümit #20072/#20074, compactor #20076)

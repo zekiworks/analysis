@@ -442,7 +442,7 @@
    "run": "lfm3-vl-2b",
    "model": "LFM3-VL-2B",
    "setting": "default",
-   "route": "our GPU, vLLM",
+   "route": "our GPU, llama.cpp (BF16)",
    "right": 5269,
    "answered": 6408,
    "total": 6408,
@@ -1932,7 +1932,7 @@
    "run": "lfm3-vl-2b",
    "model": "LFM3-VL-2B",
    "setting": "default",
-   "route": "our GPU, vLLM",
+   "route": "our GPU, llama.cpp (BF16)",
    "right": 144,
    "answered": 515,
    "total": 515,
@@ -3006,6 +3006,60 @@
   },
   {
    "set": "notshown",
+   "run": "lfm3-vl-2b",
+   "model": "LFM3-VL-2B",
+   "setting": "default",
+   "route": "our GPU, llama.cpp (BF16)",
+   "right": 712,
+   "answered": 987,
+   "total": 1102,
+   "share": 0.6460980036297641,
+   "cut_off": 1,
+   "latency_median_s": 7.45,
+   "answer_type": {
+    "label": "85.3% of 312",
+    "not_shown": "9.8% of 102",
+    "number": "45.6% of 360",
+    "short_text": "74.9% of 175",
+    "yes_no": "92.2% of 153"
+   },
+   "note": "LiquidAI/LFM3-VL-2B-GGUF BF16 + mmproj, llama.cpp llama-server (message-bus's CUDA build b94959a, --jinja), bariton GPU 1 alone, the card's sampling",
+   "params": {
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "top_k": 50,
+    "min_p": 0.0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0005431019925700777,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": {
+    "event": "an answer given where the chart does not answer the question",
+    "percent": 90.2,
+    "of": 102,
+    "false_not_shown": {
+     "event": "'not shown' answered where the chart answers",
+     "percent": 1.2,
+     "of": 1000
+    },
+    "answerable_accuracy": {
+     "percent": 70.2,
+     "of": 1000
+    }
+   },
+   "calibration": {
+    "confidence_source": "the model's stated 0-100 confidence, given on 1,079 of 1,102 answers",
+    "brier": 0.2657,
+    "ece": 0.2559,
+    "auroc": 0.7453,
+    "mean_chosen_probability": 0.9024
+   },
+   "caveat": null
+  },
+  {
+   "set": "notshown",
    "run": "qwen3.5-0.8b-nothink",
    "model": "Qwen3.5-0.8B",
    "setting": "thinking off",
@@ -4060,7 +4114,7 @@
    "run": "lfm3-vl-2b",
    "model": "LFM3-VL-2B",
    "setting": "default",
-   "route": "our GPU, vLLM",
+   "route": "our GPU, llama.cpp (BF16)",
    "right": 803,
    "answered": 1000,
    "total": 1000,
