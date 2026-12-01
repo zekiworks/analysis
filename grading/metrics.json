@@ -1,9 +1,9 @@
 {
  "bench": "grading",
- "updated": "2026-12-01T01:26:23Z",
+ "updated": "2026-12-01T11:34:06Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "d8dcf8ef650bc9f57bc7e0cb56cd4bd972c1d19ee7746b6d77beb83d7256015e"
+  "sha256": "76427186f94d676a9a396157bd4c9b67c2232b1bdaab596f9585fe1bb7c7e634"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -990,6 +990,72 @@
    "chosen_answer_brier": 0.0923
   },
   {
+   "run": "grading:chat-ornith-1.5-9b-think-seed0-v1",
+   "model_key": "ornith-1.5-9b-think",
+   "runs": [
+    "grading:chat-ornith-1.5-9b-think-seed0-v1",
+    "grading:chat-ornith-1.5-9b-think-seed1-v1",
+    "grading:chat-ornith-1.5-9b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 12.298,
+   "latency_s_p90": 44.622,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 369.1,
+   "recall_reference": 0.9487,
+   "recall_other": 0.7609,
+   "recall_none": 0.8045,
+   "wrong_answer_recall": 0.7609,
+   "false_alarm_rate": 0.0546,
+   "invalid": null,
+   "invalid_per_seed": [
+    0,
+    0,
+    1
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-k2-horizon-7b-high-seed0-v1",
+   "model_key": "k2-horizon-7b-high",
+   "runs": [
+    "grading:chat-k2-horizon-7b-high-seed0-v1",
+    "grading:chat-k2-horizon-7b-high-seed1-v1",
+    "grading:chat-k2-horizon-7b-high-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 10.529,
+   "latency_s_p90": 88.78,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 743.8,
+   "recall_reference": 0.96,
+   "recall_other": 0.77,
+   "recall_none": 0.787,
+   "wrong_answer_recall": 0.77,
+   "false_alarm_rate": 0.0496,
+   "invalid": null,
+   "invalid_per_seed": [
+    5,
+    7,
+    12
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-minicpm5-2b-seed0-r2-v1",
    "model_key": "minicpm5-2b",
    "runs": [
@@ -1045,6 +1111,39 @@
    "decision_score": 88.3664,
    "chosen_answer_brier": 0.094,
    "price_note": "cost not established: the run was on 2026-11-13, and the last observed d1 list price is $0.02 per 1M input tokens on 2026-11-02 (Liquid's pricing page no longer lists d1 on 2026-11-11), so no tariff for the run day is on record"
+  },
+  {
+   "run": "grading:chat-qwen3.5-9b-think-seed0-v1",
+   "model_key": "qwen3.5-9b-think",
+   "runs": [
+    "grading:chat-qwen3.5-9b-think-seed0-v1",
+    "grading:chat-qwen3.5-9b-think-seed1-v1",
+    "grading:chat-qwen3.5-9b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 37.164,
+   "latency_s_p90": 110.119,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 820.4,
+   "recall_reference": 0.9243,
+   "recall_other": 0.77,
+   "recall_none": 0.8233,
+   "wrong_answer_recall": 0.77,
+   "false_alarm_rate": 0.05,
+   "invalid": null,
+   "invalid_per_seed": [
+    45,
+    37,
+    39
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
   },
   {
    "run": "grading:site-perplexity-decider-flash-v1.3-v1",
@@ -1140,6 +1239,39 @@
    "chosen_answer_brier": null
   },
   {
+   "run": "grading:chat-qwen3.5-9b-nothink-seed0-v1",
+   "model_key": "qwen3.5-9b-nothink",
+   "runs": [
+    "grading:chat-qwen3.5-9b-nothink-seed0-v1",
+    "grading:chat-qwen3.5-9b-nothink-seed1-v1",
+    "grading:chat-qwen3.5-9b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 4.867,
+   "latency_s_p90": 21.875,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 155.9,
+   "recall_reference": 0.9229,
+   "recall_other": 0.6474,
+   "recall_none": 0.8484,
+   "wrong_answer_recall": 0.6474,
+   "false_alarm_rate": 0.0498,
+   "invalid": null,
+   "invalid_per_seed": [
+    3,
+    3,
+    7
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:site-perplexity-decider-flash-v1.2-v1",
    "model_key": "perplexity-decider-flash-v1.2",
    "latency_s_median": 0.058,
@@ -1181,6 +1313,39 @@
    "wrong_answer_recall": 0.6748,
    "false_alarm_rate": 0.0448,
    "invalid": 2,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-nanbeige4.2-3b-think-seed0-v1",
+   "model_key": "nanbeige4.2-3b-think",
+   "runs": [
+    "grading:chat-nanbeige4.2-3b-think-seed0-v1",
+    "grading:chat-nanbeige4.2-3b-think-seed1-v1",
+    "grading:chat-nanbeige4.2-3b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 84.208,
+   "latency_s_p90": 233.152,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 1921.2,
+   "recall_reference": 0.9508,
+   "recall_other": 0.767,
+   "recall_none": 0.7581,
+   "wrong_answer_recall": 0.767,
+   "false_alarm_rate": 0.0634,
+   "invalid": null,
+   "invalid_per_seed": [
+    6,
+    2,
+    5
+   ],
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
@@ -1492,6 +1657,39 @@
    "chosen_answer_brier": null
   },
   {
+   "run": "grading:chat-falcon-h1r-7b-seed0-v1",
+   "model_key": "falcon-h1r-7b",
+   "runs": [
+    "grading:chat-falcon-h1r-7b-seed0-v1",
+    "grading:chat-falcon-h1r-7b-seed1-v1",
+    "grading:chat-falcon-h1r-7b-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 16.89,
+   "latency_s_p90": 50.696,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 570.1,
+   "recall_reference": 0.879,
+   "recall_other": 0.6089,
+   "recall_none": 0.8651,
+   "wrong_answer_recall": 0.6089,
+   "false_alarm_rate": 0.0502,
+   "invalid": null,
+   "invalid_per_seed": [
+    5,
+    5,
+    11
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:site-valen-decision-1.5-9b-v1",
    "model_key": "valen-decision-1.5-9b",
    "latency_s_median": 0.071,
@@ -1538,6 +1736,39 @@
    "chosen_answer_brier": 0.1226
   },
   {
+   "run": "grading:chat-mimo-v2.6-distill-qwen-9b-think-seed0-v1",
+   "model_key": "mimo-v2.6-distill-qwen-9b-think",
+   "runs": [
+    "grading:chat-mimo-v2.6-distill-qwen-9b-think-seed0-v1",
+    "grading:chat-mimo-v2.6-distill-qwen-9b-think-seed1-v1",
+    "grading:chat-mimo-v2.6-distill-qwen-9b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 3.671,
+   "latency_s_p90": 9.432,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 242.5,
+   "recall_reference": 0.936,
+   "recall_other": 0.535,
+   "recall_none": 0.812,
+   "wrong_answer_recall": 0.535,
+   "false_alarm_rate": 0.0339,
+   "invalid": null,
+   "invalid_per_seed": [
+    10,
+    8,
+    8
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:site-cygnet-v1",
    "model_key": "cygnet",
    "latency_s_median": 0.087,
@@ -1559,6 +1790,72 @@
    "probabilities": true,
    "decision_score": 84.9436,
    "chosen_answer_brier": 0.1204
+  },
+  {
+   "run": "grading:chat-mimo-v2.6-distill-qwen-9b-nothink-seed0-v1",
+   "model_key": "mimo-v2.6-distill-qwen-9b-nothink",
+   "runs": [
+    "grading:chat-mimo-v2.6-distill-qwen-9b-nothink-seed0-v1",
+    "grading:chat-mimo-v2.6-distill-qwen-9b-nothink-seed1-v1",
+    "grading:chat-mimo-v2.6-distill-qwen-9b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 3.691,
+   "latency_s_p90": 7.633,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 189.1,
+   "recall_reference": 0.9356,
+   "recall_other": 0.4944,
+   "recall_none": 0.8108,
+   "wrong_answer_recall": 0.4944,
+   "false_alarm_rate": 0.0364,
+   "invalid": null,
+   "invalid_per_seed": [
+    9,
+    4,
+    7
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-ling-3.0-tiny-think-seed0-v1",
+   "model_key": "ling-3.0-tiny-think",
+   "runs": [
+    "grading:chat-ling-3.0-tiny-think-seed0-v1",
+    "grading:chat-ling-3.0-tiny-think-seed1-v1",
+    "grading:chat-ling-3.0-tiny-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 9.961,
+   "latency_s_p90": 59.285,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 403.4,
+   "recall_reference": 0.9013,
+   "recall_other": 0.7518,
+   "recall_none": 0.7293,
+   "wrong_answer_recall": 0.7518,
+   "false_alarm_rate": 0.0872,
+   "invalid": null,
+   "invalid_per_seed": [
+    36,
+    34,
+    50
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
   },
   {
    "run": "grading:chat-gemma-4-e2b-think-r2-v1",
@@ -1602,6 +1899,39 @@
    "wrong_answer_recall": 0.5532,
    "false_alarm_rate": 0.0431,
    "invalid": 78,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-ornith-1.5-9b-nothink-seed0-v1",
+   "model_key": "ornith-1.5-9b-nothink",
+   "runs": [
+    "grading:chat-ornith-1.5-9b-nothink-seed0-v1",
+    "grading:chat-ornith-1.5-9b-nothink-seed1-v1",
+    "grading:chat-ornith-1.5-9b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 7.141,
+   "latency_s_p90": 15.051,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 130.8,
+   "recall_reference": 0.8503,
+   "recall_other": 0.6575,
+   "recall_none": 0.7991,
+   "wrong_answer_recall": 0.6575,
+   "false_alarm_rate": 0.0852,
+   "invalid": null,
+   "invalid_per_seed": [
+    24,
+    8,
+    21
+   ],
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
@@ -1686,6 +2016,39 @@
    "chosen_answer_brier": null
   },
   {
+   "run": "grading:chat-nemotron-3-nano-4b-think-seed0-v1",
+   "model_key": "nemotron-3-nano-4b-think",
+   "runs": [
+    "grading:chat-nemotron-3-nano-4b-think-seed0-v1",
+    "grading:chat-nemotron-3-nano-4b-think-seed1-v1",
+    "grading:chat-nemotron-3-nano-4b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 4.12,
+   "latency_s_p90": 8.272,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 76.3,
+   "recall_reference": 0.8885,
+   "recall_other": 0.5664,
+   "recall_none": 0.7302,
+   "wrong_answer_recall": 0.5664,
+   "false_alarm_rate": 0.0782,
+   "invalid": null,
+   "invalid_per_seed": [
+    0,
+    0,
+    0
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-qwen3.5-4b-r2-v1",
    "model_key": "qwen3.5-4b",
    "latency_s_median": 37.828,
@@ -1753,6 +2116,39 @@
    "probabilities": true,
    "decision_score": 81.3803,
    "chosen_answer_brier": 0.1433
+  },
+  {
+   "run": "grading:chat-lfm2.5-2.6b-seed0-v1",
+   "model_key": "lfm2.5-2.6b",
+   "runs": [
+    "grading:chat-lfm2.5-2.6b-seed0-v1",
+    "grading:chat-lfm2.5-2.6b-seed1-v1",
+    "grading:chat-lfm2.5-2.6b-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 7.094,
+   "latency_s_p90": 18.071,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 184.9,
+   "recall_reference": 0.9052,
+   "recall_other": 0.536,
+   "recall_none": 0.6938,
+   "wrong_answer_recall": 0.536,
+   "false_alarm_rate": 0.0676,
+   "invalid": null,
+   "invalid_per_seed": [
+    2,
+    1,
+    1
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
   },
   {
    "run": "grading:chat-qwen3.5-4b-nothink-v1",
@@ -1829,6 +2225,39 @@
    "wrong_answer_recall": 0.5714,
    "false_alarm_rate": 0.0644,
    "invalid": 7,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-ling-3.0-tiny-nothink-seed0-v1",
+   "model_key": "ling-3.0-tiny-nothink",
+   "runs": [
+    "grading:chat-ling-3.0-tiny-nothink-seed0-v1",
+    "grading:chat-ling-3.0-tiny-nothink-seed1-v1",
+    "grading:chat-ling-3.0-tiny-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 2.009,
+   "latency_s_p90": 7.342,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 86.1,
+   "recall_reference": 0.8854,
+   "recall_other": 0.3526,
+   "recall_none": 0.7715,
+   "wrong_answer_recall": 0.3526,
+   "false_alarm_rate": 0.0345,
+   "invalid": null,
+   "invalid_per_seed": [
+    21,
+    38,
+    37
+   ],
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
@@ -1982,6 +2411,39 @@
    "chosen_answer_brier": null
   },
   {
+   "run": "grading:chat-nanbeige4.2-3b-nothink-seed0-v1",
+   "model_key": "nanbeige4.2-3b-nothink",
+   "runs": [
+    "grading:chat-nanbeige4.2-3b-nothink-seed0-v1",
+    "grading:chat-nanbeige4.2-3b-nothink-seed1-v1",
+    "grading:chat-nanbeige4.2-3b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 4.932,
+   "latency_s_p90": 11.873,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 94.7,
+   "recall_reference": 0.9784,
+   "recall_other": 0.3354,
+   "recall_none": 0.5188,
+   "wrong_answer_recall": 0.3354,
+   "false_alarm_rate": 0.0324,
+   "invalid": null,
+   "invalid_per_seed": [
+    0,
+    0,
+    0
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-gemma-4-e2b-r2-v1",
    "model_key": "gemma-4-e2b",
    "latency_s_median": 0.194,
@@ -2023,6 +2485,39 @@
    "wrong_answer_recall": 0.5866,
    "false_alarm_rate": 0.1943,
    "invalid": 9,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-g9v3-3b-think-seed0-v1",
+   "model_key": "g9v3-3b-think",
+   "runs": [
+    "grading:chat-g9v3-3b-think-seed0-v1",
+    "grading:chat-g9v3-3b-think-seed1-v1",
+    "grading:chat-g9v3-3b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 4.637,
+   "latency_s_p90": 13.63,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 158.8,
+   "recall_reference": 0.7565,
+   "recall_other": 0.3262,
+   "recall_none": 0.7327,
+   "wrong_answer_recall": 0.3262,
+   "false_alarm_rate": 0.0163,
+   "invalid": null,
+   "invalid_per_seed": [
+    355,
+    341,
+    336
+   ],
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
@@ -2153,6 +2648,39 @@
    "chosen_answer_brier": 0.1928
   },
   {
+   "run": "grading:chat-g9v3-3b-nothink-seed0-v1",
+   "model_key": "g9v3-3b-nothink",
+   "runs": [
+    "grading:chat-g9v3-3b-nothink-seed0-v1",
+    "grading:chat-g9v3-3b-nothink-seed1-v1",
+    "grading:chat-g9v3-3b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 0.811,
+   "latency_s_p90": 2.188,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 26.2,
+   "recall_reference": 0.7052,
+   "recall_other": 0.1651,
+   "recall_none": 0.7845,
+   "wrong_answer_recall": 0.1651,
+   "false_alarm_rate": 0.0452,
+   "invalid": null,
+   "invalid_per_seed": [
+    158,
+    126,
+    142
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:site-glide-0.4b-v1",
    "model_key": "glide-0.4b",
    "latency_s_median": 0.028,
@@ -2222,6 +2750,39 @@
    "chosen_answer_brier": 0.2066
   },
   {
+   "run": "grading:chat-nemotron-3-nano-4b-nothink-seed0-v1",
+   "model_key": "nemotron-3-nano-4b-nothink",
+   "runs": [
+    "grading:chat-nemotron-3-nano-4b-nothink-seed0-v1",
+    "grading:chat-nemotron-3-nano-4b-nothink-seed1-v1",
+    "grading:chat-nemotron-3-nano-4b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 1.022,
+   "latency_s_p90": 3.505,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 31.1,
+   "recall_reference": 0.8149,
+   "recall_other": 0.1145,
+   "recall_none": 0.5869,
+   "wrong_answer_recall": 0.1145,
+   "false_alarm_rate": 0.0561,
+   "invalid": null,
+   "invalid_per_seed": [
+    1,
+    0,
+    0
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-raon-1-nano-nothink-v1",
    "model_key": "raon-1-nano-nothink",
    "runs": [
@@ -2278,6 +2839,39 @@
    "chosen_answer_brier": 0.2322
   },
   {
+   "run": "grading:chat-minicpm5-1b-think-seed0-v1",
+   "model_key": "minicpm5-1b-think",
+   "runs": [
+    "grading:chat-minicpm5-1b-think-seed0-v1",
+    "grading:chat-minicpm5-1b-think-seed1-v1",
+    "grading:chat-minicpm5-1b-think-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 12.807,
+   "latency_s_p90": 45.297,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 570.7,
+   "recall_reference": 0.8075,
+   "recall_other": 0.1226,
+   "recall_none": 0.5159,
+   "wrong_answer_recall": 0.1226,
+   "false_alarm_rate": 0.0542,
+   "invalid": null,
+   "invalid_per_seed": [
+    114,
+    97,
+    79
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-aion-1.0-instruct-v1",
    "model_key": "aion-1.0-instruct",
    "latency_s_median": 1.209,
@@ -2301,6 +2895,105 @@
    "chosen_answer_brier": null
   },
   {
+   "run": "grading:chat-minicpm5-1b-nothink-seed0-v1",
+   "model_key": "minicpm5-1b-nothink",
+   "runs": [
+    "grading:chat-minicpm5-1b-nothink-seed0-v1",
+    "grading:chat-minicpm5-1b-nothink-seed1-v1",
+    "grading:chat-minicpm5-1b-nothink-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 0.808,
+   "latency_s_p90": 4.045,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 146.9,
+   "recall_reference": 0.8001,
+   "recall_other": 0.0517,
+   "recall_none": 0.406,
+   "wrong_answer_recall": 0.0517,
+   "false_alarm_rate": 0.0414,
+   "invalid": null,
+   "invalid_per_seed": [
+    84,
+    94,
+    99
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-lfm2.5-1.2b-instruct-seed0-v1",
+   "model_key": "lfm2.5-1.2b-instruct",
+   "runs": [
+    "grading:chat-lfm2.5-1.2b-instruct-seed0-v1",
+    "grading:chat-lfm2.5-1.2b-instruct-seed1-v1",
+    "grading:chat-lfm2.5-1.2b-instruct-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 0.491,
+   "latency_s_p90": 0.816,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 9.5,
+   "recall_reference": 0.7155,
+   "recall_other": 0.0,
+   "recall_none": 0.5159,
+   "wrong_answer_recall": 0.0,
+   "false_alarm_rate": 0.0,
+   "invalid": null,
+   "invalid_per_seed": [
+    0,
+    0,
+    0
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-lfm2.5-1.2b-thinking-seed0-v1",
+   "model_key": "lfm2.5-1.2b-thinking",
+   "runs": [
+    "grading:chat-lfm2.5-1.2b-thinking-seed0-v1",
+    "grading:chat-lfm2.5-1.2b-thinking-seed1-v1",
+    "grading:chat-lfm2.5-1.2b-thinking-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 4.168,
+   "latency_s_p90": 7.935,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 85.3,
+   "recall_reference": 0.9108,
+   "recall_other": 0.0111,
+   "recall_none": 0.2644,
+   "wrong_answer_recall": 0.0111,
+   "false_alarm_rate": 0.0121,
+   "invalid": null,
+   "invalid_per_seed": [
+    0,
+    1,
+    1
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-nemotron-labs-sigma-3b-v1",
    "model_key": "nemotron-labs-sigma-3b",
    "latency_s_median": 23.961,
@@ -2319,6 +3012,72 @@
    "wrong_answer_recall": 0.0061,
    "false_alarm_rate": 0.0006,
    "invalid": 436,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-granite-4.0-350m-seed0-v1",
+   "model_key": "granite-4.0-350m",
+   "runs": [
+    "grading:chat-granite-4.0-350m-seed0-v1",
+    "grading:chat-granite-4.0-350m-seed1-v1",
+    "grading:chat-granite-4.0-350m-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 0.65,
+   "latency_s_p90": 0.666,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 10.4,
+   "recall_reference": 0.1313,
+   "recall_other": 0.0507,
+   "recall_none": 0.6441,
+   "wrong_answer_recall": 0.0507,
+   "false_alarm_rate": 0.1268,
+   "invalid": null,
+   "invalid_per_seed": [
+    243,
+    239,
+    238
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-lfm2.5-350m-seed0-v1",
+   "model_key": "lfm2.5-350m",
+   "runs": [
+    "grading:chat-lfm2.5-350m-seed0-v1",
+    "grading:chat-lfm2.5-350m-seed1-v1",
+    "grading:chat-lfm2.5-350m-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 0.379,
+   "latency_s_p90": 0.447,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 6.5,
+   "recall_reference": 0.1872,
+   "recall_other": 0.1601,
+   "recall_none": 0.1086,
+   "wrong_answer_recall": 0.1601,
+   "false_alarm_rate": 0.1285,
+   "invalid": null,
+   "invalid_per_seed": [
+    1219,
+    1213,
+    1214
+   ],
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
@@ -2397,6 +3156,39 @@
     1875,
     1863,
     1863
+   ],
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-lfm2.5-230m-seed0-v1",
+   "model_key": "lfm2.5-230m",
+   "runs": [
+    "grading:chat-lfm2.5-230m-seed0-v1",
+    "grading:chat-lfm2.5-230m-seed1-v1",
+    "grading:chat-lfm2.5-230m-seed2-v1"
+   ],
+   "aggregation": "mean of 3 seeds; latency over all requests of the three runs",
+   "latency_s_median": 0.646,
+   "latency_s_p90": 0.712,
+   "requests_in_flight": 64,
+   "requests_measured": 6207,
+   "api_cost_per_1000_usd_list_price": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 10.1,
+   "recall_reference": 0.0333,
+   "recall_other": 0.1864,
+   "recall_none": 0.0,
+   "wrong_answer_recall": 0.1864,
+   "false_alarm_rate": 0.1738,
+   "invalid": null,
+   "invalid_per_seed": [
+    1655,
+    1658,
+    1658
    ],
    "probabilities": false,
    "decision_score": null,
