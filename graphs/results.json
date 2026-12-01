@@ -2039,6 +2039,44 @@
   },
   {
    "set": "hard",
+   "run": "ornith-1.5-9b-nothink",
+   "model": "Ornith-1.5-9B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 120,
+   "answered": 515,
+   "total": 515,
+   "share": 0.23300970873786409,
+   "cut_off": 0,
+   "latency_median_s": 1.52,
+   "answer_type": {
+    "label": "15.8% of 38",
+    "number": "8.6% of 81",
+    "short_text": "26.9% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "ornith-ai/Ornith-1.5-9B@489cb979, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 5.103559870550162e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
    "run": "ornith-1.5-9b-think",
    "model": "Ornith-1.5-9B",
    "setting": "thinking on",
@@ -3169,6 +3207,64 @@
     "ece": 0.2559,
     "auroc": 0.7453,
     "mean_chosen_probability": 0.9024
+   },
+   "caveat": null
+  },
+  {
+   "set": "notshown",
+   "run": "ornith-1.5-9b-nothink",
+   "model": "Ornith-1.5-9B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 739,
+   "answered": 920,
+   "total": 1102,
+   "share": 0.6705989110707804,
+   "cut_off": 0,
+   "latency_median_s": 1.42,
+   "answer_type": {
+    "label": "78.2% of 312",
+    "not_shown": "41.2% of 102",
+    "number": "67.8% of 360",
+    "short_text": "62.9% of 175",
+    "yes_no": "64.7% of 153"
+   },
+   "note": "ornith-ai/Ornith-1.5-9B@489cb979, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 6.916666666666668e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": {
+    "event": "an answer given where the chart does not answer the question",
+    "percent": 58.8,
+    "of": 102,
+    "false_not_shown": {
+     "event": "'not shown' answered where the chart answers",
+     "percent": 5.6,
+     "of": 1000
+    },
+    "answerable_accuracy": {
+     "percent": 69.7,
+     "of": 1000
+    }
+   },
+   "calibration": {
+    "confidence_source": "the model's stated 0-100 confidence, given on 1,092 of 1,102 answers",
+    "brier": 0.2034,
+    "ece": 0.1753,
+    "auroc": 0.7703,
+    "mean_chosen_probability": 0.8012
    },
    "caveat": null
   },
