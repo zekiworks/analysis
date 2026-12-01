@@ -1175,6 +1175,23 @@
      "broken_caught": 42,
      "flawed_on_intact": 0
     },
+    "tubitak_en": {
+     "run": 1483,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 32,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 5.75,
+      "problems_per_request": 16,
+      "in_flight": 1,
+      "input_tokens_per_problem": 2424,
+      "output_tokens_per_problem": 150,
+      "cost_per_1000_usd": 16.0111,
+      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
+      "note": "batched, not comparable with one-per-request runs"
+     }
+    },
     "exact": {
      "run": "exact/astra-1pq.json",
      "date": "2026-11-21",
@@ -3967,6 +3984,23 @@
    "kind": "chat",
    "route": "ChatGPT subscription (Codex), reasoning high; 16 questions per request; nothing billed",
    "sets": {
+    "tubitak_en": {
+     "run": 1484,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 32,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 5.52,
+      "problems_per_request": 16,
+      "in_flight": 1,
+      "input_tokens_per_problem": 1191,
+      "output_tokens_per_problem": 215,
+      "cost_per_1000_usd": 3.589,
+      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
+      "note": "batched, not comparable with one-per-request runs"
+     }
+    },
     "math_en": {
      "run": 887,
      "fix_runs": [],
@@ -4705,6 +4739,23 @@
    "kind": "chat",
    "route": "Kimi Code subscription through omp, thinking high; 16 questions per request; nothing billed",
    "sets": {
+    "tubitak_en": {
+     "run": 1486,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 31,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 33.57,
+      "problems_per_request": 16,
+      "in_flight": 1,
+      "input_tokens_per_problem": 163,
+      "output_tokens_per_problem": 1573,
+      "cost_per_1000_usd": 16.0448,
+      "cost_basis": "https://openrouter.ai/moonshotai/kimi-k3.1-pro: reported tokens × maker list API price; estimated, nothing billed (subscription)",
+      "note": "batched, not comparable with one-per-request runs"
+     }
+    },
     "math_en": {
      "run": 972,
      "fix_runs": [],
@@ -5802,6 +5853,23 @@
    "kind": "chat",
    "route": "Alibaba Token Plan subscription through omp, thinking high; 16 questions per request; 'write the number' one problem per request (at 10 per request it wrote little working and got 163 of 300); nothing billed",
    "sets": {
+    "tubitak_en": {
+     "run": 1485,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 32,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 23.01,
+      "problems_per_request": 16,
+      "in_flight": 1,
+      "input_tokens_per_problem": 174,
+      "output_tokens_per_problem": 2344,
+      "cost_per_1000_usd": 10.8088,
+      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)",
+      "note": "batched, not comparable with one-per-request runs"
+     }
+    },
     "math_en": {
      "run": 984,
      "fix_runs": [],
@@ -10135,6 +10203,126 @@
    "kind": "decision",
    "route": "on our GPU (logic's load, RTX PRO 6000), Base Labs' own server; one question per request",
    "sets": {
+    "textbook_en": {
+     "run": 1489,
+     "date": "2026-12-01",
+     "questions": 50,
+     "right": 29,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 1.07,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 56,
+      "cost_per_1000_usd": 0.7747,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "tubitak_en": {
+     "run": 1490,
+     "date": "2026-12-01",
+     "questions": 32,
+     "right": 7,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 1.06,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 35,
+      "cost_per_1000_usd": 0.7565,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "broken_en": {
+     "run": 1491,
+     "date": "2026-12-01",
+     "questions": 92,
+     "right": 36,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 1.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 103,
+      "cost_per_1000_usd": 0.7744,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "intact": 50,
+     "intact_right": 18,
+     "broken": 42,
+     "broken_caught": 18,
+     "flawed_on_intact": 19
+    },
+    "textbook_maths_en": {
+     "run": 1489,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 1.07,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 56,
+      "cost_per_1000_usd": 0.7747,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 18,
+     "no_letter": 0
+    },
+    "textbook_physics_en": {
+     "run": 1489,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 1.07,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 56,
+      "cost_per_1000_usd": 0.7747,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 25,
+     "right": 11,
+     "no_letter": 0
+    },
+    "broken_maths_en": {
+     "run": 1491,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 1.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 103,
+      "cost_per_1000_usd": 0.7744,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 21,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 11,
+     "broken": 21,
+     "broken_caught": 10,
+     "flawed_on_intact": 11
+    },
+    "broken_physics_en": {
+     "run": 1491,
+     "date": "2026-12-01",
+     "timing": {
+      "median_s_per_problem": 1.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 103,
+      "cost_per_1000_usd": 0.7744,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     },
+     "questions": 46,
+     "right": 15,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 7,
+     "broken": 21,
+     "broken_caught": 8,
+     "flawed_on_intact": 8
+    },
     "math_en": {
      "run": 1360,
      "fix_runs": [],
