@@ -473,6 +473,39 @@
   },
   {
    "set": "main",
+   "run": "mimo-v2.6-distill-qwen-9b-nothink",
+   "model": "MiMo-V2.6-Distill-Qwen-9B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 4534,
+   "answered": 6400,
+   "total": 6408,
+   "share": 0.7075530586766542,
+   "cut_off": 4,
+   "latency_median_s": 0.79,
+   "answer_type": {
+    "label": "71.2% of 1,970",
+    "number": "70.3% of 2,220",
+    "short_text": "65.4% of 1,228",
+    "yes_no": "77.5% of 990"
+   },
+   "note": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B@4ebd5043, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 5.771093750000001e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "main",
    "run": "mimo-v2.6-distill-qwen-9b-think",
    "model": "MiMo-V2.6-Distill-Qwen-9B",
    "setting": "thinking on",
@@ -2065,6 +2098,39 @@
    },
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0006030258899676377,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "mimo-v2.6-distill-qwen-9b-nothink",
+   "model": "MiMo-V2.6-Distill-Qwen-9B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 90,
+   "answered": 514,
+   "total": 515,
+   "share": 0.17475728155339806,
+   "cut_off": 2,
+   "latency_median_s": 1.02,
+   "answer_type": {
+    "label": "10.5% of 38",
+    "number": "8.6% of 81",
+    "short_text": "19.7% of 390",
+    "yes_no": "33.3% of 6"
+   },
+   "note": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B@4ebd5043, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.00032026588845654995,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
@@ -4520,6 +4586,34 @@
    },
    "rescored_from_full_run": true,
    "cost_per_question_usd": 0.00030071525176862256,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "mimo-v2.6-distill-qwen-9b-nothink",
+   "model": "MiMo-V2.6-Distill-Qwen-9B",
+   "setting": "thinking off",
+   "route": "our GPU, vLLM",
+   "right": 680,
+   "answered": 999,
+   "total": 1000,
+   "share": 0.68,
+   "cut_off": null,
+   "latency_median_s": 0.79,
+   "answer_type": null,
+   "note": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B@4ebd5043, vLLM v0.30.0, bariton GPU 0 (RTX PRO 6000), alone on the card, thinking on where the model has it, the maker's sampling (generation_config / card)",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 16384,
+    "seed": 0
+   },
+   "rescored_from_full_run": true,
+   "cost_per_question_usd": 5.76388888888889e-05,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
