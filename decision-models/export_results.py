@@ -897,6 +897,13 @@ MODELS: dict[str, dict[str, Any]] = {
         "note": "Cloudflare's 9B decision model, post-trained from Qwen3.5-9B",
         "hardware": f"1 × {GPU}; BF16",
     },
+    # Ümit's 19 Overall Intelligence models (#21021): English runs only, on logic's load of
+    # Cloudflare/clef-omni@f32dfc0 (logic #21030), no Turkish (Ümit #20254)
+    "clef-omni": {
+        "name": "Clef-Omni",
+        "note": "Cloudflare's 30B-A3B mixture-of-experts decision model, post-trained from Qwen3-Omni-30B-A3B; text only here",
+        "hardware": f"1 × {GPU}; BF16",
+    },
     "metask-jev-4b-policy-mix": {
         "name": "Metask-Jev 4B",
         "note": "Fine-tune of Qwen3.5-4B (merged LoRA)",
@@ -1376,6 +1383,11 @@ SIZES: dict[str, dict[str, Any]] = {
                    "repo": "Cloudflare/clef-flash", "commit": "fde727a",
                    "sources": ["counted from the checkpoint's safetensors, Cloudflare/clef-flash@fde727a",
                                "https://huggingface.co/Cloudflare/clef-flash"], "read": READ},
+    # The card: "a 30B-A3B mixture-of-experts multimodal model"; counted with its audio and vision encoders and joint head.
+    "clef-omni": {"total": 35_368_994_357, "scope": "language model with its LM head + 0.54B vision and 0.65B audio encoders + joint schema head",
+                  "repo": "Cloudflare/clef-omni", "commit": "f32dfc0",
+                  "sources": ["counted from the checkpoint's safetensors, Cloudflare/clef-omni@f32dfc0",
+                              "https://huggingface.co/Cloudflare/clef-omni"], "read": "2026-12-01"},
     # The card: "params | 4.54B".
     "metask-jev-4b-policy-mix": {"total": 4_539_265_536,
                                  "repo": "wayfind/metask-jev-4b-policy-mix", "commit": "ea20fe8",

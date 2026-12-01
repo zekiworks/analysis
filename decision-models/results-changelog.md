@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results c8bd4e3b (1 December 2026)
+
+- Cloudflare's Clef-Omni (Cloudflare/clef-omni at f32dfc0, 35.4B counted from its weights, post-trained from Qwen3-Omni-30B-A3B), one of the models Ümit picked for the Overall Intelligence coverage (#21021), on our GPU (logic's shared load), one question per request: English (run 1661) 442 of 547 right (80.8%); English "I don't know" (1662) 442 of 547, "I don't know" picked twice. English only, no Turkish run (Ümit #20254), so it is listed as an English-only setup. Cost at Cloudflare's list price for the same model ($0.15 per million input tokens, output free).
+
 ## Results 4ac3ddfd (30 November 2026)
 
 - Liquid AI's d1.3-ultra (on Liquid's Decisions API from 30 November, release date 23 November in Liquid's model list; toolbench #20087), hosted, one question per request, as every Liquid run. Turkish Text (run 1652): 1,688 of 2,198 right (76.8%), 44th of 151 runs, against 1,497 (68.1%) for d1.2-ultra; English (1653): 491 of 547 (89.8%); English "I don't know" (1654): 460 (84.1%), its non-hallucination rate 70.1%; Turkish "Bilmiyorum" (1655): 1,468 (66.8%); Turkish with the English word "I don't know" (1656): 1,452 (66.1%). Stability: repeats 2 to 5 of the Turkish Text (1657 to 1660) at 1,694, 1,694, 1,693 and 1,689 right. Liquid names no languages, so the Turkish leaderboards mark it as not officially supported. Cost at $0.042 per million input tokens, Artificial Analysis's listed price (Liquid's pricing page does not list d1.3-ultra yet; the same as d1.2-ultra's): $0.032 for the Turkish Text run. Size: none stated. No Page images run.

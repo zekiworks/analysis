@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "4ac3ddfd",
-  "updated": "2026-11-30T21:54:33Z",
+  "results_version": "c8bd4e3b",
+  "updated": "2026-12-01T20:42:13Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -470751,6 +470751,92 @@
         }
       },
       {
+        "name": "Clef-Omni",
+        "model": "clef-omni",
+        "provider": "clef",
+        "reasoning": null,
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1661,
+        "runs": [
+          1661
+        ],
+        "dates": [
+          "2026-12-01"
+        ],
+        "parameters": 35368994357,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": "language model with its LM head + 0.54B vision and 0.65B audio encoders + joint schema head",
+        "parameters_source": [
+          "counted from the checkpoint's safetensors, Cloudflare/clef-omni@f32dfc0",
+          "https://huggingface.co/Cloudflare/clef-omni"
+        ],
+        "parameters_read": "2026-12-01",
+        "group": "decision",
+        "access": "Clef server, self-hosted",
+        "billing": "local",
+        "hardware": "1 × RTX PRO 6000 Blackwell (96 GB); BF16",
+        "english_where": "RTX PRO 6000",
+        "note": "Cloudflare's 30B-A3B mixture-of-experts decision model, post-trained from Qwen3-Omni-30B-A3B; text only here",
+        "cost": {
+          "english": {
+            "usd": 0.0373677,
+            "per_1000": 0.06831389396709324,
+            "basis": "maker",
+            "billing": "local",
+            "tokens": {
+              "input_tokens": 249118,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 0
+            },
+            "requests": 547,
+            "price": {
+              "basis": "Cloudflare's list price for the same model",
+              "source": "https://developers.cloudflare.com/workers-ai/models/clef-omni/",
+              "date": "2026-11-09",
+              "change": null,
+              "applies_to": "maker",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 0.15,
+                "cached_input_tokens": 0.15,
+                "cache_write_input_tokens": 0.15,
+                "cache_write_1h_input_tokens": 0.15,
+                "output_tokens": 0.0
+              },
+              "text": "$0.15 input, output free per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 0.11311601498164237,
+            "p90_request_seconds": 0.1592189411399886,
+            "concurrency": 1,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 442,
+          "wrong": 105,
+          "invalid": 0,
+          "accuracy": 0.8080438756855576
+        },
+        "decision_score": {
+          "score": 84.36330508500915,
+          "accuracy": 0.8080438756855576,
+          "brier": 0.12077777398537477,
+          "n": 547,
+          "run": 1661
+        }
+      },
+      {
         "name": "MiniCPM5-2B",
         "model": "minicpm5-2b",
         "provider": "vllm-plain",
@@ -479987,6 +480073,31 @@
             "attempt_rate": 0.9981718464351006,
             "non_hallucination": 0.022222222222222223,
             "mean_dont_know_probability": 0.007850457038391224
+          }
+        },
+        {
+          "name": "Clef-Omni",
+          "model": "clef-omni",
+          "provider": "clef",
+          "group": "decision",
+          "text_run": null,
+          "reading_run": 1661,
+          "reason": "no Turkish run: an English-only setup",
+          "running": false,
+          "english": {
+            "run": 1662,
+            "runs": [
+              1662
+            ],
+            "invalid_replies": null,
+            "right": 442,
+            "wrong": 103,
+            "dont_know": 2,
+            "invalid": 0,
+            "accuracy": 0.8080438756855576,
+            "attempt_rate": 0.9963436928702011,
+            "non_hallucination": 0.01904761904761905,
+            "mean_dont_know_probability": 0.029083912248628885
           }
         },
         {
