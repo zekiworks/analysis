@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-11-24T13:50:25Z",
+ "updated": "2026-12-01T01:26:12Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -118,6 +118,34 @@
    ],
    "notes": "sthanika-ai/Sieve-31B-v3@8fcee858, sieve-serve 0.5.1 (text only, design 'letters'), BF16, on one DGX Spark (ours) as for its published runs, self-hosted; the server reports no input-token count; one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 2 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
    "gpu_hours": 1.6228648508469032,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "d1.3-ultra",
+   "display_name": "d1.3-ultra",
+   "tag": "",
+   "model_key": "liquid-d1.3-ultra",
+   "maker": "Liquid AI",
+   "kind": "decision",
+   "repo": null,
+   "commit": null,
+   "params_total": null,
+   "params_active": null,
+   "quantization": null,
+   "score_0_100": 87.6752054132431,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.917834702754954,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.08702223859035595,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-liquid-d1.3-ultra-v1"
+   ],
+   "notes": "Liquid AI decisions API (api.liquid.ai/decisions, model d1.3-ultra); 8 of the 2,069 replies tie at the top probability: the recorded answer is the first tied option in option order (states the reference, states another, not stated), which was also the API's own reported choice in all 8; one question per request, 8 requests at a time (latency not comparable across different concurrency)",
+   "gpu_hours": null,
    "gpu_cost_usd": null
   },
   {
@@ -846,6 +874,34 @@
    ],
    "notes": "baselabs/mammoth-1@61cec44c, the runner's baselabs_server.py in the card's setup.sh environment (OneJev 81ce62f1 with the checkpoint's serve.patch), the server its Logic & Math runs use, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
    "gpu_hours": 0.18518004327501755,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "bison-1",
+   "display_name": "bison-1",
+   "tag": "",
+   "model_key": "bison-1",
+   "maker": "Base Labs",
+   "kind": "decision",
+   "repo": "baselabs/bison-1",
+   "commit": "bf8350b",
+   "params_total": 32.68,
+   "params_active": 32.68,
+   "quantization": "BF16",
+   "score_0_100": 82.31029482841953,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.8820686321894635,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.050005595456742366,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-bison-1-v1"
+   ],
+   "notes": "baselabs/bison-1@bf8350b2, the runner's baselabs_server.py in the baselabs-serve:81ce62f image (as for Elephant-1), BF16, on one RTX PRO 6000 (ours), self-hosted; server probabilities are rounded to six decimal places and retained without renormalization; ECE uses the reported maximum probability; the client's 4 requests at a time queue behind a server that answers one at a time; one question per request, 4 requests at a time (latency not comparable across different concurrency)",
+   "gpu_hours": 0.24738416658507453,
    "gpu_cost_usd": null
   },
   {

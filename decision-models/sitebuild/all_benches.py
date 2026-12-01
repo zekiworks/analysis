@@ -434,6 +434,19 @@ def metrics_file(data: Any) -> None:
         raise ValueError("not in the metrics schema")
 
 
+def provider_charged(metrics: dict[str, Any]) -> bool:
+    """A hosted run without a list price whose provider reported the charge (metrics.json
+    api_charge_per_1000_usd_provider_reported; grading #20329, Zeki #20346): shown as that charge, never as a list price."""
+    return (metrics.get("api_cost_per_1000_usd_list_price") is None
+            and metrics.get("api_charge_per_1000_usd_provider_reported") is not None)
+
+
+def price_per_1000(metrics: dict[str, Any]) -> float | None:
+    """A row's cost per 1,000 pairs: the list price, else the provider-reported charge, else none."""
+    listed = metrics.get("api_cost_per_1000_usd_list_price")
+    return listed if listed is not None else metrics.get("api_charge_per_1000_usd_provider_reported")
+
+
 def consistency_file(data: Any) -> None:
     """A bench's consistency file (page_config.json benches' consistency: Answer Check's consistency.json, compactor
     #12608): an object with its bench's feed sha256 and models, each with a label and its forms' flip rates."""
@@ -1286,7 +1299,7 @@ class GradingBench(ui.Bench):
         return {"score": row["score_0_100"], "accuracy": row["raw"]["value"],
                 "calibration": None if error is None else 100 * error, "caught": metrics["wrong_answer_recall"],
                 "decision": metrics.get("decision_score"),
-                "latency": metrics["latency_s_median"], "price": metrics["api_cost_per_1000_usd_list_price"],
+                "latency": metrics["latency_s_median"], "price": price_per_1000(metrics),
                 "gpu": metrics["gpu_seconds_per_1000"]}[key or "score"]
 
     def missing(self, model: dict[str, Any], key: str | None) -> str:
@@ -1334,7 +1347,8 @@ class GradingBench(ui.Bench):
                                 + (f"{metrics['requests_in_flight']}\u00a0at\u00a0a\u00a0time",) + pooled),
             # A subscription run's figure is its tokens at the list price: an estimate, said under it (Ümit #11866).
             "price": lambda: (f"${value:.3f}" if value < 1 else f"${value:.2f}",
-                              ("estimated:\u00a0subscription",) if "subscription" in (metrics.get("cost_basis") or "") else ()),
+                              ("estimated:\u00a0subscription",) if "subscription" in (metrics.get("cost_basis") or "") else
+                              ("provider-reported\u00a0charge",) if provider_charged(metrics) else ()),
             "gpu": lambda: (f"{value:,.0f} s" if value >= 10 else f"{value:.1f} s", self.on_hardware(model) + mean),
         }[key]()
 
@@ -1421,6 +1435,11 @@ class GradingBench(ui.Bench):
         elif price is not None:
             lines.append(f"List price ${metrics['price_usd_per_million_input']} per 1M input tokens, "
                          f'<a href="{esc(metrics["price_source"])}">its source</a> ({esc(metrics["price_date"])})')
+        elif provider_charged(metrics):
+            # No list price, but the provider reported what the run was charged (grading #20329, Zeki #20346)
+            lines.append(f"Cost: the provider-reported charge, ${metrics['api_charge_per_1000_usd_provider_reported']} per "
+                         "1,000 pairs (not a list price, not an invoice)"
+                         + (f"; {esc(metrics['price_note'])}" if metrics.get("price_note") else ""))
         return lines
 
     def class_text(self, model: dict[str, Any]) -> str:
@@ -1453,7 +1472,9 @@ class GradingBench(ui.Bench):
             text = lambda measure: (self.written(model, measure) or ("",))[0]  # noqa: E731
             on = " ".join(f"on {short}" for short in self.on_hardware(model)).replace("\u00a0", " ")
             estimate = "subscription" in (self.metrics[model["scores"][GRADING]["runs"][0]].get("cost_basis") or "")
-            cost = (f"{'Estimated (subscription) at list price' if estimate else 'List price'} {text('price')}/1,000"
+            label = ("Estimated (subscription) at list price" if estimate else
+                     "Provider-reported charge" if provider_charged(self.metrics[row["runs"][0]]) else "List price")
+            cost = (f"{label} {text('price')}/1,000"
                     if self.value(model, "price") is not None else
                     f"GPU time {text('gpu')}/1,000 {on}".rstrip() if self.value(model, "gpu") is not None else
                     f"GPU time not measured {on}".rstrip() if on else "List price not verified")
