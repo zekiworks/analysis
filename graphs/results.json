@@ -5429,7 +5429,11 @@
    "cost_per_question_usd": 5.085202247191011e-05,
    "cost_basis": "Nace's list price ($0.06 per 1M input tokens, input-priced), on the input tokens the API reported",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 136,
+    "total": 356,
+    "share": 0.38202247191011235
+   }
   },
   {
    "set": "mc-hard",
@@ -5639,6 +5643,72 @@
     "right": 166,
     "total": 356,
     "share": 0.46629213483146065
+   }
+  },
+  {
+   "set": "mc-hard",
+   "run": "vllm-sr-d3-ultra",
+   "model": "vLLM-SR d3-ultra",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 258,
+   "answered": 356,
+   "total": 356,
+   "share": 0.7247191011235955,
+   "cut_off": null,
+   "latency_median_s": 0.284,
+   "answer_type": null,
+   "note": "vllm-sr/d3-ultra@52ba9e7a through its d3_server.py (BF16 unless the server sets otherwise), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3824,
+    "ece": 0.0419,
+    "auroc": 0.8346,
+    "mean_chosen_probability": 0.6916
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00020400280898876408,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-hard",
+   "run": "vllm-sr-d3",
+   "model": "vLLM-SR d3",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 258,
+   "answered": 356,
+   "total": 356,
+   "share": 0.7247191011235955,
+   "cut_off": null,
+   "latency_median_s": 0.219,
+   "answer_type": null,
+   "note": "vllm-sr/d3@20f37b9a through vllm serve (vllm-sr-d3 venv) (BF16 unless the server sets otherwise), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3477,
+    "ece": 0.0471,
+    "auroc": 0.8605,
+    "mean_chosen_probability": 0.7557
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00015154494382022473,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 169,
+    "total": 356,
+    "share": 0.4747191011235955
    }
   },
   {
@@ -5860,6 +5930,37 @@
   },
   {
    "set": "mc-sample",
+   "run": "drex-max-v1.1",
+   "model": "Drex Max v1.1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Nace's API (one request per question)",
+   "right": 831,
+   "answered": 868,
+   "total": 929,
+   "share": 0.8945102260495156,
+   "cut_off": null,
+   "latency_median_s": 0.807,
+   "answer_type": null,
+   "note": "drex-max-v1.1 on Nace's API, $0.06 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0708,
+    "ece": 0.0664,
+    "auroc": 0.9444,
+    "mean_chosen_probability": 0.891
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 4.5007880184331796e-05,
+   "cost_basis": "Nace's list price ($0.06 per 1M input tokens, input-priced), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
    "run": "drex-max-v1",
    "model": "Drex Max v1",
    "kind": "decision",
@@ -6041,6 +6142,68 @@
    "hallucination": null,
    "cost_per_question_usd": 2.986114101184069e-05,
    "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "vllm-sr-d3-ultra",
+   "model": "vLLM-SR d3-ultra",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 891,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9590958019375673,
+   "cut_off": null,
+   "latency_median_s": 0.247,
+   "answer_type": null,
+   "note": "vllm-sr/d3-ultra@52ba9e7a through its d3_server.py (BF16 unless the server sets otherwise), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0662,
+    "ece": 0.0784,
+    "auroc": 0.9443,
+    "mean_chosen_probability": 0.8807
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00018092034445640477,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "vllm-sr-d3",
+   "model": "vLLM-SR d3",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 889,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9569429494079655,
+   "cut_off": null,
+   "latency_median_s": 0.195,
+   "answer_type": null,
+   "note": "vllm-sr/d3@20f37b9a through vllm serve (vllm-sr-d3 venv) (BF16 unless the server sets otherwise), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0713,
+    "ece": 0.0385,
+    "auroc": 0.9551,
+    "mean_chosen_probability": 0.9198
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.0001407158234660926,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
    "no_chart": null
   },
@@ -6354,6 +6517,50 @@
   },
   {
    "set": "mc-notshown",
+   "run": "drex-max-v1.1",
+   "model": "Drex Max v1.1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Nace's API (one request per question)",
+   "right": 824,
+   "answered": 957,
+   "total": 1023,
+   "share": 0.8054740957966764,
+   "cut_off": null,
+   "latency_median_s": 0.817,
+   "answer_type": null,
+   "note": "drex-max-v1.1 on Nace's API, $0.06 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.182,
+    "ece": 0.0406,
+    "auroc": 0.9579,
+    "mean_chosen_probability": 0.8376
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 94.7,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.7,
+     "of": 863
+    },
+    "answerable_accuracy": {
+     "percent": 94.9,
+     "of": 863
+    }
+   },
+   "cost_per_question_usd": 4.587987460815047e-05,
+   "cost_basis": "Nace's list price ($0.06 per 1M input tokens, input-priced), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
    "run": "drex-max-v1",
    "model": "Drex Max v1",
    "kind": "decision",
@@ -6613,6 +6820,50 @@
    },
    "cost_per_question_usd": 3.0402580645161294e-05,
    "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "vllm-sr-d3",
+   "model": "vLLM-SR d3",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 885,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8651026392961877,
+   "cut_off": null,
+   "latency_median_s": 0.193,
+   "answer_type": null,
+   "note": "vllm-sr/d3@20f37b9a through vllm serve (vllm-sr-d3 venv) (BF16 unless the server sets otherwise), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1792,
+    "ece": 0.0379,
+    "auroc": 0.9512,
+    "mean_chosen_probability": 0.8837
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 96.8,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.4,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 94.9,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 0.00014063212772890194,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
    "no_chart": null
   }
