@@ -32,3 +32,5 @@ window.hildeTurkishDecisions = {"Every decision": "Her karar", "What did each mo
 Object.assign(window.hildeTurkish, {"Provider-reported charge": "Sağlayıcının bildirdiği ücret"});
 // Overall Intelligence (Ümit #21015/#21206)
 Object.assign(window.hildeTurkish, {"Overall Intelligence": "Genel Zekâ"});
+// Language exams (Ümit #21225/#21236)
+Object.assign(window.hildeTurkish, {"Language exams": "Dil sınavları", "English": "İngilizce", "French": "Fransızca", "German": "Almanca", "English: spot the broken questions": "İngilizce: hatalı soruları bul", "French: spot the broken questions": "Fransızca: hatalı soruları bul", "German: spot the broken questions": "Almanca: hatalı soruları bul"});
