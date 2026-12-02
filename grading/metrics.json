@@ -1,9 +1,9 @@
 {
  "bench": "grading",
- "updated": "2026-12-02T00:58:21Z",
+ "updated": "2026-12-02T02:58:41Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "70ab8adbd590952d885beee84e793388f3223b82968a0c878ad0d3682a47f935"
+  "sha256": "a0d7d01177427b90aa082a4e447307a0bc45f50dfd0926d7d3d5aed541ae1feb"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -563,6 +563,30 @@
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:site-drex-max-v1.1-v1",
+   "model_key": "drex-max-v1.2",
+   "latency_s_median": 0.44,
+   "latency_s_p90": 0.586,
+   "requests_in_flight": 1,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": null,
+   "cost_basis": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": null,
+   "recall_reference": 0.9628,
+   "recall_other": 0.6505,
+   "recall_none": 0.9123,
+   "wrong_answer_recall": 0.6505,
+   "false_alarm_rate": 0.0121,
+   "invalid": 0,
+   "probabilities": true,
+   "decision_score": 90.7936,
+   "chosen_answer_brier": 0.0778,
+   "price_note": "cost not established: Nace's own pages give different rates for this route ($0.03 per 1M input on its models reference, $0.04 on the v1.2 release post), no run-day (2 Dec) rate is on record, and the API returns no charge per reply"
   },
   {
    "run": "grading:site-microsoft-decision-1-v1",
