@@ -5499,7 +5499,11 @@
    "cost_per_question_usd": 0.0002273174157303371,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 205,
+    "total": 356,
+    "share": 0.5758426966292135
+   }
   },
   {
    "set": "mc-hard",
@@ -5640,37 +5644,6 @@
     "total": 356,
     "share": 0.3904494382022472
    }
-  },
-  {
-   "set": "mc-hard",
-   "run": "onejev-27b",
-   "model": "OneJev-27B",
-   "kind": "decision",
-   "setting": "chart, question and options",
-   "no_image": false,
-   "route": "our GPU, the maker's own decision-model server (one request per question)",
-   "right": 83,
-   "answered": 130,
-   "total": 356,
-   "share": 0.23314606741573032,
-   "cut_off": null,
-   "latency_median_s": 0.305,
-   "answer_type": null,
-   "note": "OmniJev/OneJev-27B@a5e5f55b through qev serve --multimodal (BF16 unless the server sets otherwise), bariton GPU 1 alone",
-   "params": null,
-   "rescored_from_full_run": false,
-   "calibration": {
-    "confidence_source": "the model's own probability of its chosen option",
-    "brier": 0.4361,
-    "ece": 0.0892,
-    "auroc": 0.8398,
-    "mean_chosen_probability": 0.5984
-   },
-   "hallucination": null,
-   "cost_per_question_usd": 0.0003032692307692308,
-   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
-   "caveat": null,
-   "no_chart": null
   },
   {
    "set": "mc-hard",
