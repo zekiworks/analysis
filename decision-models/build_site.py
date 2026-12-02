@@ -1175,8 +1175,10 @@ def main() -> int:
 
 
 # Pages whose fixed text names models by another's own label, kept as written: Artificial Analysis's names on its index's
-# page. The Method page's names table (#names) lists the setup names as recorded, by design.
-PROSE_KEPT = ("aa-decision-index/",)
+# page; Answer Check's pages, whose names are the grading feed's reviewed display names (the rewrite turned the open
+# checkpoint's reviewed 'Drex Max v1' back into Reading's 'Drex Max'; Zeki #22185). The Method page's names table
+# (#names) lists the setup names as recorded, by design.
+PROSE_KEPT = ("aa-decision-index/", "_suite/grading/")
 
 
 def write_pages(site: Site) -> int:
@@ -1189,7 +1191,7 @@ def write_pages(site: Site) -> int:
         module = importlib.import_module(f"sitebuild.{name}")
         for path, text in module.build(site).items():
             page = not path or path.endswith("/")
-            if page and path not in PROSE_KEPT:
+            if page and not path.startswith(PROSE_KEPT):
                 kept = re.search(r'<h3 id="names">.*?</table>', text, re.S)
                 text = (site.in_prose(text[:kept.start()]) + kept.group(0) + site.in_prose(text[kept.end():])
                         if kept else site.in_prose(text))
