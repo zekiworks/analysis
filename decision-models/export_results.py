@@ -1760,6 +1760,14 @@ HELD_RUNS: dict[int, str] = {
     1605: "Inkling 2 Mini, English seed 0 at the card's sampling (temperature 1.0): in the changelog",
     1631: "SmolLM3-3B thinking on, English seed 0 at the card's sampling (temperature 0.6, top_p 0.95): in the changelog",
     1637: "SmolLM3-3B thinking off, English seed 0 at the card's sampling (temperature 0.6, top_p 0.95): in the changelog",
+    # KnowLine-31B-Gen2 and KnowLine-31B-Gen1.5 (both servers, spark and RTX) taken off the whole site at Ümit's order
+    # (#graph-bench #21875, #21878, #21879, relayed #21881); their results stay in our databases, unpublished.
+    **{run: "KnowLine-31B-Gen1.5, off the site at Ümit's order (#21875, #21878, #21879, #21881); results kept"
+       for run in (952, 953, 954, 955, 956, 957, 958, 959, 995, 996, 997, 998)},
+    **{run: "KnowLine-31B-Gen2, off the site at Ümit's order (#21875, #21878, #21879, #21881); results kept"
+       for run in (1312, 1314, 1319, 1326, 1327, 1328, 1329, 1330, 1331, 1497, 1498, 1499, 1500, 1501)},
+    **{run: "KnowLine-31B-Gen1.5 on the RTX server, off the site at Ümit's order (#21875, #21878, #21879, #21881); "
+            "results kept" for run in (1397, 1398, 1401, 1402, 1590, 1591, 1592, 1593, 1594)},
 }
 # Notes on single runs, after their model's note.
 RUN_NOTES: dict[int, str] = {
@@ -2877,12 +2885,11 @@ OPTION_WORD_NOT_RUN: dict[tuple[str, str, str | None], str] = {
         ("startlux", "startlux-models/StartLux-Decision-v1.1-9B-Instant"))},
     **{(provider, model, None): "added to the Hallucination tab on 16 November 2026 (run on our GPU; Ümit #9814), after "
        "the option-word check; not asked with “I don't know” yet." for provider, model in (
-        ("knowline", "PelaAI/KnowLine-31B-Gen2"), ("knowline", "PelaAI/KnowLine-9B-Gen2"),
+        ("knowline", "PelaAI/KnowLine-9B-Gen2"),
         ("knowline", "PelaAI/KnowLine-12B-Gen1"))},
     **{(provider, model, None): "added to the Hallucination tab on 10 November 2026 (run on our GPU), after the "
        "option-word check; not asked with “I don't know” yet." for provider, model in (
-        ("glide", "glide-27b"), ("glide", "glide-9b"), ("glide", "glide-2b"), ("glide", "glide-0.8b"), ("glide", "glide-0.4b"),
-        ("knowline", "PelaAI/KnowLine-31B-Gen1.5"))},
+        ("glide", "glide-27b"), ("glide", "glide-9b"), ("glide", "glide-2b"), ("glide", "glide-0.8b"), ("glide", "glide-0.4b"))},
     **{(provider, model, None): "added to the Hallucination tab on 11 November 2026 (run on our GPU), after the "
        "option-word check; not asked with “I don't know” yet." for provider, model in (
         ("knowline", "PelaAI/KnowLine-4B-Gen5.5"), ("startlux", "startlux-models/StartLux-Decision-v1.1-2B-Instant"),

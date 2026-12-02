@@ -2,6 +2,14 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results c1428378 (2 December 2026)
+
+- The two 31B KnowLine models (Gen2 and Gen1.5) withdrawn from the site at Ümit's request (#21875, #21878, #21879, relayed #21881): every run of both is off every page and file. That covers Turkish Text, English, both "I don't know" tabs, Stability repeats, the repeat checks, Page images (Gen1.5's conditions A to D and its repeat pass), the Reading consistency table and the Jev Decision Index's list on All benches. Their results stay in our databases, unpublished (export_results.py HELD_RUNS). The smaller KnowLines (0.8B, 2B, 4B, 9B, 12B) stay. The Text tab now has 149 runs, the Hallucination tab 131 models, English reading 145, Page images 29. No other run's score changed, and the accuracy letters still split the same pairs of setups. The paired chart's Holm adjustment now covers 149 comparisons instead of 151, and 7 still pass.
+- The fixed copy follows the new data.
+  - Summary: Copernicus-31B at 81.8% and Turion Jev 31B at 80.1%, tied with it; every setup below moves two places up.
+  - Reading vs grammar: decision models got at most 77.0% of the grammar questions right (Copernicus-31B), not 77.1%.
+- Past entries that named the two withdrawn models now say "a model since withdrawn (Ümit #21881)" instead, and their scores for those models are left out; every other fact in them is unchanged.
+
 ## Results 0d5445f4 (2 December 2026)
 
 - A mixture of experts whose active count is not known now has none in bench-scores.json, instead of its total shown as active. Clef-Omni's card gives ~3B active for its backbone, which grading and Zeki ruled is not a count for the served classifier (grading #21251, Zeki #21245/#21280), so its record has no active count. GLM-5.3, whose maker states none, had shown its 753B total as active. No score changes.
@@ -97,7 +105,7 @@ What changed in each results version that went live (`results_version` in `resul
 
 ## Results 830f35db (17 November 2026)
 
-- English reading again on one RTX PRO 6000 for the four decision models that had run only on a DGX Spark (Ümit #11585): the same checkpoint and the maker's server on logic's x86 build of the Spark environment, one request at a time, GPU time at the card's rate; each a setup of its own beside the Spark one, told apart by its route tag ("RTX PRO 6000", "DGX Spark"). English, RTX against Spark: KnowLine 31B Gen1.5 511 of 547 (93.4%; run 1398; weights from Hub commit 56ca884, byte-identical to the Spark run's 8e56aa1, which the Hub no longer has) against 512; Sieve 31B v3 498 (91.0%; run 1392) against 496; Turion Jev 31B 498 (91.0%; run 1400; FP8 as on the Spark) against 496; GLiDE 27B 494 (90.3%; run 1391) against 497. Their English "I don't know" runs: 1402, 1396, 1404, 1394.
+- English reading again on one RTX PRO 6000 for the four decision models that had run only on a DGX Spark (Ümit #11585): the same checkpoint and the maker's server on logic's x86 build of the Spark environment, one request at a time, GPU time at the card's rate; each a setup of its own beside the Spark one, told apart by its route tag ("RTX PRO 6000", "DGX Spark"). English, RTX against Spark: a model since withdrawn (Ümit #21881); Sieve 31B v3 498 (91.0%; run 1392) against 496; Turion Jev 31B 498 (91.0%; run 1400; FP8 as on the Spark) against 496; GLiDE 27B 494 (90.3%; run 1391) against 497. Their English "I don't know" runs: 1396, 1404, 1394.
 - All benches: Answer Check's Drex 2.0 row (our GPU, the same weights as Nace's hosted Drex 2.0) joins the Drex 2.0 of Reading and Logic & Math, so Drex 2.0 has a Decision Index (Ümit #11660); each bench's row and source keep their own run and route.
 - The browser-tab icon is the benchmarks' own (Hilde's copper leaf on a dark tile with three bars), no longer Hilde Reader's (Ümit #11630, #11673).
 
@@ -139,12 +147,11 @@ What changed in each results version that went live (`results_version` in `resul
 
 ## Results 35f5c23a (16 November 2026)
 
-- PelaAI's KnowLine-31B-Gen2 (`fd99a9e`), KnowLine-12B-Gen1 (`f26fbc2`) and KnowLine-9B-Gen2 (`8ec8eb6`) (Ümit #9814, #9815): fine-tunes of Gemma-4-31B-it, Gemma-4-12B-it and Qwen3.5-9B behind their cards' serve_knowline.sh (SGLang 0.5.23, BF16), each alone on one of our RTX PRO 6000 GPUs after compactor's Answer Check and logic's Logic & Math, one question per request. They are separate setups: the earlier KnowLine-31B-Gen1.5 and KnowLine-9B-Gen1 rows are unchanged.
-  - Turkish Text: KnowLine-31B-Gen2 1,785 of 2,198 (81.2%; run 1314; its repeat 1319 changed no answer), KnowLine-12B-Gen1 1,373 (62.5%; run 1309; repeat 1310 changed 24 answers), KnowLine-9B-Gen2 1,171 (53.3%; run 1306; repeat 1307 changed none).
-  - English (547): 505 (92.3%), 474 (86.7%) and 466 (85.2%). "Bilmiyorum": 1,790, 1,393 and 1,141 right, with 0, 1 and 27 "Bilmiyorum".
+- PelaAI's KnowLine-12B-Gen1 (`f26fbc2`) and KnowLine-9B-Gen2 (`8ec8eb6`), and a model since withdrawn (Ümit #21881) (Ümit #9814, #9815): fine-tunes of Gemma-4-12B-it and Qwen3.5-9B behind their cards' serve_knowline.sh (SGLang 0.5.23, BF16), each alone on one of our RTX PRO 6000 GPUs after compactor's Answer Check and logic's Logic & Math, one question per request. They are separate setups: the earlier KnowLine-9B-Gen1 rows are unchanged.
+  - Turkish Text: KnowLine-12B-Gen1 1,373 (62.5%; run 1309; repeat 1310 changed 24 answers), KnowLine-9B-Gen2 1,171 (53.3%; run 1306; repeat 1307 changed none).
+  - English (547): 474 (86.7%) and 466 (85.2%). "Bilmiyorum": 1,393 and 1,141 right, with 1 and 27 "Bilmiyorum".
   - A GPU fault on our machine (16 November, about 10:35 UTC) stopped KnowLine-9B-Gen2's and KnowLine-12B-Gen1's runs partway. Each run resumed from its stored answers on the same checkpoint and server after the restart. KnowLine-9B-Gen2's runs before the fault were on one GPU and the rest on another of the same model; the Method page says so.
   - Their cards list English and Chinese, so the Turkish tables mark them as not officially supporting Turkish.
-  - Summary: KnowLine-31B-Gen2 (81.2%) comes third among decision models, after Copernicus-31B and KnowLine-31B-Gen1.5 (tied at 81.8%) and ahead of Turion Jev 31B (80.1%); it shares a tie letter with both leaders, as Turion Jev 31B does.
 - The Text tab's tie groups now need 69 letters. The runner's alphabet gained the Greek capitals that look like no Latin letter.
 - The paired test now counts 134 comparisons (131 before), 7 passing.
 
@@ -176,7 +183,7 @@ What changed in each results version that went live (`results_version` in `resul
   - Verdin-4B-v1.1 (victorbennett, `victorbennett/Verdin-4B-v1.1` at `45830d2`, Qwen3.5-4B with a merged LoRA and a pointer head; its card's `verdin.server`; weights for non-commercial use, used for evaluation): Text run 1244, 1,028 right (46.8%; reading 467, grammar 561), 101st. English run 1247: 450 (82.3%). "I don't know": English 1249, 451 right and 2; Turkish 1251, 1,024 right and 5. Its card lists English, Chinese and Japanese.
   - Sizes: each is classed by its maker's stated size (Verdin 4B, vera 4.2B, Dexy and Valen 9B, as the shared model_sizes.json); our count of each checkpoint stays in the details (4,205,751,296; 4,207,714,822; 8,392,695,024; 8,404,269,597).
 - Three decision models get their Turkish side (the Turkish phase, Zeki #5213), on logic's DGX Spark loads of each, at the server and command of their English runs (logic #8460, #8474, #8818); each repeat Text run changed none of its answers.
-  - Turion Jev 31B: Text run 1273, 1,761 right (80.1%; reading 608, grammar 1,153), 31st of 128; third among decision models, sharing a letter with Copernicus-31B and KnowLine-31B-Gen1.5 above it and with the four next below. "Bilmiyorum" run 1285: 1,747 right and 15.
+  - Turion Jev 31B: Text run 1273, 1,761 right (80.1%; reading 608, grammar 1,153), 31st of 128; sharing a letter with Copernicus-31B above it and with the four next below. "Bilmiyorum" run 1285: 1,747 right and 15.
   - Sieve 31B v3: Text run 1241, 1,630 right (74.2%; reading 602, grammar 1,028), 41st. "Bilmiyorum" run 1253: 1,645 right and none.
   - StartLux-Decision v1.1 4B: Text run 1236, 1,052 right (47.9%; reading 486, grammar 566), 98th. "Bilmiyorum" run 1239: 1,030 right and 21.
 - On the 547 kept questions, none of these seven differs between Turkish and English after the Holm correction. The paired test now counts 128 comparisons (121 before), 6 passing as before.
@@ -479,7 +486,7 @@ What changed in each results version that went live (`results_version` in `resul
   - Page images (condition A is run 1015): text only 195 of 763 (25.6%), picture only 185 (24.2%), text and picture 205 (26.9%), the best OCR route 205 (26.9%, Surya OCR 2).
 - Claude Fable 5.2's Turkish side reads Paused, with why, while its Text tab run waits at the subscription's usage limit (Zeki #4987). An English-only setup's Turkish side can also read Queued, with why.
 - The fixed copy follows the new data.
-  - Description and summary: Gemini Decision 1 is tied with REAX 1.3 and d1-ultra behind KnowLine-31B-Gen1.5 (77.5% between their 77.9% and 77.1%, sharing their letter).
+  - Description and summary: Gemini Decision 1 is tied with REAX 1.3 and d1-ultra (77.5% between their 77.9% and 77.1%, sharing their letter).
   - Estimated saving: the biggest is now d1-ultra's in 7 of 16 LLM setups, Gemini Decision 1's in 5, REAX 1.3's and GLiDE 27B's in 2 each.
   - Routing at 1 question per request: the decision model with the largest share takes 34% to 62% of each LLM's questions, with accuracy at most 0.16 points lower.
   - SubQ Snap Preview's routing places move one down (fifteenth, twenty-second, twentieth).
@@ -499,25 +506,22 @@ What changed in each results version that went live (`results_version` in `resul
 
 ## Results 34863e19 (11 November 2026)
 
-- Repeat checks complete (the project lead via Zeki #4849, #4881, #4906). KnowLine-31B-Gen1.5 ran on logic's server on spark2 with its first runs' server and settings:
-  - Turkish Text run 998: 1,798 of 2,198 right, as run 957. Every pick is the same; 1 probability set differs, by 0.004.
-  - Picture-only pass 2: 380 of 763, as run 86, with every pick and probability the same.
+- Repeat checks complete (the project lead via Zeki #4849, #4881, #4906), for a model since withdrawn (Ümit #21881).
 - Every entry of the three tables is now done or retained.
 - The Leaderboard's Non-hallucination column and details box read Queued or Running, not Not run, for a setup whose runs with the option are not in yet (`page_config.json` `dont_know.under_way`; Zeki #4748). Claude Fable 5.2's are queued behind its Turkish Text run.
 - No other number changed; the published scores stay the first runs'.
 
 ## Results fd528ce0 (11 November 2026)
 
-- Repeat checks, Run 2 done (the project lead via Zeki #4844, #4849): Drex Max 1.1 on Nace's API with its first runs' settings, English run 999, 484 of 547 right as run 399 (1 pick and 59 probability sets differ), and Page images picture-only pass 2, 344 of 763 as its first pass, every pick and probability the same; KnowLine-31B-Gen1.5's English run 996, 512 of 547 as run 953, every pick the same (30 probability sets differ, by at most 0.028).
-- KnowLine-31B-Gen1.5's Turkish repeat reads Running; its picture-only pass follows.
+- Repeat checks, Run 2 done (the project lead via Zeki #4844, #4849): Drex Max 1.1 on Nace's API with its first runs' settings, English run 999, 484 of 547 right as run 399 (1 pick and 59 probability sets differ), and Page images picture-only pass 2, 344 of 763 as its first pass, every pick and probability the same.
 - GLiDE v1.2's English rows now give the machine its English runs used, an RTX PRO 6000 Blackwell, for run 521 and repeat 992 alike; they had shown its Text tab run's DGX Spark (Zeki #4925). An English repeat entry may name its runs' machine (`hardware`), checked by reproduce.py.
 - No other number changed; the published scores stay the first runs'.
 
 ## Results 924a0a1f (11 November 2026)
 
 - Repeat checks, Run 2 done (the project lead via Zeki #4849, #4870, #4881), each with its first run's server and settings: GLiDE 27B (open), English run 994, 497 of 547 right, and Page images picture-only pass 2, 381 of 763; GLiDE v1.2, English run 992, 494 of 547. Each gave the same pick and the same option probabilities on every question as its first run (901, 68, 521).
-- The Page images picture-only top five (#4870) are all in the Vision table: vLLM-SR d3's pass 2, 368 of 763 against 370 (2 picks and 322 probability sets differ, on its vLLM server), and Drex Max v1's, 357 of 763 as its first pass, with every pick and probability the same; d1-ultra's and GLiDE 27B's as above, KnowLine-31B-Gen1.5's still queued. Drex Max 1.1 keeps its own row.
-- Still queued: KnowLine-31B-Gen1.5 in all three areas and Drex Max 1.1 in English and picture only (both running now).
+- The Page images picture-only top five (#4870) are all in the Vision table: vLLM-SR d3's pass 2, 368 of 763 against 370 (2 picks and 322 probability sets differ, on its vLLM server), and Drex Max v1's, 357 of 763 as its first pass, with every pick and probability the same; d1-ultra's and GLiDE 27B's as above. Drex Max 1.1 keeps its own row.
+- Still queued: Drex Max 1.1 in English and picture only (running now).
 - No other number changed; the published scores stay the first runs'.
 
 ## Results 660f7bcc (11 November 2026)
@@ -547,7 +551,7 @@ What changed in each results version that went live (`results_version` in `resul
 
 ## Results c7ef830f (11 November 2026)
 
-- New section `repeat_checks` and the Experiments page's "Repeat checks" table (the project lead via Zeki #4663, #4666, #4748): the top three decision models of each Reading area run once more with their first run's settings, to show how much a run moves when nothing changes. The published scores stay each setup's first run; a repeat changes no score, rank or test. Areas: Turkish Text (KnowLine-31B-Gen1.5, REAX 1.3, d1-ultra), English reading (KnowLine-31B-Gen1.5, REAX 1.3, GLiDE 27B) and Vision, picture only (d1-ultra, GLiDE 27B, KnowLine-31B-Gen1.5).
+- New section `repeat_checks` and the Experiments page's "Repeat checks" table (the project lead via Zeki #4663, #4666, #4748): the top three decision models of each Reading area run once more with their first run's settings, to show how much a run moves when nothing changes. The published scores stay each setup's first run; a repeat changes no score, rank or test. Areas: Turkish Text (REAX 1.3, d1-ultra, and a model since withdrawn, Ümit #21881), English reading (REAX 1.3, GLiDE 27B, and the same) and Vision, picture only (d1-ultra, GLiDE 27B, and the same).
 - Done: d1-ultra on Turkish Text, its four repeats of 16 October (runs 200–203, already on the Stability tab: 1,686, 1,669, 1,685 and 1,670 right against the first run's 1,694); d1-ultra on Vision, picture only, pass 2 on 11 November (379 of 763 right against 382, with 181 of the 763 picks different; Liquid AI's API with the first pass's settings, $0.0256).
 - Queued: the other seven, run when their servers are free; REAX 1.3's server needed its security setup approved first (now approved, #4745).
 - The repeat runs' answers go to `answers-repeats.json` (`repeat_check_runs`); reproduce.py recomputes every first run and repeat. No other number changed.
@@ -583,16 +587,14 @@ What changed in each results version that went live (`results_version` in `resul
 
 ## Results f0fa180a (10 November 2026)
 
-- KnowLine 31B Gen1.5's other runs, on the same DGX Spark: on the Hallucination tab, English "I don't know" (run 955) and Turkish "Bilmiyorum" (run 959); it chose the option for none of its 37 English answers that were not right and for 1 of its 412 Turkish ones (non-hallucination 0.0% and 0.2%).
-- Page images (its server takes a page image as a part of the chat state): picture only 380 of 763 (49.8%), text plus picture 580 (76.0%), best OCR route Surya OCR 2 576 (75.5%), against 603 (79.0%) with the text alone (condition A, from run 957). Its text-alone, text-plus-picture and best-OCR results are the highest of the image models (picture only is 2 questions below Liquid d1-ultra's 382), but neither the picture nor the OCR text added to what it got from the text alone.
+- Page images and "I don't know" runs for a model since withdrawn (Ümit #21881).
 - With a twelfth image model the Vision tab's averages move: picture alone against the text −17.1 points (was −16.0 over 11 image models), text plus picture +1.2 (was +1.6); the best OCR route stays −4.0 (now over 15 models with an OCR route). Highlights' Vision card follows (17.1 points).
 - In the English "I don't know" comparison, Holm's correction now covers one more model, so the other models' adjusted p values rise slightly; no verdict changes. No other number changed.
 
 ## Results 6746e746 (10 November 2026)
 
-- Added KnowLine 31B Gen1.5, the first of the new Decision Index models (the project lead's bus #4057, #4300): PelaAI's released checkpoint (`PelaAI/KnowLine-31B-Gen1.5` at `8e56aa1`), a merged LoRA fine-tune of Gemma-4-31B-it, 31B by its card ("about 31B parameters"; our count of the released files 31,273,086,512, with its 0.58B vision encoder), through the server its repository ships (`serve_knowline.sh`: SGLang 0.5.21 in BF16 and `knowline_server.py`, which reads a request of up to 3,000 tokens twice) on one DGX Spark, one request at a time. Text: run 957, 1,798 of 2,198 right (81.8%), the most of any decision model and clearly ahead (it shares a significance letter with no other decision model); REAX 1.3 and Liquid d1-ultra, tied, follow. English reading: run 953, 512 of the 547 kept questions right (93.6%), against 94.3% in Turkish on the same questions. Its two "I don't know" runs and its Page images follow in a later release (a decision model's English "I don't know" run is published with its Turkish one, which is still running).
-- No cost yet: a DGX Spark run (the cost method for our own hardware changes in a later release). Latency: median 1.05 s per request; its Text run is one of All benches' runs timed on the DGX Spark.
-- Fixed copy updated to the new order: the About summary's accuracy line (KnowLine first; to stay within its 150 words it drops "(tied)" after vLLM-SR d3 and d3-ultra, whose equal score the table shows, and two "then"s), the reading-vs-grammar line (decision models up to 92.8% of the reading questions and at most 77.1% of the grammar ones, both KnowLine's), and the site's description.
+- Added a model since withdrawn (Ümit #21881), the first of the new Decision Index models (the project lead's bus #4057, #4300).
+- Fixed copy updated to the new order: the About summary's accuracy line (to stay within its 150 words it drops "(tied)" after vLLM-SR d3 and d3-ultra, whose equal score the table shows, and two "then"s), the reading-vs-grammar line, and the site's description.
 - No other number changed; the significance letters move where the new setup takes one, and no paired verdict moved.
 
 ## Results d9413097 (10 November 2026)

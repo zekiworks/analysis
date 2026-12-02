@@ -92,8 +92,8 @@ INTRO = (
 DESCRIPTION = (
     "We tested {decision} decision models on a reading comprehension and grammar test in native Turkish (not "
     "translated): {questions} questions. "
-    "No model led on every measure. Copernicus-31B and KnowLine-31B-Gen1.5 tied for the most answers right, with "
-    "KnowLine-31B-Gen2 and Turion Jev 31B close behind; then REAX 1.3, Karpo Decision 31B, Gemini Decision 1 and Liquid's d1-ultra, which tied. Of the decision "
+    "No model led on every measure. Copernicus-31B got the most answers right, with "
+    "Turion Jev 31B close behind; then REAX 1.3, Karpo Decision 31B, Gemini Decision 1 and Liquid's d1-ultra, which tied. Of the decision "
     "models with no observed mistakes at 99% confidence, Karpo Decision 31B, run on our hardware, kept the most "
     "answers. With every model at 1 question per request, the decision model "
     "with the largest share took 34% to 62% of each LLM's questions, with accuracy at most 0.16 points lower, in a "
@@ -123,7 +123,7 @@ def not_measured_note(data: Data) -> str:
 
 # The summary under the intro (fixed copy in index.html): its accuracy line, word for word as the user gave it, and the
 # most words the whole block may show; summary_checks tests both on every build.
-SUMMARY_ACCURACY = "Accuracy: Copernicus-31B and KnowLine-31B-Gen1.5 tied at 81.8%, KnowLine-31B-Gen2 at 81.2% and Turion Jev 31B at 80.1%, tied with them; REAX 1.3, Karpo Decision 31B, Gemini Decision 1, d1-ultra and d1.3-ultra, tied at 76.8% to 77.9%; Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%; GLiDE 27B at 71.1%; bison-1 at 69.9%; then twelve setups at 66.9% to 68.7%."
+SUMMARY_ACCURACY = "Accuracy: Copernicus-31B at 81.8% and Turion Jev 31B at 80.1%, tied with it; REAX 1.3, Karpo Decision 31B, Gemini Decision 1, d1-ultra and d1.3-ultra, tied at 76.8% to 77.9%; Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%; GLiDE 27B at 71.1%; bison-1 at 69.9%; then twelve setups at 66.9% to 68.7%."
 SUMMARY_WORDS = 150
 # The LLMs the Routing tab puts behind a decision model: sitebuild.site.ROUTE_LLMS (key, label, URL slug, request sizes).
 # Copy about the routing LLMs at one question per request covers only those with a run at that size.
@@ -878,7 +878,6 @@ def copy_checks(data: Data) -> list[str]:
             found.append(claim)
 
     check("Stability: every repeated setup ran 5 times", all(len(item["runs"]) == 5 for item in results["repeats"]))
-    knowline = data.by_name("PelaAI/KnowLine-31B-Gen1.5")
     gemini = data.by_name("google/gemini-decision-1")
     karpo = data.by_name("karpo-decision")
     copernicus = data.by_name("Copernicus-31B")
@@ -886,13 +885,10 @@ def copy_checks(data: Data) -> list[str]:
     most = max(accuracy(run)[0] for run in decision)
     leaders = [run for run in decision if accuracy(run)[0] == most]
     turion = data.by_name("turion-ai/turion-jev-31b")
-    knowline2 = data.by_name("PelaAI/KnowLine-31B-Gen2")
-    check("Copernicus-31B and KnowLine-31B-Gen1.5 tied for the most answers right (among decision models), with "
-          "KnowLine-31B-Gen2 and Turion Jev 31B close behind; then REAX 1.3, karpo-decision-31B, Gemini Decision 1 and "
-          "Liquid's d1-ultra, which tied",
-          {run["run"] for run in leaders} == {copernicus["run"], knowline["run"]}
-          and sorted(decision, key=lambda run: -accuracy(run)[0])[2] is knowline2
-          and sorted(decision, key=lambda run: -accuracy(run)[0])[3] is turion
+    check("Copernicus-31B got the most answers right (among decision models), with Turion Jev 31B close behind; then "
+          "REAX 1.3, karpo-decision-31B, Gemini Decision 1 and Liquid's d1-ultra, which tied",
+          [run["run"] for run in leaders] == [copernicus["run"]]
+          and sorted(decision, key=lambda run: -accuracy(run)[0])[1] is turion
           and not any(letter in (run.get("group") or "") for run in tied for lead in leaders
                       for letter in (lead.get("group") or ""))
           and all(any(letter in (other.get("group") or "") for letter in (run.get("group") or ""))
@@ -967,7 +963,7 @@ def copy_checks(data: Data) -> list[str]:
     check("Stability note: the other chat models were repeated on a sample of 200",
           all(item["questions"] == 200 for item in chat_repeats if not item["whole_bank"]))
     # The summary under the intro, with the Routing tab's default choices (the cutoff chosen on half the questions,
-    # replayed): KnowLine-31B-Gen1.5 leads on accuracy, sharing a letter with no other decision model; then REAX 1.3,
+    # replayed): Copernicus-31B leads on accuracy, sharing a letter only with Turion Jev 31B; then REAX 1.3,
     # Gemini Decision 1 and d1-ultra, sharing a letter with each other and with no other decision model; then GLiDE 27B;
     # then Decider v1.2 with web search (through its API), GLiDE v1.2, Decider 27B v1.3 (our GPU), hosted GLiDE, d3 and
     # d3-ultra (tied on right answers), Drex Max v1 and v1.1, Mammoth-1, and Decider v1.1 and Decider v1.2 on our DGX
@@ -984,43 +980,39 @@ def copy_checks(data: Data) -> list[str]:
         correct, total = accuracy(run)
         return f"{100 * correct / total:.1f}"
 
-    check("Summary: Copernicus-31B and KnowLine-31B-Gen1.5 lead among decision models, tied at 81.8%; KnowLine-31B-Gen2 at "
-          "81.2% and Turion Jev 31B at 80.1% share a letter with them; the two leaders share one with no other decision "
-          "model",
-          {ranked[0]["run"], ranked[1]["run"]} == {copernicus["run"], knowline["run"]}
-          and accuracy(copernicus) == accuracy(knowline) and percent(knowline) == "81.8" and shares(copernicus, knowline)
-          and ranked[2] is knowline2 and percent(knowline2) == "81.2" and ranked[3] is turion and percent(turion) == "80.1"
-          and all(shares(run, lead) for run in (knowline2, turion) for lead in (copernicus, knowline))
+    check("Summary: Copernicus-31B leads among decision models at 81.8%; Turion Jev 31B at 80.1% shares a letter with "
+          "it; the leader shares one with no other decision model",
+          ranked[0] is copernicus and percent(copernicus) == "81.8" and accuracy(ranked[1]) < accuracy(copernicus)
+          and ranked[1] is turion and percent(turion) == "80.1" and shares(turion, copernicus)
           and all(shares(turion, run) for run in (reax, karpo, gemini, ultra))
-          and not any(shares(lead, run) for lead in (copernicus, knowline) for run in decision
-                      if not any(run is item for item in (copernicus, knowline, knowline2, turion))))
+          and not any(shares(copernicus, run) for run in decision if not any(run is item for item in (copernicus, turion))))
     sigma = data.by_name("Logits-Sigma-1-Duo")
     sieve = data.by_name("sthanika-ai/Sieve-31B-v3")
     d13 = data.by_name("d1.3-ultra")
     tied = (reax, karpo, gemini, ultra, d13)
     check("Summary: REAX 1.3, karpo-decision-31B, Gemini Decision 1, d1-ultra and d1.3-ultra next, tied at 76.8% to 77.9%: "
-          "they share a letter with each other and, outside them, only with KnowLine-31B-Gen2 and Turion Jev 31B above and "
+          "they share a letter with each other and, outside them, only with Turion Jev 31B above and "
           "Logits Sigma-1 Duo and Sieve 31B v3 below",
-          ranked[4] is reax and ranked[5] is karpo and ranked[6] is gemini and ranked[7] is ultra and ranked[8] is d13
+          ranked[2] is reax and ranked[3] is karpo and ranked[4] is gemini and ranked[5] is ultra and ranked[6] is d13
           and tuple(percent(run) for run in tied) == ("77.9", "77.8", "77.5", "77.1", "76.8")
           and all(shares(run, other) for run in tied for other in tied)
           and not any(shares(lead, run) for lead in tied for run in decision
                       if not any(run is item for item in tied)
-                      and not any(run is item for item in (knowline2, turion, sigma, sieve))))
+                      and not any(run is item for item in (turion, sigma, sieve))))
     with_web = data.by_name("pplx-decider-v1.2", "perplexity", "web_grounding")
     hosted = data.by_name("pplx-decider-v1.2", "perplexity", None)
     glide27 = data.by_name("glide-27b")
     decider13 = data.by_name("pplx-decider-v1.3")
     check("Summary: Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%",
-          ranked[9] is sigma and percent(sigma) == "75.0" and ranked[10] is sieve and percent(sieve) == "74.2")
-    check("Summary: GLiDE 27B at 71.1%", ranked[11] is glide27 and percent(glide27) == "71.1")
+          ranked[7] is sigma and percent(sigma) == "75.0" and ranked[8] is sieve and percent(sieve) == "74.2")
+    check("Summary: GLiDE 27B at 71.1%", ranked[9] is glide27 and percent(glide27) == "71.1")
     bison = data.by_name("baselabs/bison-1")
-    check("Summary: bison-1 at 69.9%", ranked[12] is bison and percent(bison) == "69.9")
+    check("Summary: bison-1 at 69.9%", ranked[10] is bison and percent(bison) == "69.9")
     near = (with_web, glide12, decider13, glide, d3, d3_ultra, drex_v1, drex_11, mammoth, decider, decider12,
             data.by_name("d1.2-ultra"))
     check("Summary: then twelve setups (Decider v1.2 with web search, GLiDE v1.2, Decider v1.3, hosted GLiDE, d3, "
           "d3-ultra, Drex Max v1 and v1.1, Mammoth-1, Decider v1.1 and v1.2 on our DGX Spark, d1.2-ultra) at 66.9% to 68.7%",
-          {run["run"] for run in ranked[13:25]} == {run["run"] for run in near}
+          {run["run"] for run in ranked[11:23]} == {run["run"] for run in near}
           and min(percent(run) for run in near) == "66.9" and max(percent(run) for run in near) == "68.7")
     calibrated = sorted(decision, key=lambda run: run["confidence"]["ece"])
     check("Summary: calibration gap, as shipped: d1.1 had the smallest gap among decision models",
@@ -1036,7 +1028,7 @@ def copy_checks(data: Data) -> list[str]:
         return f"{100 * max(run['groups'][part]['correct'] / run['groups'][part]['questions'] for run in decision):.1f}"
 
     check("Summary: decision models got up to 93.4% of the reading questions right", best_share("reading") == "93.4")
-    check("Summary: but at most 77.1% of the grammar questions", best_share("grammar") == "77.1")
+    check("Summary: but at most 77.0% of the grammar questions", best_share("grammar") == "77.0")
     # The cost notes: a setup without a cost runs on our hardware with no request time to estimate it from, or on a DGX
     # Spark, which has no public hourly price (the GLiDE family's open checkpoints); every other cost of a setup on our
     # hardware is at its maker's list price for the same model, a public host's for the same weights, or its GPU time at
