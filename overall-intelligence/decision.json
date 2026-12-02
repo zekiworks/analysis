@@ -2,9 +2,9 @@
   "schema": "hilde-overall-intelligence-scores-v1",
   "status": "private review draft; no rank or publication",
   "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
-  "input_receipt_sha256": "6c73c87d4eb017c79944d2859fb2d85dd30a799619d8d163ae69e3e9027ddc7c",
-  "atlas_revision": "5805f3c247e17ab30adcbac7997b026c08dc04a9",
-  "model_registry_sha256": "4776d8824e57dbde525bbbb6063323128320473e8bfca47e0546d8cf08b682a8",
+  "input_receipt_sha256": "89baefe1b99e4b83bd2ace3074bb13e9087742237c3d35f1818fbba56ba5cc37",
+  "atlas_revision": "cb048909652d9d92d4959927c967d6be916aaf87",
+  "model_registry_sha256": "d2b3cf52b3e94569216fc2104936e2aa8613797027aa5b6acbe7e59d8b59a244",
   "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
   "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
   "cohort": "decision",
@@ -71,7 +71,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/liquid-d1.3-ultra.json",
-      "receipt_sha256": "10b66d3f80c2d852b51a1213899b2e57f03a8cf0c3fc7b96ff5a73ff426150c4"
+      "receipt_sha256": "283a293ad404038097a9ac354236865f7298b35a9d0ce0e7c4d00f04af5db8f4"
     },
     {
       "row_key": "drex-2.0",
@@ -138,7 +138,7 @@
         "setting join unverified: Reading, Logic and Math use the requested hosted Nace drex-v2.0 route while Answer Check uses local BF16 checkpoint e6466744; no reviewed route-equivalence attestation is bound. Retained Science replies requested as drex-v2.0 identify drex-max-v1.2 and are excluded."
       ],
       "receipt_file": "receipts/decision/drex-2.0.json",
-      "receipt_sha256": "0c47c36d91ecc57f0f329cde87b197f6fc1756110b1a54cf4bce7274193ec5a6"
+      "receipt_sha256": "1ef63113ff7b675b9084a4beb61f2cb6b99bbff33ef611447e2a2b3466c62830"
     },
     {
       "row_key": "verdin-4b-v1.1",
@@ -202,7 +202,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/verdin-4b-v1.1.json",
-      "receipt_sha256": "8c288d6040f4b6438c5dcfcceba8cbcfb87562820e1995d390635e2ab4b06764"
+      "receipt_sha256": "8c7de197bd149a2abcfbb21ea51efc0af921a64bbd1a4cc2bd730c6ac748e9e9"
     },
     {
       "row_key": "bison-1",
@@ -246,11 +246,11 @@
           }
         },
         "decision-reliability-tools": {
-          "score_0_100": null,
-          "reason": "missing or incomplete Decisions & tools components: tool_choice",
+          "score_0_100": 87.48811793136781,
+          "reason": null,
           "components": {
             "answer_check": 82.31029482841953,
-            "tool_choice": null,
+            "tool_choice": 87.93,
             "finance_a": 93.7,
             "finance_b": 94.2,
             "finance_c_robustness_zero_weight": 86.8
@@ -259,17 +259,16 @@
       },
       "overall_score_0_100": null,
       "coverage": {
-        "complete": 2,
+        "complete": 3,
         "required": 4,
-        "label": "2/4"
+        "label": "3/4"
       },
       "eligible": false,
       "ineligible_reasons": [
-        "formal-logic-math: missing Logic & Math components: logic, math",
-        "decision-reliability-tools: missing or incomplete Decisions & tools components: tool_choice"
+        "formal-logic-math: missing Logic & Math components: logic, math"
       ],
       "receipt_file": "receipts/decision/bison-1.json",
-      "receipt_sha256": "853745dd8cb2463ea0e9293dc774b3f0abe670ca2a1ce062e3ca286d66e1afeb"
+      "receipt_sha256": "b803caf2303eab52a62b180641fe7840752fa5a2e3d85ca3c7bee1e88b6d91db"
     },
     {
       "row_key": "glide-2b",
@@ -333,7 +332,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/glide-2b.json",
-      "receipt_sha256": "f74e6f3417ca93594756f4f03b8b9eb8c737a624c5f42a5d41c4cd031a597ec7"
+      "receipt_sha256": "c810860d63b4e596135c637255e25d3eaa142a3c3d33e6a08f391cddf7da2024"
     },
     {
       "row_key": "glide-0.8b",
@@ -397,7 +396,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/glide-0.8b.json",
-      "receipt_sha256": "6111c97a575bff941a188302dfd8ef5e9de3348d0a0f456d054f408caf8a19c6"
+      "receipt_sha256": "4b8a1376e25f468af5dd0cecbf08693ee177c0243e7babe242bb4b7a02fef57c"
     },
     {
       "row_key": "liquid-d1-2b",
@@ -461,7 +460,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/liquid-d1-2b.json",
-      "receipt_sha256": "678167e7482bccb5f1aeb19653c817005bbd7c42e7ec48bf49b5406754535ef9"
+      "receipt_sha256": "25f7e0585ce1f866337e851ef54590d1d32cffb0a6978553a1e8e9b520b04bc9"
     },
     {
       "row_key": "perplexity-decider-flash-v1.3",
@@ -525,7 +524,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/perplexity-decider-flash-v1.3.json",
-      "receipt_sha256": "6fe4d824de45d9dbe29e201d293a8f192127fc2d7d3baf9b09f5fb00544f6975"
+      "receipt_sha256": "2d86d974108789de1911ab9dd8c1e33b615eb8f4742e8d5acdf4c0a64fe625a7"
     },
     {
       "row_key": "knowline-2b-gen1",
@@ -589,7 +588,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/knowline-2b-gen1.json",
-      "receipt_sha256": "2ba897ba5e3043570bc96386bbcfa03cfb2860ff23315492aba927db2675e6c7"
+      "receipt_sha256": "7e47c20cffac809fae0ff9597fd7fd73c3b36befa06f907e28c46f455de119b7"
     },
     {
       "row_key": "chinese-decision-pointer-4b",
@@ -653,7 +652,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/chinese-decision-pointer-4b.json",
-      "receipt_sha256": "bc9da0853e0b2d49a3cf79a87afcf9c42922ea8bc12c9663c069675ea7e2f8b6"
+      "receipt_sha256": "502c94c169d093be3e836750a848bb0704377b72b97347a427b87260edc0153a"
     },
     {
       "row_key": "fastino-glide-v1.2",
@@ -717,7 +716,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/fastino-glide-v1.2.json",
-      "receipt_sha256": "1791ac35c64022976c2f9ebdef33e2c4a89d6f619b49c4c789bbcf4e6fed5a4c"
+      "receipt_sha256": "ac892fb7cd867a1cd8c99c2abaa075848c99e55fc872c89390d76935832a5007"
     },
     {
       "row_key": "clef-omni",
@@ -744,11 +743,11 @@
           }
         },
         "formal-logic-math": {
-          "score_0_100": null,
-          "reason": "missing Logic & Math components: logic, math",
+          "score_0_100": 42.42402527353983,
+          "reason": null,
           "components": {
-            "logic": null,
-            "math": null
+            "logic": 30.44444444444444,
+            "math": 54.40360610263523
           }
         },
         "science-domain-reasoning": {
@@ -772,18 +771,16 @@
           }
         }
       },
-      "overall_score_0_100": null,
+      "overall_score_0_100": 52.26488415822862,
       "coverage": {
-        "complete": 3,
+        "complete": 4,
         "required": 4,
-        "label": "3/4"
+        "label": "4/4"
       },
-      "eligible": false,
-      "ineligible_reasons": [
-        "formal-logic-math: missing Logic & Math components: logic, math"
-      ],
+      "eligible": true,
+      "ineligible_reasons": [],
       "receipt_file": "receipts/decision/clef-omni.json",
-      "receipt_sha256": "ddf2d3876f704468a9bfcd2a8ced8461a93a82b405a61dd9fa05b659eb1a3f8b"
+      "receipt_sha256": "ef3926979e10dc306a0b95ec6fd9bbf4025830c4e93dcaa83895f601046231da"
     },
     {
       "row_key": "perplexity-decider-27b-v1.3",
@@ -847,7 +844,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/perplexity-decider-27b-v1.3.json",
-      "receipt_sha256": "88258b517d24e6870451aecf35fb27b6726307eb7cc2a931746e63b4e0c0bc6e"
+      "receipt_sha256": "d99a17b8bb5171f2f2c866fc735d8516d6800fee305a029a1c16a462bfe4de88"
     },
     {
       "row_key": "clef",
@@ -911,7 +908,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/clef.json",
-      "receipt_sha256": "8fa84ca0832258d9d844e4568038ea2ea2472189a9e9989bf34334f1a5704db9"
+      "receipt_sha256": "e9b7be7b98221a257ed7c211852fa28e390cc5a7787e1333618752889a730c5f"
     },
     {
       "row_key": "elephant-1",
@@ -975,7 +972,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/elephant-1.json",
-      "receipt_sha256": "83564cc47f7ba7e7208d4840a1c148b9c36e265dc58c64763a44ed0469d0b3fd"
+      "receipt_sha256": "4b4582cc05e38fa0b9ba2f4c661636a69f82c3f0b352c0e9748587c77fca1d3b"
     },
     {
       "row_key": "drex-max-1.1",
@@ -1042,7 +1039,7 @@
         "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check"
       ],
       "receipt_file": "receipts/decision/drex-max-1.1.json",
-      "receipt_sha256": "1f79cd2d0fea7f76c1e6266e61968a97aec4842d8059eccef5e4571d2f114526"
+      "receipt_sha256": "89d0997a502b4ff6f73931eeb4ffd9ad1b2bb8fa99dd72964e6be7b3705d49ed"
     },
     {
       "row_key": "celeris-1.1-decision",
@@ -1077,19 +1074,19 @@
           }
         },
         "science-domain-reasoning": {
-          "score_0_100": null,
-          "reason": "science source row missing",
+          "score_0_100": 17.371564716312054,
+          "reason": null,
           "components": {
-            "normal": null,
-            "broken_discrimination": null,
-            "high_school_math": null
+            "normal": 20.416666666666664,
+            "broken_discrimination": 2.2340425531914843,
+            "high_school_math": 14.062499999999996
           }
         },
         "decision-reliability-tools": {
-          "score_0_100": null,
-          "reason": "missing or incomplete Decisions & tools components: answer_check",
+          "score_0_100": 80.54419284678589,
+          "reason": null,
           "components": {
-            "answer_check": null,
+            "answer_check": 71.07298211696472,
             "tool_choice": 85.05,
             "finance_a": 83.23333333333333,
             "finance_b": 94.10000000000001,
@@ -1099,18 +1096,16 @@
       },
       "overall_score_0_100": null,
       "coverage": {
-        "complete": 2,
+        "complete": 4,
         "required": 4,
-        "label": "2/4"
+        "label": "4/4"
       },
       "eligible": false,
       "ineligible_reasons": [
-        "science-domain-reasoning: science source row missing",
-        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check",
         "setting join unverified: No reviewed route identity joins the existing Celeris 1.1 rows to every required family."
       ],
       "receipt_file": "receipts/decision/celeris-1.1-decision.json",
-      "receipt_sha256": "8dfbb9509053486ac1b69ef41e049581bccbb243a107399442a00fcbf9edea54"
+      "receipt_sha256": "0ac270fb3edc83693b29d6ec595fe68b7392040bd8af1bdacee20093be3db57e"
     },
     {
       "row_key": "inception-mercury-decide",
@@ -1178,7 +1173,7 @@
         "setting join unverified: No working endpoint or reviewed route identity exists for the missing required families."
       ],
       "receipt_file": "receipts/decision/inception-mercury-decide.json",
-      "receipt_sha256": "9101bd01396ad6026edc5c7d14894492f0b09da481b426c1950778e1f3b35755"
+      "receipt_sha256": "7baa9ebc3e005f856fc9b6b86109e26f37aa2361e6a42e7c3d93f14971c3c0a3"
     },
     {
       "row_key": "gpt-6-luna-decision",
@@ -1213,41 +1208,423 @@
           }
         },
         "science-domain-reasoning": {
-          "score_0_100": null,
-          "reason": "science source row missing",
+          "score_0_100": 11.376950354609928,
+          "reason": null,
           "components": {
-            "normal": null,
-            "broken_discrimination": null,
-            "high_school_math": null
+            "normal": 14.166666666666666,
+            "broken_discrimination": 0.2907801418439604,
+            "high_school_math": 0.0
           }
         },
         "decision-reliability-tools": {
-          "score_0_100": null,
-          "reason": "missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b",
+          "score_0_100": 76.19117786370228,
+          "reason": null,
           "components": {
-            "answer_check": null,
-            "tool_choice": null,
-            "finance_a": null,
-            "finance_b": null,
-            "finance_c_robustness_zero_weight": null
+            "answer_check": 73.32044465925567,
+            "tool_choice": 68.06,
+            "finance_a": 90.40000000000002,
+            "finance_b": 85.90000000000002,
+            "finance_c_robustness_zero_weight": 70.8
           }
         }
       },
       "overall_score_0_100": null,
       "coverage": {
-        "complete": 1,
+        "complete": 3,
         "required": 4,
-        "label": "1/4"
+        "label": "3/4"
       },
       "eligible": false,
       "ineligible_reasons": [
         "formal-logic-math: missing Logic & Math components: logic, math",
-        "science-domain-reasoning: science source row missing",
-        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b",
         "setting join unverified: No working Decisions API route or reviewed identity exists for the missing required families; chat rows are explicitly excluded."
       ],
       "receipt_file": "receipts/decision/gpt-6-luna-decision.json",
-      "receipt_sha256": "637435a517bea34cdb5c7e4bf150cbe854eaa6b522d02815c8fa38b9ded5fd77"
+      "receipt_sha256": "16a0dcb0f0c308795677a48e73644849f18c92362565c3fd279ac531f7c3e39e"
+    },
+    {
+      "row_key": "liquid-d1.2",
+      "model_key": "liquid-d1.2",
+      "display_name": "Liquid d1.2",
+      "setting": {
+        "setup_label": "Liquid d1.2",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Every selected feed row carries the exact Liquid d1.2 decision identity; no d1, d1.1, d1.2-ultra or chat row is selected."
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 86.28884826325411,
+          "reason": null,
+          "components": {
+            "reading_english": 86.28884826325411
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 46.66651255971644,
+          "reason": null,
+          "components": {
+            "logic": 36.44444444444444,
+            "math": 56.88858067498844
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 25.19575576241135,
+          "reason": null,
+          "components": {
+            "normal": 30.83333333333333,
+            "broken_discrimination": 0.14184397163121698,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 84.43412324794586,
+          "reason": null,
+          "components": {
+            "answer_check": 81.51280811986467,
+            "tool_choice": 78.48,
+            "finance_a": 93.26666666666667,
+            "finance_b": 95.3,
+            "finance_c_robustness_zero_weight": 82.16666666666667
+          }
+        }
+      },
+      "overall_score_0_100": 60.64630995833194,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/decision/liquid-d1.2.json",
+      "receipt_sha256": "2e2beaf8eb52462382417bb971009d7d01c92b413922c8573bb4669f42964389"
+    },
+    {
+      "row_key": "liquid-d1.2-ultra",
+      "model_key": "liquid-d1.2-ultra",
+      "display_name": "Liquid d1.2-ultra",
+      "setting": {
+        "setup_label": "Liquid d1.2-ultra",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Every selected feed row carries the exact Liquid d1.2-ultra decision identity; no d1.2 or chat row is selected."
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 87.88848263254113,
+          "reason": null,
+          "components": {
+            "reading_english": 87.88848263254113
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 50.88264755740483,
+          "reason": null,
+          "components": {
+            "logic": 39.444444444444436,
+            "math": 62.320850670365225
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 24.115613918439717,
+          "reason": null,
+          "components": {
+            "normal": 29.166666666666664,
+            "broken_discrimination": 1.829787234042568,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 89.26609038182696,
+          "reason": null,
+          "components": {
+            "answer_check": 86.44272595456741,
+            "tool_choice": 84.33,
+            "finance_a": 97.7,
+            "finance_b": 98.23333333333333,
+            "finance_c_robustness_zero_weight": 92.40000000000002
+          }
+        }
+      },
+      "overall_score_0_100": 63.03820862255316,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/decision/liquid-d1.2-ultra.json",
+      "receipt_sha256": "1af35ff332cdbdd82f120ce889d4a736ded5dc2e823c82e0d069f9b12d8df7a3"
+    },
+    {
+      "row_key": "subq-snap-1.2",
+      "model_key": "subq-snap-1.2",
+      "display_name": "SubQ Snap 1.2",
+      "setting": {
+        "setup_label": "SubQ Snap 1.2",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Every selected row identifies SubQ Snap 1.2. Tool choice is its own 6,627-request by-name run; Preview and 1.1 rows are excluded."
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 85.14625228519196,
+          "reason": null,
+          "components": {
+            "reading_english": 85.14625228519196
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 51.993604561565725,
+          "reason": null,
+          "components": {
+            "logic": 43.11111111111111,
+            "math": 60.87609801202034
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 15.784485815602835,
+          "reason": null,
+          "components": {
+            "normal": 18.333333333333332,
+            "broken_discrimination": 5.368794326241133,
+            "high_school_math": 6.249999999999998
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 88.8051005316578,
+          "reason": null,
+          "components": {
+            "answer_check": 84.92025132914449,
+            "tool_choice": 85.44,
+            "finance_a": 96.5,
+            "finance_b": 98.2,
+            "finance_c_robustness_zero_weight": 93.09999999999998
+          }
+        }
+      },
+      "overall_score_0_100": 60.43236079850458,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/decision/subq-snap-1.2.json",
+      "receipt_sha256": "ce5277328bbcf263cc5623a120a39dfa0352bcc5c00d33bc5e6ee8becbdc5864"
+    },
+    {
+      "row_key": "microsoft-decision-1.1",
+      "model_key": "microsoft-decision-1.1",
+      "display_name": "Microsoft-Decision-1.1",
+      "setting": {
+        "setup_label": "Microsoft-Decision-1.1",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Every selected feed row carries the exact Microsoft-Decision-1.1 identity; Microsoft-Decision-1 and chat rows are excluded."
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 81.94698354661791,
+          "reason": null,
+          "components": {
+            "reading_english": 81.94698354661791
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 49.83587609801202,
+          "reason": null,
+          "components": {
+            "logic": 38.333333333333336,
+            "math": 61.3384188626907
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 25.589572251773046,
+          "reason": null,
+          "components": {
+            "normal": 30.83333333333333,
+            "broken_discrimination": 0.1631205673758851,
+            "high_school_math": 17.968749999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 83.44009714838086,
+          "reason": null,
+          "components": {
+            "answer_check": 85.42774287095214,
+            "tool_choice": 75.43,
+            "finance_a": 86.90000000000002,
+            "finance_b": 90.7,
+            "finance_c_robustness_zero_weight": 86.09999999999998
+          }
+        }
+      },
+      "overall_score_0_100": 60.20313226119596,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/decision/microsoft-decision-1.1.json",
+      "receipt_sha256": "2c642d6f150eb95c6f2cbcc325f28b628a3c9841cd1e1cbc6a76b920212dc205"
+    },
+    {
+      "row_key": "jev-1.14.0",
+      "model_key": "jev-1.14.0",
+      "display_name": "Jev 1.14",
+      "setting": {
+        "setup_label": "Jev 1.14.0",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Every selected feed row carries the exact Jev 1.14/jev-1.14.0 decision identity; Jev 1.13 and other Jev rows are excluded."
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 82.63254113345519,
+          "reason": null,
+          "components": {
+            "reading_english": 82.63254113345519
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 45.82424102327015,
+          "reason": null,
+          "components": {
+            "logic": 35.22222222222222,
+            "math": 56.42625982431807
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 22.505961879432625,
+          "reason": null,
+          "components": {
+            "normal": 27.083333333333332,
+            "broken_discrimination": 0.9078014184397132,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 81.83710923151281,
+          "reason": null,
+          "components": {
+            "answer_check": 83.61527307878202,
+            "tool_choice": 73.92,
+            "finance_a": 86.86666666666667,
+            "finance_b": 87.90000000000002,
+            "finance_c_robustness_zero_weight": 78.26666666666667
+          }
+        }
+      },
+      "overall_score_0_100": 58.199963316917696,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/decision/jev-1.14.0.json",
+      "receipt_sha256": "9f0378241211a9f152d3b4c8c1fba54d4042d2a293d9af820cf7a1660ecb0f19"
+    },
+    {
+      "row_key": "gemini-decision-1",
+      "model_key": "gemini-decision-1",
+      "display_name": "Gemini Decision 1",
+      "setting": {
+        "setup_label": "Gemini Decision 1",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Every selected feed row carries the exact Gemini Decision 1 decision identity and its 20261111 reading/Logic/Math snapshot where tagged; chat Gemini rows are excluded."
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 88.80255941499084,
+          "reason": null,
+          "components": {
+            "reading_english": 88.80255941499084
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 50.86284481430113,
+          "reason": null,
+          "components": {
+            "logic": 37.55555555555555,
+            "math": 64.1701340730467
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 27.089217641843966,
+          "reason": null,
+          "components": {
+            "normal": 31.66666666666666,
+            "broken_discrimination": 5.716312056737594,
+            "high_school_math": 17.968749999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 81.4741532141131,
+          "reason": null,
+          "components": {
+            "answer_check": 77.01788303528274,
+            "tool_choice": 75.74,
+            "finance_a": 93.90000000000002,
+            "finance_b": 92.40000000000002,
+            "finance_c_robustness_zero_weight": 87.5
+          }
+        }
+      },
+      "overall_score_0_100": 62.05719377131226,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/decision/gemini-decision-1.json",
+      "receipt_sha256": "47133689fa971a89e2abb6ed5a5d80913f729837447f4bee20b8822e3df3ceee"
     }
   ]
 }
