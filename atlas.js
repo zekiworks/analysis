@@ -417,6 +417,9 @@ function priceBasis(basis){
  const t=(basis||'').toLowerCase();
  if(!t)return 'Pricing basis unspecified';
  if(t.includes('local compute cost not estimated'))return 'API spend only';
+ // A route billed per call whose charge was not recorded (Grok's xAI login, 'not a subscription'; toolbench #22288):
+ // its tokens at list price, never called a subscription.
+ if(t.includes('billed per call'))return 'Estimated: list price (billed per call, charge not recorded)';
  // A subscription run's tokens at the API list price: an estimate, not a charge (Ümit #11858).
  if(t.includes('subscription')&&/(list|equivalent|priced as the api|estimate)/.test(t))return 'Estimated: subscription at API list price';
  if(t.includes('subscription'))return 'Subscription';
