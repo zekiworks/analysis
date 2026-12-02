@@ -255,7 +255,9 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
             # compactor #21611) is unanswered and wrong; it was not billed, so the cost averages the answered ones
             refused = sum(1 for a in answers.values() if a.get("refused"))
             if api:
-                tokens = [(a.get("usage") or {}).get("input_tokens") for a in answers.values() if not a.get("refused")]
+                # Google's Decisions API reports 'total_input_tokens' (compactor #21587); the others 'input_tokens'
+                tokens = [(lambda u: u.get("input_tokens", u.get("total_input_tokens")))(a.get("usage") or {})
+                          for a in answers.values() if not a.get("refused")]
                 cost = (sum(tokens) / len(tokens) * api[0] / 1e6) if tokens and None not in tokens else None
             else:
                 cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)

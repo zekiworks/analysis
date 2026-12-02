@@ -5184,7 +5184,11 @@
    "cost_per_question_usd": 7.782584269662923e-05,
    "cost_basis": "Base Labs' list price on Baseten ($0.10 per 1M input tokens), on the input tokens the API reported",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 176,
+    "total": 356,
+    "share": 0.4943820224719101
+   }
   },
   {
    "set": "mc-hard",
@@ -5503,6 +5507,37 @@
   },
   {
    "set": "mc-hard",
+   "run": "elephant-1-baseten",
+   "model": "Elephant 9B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 243,
+   "answered": 356,
+   "total": 356,
+   "share": 0.6825842696629213,
+   "cut_off": null,
+   "latency_median_s": 0.278,
+   "answer_type": null,
+   "note": "decision-models/baseten-elephant-9b-latest on Base Labs on Baseten, $0.035 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4108,
+    "ece": 0.0496,
+    "auroc": 0.826,
+    "mean_chosen_probability": 0.6886
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 3.266522471910113e-05,
+   "cost_basis": "Base Labs' list price on Baseten ($0.035 per 1M input tokens), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-hard",
    "run": "gemini-decision-1",
    "model": "Gemini Decision 1",
    "kind": "decision",
@@ -5527,10 +5562,14 @@
     "mean_chosen_probability": 0.7348
    },
    "hallucination": null,
-   "cost_per_question_usd": null,
-   "cost_basis": "API: the run kept no token counts",
+   "cost_per_question_usd": 0.00012536151685393259,
+   "cost_basis": "Google's list price ($0.10 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 177,
+    "total": 356,
+    "share": 0.49719101123595505
+   }
   },
   {
    "set": "mc-hard",
@@ -6229,6 +6268,37 @@
   },
   {
    "set": "mc-sample",
+   "run": "elephant-1-baseten",
+   "model": "Elephant 9B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 872,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9386437029063509,
+   "cut_off": null,
+   "latency_median_s": 0.263,
+   "answer_type": null,
+   "note": "decision-models/baseten-elephant-9b-latest on Base Labs on Baseten, $0.035 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0883,
+    "ece": 0.032,
+    "auroc": 0.9468,
+    "mean_chosen_probability": 0.9066
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 2.906800861141012e-05,
+   "cost_basis": "Base Labs' list price on Baseten ($0.035 per 1M input tokens), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
    "run": "gemini-decision-1",
    "model": "Gemini Decision 1",
    "kind": "decision",
@@ -6253,8 +6323,8 @@
     "mean_chosen_probability": 0.9104
    },
    "hallucination": null,
-   "cost_per_question_usd": null,
-   "cost_basis": "API: the run kept no token counts",
+   "cost_per_question_usd": 0.00012393939720129173,
+   "cost_basis": "Google's list price ($0.10 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": null,
    "no_chart": null
   },
@@ -6596,6 +6666,50 @@
    "hallucination": null,
    "cost_per_question_usd": 0.0001407158234660926,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "bison-1-baseten",
+   "model": "Bison 31B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 889,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8690127077223851,
+   "cut_off": null,
+   "latency_median_s": 0.372,
+   "answer_type": null,
+   "note": "decision-models/baseten-bison-latest on Base Labs on Baseten, $0.10 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1924,
+    "ece": 0.0351,
+    "auroc": 0.9411,
+    "mean_chosen_probability": 0.8774
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 89.4,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.7,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 94.6,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 7.74058651026393e-05,
+   "cost_basis": "Base Labs' list price on Baseten ($0.10 per 1M input tokens), on the input tokens the API reported",
    "caveat": null,
    "no_chart": null
   },
@@ -6992,6 +7106,50 @@
    },
    "cost_per_question_usd": 0.00017240957966764418,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "gemini-decision-1",
+   "model": "Gemini Decision 1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Google's Decisions API (one request per question)",
+   "right": 881,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8611925708699902,
+   "cut_off": null,
+   "latency_median_s": 0.283,
+   "answer_type": null,
+   "note": "gemini-decision-1 on Google's Decisions API, $0.10 per 1M input (Ümit #21580)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1902,
+    "ece": 0.042,
+    "auroc": 0.9265,
+    "mean_chosen_probability": 0.855
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 90.4,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.4,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 93.9,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 0.00012473655913978495,
+   "cost_basis": "Google's list price ($0.10 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": null,
    "no_chart": null
   },
