@@ -5927,6 +5927,72 @@
   },
   {
    "set": "mc-hard",
+   "run": "startlux-4b",
+   "model": "StartLux-Decision-v1.1-4B-Instant",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 240,
+   "answered": 356,
+   "total": 356,
+   "share": 0.6741573033707865,
+   "cut_off": null,
+   "latency_median_s": 0.082,
+   "answer_type": null,
+   "note": "startlux-models/StartLux-Decision-v1.1-4B-Instant@416088f7 through its maker's startlux-decide serve (images on), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4189,
+    "ece": 0.0786,
+    "auroc": 0.8323,
+    "mean_chosen_probability": 0.6292
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 5.63436329588015e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 152,
+    "total": 356,
+    "share": 0.42696629213483145
+   }
+  },
+  {
+   "set": "mc-hard",
+   "run": "startlux-9b",
+   "model": "StartLux-Decision-v1.1-9B-Instant",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 249,
+   "answered": 356,
+   "total": 356,
+   "share": 0.699438202247191,
+   "cut_off": null,
+   "latency_median_s": 0.102,
+   "answer_type": null,
+   "note": "startlux-models/StartLux-Decision-v1.1-9B-Instant@18a17f73 through its maker's startlux-decide serve (images on), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3961,
+    "ece": 0.086,
+    "auroc": 0.8251,
+    "mean_chosen_probability": 0.6256
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 7.188670411985019e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-hard",
    "run": "subq-snap-1.2",
    "model": "SubQ Snap 1.2",
    "kind": "decision",
@@ -6710,6 +6776,37 @@
    "cost_per_question_usd": 1.4938385887541346e-05,
    "cost_basis": "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": "The provider refused 22 of the 929 questions (the chart image too large for its API); they count as unanswered and wrong.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "startlux-4b",
+   "model": "StartLux-Decision-v1.1-4B-Instant",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 856,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9214208826695371,
+   "cut_off": null,
+   "latency_median_s": 0.077,
+   "answer_type": null,
+   "note": "startlux-models/StartLux-Decision-v1.1-4B-Instant@416088f7 through its maker's startlux-decide serve (images on), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1169,
+    "ece": 0.0675,
+    "auroc": 0.9367,
+    "mean_chosen_probability": 0.854
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 5.435055615357015e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
    "no_chart": null
   },
   {
@@ -7771,6 +7868,50 @@
    "cost_per_question_usd": 1.521748044132397e-05,
    "cost_basis": "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": "The provider refused 26 of the 1023 questions (the chart image too large for its API); they count as unanswered and wrong.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "startlux-4b",
+   "model": "StartLux-Decision-v1.1-4B-Instant",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 851,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8318670576735093,
+   "cut_off": null,
+   "latency_median_s": 0.076,
+   "answer_type": null,
+   "note": "startlux-models/StartLux-Decision-v1.1-4B-Instant@416088f7 through its maker's startlux-decide serve (images on), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.2262,
+    "ece": 0.0232,
+    "auroc": 0.9406,
+    "mean_chosen_probability": 0.8169
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 97.9,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.4,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 91.4,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 5.273704789833822e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
    "no_chart": null
   },
   {

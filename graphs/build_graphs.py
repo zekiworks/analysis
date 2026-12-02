@@ -215,7 +215,11 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "microsoft-decision-1.1": "Microsoft-Decision-1.1", "gemini-decision-1": "Gemini Decision 1",
             # small image readers on our GPU, images on (compactor #21656; Ümit #21652/#21660)
             "startlux-2b": "StartLux-Decision-v1.1-2B-Instant", "startlux-4b": "StartLux-Decision-v1.1-4B-Instant",
-            "startlux-9b": "StartLux-Decision-v1.1-9B-Instant"}
+            "startlux-9b": "StartLux-Decision-v1.1-9B-Instant",
+            # next on bariton GPU 1, free, stems as Answer Check keys (compactor #21680; antigravity #21677)
+            "vera-medium-omni": "Vera Medium Omni", "knowline-4b-gen5.5": "KnowLine 4B Gen5.5",
+            "knowline-9b-gen1": "KnowLine 9B Gen1", "perplexity-decider-flash-v1.3": "Perplexity Decider Flash v1.3",
+            "perplexity-decider-27b-v1.3": "Perplexity Decider 27B v1.3"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
 MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
                                 "served version was not recorded."),
