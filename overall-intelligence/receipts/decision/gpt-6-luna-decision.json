@@ -1,0 +1,205 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "gpt-6-luna",
+  "row_key": "gpt-6-luna-decision",
+  "setting": {
+    "setup_label": "GPT-6 Luna (Decisions API)",
+    "reasoning": "decision/default",
+    "repo": null,
+    "commit": null,
+    "quantization": null
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "gpt-6-luna",
+        "tag": "Decisions API"
+      },
+      "component": "reading_english",
+      "score_0_100": 80.11882998171845,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.8409506398537477,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:397"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "gpt-6-luna",
+          "kind": "decision"
+        },
+        "component": "logic",
+        "score_0_100": 21.111111111111107,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.3688888888888889,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:luna_en",
+          "logic:luna_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "gpt-6-luna",
+          "kind": "decision"
+        },
+        "status": "missing"
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "gpt-6-luna",
+        "kind": "decision"
+      },
+      "status": "complete",
+      "normal_counts": {
+        "right": 94.0,
+        "questions": 300
+      },
+      "discrimination_counts": {
+        "caught": 155.0,
+        "positives": 235,
+        "false_flags": 197.0,
+        "unreadable_intact": 0.0,
+        "unreadable_broken": 0.0,
+        "negatives": 300
+      },
+      "high_school_counts": {
+        "right": 6.0,
+        "questions": 32
+      },
+      "components": {
+        "normal": 14.166666666666666,
+        "broken_discrimination": 0.2907801418439604,
+        "high_school_math": 0.0
+      },
+      "score_0_100": 11.376950354609928
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "gpt-6-luna",
+          "kind": "decision"
+        },
+        "tool_choice": {
+          "model": "GPT-6 Luna"
+        },
+        "finance": {
+          "model": "GPT-6 Luna",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "GPT-6 Luna"
+          },
+          "status": "complete"
+        }
+      },
+      "components": {
+        "answer_check": 73.32044465925567,
+        "tool_choice": 68.06,
+        "finance_a": 90.40000000000002,
+        "finance_b": 85.90000000000002,
+        "finance_c_robustness_zero_weight": 70.8
+      },
+      "completion": {
+        "answer_check": true,
+        "tool_choice": true,
+        "finance_a_repeats": 3,
+        "finance_b_repeats": 3
+      },
+      "finance_c_weight": 0.0,
+      "status": "complete",
+      "score_0_100": 76.19117786370228
+    }
+  },
+  "score_row": {
+    "row_key": "gpt-6-luna-decision",
+    "model_key": "gpt-6-luna",
+    "display_name": "GPT-6 Luna",
+    "setting": {
+      "setup_label": "GPT-6 Luna (Decisions API)",
+      "reasoning": "decision/default",
+      "repo": null,
+      "commit": null,
+      "quantization": null
+    },
+    "setting_join": {
+      "status": "unverified",
+      "evidence": "No working Decisions API route or reviewed identity exists for the missing required families; chat rows are explicitly excluded."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 80.11882998171845,
+        "reason": null,
+        "components": {
+          "reading_english": 80.11882998171845
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": null,
+        "reason": "missing Logic & Math components: math",
+        "components": {
+          "logic": 21.111111111111107,
+          "math": null
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": 11.376950354609928,
+        "reason": null,
+        "components": {
+          "normal": 14.166666666666666,
+          "broken_discrimination": 0.2907801418439604,
+          "high_school_math": 0.0
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": 76.19117786370228,
+        "reason": null,
+        "components": {
+          "answer_check": 73.32044465925567,
+          "tool_choice": 68.06,
+          "finance_a": 90.40000000000002,
+          "finance_b": 85.90000000000002,
+          "finance_c_robustness_zero_weight": 70.8
+        }
+      }
+    },
+    "overall_score_0_100": null,
+    "coverage": {
+      "complete": 3,
+      "required": 4,
+      "label": "3/4"
+    },
+    "eligible": false,
+    "ineligible_reasons": [
+      "formal-logic-math: missing Logic & Math components: math",
+      "setting join unverified: No working Decisions API route or reviewed identity exists for the missing required families; chat rows are explicitly excluded."
+    ]
+  }
+}

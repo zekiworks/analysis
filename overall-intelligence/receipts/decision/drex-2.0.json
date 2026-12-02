@@ -1,0 +1,213 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "drex-2.0",
+  "row_key": "drex-2.0",
+  "setting": {
+    "setup_label": "Drex 2.0",
+    "reasoning": "decision/default",
+    "repo": "nace-ai/drex-v2.0",
+    "commit": "e646674476744e3826caf62b834054151e2aba51",
+    "quantization": "BF16"
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "drex-2.0"
+      },
+      "component": "reading_english",
+      "score_0_100": 82.40402193784277,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.8592321755027422,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:566",
+        "english:571",
+        "english:576",
+        "english:581",
+        "english:586"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "drex-2.0"
+        },
+        "component": "logic",
+        "score_0_100": 27.333333333333332,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.4186666666666667,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:drex-2.0_en",
+          "logic:drex-2.0_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "drex-2.0"
+        },
+        "component": "math",
+        "score_0_100": 48.740175681923255,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.5899214054553861,
+          "questions": 2163,
+          "options": 5
+        },
+        "runs": [
+          "math:drex-2.0_en",
+          "math:drex-2.0_en_dontknow"
+        ]
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "drex-v2.0",
+        "tag": "our GPU · decision"
+      },
+      "status": "complete",
+      "normal_counts": {
+        "right": 137.0,
+        "questions": 300
+      },
+      "discrimination_counts": {
+        "caught": 23.0,
+        "positives": 235,
+        "false_flags": 24.0,
+        "unreadable_intact": 0.0,
+        "unreadable_broken": 0.0,
+        "negatives": 300
+      },
+      "high_school_counts": {
+        "right": 8.0,
+        "questions": 32
+      },
+      "components": {
+        "normal": 32.08333333333333,
+        "broken_discrimination": 1.7872340425531874,
+        "high_school_math": 6.249999999999998
+      },
+      "score_0_100": 26.24725177304964
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "drex-2.0-local"
+        },
+        "tool_choice": {
+          "model": "Drex 2.0"
+        },
+        "finance": {
+          "model": "Drex 2.0",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "Drex 2.0"
+          },
+          "status": "complete"
+        }
+      },
+      "components": {
+        "answer_check": 73.75543740937651,
+        "tool_choice": 75.81,
+        "finance_a": 93.90000000000002,
+        "finance_b": 94.40000000000002,
+        "finance_c_robustness_zero_weight": 86.8
+      },
+      "completion": {
+        "answer_check": true,
+        "tool_choice": true,
+        "finance_a_repeats": 3,
+        "finance_b_repeats": 3
+      },
+      "finance_c_weight": 0.0,
+      "status": "complete",
+      "score_0_100": 80.4901749637506
+    }
+  },
+  "score_row": {
+    "row_key": "drex-2.0",
+    "model_key": "drex-2.0",
+    "display_name": "Drex 2.0",
+    "setting": {
+      "setup_label": "Drex 2.0",
+      "reasoning": "decision/default",
+      "repo": "nace-ai/drex-v2.0",
+      "commit": "e646674476744e3826caf62b834054151e2aba51",
+      "quantization": "BF16"
+    },
+    "setting_join": {
+      "status": "verified",
+      "evidence": "Reading, Logic and Math are pre-retirement Nace runs whose retained replies identify response.model drex-v2.0. Science and Answer Check use the released nace-ai/drex-v2.0@e646674476744e3826caf62b834054151e2aba51 BF16 checkpoint. The post-retirement hosted Science row that identifies drex-max-v1.2 is excluded."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 82.40402193784277,
+        "reason": null,
+        "components": {
+          "reading_english": 82.40402193784277
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": 38.036754507628295,
+        "reason": null,
+        "components": {
+          "logic": 27.333333333333332,
+          "math": 48.740175681923255
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": 26.24725177304964,
+        "reason": null,
+        "components": {
+          "normal": 32.08333333333333,
+          "broken_discrimination": 1.7872340425531874,
+          "high_school_math": 6.249999999999998
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": 80.4901749637506,
+        "reason": null,
+        "components": {
+          "answer_check": 73.75543740937651,
+          "tool_choice": 75.81,
+          "finance_a": 93.90000000000002,
+          "finance_b": 94.40000000000002,
+          "finance_c_robustness_zero_weight": 86.8
+        }
+      }
+    },
+    "overall_score_0_100": 56.79455079556783,
+    "coverage": {
+      "complete": 4,
+      "required": 4,
+      "label": "4/4"
+    },
+    "eligible": true,
+    "ineligible_reasons": []
+  }
+}

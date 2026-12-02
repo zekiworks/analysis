@@ -1,0 +1,209 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "subq-snap-1.2",
+  "row_key": "subq-snap-1.2",
+  "setting": {
+    "setup_label": "SubQ Snap 1.2",
+    "reasoning": "decision/default",
+    "repo": null,
+    "commit": null,
+    "quantization": null
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "subq-snap-1.2"
+      },
+      "component": "reading_english",
+      "score_0_100": 85.14625228519196,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.8811700182815356,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:1412"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "subq-snap-1.2"
+        },
+        "component": "logic",
+        "score_0_100": 43.11111111111111,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.5448888888888889,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:subq-1.2_en",
+          "logic:subq-1.2_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "subq-snap-1.2"
+        },
+        "component": "math",
+        "score_0_100": 60.87609801202034,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.6870087840961627,
+          "questions": 2163,
+          "options": 5
+        },
+        "runs": [
+          "math:subq-1.2_en",
+          "math:subq-1.2_en_dontknow"
+        ]
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "subq-snap-1.2",
+        "kind": "decision"
+      },
+      "status": "complete",
+      "normal_counts": {
+        "right": 104.0,
+        "questions": 300
+      },
+      "discrimination_counts": {
+        "caught": 51.0,
+        "positives": 235,
+        "false_flags": 49.0,
+        "unreadable_intact": 0.0,
+        "unreadable_broken": 0.0,
+        "negatives": 300
+      },
+      "high_school_counts": {
+        "right": 8.0,
+        "questions": 32
+      },
+      "components": {
+        "normal": 18.333333333333332,
+        "broken_discrimination": 5.368794326241133,
+        "high_school_math": 6.249999999999998
+      },
+      "score_0_100": 15.784485815602835
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "subq-snap-1.2"
+        },
+        "tool_choice": {
+          "model": "SubQ Snap 1.2"
+        },
+        "finance": {
+          "model": "SubQ Snap 1.2",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "SubQ Snap 1.2"
+          },
+          "status": "complete"
+        }
+      },
+      "components": {
+        "answer_check": 84.92025132914449,
+        "tool_choice": 85.44,
+        "finance_a": 96.5,
+        "finance_b": 98.2,
+        "finance_c_robustness_zero_weight": 93.09999999999998
+      },
+      "completion": {
+        "answer_check": true,
+        "tool_choice": true,
+        "finance_a_repeats": 3,
+        "finance_b_repeats": 3
+      },
+      "finance_c_weight": 0.0,
+      "status": "complete",
+      "score_0_100": 88.8051005316578
+    }
+  },
+  "score_row": {
+    "row_key": "subq-snap-1.2",
+    "model_key": "subq-snap-1.2",
+    "display_name": "SubQ Snap 1.2",
+    "setting": {
+      "setup_label": "SubQ Snap 1.2",
+      "reasoning": "decision/default",
+      "repo": null,
+      "commit": null,
+      "quantization": null
+    },
+    "setting_join": {
+      "status": "verified",
+      "evidence": "Every selected row identifies SubQ Snap 1.2. Tool choice is its own 6,627-request by-name run; Preview and 1.1 rows are excluded."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 85.14625228519196,
+        "reason": null,
+        "components": {
+          "reading_english": 85.14625228519196
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": 51.993604561565725,
+        "reason": null,
+        "components": {
+          "logic": 43.11111111111111,
+          "math": 60.87609801202034
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": 15.784485815602835,
+        "reason": null,
+        "components": {
+          "normal": 18.333333333333332,
+          "broken_discrimination": 5.368794326241133,
+          "high_school_math": 6.249999999999998
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": 88.8051005316578,
+        "reason": null,
+        "components": {
+          "answer_check": 84.92025132914449,
+          "tool_choice": 85.44,
+          "finance_a": 96.5,
+          "finance_b": 98.2,
+          "finance_c_robustness_zero_weight": 93.09999999999998
+        }
+      }
+    },
+    "overall_score_0_100": 60.43236079850458,
+    "coverage": {
+      "complete": 4,
+      "required": 4,
+      "label": "4/4"
+    },
+    "eligible": true,
+    "ineligible_reasons": []
+  }
+}

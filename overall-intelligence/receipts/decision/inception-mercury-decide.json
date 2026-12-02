@@ -1,0 +1,193 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "inception-mercury-decide",
+  "row_key": "inception-mercury-decide",
+  "setting": {
+    "setup_label": "Mercury Decide",
+    "reasoning": "decision/default",
+    "repo": null,
+    "commit": null,
+    "quantization": null
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "inception-mercury-decide"
+      },
+      "component": "reading_english",
+      "score_0_100": 82.17550274223035,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.8574040219378428,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:398",
+        "english:400",
+        "english:401",
+        "english:402",
+        "english:403"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "inception-mercury-decide"
+        },
+        "component": "logic",
+        "score_0_100": 31.33333333333333,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.45066666666666666,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:mercury-decide_en",
+          "logic:mercury-decide_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "inception-mercury-decide"
+        },
+        "component": "math",
+        "score_0_100": 41.86315302820157,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.5349052242256126,
+          "questions": 2163,
+          "options": 5
+        },
+        "runs": [
+          "math:mercury-decide_en",
+          "math:mercury-decide_en_dontknow"
+        ]
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "inception-mercury-decide"
+      },
+      "status": "missing"
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "inception-mercury-decide"
+        },
+        "tool_choice": {
+          "model": "Mercury Decide"
+        },
+        "finance": {
+          "model": "Mercury Decide",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "Mercury Decide"
+          },
+          "status": "incomplete"
+        }
+      },
+      "components": {
+        "answer_check": null,
+        "tool_choice": null,
+        "finance_a": null,
+        "finance_b": null,
+        "finance_c_robustness_zero_weight": null
+      },
+      "completion": {
+        "answer_check": false,
+        "tool_choice": false,
+        "finance_a_repeats": 0,
+        "finance_b_repeats": 0
+      },
+      "finance_c_weight": 0.0,
+      "status": "missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b"
+    }
+  },
+  "score_row": {
+    "row_key": "inception-mercury-decide",
+    "model_key": "inception-mercury-decide",
+    "display_name": "Mercury Decide",
+    "setting": {
+      "setup_label": "Mercury Decide",
+      "reasoning": "decision/default",
+      "repo": null,
+      "commit": null,
+      "quantization": null
+    },
+    "setting_join": {
+      "status": "unverified",
+      "evidence": "No working endpoint or reviewed route identity exists for the missing required families."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 82.17550274223035,
+        "reason": null,
+        "components": {
+          "reading_english": 82.17550274223035
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": 36.598243180767454,
+        "reason": null,
+        "components": {
+          "logic": 31.33333333333333,
+          "math": 41.86315302820157
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": null,
+        "reason": "science source row missing",
+        "components": {
+          "normal": null,
+          "broken_discrimination": null,
+          "high_school_math": null
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": null,
+        "reason": "missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b",
+        "components": {
+          "answer_check": null,
+          "tool_choice": null,
+          "finance_a": null,
+          "finance_b": null,
+          "finance_c_robustness_zero_weight": null
+        }
+      }
+    },
+    "overall_score_0_100": null,
+    "coverage": {
+      "complete": 2,
+      "required": 4,
+      "label": "2/4"
+    },
+    "eligible": false,
+    "ineligible_reasons": [
+      "science-domain-reasoning: science source row missing",
+      "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b",
+      "setting join unverified: No working endpoint or reviewed route identity exists for the missing required families."
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "elephant-1",
+  "row_key": "elephant-1",
+  "setting": {
+    "setup_label": "Elephant-1",
+    "reasoning": "decision/default",
+    "repo": "baselabs/elephant-1",
+    "commit": "b3f8a93",
+    "quantization": "BF16"
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "elephant-1"
+      },
+      "component": "reading_english",
+      "score_0_100": 81.7184643510055,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.8537477148080439,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:499"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "elephant-1"
+        },
+        "component": "logic",
+        "score_0_100": 33.0,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.464,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:elephant-1_en",
+          "logic:elephant-1_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "elephant-1"
+        },
+        "component": "math",
+        "score_0_100": 51.68747110494684,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.6134997688395747,
+          "questions": 2163,
+          "options": 5
+        },
+        "runs": [
+          "math:elephant-1_en",
+          "math:elephant-1_en_dontknow"
+        ]
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "baselabs/elephant-1"
+      },
+      "status": "complete",
+      "normal_counts": {
+        "right": 152.0,
+        "questions": 300
+      },
+      "discrimination_counts": {
+        "caught": 39.0,
+        "positives": 235,
+        "false_flags": 57.0,
+        "unreadable_intact": 0.0,
+        "unreadable_broken": 0.0,
+        "negatives": 300
+      },
+      "high_school_counts": {
+        "right": 7.0,
+        "questions": 32
+      },
+      "components": {
+        "normal": 38.333333333333336,
+        "broken_discrimination": 0.0,
+        "high_school_math": 2.3437499999999987
+      },
+      "score_0_100": 30.78385416666667
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "elephant-1"
+        },
+        "tool_choice": {
+          "model": "Elephant-1"
+        },
+        "finance": {
+          "model": "Elephant-1",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "Elephant-1"
+          },
+          "status": "complete"
+        }
+      },
+      "components": {
+        "answer_check": 76.87288545190913,
+        "tool_choice": 88.04,
+        "finance_a": 93.40000000000002,
+        "finance_b": 93.2,
+        "finance_c_robustness_zero_weight": 85.40000000000002
+      },
+      "completion": {
+        "answer_check": true,
+        "tool_choice": true,
+        "finance_a_repeats": 3,
+        "finance_b_repeats": 3
+      },
+      "finance_c_weight": 0.0,
+      "status": "complete",
+      "score_0_100": 85.15115418076367
+    }
+  },
+  "score_row": {
+    "row_key": "elephant-1",
+    "model_key": "elephant-1",
+    "display_name": "Elephant-1",
+    "setting": {
+      "setup_label": "Elephant-1",
+      "reasoning": "decision/default",
+      "repo": "baselabs/elephant-1",
+      "commit": "b3f8a93",
+      "quantization": "BF16"
+    },
+    "setting_join": {
+      "status": "verified",
+      "evidence": "Available rows identify baselabs/elephant-1@b3f8a93 BF16 through the released decision server default setting."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 81.7184643510055,
+        "reason": null,
+        "components": {
+          "reading_english": 81.7184643510055
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": 42.34373555247342,
+        "reason": null,
+        "components": {
+          "logic": 33.0,
+          "math": 51.68747110494684
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": 30.78385416666667,
+        "reason": null,
+        "components": {
+          "normal": 38.333333333333336,
+          "broken_discrimination": 0.0,
+          "high_school_math": 2.3437499999999987
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": 85.15115418076367,
+        "reason": null,
+        "components": {
+          "answer_check": 76.87288545190913,
+          "tool_choice": 88.04,
+          "finance_a": 93.40000000000002,
+          "finance_b": 93.2,
+          "finance_c_robustness_zero_weight": 85.40000000000002
+        }
+      }
+    },
+    "overall_score_0_100": 59.99930206272731,
+    "coverage": {
+      "complete": 4,
+      "required": 4,
+      "label": "4/4"
+    },
+    "eligible": true,
+    "ineligible_reasons": []
+  }
+}

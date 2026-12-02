@@ -1,0 +1,209 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "liquid-d1.2",
+  "row_key": "liquid-d1.2",
+  "setting": {
+    "setup_label": "Liquid d1.2",
+    "reasoning": "decision/default",
+    "repo": null,
+    "commit": null,
+    "quantization": null
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "liquid-d1.2"
+      },
+      "component": "reading_english",
+      "score_0_100": 86.28884826325411,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.8903107861060329,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:1357"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "liquid-d1.2"
+        },
+        "component": "logic",
+        "score_0_100": 36.44444444444444,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.4915555555555556,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:d1.2_en",
+          "logic:d1.2_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "liquid-d1.2"
+        },
+        "component": "math",
+        "score_0_100": 56.88858067498844,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.6551086453999075,
+          "questions": 2163,
+          "options": 5
+        },
+        "runs": [
+          "math:d1.2_en",
+          "math:d1.2_en_dontknow"
+        ]
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "d1.2",
+        "kind": "decision"
+      },
+      "status": "complete",
+      "normal_counts": {
+        "right": 134.0,
+        "questions": 300
+      },
+      "discrimination_counts": {
+        "caught": 16.0,
+        "positives": 235,
+        "false_flags": 20.0,
+        "unreadable_intact": 0.0,
+        "unreadable_broken": 0.0,
+        "negatives": 300
+      },
+      "high_school_counts": {
+        "right": 9.0,
+        "questions": 32
+      },
+      "components": {
+        "normal": 30.83333333333333,
+        "broken_discrimination": 0.14184397163121698,
+        "high_school_math": 10.156249999999996
+      },
+      "score_0_100": 25.19575576241135
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "liquid-d1.2"
+        },
+        "tool_choice": {
+          "model": "d1.2 (Liquid)"
+        },
+        "finance": {
+          "model": "Liquid d1.2",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "d1.2 (Liquid)"
+          },
+          "status": "complete"
+        }
+      },
+      "components": {
+        "answer_check": 81.51280811986467,
+        "tool_choice": 78.48,
+        "finance_a": 93.26666666666667,
+        "finance_b": 95.3,
+        "finance_c_robustness_zero_weight": 82.16666666666667
+      },
+      "completion": {
+        "answer_check": true,
+        "tool_choice": true,
+        "finance_a_repeats": 3,
+        "finance_b_repeats": 3
+      },
+      "finance_c_weight": 0.0,
+      "status": "complete",
+      "score_0_100": 84.43412324794586
+    }
+  },
+  "score_row": {
+    "row_key": "liquid-d1.2",
+    "model_key": "liquid-d1.2",
+    "display_name": "Liquid d1.2",
+    "setting": {
+      "setup_label": "Liquid d1.2",
+      "reasoning": "decision/default",
+      "repo": null,
+      "commit": null,
+      "quantization": null
+    },
+    "setting_join": {
+      "status": "verified",
+      "evidence": "Every selected feed row carries the exact Liquid d1.2 decision identity; no d1, d1.1, d1.2-ultra or chat row is selected."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 86.28884826325411,
+        "reason": null,
+        "components": {
+          "reading_english": 86.28884826325411
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": 46.66651255971644,
+        "reason": null,
+        "components": {
+          "logic": 36.44444444444444,
+          "math": 56.88858067498844
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": 25.19575576241135,
+        "reason": null,
+        "components": {
+          "normal": 30.83333333333333,
+          "broken_discrimination": 0.14184397163121698,
+          "high_school_math": 10.156249999999996
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": 84.43412324794586,
+        "reason": null,
+        "components": {
+          "answer_check": 81.51280811986467,
+          "tool_choice": 78.48,
+          "finance_a": 93.26666666666667,
+          "finance_b": 95.3,
+          "finance_c_robustness_zero_weight": 82.16666666666667
+        }
+      }
+    },
+    "overall_score_0_100": 60.64630995833194,
+    "coverage": {
+      "complete": 4,
+      "required": 4,
+      "label": "4/4"
+    },
+    "eligible": true,
+    "ineligible_reasons": []
+  }
+}

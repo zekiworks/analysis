@@ -1,0 +1,208 @@
+{
+  "schema": "hilde-overall-intelligence-row-receipt-v1",
+  "status": "private review receipt; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "1f10b9528c86743a5353b7ed815bad5f6f9add5302c0d9837e94132f9df77d24",
+  "model_registry_sha256": "e1c397ff9a45e5d4a7c9e4ab87dc1b21d269498dd972290fcacc567a5aeed582",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "model_key": "glide-0.8b",
+  "row_key": "glide-0.8b",
+  "setting": {
+    "setup_label": "GLiDE 0.8B (open)",
+    "reasoning": "decision/default",
+    "repo": "fastino/GLiDE-0.8B",
+    "commit": "9eacdeec79fa48ec52a8d6f54b331376b4bbfaf0",
+    "quantization": "BF16"
+  },
+  "cohort": "decision",
+  "source_bindings": {
+    "english-comprehension-evidence": {
+      "feed": "decision-models/bench-scores.json",
+      "selector": {
+        "model_key": "glide-0.8b"
+      },
+      "component": "reading_english",
+      "score_0_100": 50.86837294332723,
+      "raw": {
+        "metric": "accuracy",
+        "value": 0.6069469835466179,
+        "questions": 547,
+        "options": 5
+      },
+      "runs": [
+        "english:925"
+      ]
+    },
+    "formal-logic-math": {
+      "logic": {
+        "feed": "logic/bench-scores-logic.json",
+        "selector": {
+          "model_key": "glide-0.8b"
+        },
+        "component": "logic",
+        "score_0_100": 11.444444444444445,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.29155555555555557,
+          "questions": 1125,
+          "options": 5
+        },
+        "runs": [
+          "logic:glide-0.8b_en",
+          "logic:glide-0.8b_en_dontknow"
+        ]
+      },
+      "math": {
+        "feed": "logic/bench-scores-math.json",
+        "selector": {
+          "model_key": "glide-0.8b"
+        },
+        "component": "math",
+        "score_0_100": 15.10633379565418,
+        "raw": {
+          "metric": "accuracy",
+          "value": 0.32085067036523346,
+          "questions": 2163,
+          "options": 5
+        },
+        "runs": [
+          "math:glide-0.8b_en",
+          "math:glide-0.8b_en_dontknow"
+        ]
+      }
+    },
+    "science-domain-reasoning": {
+      "feed": "science/results.json",
+      "selector": {
+        "model": "glide-0.8b"
+      },
+      "status": "complete",
+      "normal_counts": {
+        "right": 119.0,
+        "questions": 300
+      },
+      "discrimination_counts": {
+        "caught": 5.0,
+        "positives": 235,
+        "false_flags": 11.0,
+        "unreadable_intact": 0.0,
+        "unreadable_broken": 0.0,
+        "negatives": 300
+      },
+      "high_school_counts": {
+        "right": 7.0,
+        "questions": 32
+      },
+      "components": {
+        "normal": 24.58333333333333,
+        "broken_discrimination": 0.0,
+        "high_school_math": 2.3437499999999987
+      },
+      "score_0_100": 19.783854166666664
+    },
+    "decision-reliability-tools": {
+      "feeds": [
+        "grading/bench-scores.json",
+        "tool-calling/tool-choice.json",
+        "tool-calling/finance-choice.json"
+      ],
+      "selectors": {
+        "grading": {
+          "model_key": "glide-0.8b"
+        },
+        "tool_choice": {
+          "model": "GLiDE 0.8B"
+        },
+        "finance": {
+          "model": "GLiDE 0.8B",
+          "kind": "decision"
+        },
+        "tool_metadata": {
+          "selector": {
+            "model": "GLiDE 0.8B"
+          },
+          "status": "complete"
+        }
+      },
+      "components": {
+        "answer_check": 60.77815369743836,
+        "tool_choice": 80.72,
+        "finance_a": 90.90000000000002,
+        "finance_b": 47.0,
+        "finance_c_robustness_zero_weight": 10.4
+      },
+      "completion": {
+        "answer_check": true,
+        "tool_choice": true,
+        "finance_a_repeats": 3,
+        "finance_b_repeats": 3
+      },
+      "finance_c_weight": 0.0,
+      "status": "complete",
+      "score_0_100": 69.21226147897535
+    }
+  },
+  "score_row": {
+    "row_key": "glide-0.8b",
+    "model_key": "glide-0.8b",
+    "display_name": "GLiDE 0.8B",
+    "setting": {
+      "setup_label": "GLiDE 0.8B (open)",
+      "reasoning": "decision/default",
+      "repo": "fastino/GLiDE-0.8B",
+      "commit": "9eacdeec79fa48ec52a8d6f54b331376b4bbfaf0",
+      "quantization": "BF16"
+    },
+    "setting_join": {
+      "status": "verified",
+      "evidence": "All selected rows identify fastino/GLiDE-0.8B@9eacdee BF16 through glide.server default setting."
+    },
+    "cohort": "decision",
+    "families": {
+      "english-comprehension-evidence": {
+        "score_0_100": 50.86837294332723,
+        "reason": null,
+        "components": {
+          "reading_english": 50.86837294332723
+        }
+      },
+      "formal-logic-math": {
+        "score_0_100": 13.275389120049311,
+        "reason": null,
+        "components": {
+          "logic": 11.444444444444445,
+          "math": 15.10633379565418
+        }
+      },
+      "science-domain-reasoning": {
+        "score_0_100": 19.783854166666664,
+        "reason": null,
+        "components": {
+          "normal": 24.58333333333333,
+          "broken_discrimination": 0.0,
+          "high_school_math": 2.3437499999999987
+        }
+      },
+      "decision-reliability-tools": {
+        "score_0_100": 69.21226147897535,
+        "reason": null,
+        "components": {
+          "answer_check": 60.77815369743836,
+          "tool_choice": 80.72,
+          "finance_a": 90.90000000000002,
+          "finance_b": 47.0,
+          "finance_c_robustness_zero_weight": 10.4
+        }
+      }
+    },
+    "overall_score_0_100": 38.28496942725464,
+    "coverage": {
+      "complete": 4,
+      "required": 4,
+      "label": "4/4"
+    },
+    "eligible": true,
+    "ineligible_reasons": []
+  }
+}
