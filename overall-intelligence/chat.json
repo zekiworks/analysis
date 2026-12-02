@@ -1,0 +1,1158 @@
+{
+  "schema": "hilde-overall-intelligence-scores-v1",
+  "status": "private review draft; no rank or publication",
+  "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
+  "input_receipt_sha256": "717eb751637f1c1c9777fc2b3441b8a8cac0b4dd3b5ea20ee7acf15f9d8f413f",
+  "atlas_revision": "9c740f3aacfc98860c6ae4d12d7db49e2f40e93b",
+  "model_registry_sha256": "7d3d585769ae5e628b89a3c5a9a99aeb917e18040e76f06ca64d99c1d8b3e479",
+  "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
+  "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
+  "cohort": "chat",
+  "rows": [
+    {
+      "row_key": "lfm2.5-24b-a2b--on",
+      "model_key": "lfm2.5-24b-a2b",
+      "display_name": "LFM2.5-24B-A2B",
+      "setting": {
+        "setup_label": "LFM2.5-24B-A2B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Reviewed Chat Combined receipt maps the Reading default-reasoning row and the other available rows to thinking on."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 78.290676416819,
+          "reason": null,
+          "components": {
+            "reading_english": 78.290676416819
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 91.05987055016182,
+          "reason": null,
+          "components": {
+            "logic": 83.33333333333334,
+            "math": 98.7864077669903
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 89.91804078014185,
+          "reason": null,
+          "components": {
+            "normal": 95.41666666666667,
+            "broken_discrimination": 62.43971631205674,
+            "high_school_math": 84.375
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_calling": 92.85714285714286,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/lfm2.5-24b-a2b--on.json",
+      "receipt_sha256": "4027c7366fba1285415e6d21619543e5c5d6dd9e8b0188e320eeca01ccb56ff2"
+    },
+    {
+      "row_key": "claude-opus-5.5--high",
+      "model_key": "claude-opus-5.5",
+      "display_name": "Claude Opus 5.5",
+      "setting": {
+        "setup_label": "Claude Opus 5.5",
+        "reasoning": "high"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Available source rows explicitly identify Claude Opus 5.5 at high reasoning; missing families remain ineligible."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 93.14442413162705,
+          "reason": null,
+          "components": {
+            "reading_english": 93.14442413162705
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic, math",
+          "components": {
+            "logic": null,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": null,
+          "reason": "missing Science sets: tubitak_en",
+          "components": {
+            "normal": null,
+            "broken_discrimination": null,
+            "high_school_math": null
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_calling": null,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 1,
+        "required": 4,
+        "label": "1/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic, math",
+        "science-domain-reasoning: missing Science sets: tubitak_en",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/claude-opus-5.5--high.json",
+      "receipt_sha256": "891c3b4a512672f0a0f842639b467f71912f6c183506ef2081bbba2dffa5376b"
+    },
+    {
+      "row_key": "gemma-4-e2b--on",
+      "model_key": "gemma-4-e2b",
+      "display_name": "Gemma 4 E2B",
+      "setting": {
+        "setup_label": "Gemma 4 E2B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Reviewed Chat Combined rows identify the available Gemma 4 E2B sources as thinking on; missing Finance remains ineligible."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 70.29250457038391,
+          "reason": null,
+          "components": {
+            "reading_english": 70.29250457038391
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 81.0329018338727,
+          "reason": null,
+          "components": {
+            "logic": 66.11111111111111,
+            "math": 95.9546925566343
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 62.21747562056738,
+          "reason": null,
+          "components": {
+            "normal": 68.75,
+            "broken_discrimination": 34.31442080378251,
+            "high_school_math": 41.40625
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 71.14548090865152,
+            "tool_calling": 94.04761904761905,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/gemma-4-e2b--on.json",
+      "receipt_sha256": "f31cb47950ff974cd4950f97945b41332a34e15864f0b912d21887fe9c45ac76"
+    },
+    {
+      "row_key": "granite-4.2-3b--off",
+      "model_key": "granite-4.2-3b",
+      "display_name": "Granite-4.2-3B",
+      "setting": {
+        "setup_label": "Granite-4.2-3B",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Available rows explicitly identify Granite-4.2-3B thinking off; missing families remain ineligible."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 65.26508226691041,
+          "reason": null,
+          "components": {
+            "reading_english": 65.26508226691041
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic, math",
+          "components": {
+            "logic": null,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 87.50854388297873,
+          "reason": null,
+          "components": {
+            "normal": 89.16666666666667,
+            "broken_discrimination": 81.01182033096927,
+            "high_school_math": 80.46875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 52.80328661188979,
+            "tool_calling": 79.36507936507937,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic, math",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/granite-4.2-3b--off.json",
+      "receipt_sha256": "b51e55c03bb8cbaa352ebbca95ce1ccc3bacd1ff9949f65275ddd8c702014bf6"
+    },
+    {
+      "row_key": "granite-4.2-3b--on",
+      "model_key": "granite-4.2-3b",
+      "display_name": "Granite-4.2-3B",
+      "setting": {
+        "setup_label": "Granite-4.2-3B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Reviewed Chat Combined rows identify the available Granite-4.2-3B sources as thinking on; missing Finance remains ineligible."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 68.00731261425959,
+          "reason": null,
+          "components": {
+            "reading_english": 68.00731261425959
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 94.28656187394051,
+          "reason": null,
+          "components": {
+            "logic": 89.55555555555556,
+            "math": 99.01756819232546
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 88.56563608156029,
+          "reason": null,
+          "components": {
+            "normal": 90.41666666666667,
+            "broken_discrimination": 81.39243498817964,
+            "high_school_math": 80.46875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 75.85790236829386,
+            "tool_calling": 92.85714285714286,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/granite-4.2-3b--on.json",
+      "receipt_sha256": "4b2bbfb0a1b54d55730b411d11aafb3a4ee88a1ee3a4e828e75a4c31b39b5648"
+    },
+    {
+      "row_key": "lfm3-1.7b--off",
+      "model_key": "lfm3-1.7b",
+      "display_name": "LFM3-1.7B",
+      "setting": {
+        "setup_label": "LFM3-1.7B",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Toolbench #21220 binds the Finance row to chat_template_kwargs enable_thinking=false; Reading, Logic, Science, Answer Check and Tool Results identify the same off setting."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 64.7318708104814,
+          "reason": null,
+          "components": {
+            "reading_english": 64.7318708104814
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: math",
+          "components": {
+            "logic": 81.8888888888889,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 87.4476285460993,
+          "reason": null,
+          "components": {
+            "normal": 90.41666666666667,
+            "broken_discrimination": 75.24113475177305,
+            "high_school_math": 76.5625
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 77.15364358213077,
+          "reason": null,
+          "components": {
+            "answer_check": 74.89125181246979,
+            "tool_calling": 84.52380952380952,
+            "finance_a": 75.8,
+            "finance_b": 69.8,
+            "finance_c_robustness_zero_weight": 41.0
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: math"
+      ],
+      "receipt_file": "receipts/chat/lfm3-1.7b--off.json",
+      "receipt_sha256": "c457c610bee51bc8eed977b765afa4122f132bd9a692362aa4277745469dad1f"
+    },
+    {
+      "row_key": "lfm3-1.7b--on",
+      "model_key": "lfm3-1.7b",
+      "display_name": "LFM3-1.7B",
+      "setting": {
+        "setup_label": "LFM3-1.7B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "unverified",
+        "evidence": "The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 63.89396709323583,
+          "reason": null,
+          "components": {
+            "reading_english": 63.89396709323583
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic",
+          "components": {
+            "logic": null,
+            "math": 98.67082755432268
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 85.05011081560284,
+          "reason": null,
+          "components": {
+            "normal": 87.08333333333331,
+            "broken_discrimination": 77.03546099290782,
+            "high_school_math": 76.5625
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 75.78540357660704,
+            "tool_calling": 91.66666666666666,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b",
+        "setting join unverified: The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      ],
+      "receipt_file": "receipts/chat/lfm3-1.7b--on.json",
+      "receipt_sha256": "25297ecbdcf4e07ac085d4bab370a4071021fc49722460e34ea3af751c6a715e"
+    },
+    {
+      "row_key": "minicpm5-2b--off",
+      "model_key": "minicpm5-2b",
+      "display_name": "MiniCPM5-2B",
+      "setting": {
+        "setup_label": "MiniCPM5-2B",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Toolbench #21220 binds the Finance row to chat_template_kwargs enable_thinking=false; Reading, Science, Answer Check and Tool Results identify the same off setting."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 59.704448507007925,
+          "reason": null,
+          "components": {
+            "reading_english": 59.704448507007925
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic, math",
+          "components": {
+            "logic": null,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 78.4785904255319,
+          "reason": null,
+          "components": {
+            "normal": 82.49999999999997,
+            "broken_discrimination": 65.48226950354609,
+            "high_school_math": 53.125
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 64.4703153122051,
+          "reason": null,
+          "components": {
+            "answer_check": 66.988883518608,
+            "tool_calling": 81.34920634920636,
+            "finance_a": 62.699999999999996,
+            "finance_b": 25.766666666666666,
+            "finance_c_robustness_zero_weight": 6.466666666666666
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic, math"
+      ],
+      "receipt_file": "receipts/chat/minicpm5-2b--off.json",
+      "receipt_sha256": "e4d9666548081c07c5ad528714ac19325e4ead6de37f5f59911405d86547e120"
+    },
+    {
+      "row_key": "minicpm5-2b--on",
+      "model_key": "minicpm5-2b",
+      "display_name": "MiniCPM5-2B",
+      "setting": {
+        "setup_label": "MiniCPM5-2B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "unverified",
+        "evidence": "The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 72.65386959171235,
+          "reason": null,
+          "components": {
+            "reading_english": 72.65386959171235
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 92.55545281758873,
+          "reason": null,
+          "components": {
+            "logic": 86.07407407407405,
+            "math": 99.0368315611034
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 89.15168439716314,
+          "reason": null,
+          "components": {
+            "normal": 92.91666666666667,
+            "broken_discrimination": 75.87234042553193,
+            "high_school_math": 68.75
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 79.2411793136781,
+            "tool_calling": 90.47619047619048,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b",
+        "setting join unverified: The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      ],
+      "receipt_file": "receipts/chat/minicpm5-2b--on.json",
+      "receipt_sha256": "36f115041f777b6b0a0b725fc38a037713bceee164519cbcdd291af9e0d27e0d"
+    },
+    {
+      "row_key": "muse-ember--max",
+      "model_key": "muse-ember",
+      "display_name": "Muse Ember",
+      "setting": {
+        "setup_label": "Muse Ember",
+        "reasoning": "max"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Available source rows explicitly identify Muse Ember at max reasoning; missing families remain ineligible."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 86.97440585009142,
+          "reason": null,
+          "components": {
+            "reading_english": 86.97440585009142
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 96.90661118816459,
+          "reason": null,
+          "components": {
+            "logic": 94.33333333333333,
+            "math": 99.47988904299584
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": null,
+          "reason": "science source row missing",
+          "components": {
+            "normal": null,
+            "broken_discrimination": null,
+            "high_school_math": null
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_calling": null,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "science-domain-reasoning: science source row missing",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/muse-ember--max.json",
+      "receipt_sha256": "1a8131a9557eb061499e0ac3dd13deb1596684bf4319e37c8900cb9a7bbe369a"
+    },
+    {
+      "row_key": "qwen3.5-2b--off",
+      "model_key": "qwen3.5-2b",
+      "display_name": "Qwen3.5-2B",
+      "setting": {
+        "setup_label": "Qwen3.5-2B",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Toolbench #21220 binds the Finance row to chat_template_kwargs enable_thinking=false; the other source rows identify the same off setting."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 59.095063985374765,
+          "reason": null,
+          "components": {
+            "reading_english": 59.095063985374765
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 74.64817383263984,
+          "reason": null,
+          "components": {
+            "logic": 55.99999999999999,
+            "math": 93.29634766527968
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 47.8385859929078,
+          "reason": null,
+          "components": {
+            "normal": 50.416666666666664,
+            "broken_discrimination": 45.347517730496456,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 49.95047457939192,
+          "reason": null,
+          "components": {
+            "answer_check": 50.24166263895601,
+            "tool_calling": 73.4126984126984,
+            "finance_a": 32.3,
+            "finance_b": 19.9,
+            "finance_c_robustness_zero_weight": 0.0
+          }
+        }
+      },
+      "overall_score_0_100": 57.883074597578585,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/chat/qwen3.5-2b--off.json",
+      "receipt_sha256": "9ead907d3147753f7994571d561b509f7c0bdf091038c5625f2c615437c37bc7"
+    },
+    {
+      "row_key": "qwen3.5-2b--on",
+      "model_key": "qwen3.5-2b",
+      "display_name": "Qwen3.5-2B",
+      "setting": {
+        "setup_label": "Qwen3.5-2B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "unverified",
+        "evidence": "The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 69.83546617915906,
+          "reason": null,
+          "components": {
+            "reading_english": 69.83546617915906
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic, math",
+          "components": {
+            "logic": null,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 41.3145390070922,
+          "reason": null,
+          "components": {
+            "normal": 49.166666666666664,
+            "broken_discrimination": 13.208037825059105,
+            "high_school_math": 0.0
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 70.34799420009666,
+            "tool_calling": 87.3015873015873,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic, math",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b",
+        "setting join unverified: The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      ],
+      "receipt_file": "receipts/chat/qwen3.5-2b--on.json",
+      "receipt_sha256": "71a2c34929195f389e559626f65836962291a0ad8c886693c9f5dcd4a72c134b"
+    },
+    {
+      "row_key": "qwen3.5-4b--off",
+      "model_key": "qwen3.5-4b",
+      "display_name": "Qwen3.5-4B",
+      "setting": {
+        "setup_label": "Qwen3.5-4B",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Toolbench #21220 binds the Finance row to chat_template_kwargs enable_thinking=false; Reading, Science, Answer Check, Tool Results and Finance identify the same off setting."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 75.54844606946983,
+          "reason": null,
+          "components": {
+            "reading_english": 75.54844606946983
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic, math",
+          "components": {
+            "logic": null,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 90.80113031914894,
+          "reason": null,
+          "components": {
+            "normal": 93.75,
+            "broken_discrimination": 85.02836879432624,
+            "high_school_math": 60.9375
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 73.149188243688,
+          "reason": null,
+          "components": {
+            "answer_check": 64.62058965683906,
+            "tool_calling": 91.26984126984127,
+            "finance_a": 69.4,
+            "finance_b": 63.4,
+            "finance_c_robustness_zero_weight": 17.4
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic, math"
+      ],
+      "receipt_file": "receipts/chat/qwen3.5-4b--off.json",
+      "receipt_sha256": "91e3ab6df910617d9ab39d9985a377ca581c68d2b943ee08a2368a202c43e9b5"
+    },
+    {
+      "row_key": "qwen3.5-4b--on",
+      "model_key": "qwen3.5-4b",
+      "display_name": "Qwen3.5-4B",
+      "setting": {
+        "setup_label": "Qwen3.5-4B",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "unverified",
+        "evidence": "The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 83.77513711151737,
+          "reason": null,
+          "components": {
+            "reading_english": 83.77513711151737
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 94.87548158421944,
+          "reason": null,
+          "components": {
+            "logic": 90.44444444444444,
+            "math": 99.30651872399446
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 92.28221409574468,
+          "reason": null,
+          "components": {
+            "normal": 96.25,
+            "broken_discrimination": 85.47517730496455,
+            "high_school_math": 49.21875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 66.21556307394877,
+            "tool_calling": 89.68253968253968,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 3,
+        "required": 4,
+        "label": "3/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b",
+        "setting join unverified: The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      ],
+      "receipt_file": "receipts/chat/qwen3.5-4b--on.json",
+      "receipt_sha256": "2345e61ff1bb28c68e3636cc91a0fe0e3fadfdffdd2aaffa7839b65f4659f1f0"
+    },
+    {
+      "row_key": "qwen3.8-flash--off",
+      "model_key": "qwen3.8-flash",
+      "display_name": "Qwen3.8 Flash",
+      "setting": {
+        "setup_label": "Qwen3.8 Flash",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Available source rows explicitly identify Qwen3.8 Flash with reasoning off; missing families remain ineligible."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 83.77513711151737,
+          "reason": null,
+          "components": {
+            "reading_english": 83.77513711151737
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 95.90437663738633,
+          "reason": null,
+          "components": {
+            "logic": 92.44444444444444,
+            "math": 99.36430883032823
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": null,
+          "reason": "science source row missing",
+          "components": {
+            "normal": null,
+            "broken_discrimination": null,
+            "high_school_math": null
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_calling": null,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "science-domain-reasoning: science source row missing",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b"
+      ],
+      "receipt_file": "receipts/chat/qwen3.8-flash--off.json",
+      "receipt_sha256": "4315e504e1525494a6e99b4a8ac7135498a847dbd13c431f142982b4a5b44655"
+    },
+    {
+      "row_key": "qwen3.8-27b--low",
+      "model_key": "qwen3.8-27b",
+      "display_name": "Qwen3.8-27B",
+      "setting": {
+        "setup_label": "Qwen3.8-27B",
+        "reasoning": "low"
+      },
+      "setting_join": {
+        "status": "unverified",
+        "evidence": "The Finance row and Tool Results runs do not carry a reviewed mapping to the low reasoning setting."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 86.28884826325411,
+          "reason": null,
+          "components": {
+            "reading_english": 86.28884826325411
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 95.78656187394051,
+          "reason": null,
+          "components": {
+            "logic": 92.55555555555556,
+            "math": 99.01756819232546
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": null,
+          "reason": "missing Science sets: math_en, physics_en, chemistry_en, biology_en, geometry_en, logic_en, math_broken_en, physics_broken_en, chemistry_broken_en, biology_broken_en, geometry_broken_en, logic_broken_en",
+          "components": {
+            "normal": null,
+            "broken_discrimination": null,
+            "high_school_math": null
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_calling": null,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "science-domain-reasoning: missing Science sets: math_en, physics_en, chemistry_en, biology_en, geometry_en, logic_en, math_broken_en, physics_broken_en, chemistry_broken_en, biology_broken_en, geometry_broken_en, logic_broken_en",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_calling, finance_a, finance_b",
+        "setting join unverified: The Finance row and Tool Results runs do not carry a reviewed mapping to the low reasoning setting."
+      ],
+      "receipt_file": "receipts/chat/qwen3.8-27b--low.json",
+      "receipt_sha256": "ab67095b41254d09915b0a0e9d30b784dc03862f2d334416c2aa3875bb5d4e29"
+    },
+    {
+      "row_key": "raon-1-nano--off",
+      "model_key": "raon-1-nano",
+      "display_name": "Raon-1 nano",
+      "setting": {
+        "setup_label": "Raon-1 nano",
+        "reasoning": "off"
+      },
+      "setting_join": {
+        "status": "verified",
+        "evidence": "Toolbench #21220 records off as this model's only setting and binds its Finance row; the other source rows identify the same setting."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 42.18464351005484,
+          "reason": null,
+          "components": {
+            "reading_english": 42.18464351005484
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 71.63638465094775,
+          "reason": null,
+          "components": {
+            "logic": 56.33333333333332,
+            "math": 86.93943596856218
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 40.00793439716312,
+          "reason": null,
+          "components": {
+            "normal": 43.33333333333333,
+            "broken_discrimination": 28.316784869976352,
+            "high_school_math": 21.875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 54.27263377753228,
+          "reason": null,
+          "components": {
+            "answer_check": 40.647655872402126,
+            "tool_calling": 79.76190476190477,
+            "finance_a": 59.29999999999999,
+            "finance_b": 34.6,
+            "finance_c_robustness_zero_weight": 11.1
+          }
+        }
+      },
+      "overall_score_0_100": 52.0253990839245,
+      "coverage": {
+        "complete": 4,
+        "required": 4,
+        "label": "4/4"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "receipt_file": "receipts/chat/raon-1-nano--off.json",
+      "receipt_sha256": "5bd64e8aec8eddc340e5502cbe913067af7e932e3558898c126565976f176f10"
+    },
+    {
+      "row_key": "raon-1-nano--on",
+      "model_key": "raon-1-nano",
+      "display_name": "Raon-1 nano",
+      "setting": {
+        "setup_label": "Raon-1 nano",
+        "reasoning": "on"
+      },
+      "setting_join": {
+        "status": "unverified",
+        "evidence": "The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      },
+      "cohort": "chat",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 61.151736745886645,
+          "reason": null,
+          "components": {
+            "reading_english": 61.151736745886645
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: logic, math",
+          "components": {
+            "logic": null,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 49.319281914893615,
+          "reason": null,
+          "components": {
+            "normal": 57.5,
+            "broken_discrimination": 14.836879432624105,
+            "high_school_math": 21.875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: finance_a, finance_b",
+          "components": {
+            "answer_check": 63.82310294828418,
+            "tool_calling": 88.88888888888889,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 4,
+        "label": "2/4"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: logic, math",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: finance_a, finance_b",
+        "setting join unverified: The Finance row lacks a thinking/reasoning field, so it cannot yet be joined to on rather than off."
+      ],
+      "receipt_file": "receipts/chat/raon-1-nano--on.json",
+      "receipt_sha256": "e9b13267fd8f514c1e788a82d2e1853900e3d3a2385169c695f36ec49458f3f8"
+    }
+  ]
+}
