@@ -139,6 +139,9 @@ def tags(setups: Iterable[dict[str, Any]], decision: Callable[[dict[str, Any]], 
                     parts += [reasoning_word(run["reasoning"]), "chat"]
                 if run.get("perplexity_mode"):
                     parts.append("with web")
+                # a chat setup's route where display_names.routes names one: the frontier models' clean route
+                # ("direct", toolbench's subscription adapter; logic #22294) beside their command-line setups
+                parts.append(routes.get(str(run["run"]), ""))
             if snapshot(run, config):
                 parts.append(snapshot(run, config))
             found[run["run"]] = SEPARATOR.join(filter(None, parts))

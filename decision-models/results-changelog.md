@@ -2,6 +2,11 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 44644134 (3 December 2026)
+
+- GPT-6.2 Astra's English reading through the clean route, tagged "direct" (toolbench's direct subscription adapter, our prompt only; logic #22294): 525/547 (run 1670; reasoning high, one question per request; nothing billed, cost at the API list price).
+- The clean-route English runs of Claude Opus 5.5, GPT-6.2 Sol, Qwen4 Max and Kimi K3.1 Pro now carry the "direct" tag too (a chat setup's route shows in its tag); no score changes.
+
 ## Results 7534cd81 (2 December 2026)
 
 - Drex Max v1.2, asked by its own id on Nace.AI's API (Ümit #22344): English reading 490/547 (89.6%), and the same questions with the "I don't know" option (runs 1673, 1674). Every reply names `drex-max-v1.2`; Nace serves it since retiring v1.1 on 25 November. Its own setup, apart from the November Drex Max v1.1 runs.

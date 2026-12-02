@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "7534cd81",
-  "updated": "2026-12-02T21:54:55Z",
+  "results_version": "44644134",
+  "updated": "2026-12-02T23:24:14Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -477319,6 +477319,88 @@
       }
     ],
     "english_only": [
+      {
+        "name": "GPT-6.2 Astra",
+        "model": "openai-codex/gpt-6.2-astra",
+        "provider": "copilot",
+        "reasoning": "high",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1670,
+        "runs": [
+          1670
+        ],
+        "dates": [
+          "2026-12-02"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+        ],
+        "parameters_read": "2026-11-20",
+        "setup_of": "gpt-6.2-astra",
+        "group": "chat",
+        "access": "GitHub Copilot through Can's Copilot bridge, Copilot subscription",
+        "billing": "subscription",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": null,
+        "cost": {
+          "english": {
+            "usd": 2.321192,
+            "per_1000": 4.243495429616088,
+            "basis": "subscription",
+            "billing": "subscription",
+            "tokens": {
+              "input_tokens": 214109,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 15208
+            },
+            "requests": 547,
+            "price": {
+              "basis": "OpenAI's API list price",
+              "source": "https://developers.openai.com/api/docs/pricing",
+              "date": "2026-11-20",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 8.0,
+                "cached_input_tokens": 0.4,
+                "cache_write_input_tokens": 10.0,
+                "cache_write_1h_input_tokens": 8.0,
+                "output_tokens": 40.0
+              },
+              "text": "$8 input, $0.40 cached input, $10 cache writes, $40 output per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 1.965407864190638,
+            "p90_request_seconds": 5.2979572981595995,
+            "concurrency": 1,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 525,
+          "wrong": 22,
+          "invalid": 0,
+          "accuracy": 0.9597806215722121
+        }
+      },
       {
         "name": "GPT-6.2 Sol",
         "model": "openai-codex/gpt-6.2-sol",
