@@ -2,9 +2,9 @@
   "schema": "hilde-overall-intelligence-scores-v1",
   "status": "private review draft; no rank or publication",
   "definition_manifest_sha256": "0d7e0b07a5fe9f2a5a4634737bedcf46bda7b571d091d60d182ddf5a00552405",
-  "input_receipt_sha256": "89baefe1b99e4b83bd2ace3074bb13e9087742237c3d35f1818fbba56ba5cc37",
-  "atlas_revision": "cb048909652d9d92d4959927c967d6be916aaf87",
-  "model_registry_sha256": "d2b3cf52b3e94569216fc2104936e2aa8613797027aa5b6acbe7e59d8b59a244",
+  "input_receipt_sha256": "c6abef4bb6835068cacd7ed7ce61d795f602ff9a7440d78b32a6a132805d9160",
+  "atlas_revision": "8aa584be00aada39a40938ab91584fae6e512ca5",
+  "model_registry_sha256": "94cc0754742c55216a305bc01ff04fb9f0c8a2969519c6822048522c2eb2df0f",
   "scorer_sha256": "20b4fea61bd77b6509de65aef9dd21fcb831721fb0bde8a26b3c07879afd76e9",
   "score_validator_sha256": "c36371369e90c2949c75451db8cb44e0160f0359ec3a68beaaf112f96d8a62e4",
   "cohort": "decision",
@@ -71,7 +71,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/liquid-d1.3-ultra.json",
-      "receipt_sha256": "283a293ad404038097a9ac354236865f7298b35a9d0ce0e7c4d00f04af5db8f4"
+      "receipt_sha256": "26b16cd3a61402cec20e0ef71b62f2cfac3ef36ad75bca1e462f64ec77a3c384"
     },
     {
       "row_key": "drex-2.0",
@@ -85,8 +85,8 @@
         "quantization": "BF16"
       },
       "setting_join": {
-        "status": "unverified",
-        "evidence": "Reading, Logic and Math use the requested hosted Nace drex-v2.0 route while Answer Check uses local BF16 checkpoint e6466744; no reviewed route-equivalence attestation is bound. Retained Science replies requested as drex-v2.0 identify drex-max-v1.2 and are excluded."
+        "status": "verified",
+        "evidence": "Reading, Logic and Math are pre-retirement Nace runs whose retained replies identify response.model drex-v2.0. Science and Answer Check use the released nace-ai/drex-v2.0@e646674476744e3826caf62b834054151e2aba51 BF16 checkpoint. The post-retirement hosted Science row that identifies drex-max-v1.2 is excluded."
       },
       "cohort": "decision",
       "families": {
@@ -106,12 +106,12 @@
           }
         },
         "science-domain-reasoning": {
-          "score_0_100": null,
-          "reason": "science source row missing",
+          "score_0_100": 26.24725177304964,
+          "reason": null,
           "components": {
-            "normal": null,
-            "broken_discrimination": null,
-            "high_school_math": null
+            "normal": 32.08333333333333,
+            "broken_discrimination": 1.7872340425531874,
+            "high_school_math": 6.249999999999998
           }
         },
         "decision-reliability-tools": {
@@ -126,19 +126,16 @@
           }
         }
       },
-      "overall_score_0_100": null,
+      "overall_score_0_100": 56.79455079556783,
       "coverage": {
-        "complete": 3,
+        "complete": 4,
         "required": 4,
-        "label": "3/4"
+        "label": "4/4"
       },
-      "eligible": false,
-      "ineligible_reasons": [
-        "science-domain-reasoning: science source row missing",
-        "setting join unverified: Reading, Logic and Math use the requested hosted Nace drex-v2.0 route while Answer Check uses local BF16 checkpoint e6466744; no reviewed route-equivalence attestation is bound. Retained Science replies requested as drex-v2.0 identify drex-max-v1.2 and are excluded."
-      ],
+      "eligible": true,
+      "ineligible_reasons": [],
       "receipt_file": "receipts/decision/drex-2.0.json",
-      "receipt_sha256": "1ef63113ff7b675b9084a4beb61f2cb6b99bbff33ef611447e2a2b3466c62830"
+      "receipt_sha256": "aff5cf72e781bc43c5d64ce88f42af5f4758ce9c38b210f049c1477579b3f26c"
     },
     {
       "row_key": "verdin-4b-v1.1",
@@ -202,7 +199,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/verdin-4b-v1.1.json",
-      "receipt_sha256": "8c7de197bd149a2abcfbb21ea51efc0af921a64bbd1a4cc2bd730c6ac748e9e9"
+      "receipt_sha256": "195ac094e31543463a2314788e58959c3c35ed0027b729765adf9d026d2b04c8"
     },
     {
       "row_key": "bison-1",
@@ -268,7 +265,7 @@
         "formal-logic-math: missing Logic & Math components: logic, math"
       ],
       "receipt_file": "receipts/decision/bison-1.json",
-      "receipt_sha256": "b803caf2303eab52a62b180641fe7840752fa5a2e3d85ca3c7bee1e88b6d91db"
+      "receipt_sha256": "12c7da37d12017d90e4a269cd255d75359ca82bb759c6c42e87c6d8ad04e9d24"
     },
     {
       "row_key": "glide-2b",
@@ -332,7 +329,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/glide-2b.json",
-      "receipt_sha256": "c810860d63b4e596135c637255e25d3eaa142a3c3d33e6a08f391cddf7da2024"
+      "receipt_sha256": "8d4cb3f38df91fed1d9ae88b139a0dbb5f659051c8b897154acfed00d0d97576"
     },
     {
       "row_key": "glide-0.8b",
@@ -396,7 +393,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/glide-0.8b.json",
-      "receipt_sha256": "4b8a1376e25f468af5dd0cecbf08693ee177c0243e7babe242bb4b7a02fef57c"
+      "receipt_sha256": "7f46cac97240bd482550b50fd769ea5b2a070b43cc6441338b6f53155219dc61"
     },
     {
       "row_key": "liquid-d1-2b",
@@ -460,7 +457,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/liquid-d1-2b.json",
-      "receipt_sha256": "25f7e0585ce1f866337e851ef54590d1d32cffb0a6978553a1e8e9b520b04bc9"
+      "receipt_sha256": "416db784f738effc24765aba822fa321a7cf6d1e3da15b5318f0dbf22f7bf82f"
     },
     {
       "row_key": "perplexity-decider-flash-v1.3",
@@ -524,7 +521,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/perplexity-decider-flash-v1.3.json",
-      "receipt_sha256": "2d86d974108789de1911ab9dd8c1e33b615eb8f4742e8d5acdf4c0a64fe625a7"
+      "receipt_sha256": "3342b6051bc0b9e676b46b3e8f0f6bff6ad6134d677ff82c00092d47fb576d99"
     },
     {
       "row_key": "knowline-2b-gen1",
@@ -588,7 +585,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/knowline-2b-gen1.json",
-      "receipt_sha256": "7e47c20cffac809fae0ff9597fd7fd73c3b36befa06f907e28c46f455de119b7"
+      "receipt_sha256": "b5a2bd48d3d02547beec5ccb9e8873e41b5632aede4e4f7448f1db94ab731821"
     },
     {
       "row_key": "chinese-decision-pointer-4b",
@@ -652,7 +649,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/chinese-decision-pointer-4b.json",
-      "receipt_sha256": "502c94c169d093be3e836750a848bb0704377b72b97347a427b87260edc0153a"
+      "receipt_sha256": "03976b1dc70e6f396af3ae55f9b03c58e9065cbf500e393ae39fb8be5b58cd9a"
     },
     {
       "row_key": "fastino-glide-v1.2",
@@ -716,7 +713,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/fastino-glide-v1.2.json",
-      "receipt_sha256": "ac892fb7cd867a1cd8c99c2abaa075848c99e55fc872c89390d76935832a5007"
+      "receipt_sha256": "a2862ccb420c0517a8f96d91f3ea77e673e47a6906b9bf9b94257e6518fcd9c1"
     },
     {
       "row_key": "clef-omni",
@@ -780,7 +777,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/clef-omni.json",
-      "receipt_sha256": "ef3926979e10dc306a0b95ec6fd9bbf4025830c4e93dcaa83895f601046231da"
+      "receipt_sha256": "95cc5a23539188f5a16e805302c67b6c1c333d30b59a04aaa19946a3648c3cd6"
     },
     {
       "row_key": "perplexity-decider-27b-v1.3",
@@ -844,7 +841,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/perplexity-decider-27b-v1.3.json",
-      "receipt_sha256": "d99a17b8bb5171f2f2c866fc735d8516d6800fee305a029a1c16a462bfe4de88"
+      "receipt_sha256": "5f34331ffebf2797948395c6a180b462af3e8f680f0022c8cd44abed037cf792"
     },
     {
       "row_key": "clef",
@@ -908,7 +905,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/clef.json",
-      "receipt_sha256": "e9b7be7b98221a257ed7c211852fa28e390cc5a7787e1333618752889a730c5f"
+      "receipt_sha256": "6aee53d654c6bf87418bae7958f39e171f52ee2822d0ed78960ee6a55e26cf43"
     },
     {
       "row_key": "elephant-1",
@@ -972,7 +969,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/elephant-1.json",
-      "receipt_sha256": "4b4582cc05e38fa0b9ba2f4c661636a69f82c3f0b352c0e9748587c77fca1d3b"
+      "receipt_sha256": "97d4ecb79fee706b5a31d039571f517786393858b84aeaef8ad20af4bcfcd250"
     },
     {
       "row_key": "drex-max-1.1",
@@ -1039,22 +1036,22 @@
         "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check"
       ],
       "receipt_file": "receipts/decision/drex-max-1.1.json",
-      "receipt_sha256": "89d0997a502b4ff6f73931eeb4ffd9ad1b2bb8fa99dd72964e6be7b3705d49ed"
+      "receipt_sha256": "94a68bc63f9ef437536ab6ef77b1588c95000518c79a41668d15867ca74c6072"
     },
     {
       "row_key": "celeris-1.1-decision",
       "model_key": "celeris-1.1-decision",
-      "display_name": "Celeris 1.1 Decision",
+      "display_name": "Celeris-1.1 Decision",
       "setting": {
-        "setup_label": "Celeris 1.1 Decision",
+        "setup_label": "Celeris-1.1 Decision",
         "reasoning": "decision/default",
         "repo": null,
         "commit": null,
         "quantization": null
       },
       "setting_join": {
-        "status": "unverified",
-        "evidence": "No reviewed route identity joins the existing Celeris 1.1 rows to every required family."
+        "status": "verified",
+        "evidence": "Every selected row carries the exact Celeris 1.1 decision identity: model_key celeris-1.1-decision in Reading, Logic, Math and Answer Check; model celeris-1.1-decision in Science; Celeris-1.1 Decision in Tool choice; and Celeris 1.1 in Finance. Celeris-1 rows are excluded."
       },
       "cohort": "decision",
       "families": {
@@ -1094,18 +1091,16 @@
           }
         }
       },
-      "overall_score_0_100": null,
+      "overall_score_0_100": 56.44838251108243,
       "coverage": {
         "complete": 4,
         "required": 4,
         "label": "4/4"
       },
-      "eligible": false,
-      "ineligible_reasons": [
-        "setting join unverified: No reviewed route identity joins the existing Celeris 1.1 rows to every required family."
-      ],
+      "eligible": true,
+      "ineligible_reasons": [],
       "receipt_file": "receipts/decision/celeris-1.1-decision.json",
-      "receipt_sha256": "0ac270fb3edc83693b29d6ec595fe68b7392040bd8af1bdacee20093be3db57e"
+      "receipt_sha256": "61a86a1a9241f5616dda35d4497d5260cd49cb39190a075c1915ba9ded3cb327"
     },
     {
       "row_key": "inception-mercury-decide",
@@ -1173,7 +1168,7 @@
         "setting join unverified: No working endpoint or reviewed route identity exists for the missing required families."
       ],
       "receipt_file": "receipts/decision/inception-mercury-decide.json",
-      "receipt_sha256": "7baa9ebc3e005f856fc9b6b86109e26f37aa2361e6a42e7c3d93f14971c3c0a3"
+      "receipt_sha256": "6a61dd844d1a936c37c910516c080a0e67a69306fbee1f573c5289a40939a638"
     },
     {
       "row_key": "gpt-6-luna-decision",
@@ -1240,7 +1235,7 @@
         "setting join unverified: No working Decisions API route or reviewed identity exists for the missing required families; chat rows are explicitly excluded."
       ],
       "receipt_file": "receipts/decision/gpt-6-luna-decision.json",
-      "receipt_sha256": "16a0dcb0f0c308795677a48e73644849f18c92362565c3fd279ac531f7c3e39e"
+      "receipt_sha256": "70cce8d238257e4c36d458913bf746a1174c969dc2b13b2820003caaf673622f"
     },
     {
       "row_key": "liquid-d1.2",
@@ -1304,7 +1299,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/liquid-d1.2.json",
-      "receipt_sha256": "2e2beaf8eb52462382417bb971009d7d01c92b413922c8573bb4669f42964389"
+      "receipt_sha256": "816652917abca900c03dd47cab2026be696550bf6689788e73443ae761b82785"
     },
     {
       "row_key": "liquid-d1.2-ultra",
@@ -1368,7 +1363,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/liquid-d1.2-ultra.json",
-      "receipt_sha256": "1af35ff332cdbdd82f120ce889d4a736ded5dc2e823c82e0d069f9b12d8df7a3"
+      "receipt_sha256": "cc9a8f5236895440b8e30abd55260e03b81f77c1a8aeaaf6357d300c59c73898"
     },
     {
       "row_key": "subq-snap-1.2",
@@ -1432,7 +1427,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/subq-snap-1.2.json",
-      "receipt_sha256": "ce5277328bbcf263cc5623a120a39dfa0352bcc5c00d33bc5e6ee8becbdc5864"
+      "receipt_sha256": "ae7ae6973c142e8f3203a46417bac34b6ec293224ff8e24a130198a8d5da6e0d"
     },
     {
       "row_key": "microsoft-decision-1.1",
@@ -1496,7 +1491,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/microsoft-decision-1.1.json",
-      "receipt_sha256": "2c642d6f150eb95c6f2cbcc325f28b628a3c9841cd1e1cbc6a76b920212dc205"
+      "receipt_sha256": "ccb4941693bd204ef8e6d3fc18f626e2f75cb6d3ed57dc4579a1b1c47ab7c18e"
     },
     {
       "row_key": "jev-1.14.0",
@@ -1560,7 +1555,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/jev-1.14.0.json",
-      "receipt_sha256": "9f0378241211a9f152d3b4c8c1fba54d4042d2a293d9af820cf7a1660ecb0f19"
+      "receipt_sha256": "d18eacaed1671fd45c6294eddb690ee5d55aee9e112a939042120a89641a67fc"
     },
     {
       "row_key": "gemini-decision-1",
@@ -1624,7 +1619,7 @@
       "eligible": true,
       "ineligible_reasons": [],
       "receipt_file": "receipts/decision/gemini-decision-1.json",
-      "receipt_sha256": "47133689fa971a89e2abb6ed5a5d80913f729837447f4bee20b8822e3df3ceee"
+      "receipt_sha256": "ed5719b5412ac1fb7411f96f36aa47977dbbcf5c81de766a9de3be8f4926cf05"
     }
   ]
 }
