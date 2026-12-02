@@ -200,13 +200,20 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             # Ümit's index models that read images (compactor #21303/#21316)
             "clef-omni": "Clef-Omni", "clef": "Clef", "clef-flash": "Clef-Flash", "glide-v1.2": "GLiDE v1.2",
             "liquid-d1.2": "Liquid d1.2", "liquid-d1.2-ultra": "Liquid d1.2-ultra", "subq-snap-1.2": "SubQ Snap 1.2",
-            "drex-max-v1.1": "Drex Max v1.1",
+            # Nace retired drex-max-v1.1 on 25 Nov and forwards it to v1.2; these runs kept no reply 'model', so no
+            # version is claimed and the row joins no Drex Max row elsewhere (compactor #21442/#21444, grading #21443)
+            "drex-max-v1.1": "Drex Max (requested as v1.1)",
             # KnowLine stays among the decision models (Ümit #21346; compactor #21351); d3 and the other image readers
             # are named as compactor sends their stems
             "knowline-9b-gen2": "KnowLine 9B Gen2", "knowline-2b-gen1": "KnowLine 2B Gen1",
             # compactor's queue after GLiDE v1.2 (#21336/#21373): stems equal to their Answer Check model keys
             "vllm-sr-d3": "vLLM-SR d3", "vllm-sr-d3-ultra": "vLLM-SR d3-ultra", "onejev-27b": "OneJev-27B", "glide-27b": "GLiDE 27B",
             "glide-2b": "GLiDE 2B", "glide-0.8b": "GLiDE 0.8B"}
+# the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
+MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
+                                "served version was not recorded."),
+              **{stem: "The served model version was not recorded for this API run."
+                 for stem in ("liquid-d1.2", "liquid-d1.2-ultra", "subq-snap-1.2")}}
 # decision models run through their maker's API: priced at the list price on the input tokens each request reported
 # (output is free on these decision APIs) (compactor #20092, #21333): price per 1M input, its source, the maker's API
 MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
@@ -260,7 +267,7 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                        f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "
                                        "not an invoice)" if cost is not None else
                                        "Our GPU: the run's time could not be dated, so its GPU time is unknown"),
-                        "caveat": None})
+                        "caveat": MC_CAVEATS.get(base)})
     # one row per model (Ümit #20074: no double rows): the run without the chart goes into its chart row's details
     floors = {(r["set"], r["model"]): r for r in out if r["no_image"]}
     rows = [r for r in out if not r["no_image"]]
