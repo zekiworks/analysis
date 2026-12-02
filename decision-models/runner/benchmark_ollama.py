@@ -839,6 +839,16 @@ PRICES: dict[tuple[str, str], Price] = {
         0.06, 0.15, applies_to="weights",
     ),
 }
+# The frontier chat models through toolbench's direct subscription adapter (--provider copilot with its URL; our prompt
+# only; Ümit #22247, logic #22294): nothing billed on the subscriptions, so each run's cost is the same tokens at the
+# model's API list price, the price its other route already uses.
+PRICES.update({("copilot", direct): PRICES[other] for direct, other in (
+    ("anthropic/claude-opus-5-5", ("claude", "claude-opus-5-5")),
+    ("openai-codex/gpt-6.2-sol", ("openai", "gpt-6.2-sol")),
+    ("openai-codex/gpt-6.2-astra", ("openai", "gpt-6.2-astra")),
+    ("alibaba-token-plan/qwen4-max", ("openrouter-chat", "qwen/qwen4-max")),
+    ("kimi-code/k3.1-pro", ("openrouter-chat", "moonshotai/kimi-k3.1-pro")),
+)})
 # Prices of runs with --perplexity-mode web_grounding, by (provider, model). A grounded request runs one Fast Search per
 # question at $0.001 ("Questions that produce the same search query share one search"; a failed or timed-out search is
 # not billed), on top of its input tokens, which include the search evidence (usage.input_tokens). The runner sends one

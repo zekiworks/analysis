@@ -557,6 +557,13 @@ MODELS: dict[str, dict[str, Any]] = {
         "Drex Max v1 weights; Nace publishes no weights for it. Nace bills $0.03 per million input tokens during its launch, "
         "half the $0.06 list price the cost here uses.",
     },
+    # Nace.AI's hosted Drex Max v1.2, asked by its own id (Ümit #22344); every reply names drex-max-v1.2.
+    "drex-max-v1.2": {
+        "name": "Drex Max v1.2",
+        "note": "Nace.AI's hosted Drex Max v1.2 (drex-max-v1.2), asked by its own id on 2 December 2026; Nace has served it "
+        "since retiring drex-max-v1.1 on 25 November, and publishes no weights or size for it. Cost at Nace's $0.06 per "
+        "million input tokens, its Drex Max list price (no separate v1.2 rate is listed).",
+    },
     # It ran on one RTX PRO 6000 Blackwell (96 GB).
     "drex-max-v1": {
         "name": "Drex Max v1",
@@ -1094,6 +1101,8 @@ SIZES: dict[str, dict[str, Any]] = {
     # Hosted Drex Max v1.1; the open Drex Max v1 weights are another checkpoint.
     "drex-max-v1.1": {"total": None, "sources": ["https://console.nace.ai/docs/drex/reference/models",
                                                  "https://console.nace.ai/docs/drex/guides/drex-max"], "read": READ},
+    # Hosted Drex Max v1.2, which Nace serves since retiring v1.1 on 25 Nov (zeki #21435); no size published either.
+    "drex-max-v1.2": {"total": None, "sources": ["https://console.nace.ai/docs/drex/reference/models"], "read": "2026-12-02"},
     # Fastino's hosted GLiDE as it answered on 6 October 2026. Fastino's post of 5 November gives 26.09B for the GLiDE 27B
     # its API serves now; the hosted model answered differently from the open v1.2 checkpoint before (the note under
     # MODELS), so that figure is not this run's.
@@ -1675,6 +1684,12 @@ RTX_OF: dict[str, str] = {
     "turion-ai/turion-jev-31b-rtx": "turion-ai/turion-jev-31b",
 }
 SETUP_OF.update(RTX_OF)
+# The frontier chat models through toolbench's direct subscription adapter (provider 'copilot' in the runner; our
+# prompt only, no CLI or agent context; Ümit #22247, logic #22294): the same models as their other setups, whose name
+# and size records they take; the route tag (display_names.routes: "direct") tells them apart.
+SETUP_OF.update({"anthropic/claude-opus-5-5": "claude-opus-5-5", "openai-codex/gpt-6.2-sol": "gpt-6.2-sol",
+                 "openai-codex/gpt-6.2-astra": "gpt-6.2-astra", "alibaba-token-plan/qwen4-max": "qwen/qwen4-max",
+                 "kimi-code/k3.1-pro": "moonshotai/kimi-k3.1-pro"})
 MODELS.update({setup: dict(MODELS[base]) for setup, base in SETUP_OF.items()})
 SIZES.update({setup: SIZES[base] for setup, base in SETUP_OF.items()})
 for _setup, _base in RTX_OF.items():
