@@ -57,6 +57,9 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
 # (Ümit #20072/#20074, compactor #20076)
 NAMES.update({stem.removesuffix("-think") + "-nothink": (name, "thinking off", route)
               for stem, (name, mode, route) in list(NAMES.items()) if stem.endswith("-think")})
+# our own fine-tunes (compactor's Qwen3.5-4B chart student, Can #20663) are experiments, not published models: left out
+# of the public tab until Can says otherwise; their scores go to compactor's own report
+OWN_EXPERIMENTS = ("-charts-",)
 GPU_HOUR_USD = 2.49  # the estimate Tool Calling and Reading use for one RTX PRO 6000 (toolbench #18840)
 # maker's API list price, USD per 1M input / output tokens, as decision-models/results.json 'prices' holds them
 # (Kimi K3.1 Pro and Claude Haiku 5.5: OpenRouter's price for the maker's own endpoint, the only one on record);
@@ -193,10 +196,18 @@ def share_of(text: str | None) -> dict | None:
 
 MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni-600m": "Liquid d1-Omni-600M",
             "drex-max-v1": "Drex Max v1",
-            "d1-2b": "Liquid d1-2B", "liquid-d1.3-ultra": "Liquid d1.3-ultra"}
+            "d1-2b": "Liquid d1-2B", "liquid-d1.3-ultra": "Liquid d1.3-ultra",
+            # Ümit's index models that read images (compactor #21303/#21316)
+            "clef-omni": "Clef-Omni", "clef": "Clef", "clef-flash": "Clef-Flash", "glide-v1.2": "GLiDE v1.2",
+            "liquid-d1.2": "Liquid d1.2", "liquid-d1.2-ultra": "Liquid d1.2-ultra", "subq-snap-1.2": "SubQ Snap 1.2",
+            "drex-max-v1.1": "Drex Max v1.1"}
 # decision models run through their maker's API: priced at the list price on the input tokens each request reported
-# (output is free on Liquid's Decisions API) (compactor #20092)
-MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)")}
+# (output is free on these decision APIs) (compactor #20092, #21333): price per 1M input, its source, the maker's API
+MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
+                 "liquid-d1.2": (0.02, "Liquid's API list price ($0.02 per 1M input tokens, output free)", "Liquid's Decisions API"),
+                 "liquid-d1.2-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
+                 "subq-snap-1.2": (0.04, "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026)", "SubQ's API"),
+                 "drex-max-v1.1": (0.06, "Nace's list price ($0.06 per 1M input tokens, input-priced)", "Nace's API")}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
@@ -216,7 +227,7 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
             answers = {a["id"]: a for a in map(json.loads, (evals / release / f"{stem}.jsonl").read_text().splitlines()) if a}
             right = sum(1 for qid, key in keys.items() if answers.get(qid, {}).get("choice") == key)
             api = MC_API_PRICES.get(base)
-            route = ("Liquid's Decisions API (one request per question)" if api else
+            route = (f"{api[2]} (one request per question)" if api else
                      "our GPU, Liquid's d1_server (one System One request per question)" if base.startswith("d1") else
                      "our GPU, the maker's own decision-model server (one request per question)")
             if api:
@@ -273,6 +284,8 @@ def main() -> int:
             # a run counts once scored: the judged file is written while judging runs, the score file at its end
             if not (evals / sub / f"{stem}.score.json").exists():
                 continue
+            if any(tag in stem for tag in OWN_EXPERIMENTS):
+                continue
             if stem not in NAMES:
                 raise SystemExit(f"no display name for {stem}")
             answers = [json.loads(line) for line in judged.read_text().splitlines() if line.strip()]
@@ -282,7 +295,7 @@ def main() -> int:
     # a full main-set run scored on the 1,000 too, from its own answers (codex #19815)
     for judged in sorted(evals.glob("*.judged.jsonl")):
         stem = judged.name.removesuffix(".judged.jsonl")
-        if stem in sampled or not (evals / f"{stem}.score.json").exists():
+        if stem in sampled or not (evals / f"{stem}.score.json").exists() or any(t in stem for t in OWN_EXPERIMENTS):
             continue
         answers = [a for a in (json.loads(line) for line in judged.read_text().splitlines() if line.strip())
                    if a["id"] in sample_ids]
