@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 0d5445f4 (2 December 2026)
+
+- A mixture of experts whose active count is not known now has none in bench-scores.json, instead of its total shown as active. Clef-Omni's card gives ~3B active for its backbone, which grading and Zeki ruled is not a count for the served classifier (grading #21251, Zeki #21245/#21280), so its record has no active count. GLM-5.3, whose maker states none, had shown its 753B total as active. No score changes.
+
 ## Results f07b81ae (2 December 2026)
 
 - Clef-Omni's size record now gives about 3B active per token, as its card states for the backbone ("30B-A3B"); the 35.4B counted total is unchanged. bench-scores.json had shown the total as its active size (compactor #21263). No score changes.

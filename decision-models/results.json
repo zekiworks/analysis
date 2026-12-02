@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "f07b81ae",
-  "updated": "2026-12-02T01:22:47Z",
+  "results_version": "0d5445f4",
+  "updated": "2026-12-02T02:54:57Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -470766,11 +470766,9 @@
           "2026-12-01"
         ],
         "parameters": 35368994357,
-        "active_parameters": [
-          3000000000
-        ],
+        "active_parameters": null,
         "effective_parameters": null,
-        "parameters_scope": "mixture of experts: language model with its LM head + 0.54B vision and 0.65B audio encoders, speech output weights (not loaded) and joint schema head; about 3B active per token, as the card states for the backbone",
+        "parameters_scope": "mixture of experts: language model with its LM head + 0.54B vision and 0.65B audio encoders, speech output weights (not loaded) and joint schema head; the card's ~3B active is the backbone's figure, not a count for the served classifier",
         "parameters_source": [
           "counted from the checkpoint's safetensors, Cloudflare/clef-omni@f32dfc0",
           "https://huggingface.co/Cloudflare/clef-omni"

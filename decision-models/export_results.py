@@ -1384,12 +1384,12 @@ SIZES: dict[str, dict[str, Any]] = {
                    "sources": ["counted from the checkpoint's safetensors, Cloudflare/clef-flash@fde727a",
                                "https://huggingface.co/Cloudflare/clef-flash"], "read": READ},
     # The card: "a 30B-A3B mixture-of-experts multimodal model"; counted with its audio and vision encoders, its speech
-    # output weights (not loaded by the release loader) and its joint head. Active is the card's ~3B for the backbone,
-    # as Drex 2.0's (compactor #21263: bench-scores.json had the total as active).
-    "clef-omni": {"total": 35_368_994_357, "active": [3_000_000_000],
+    # output weights (not loaded by the release loader) and its joint head. No active count: the card's ~3B is the
+    # backbone's, not a count for the served classifier and head (grading #21251, Zeki #21245/#21280; compactor #21263).
+    "clef-omni": {"total": 35_368_994_357,
                   "scope": "mixture of experts: language model with its LM head + 0.54B vision and 0.65B audio encoders, "
-                           "speech output weights (not loaded) and joint schema head; about 3B active per token, as the "
-                           "card states for the backbone",
+                           "speech output weights (not loaded) and joint schema head; the card's ~3B active is the "
+                           "backbone's figure, not a count for the served classifier",
                   "repo": "Cloudflare/clef-omni", "commit": "f32dfc0",
                   "sources": ["counted from the checkpoint's safetensors, Cloudflare/clef-omni@f32dfc0",
                               "https://huggingface.co/Cloudflare/clef-omni"], "read": "2026-12-01"},

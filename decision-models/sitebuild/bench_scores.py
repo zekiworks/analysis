@@ -28,7 +28,7 @@ import export_results as er
 from sitebuild import leaderboard
 from sitebuild.english_reading import english_only, english_value, seeds_complete, setup_families
 from sitebuild.names import model_key
-from sitebuild.site import Site
+from sitebuild.site import Site, architecture
 
 PATH = "bench-scores.json"
 TEXT_OPTIONS = 5  # every Text question has options A to E, in Turkish and in English
@@ -73,9 +73,13 @@ def quantization(run: dict[str, Any]) -> str | None:
 
 
 def sizes(run: dict[str, Any]) -> tuple[float | None, float | None]:
-    """Total and active parameters in billions; a dense model's active count is its total."""
+    """Total and active parameters in billions; a dense model's active count is its total, a mixture of experts' with no
+    stated active count has none (Clef-Omni: the card's ~3B is the backbone's, not the served classifier's; compactor
+    #21263, grading #21251, Zeki #21245/#21280)."""
     total, active = run.get("parameters"), run.get("active_parameters") or []
-    return billions(total), billions(max(active)) if active else billions(total)
+    if active:
+        return billions(total), billions(max(active))
+    return billions(total), None if architecture(run) == "MoE" else billions(total)
 
 
 def text_rows(site: Site) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
