@@ -13070,7 +13070,7 @@
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-02T02:58:22Z",
+    "updated": "2026-12-02T12:51:49Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -13354,6 +13354,34 @@
       ],
       "notes": "turion-ai/turion-jev-31b@866c0fc6, the card's turion_jev.serve on vLLM 0.32.0 (BF16 weights, FP8 at load, text only), on one DGX Spark (ours) as for its published runs, self-hosted; vLLM memory share 0.80 instead of the card's 0.92 (KV cache only); one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 2 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
       "gpu_hours": 0.7637274554815272,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "Drex Max",
+      "display_name": "Drex Max",
+      "tag": "",
+      "model_key": "drex-max-v1",
+      "maker": "Nace.AI",
+      "kind": "decision",
+      "repo": "nace-ai/drex-max-v1",
+      "commit": "cac65e1982a0237e996419ba559004522d9a33ac",
+      "params_total": 26.09,
+      "params_active": 26.09,
+      "quantization": "BF16",
+      "score_0_100": 86.37022716288061,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9091348477525375,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.016220139108568905,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-drex-max-v1-v1"
+      ],
+      "notes": "nace-ai/drex-max-v1@cac65e19, the runner's drex_max_server.py around Nace's drex_max loader (drex-decision-models@e206b278), BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); 4 of 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the server's reported choice",
+      "gpu_hours": 0.1619775935014089,
       "gpu_cost_usd": null
      },
      {
@@ -13721,6 +13749,34 @@
       "gpu_cost_usd": null
      },
      {
+      "name": "d3",
+      "display_name": "d3",
+      "tag": "",
+      "model_key": "vllm-sr-d3",
+      "maker": "vLLM Semantic Router",
+      "kind": "decision",
+      "repo": "vllm-sr/d3",
+      "commit": "20f37b9a892acc13d4b07a4f3c4f11b2518c615c",
+      "params_total": 26.09,
+      "params_active": 26.09,
+      "quantization": "BF16",
+      "score_0_100": 84.63025616239729,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8975350410826486,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.025939303412033834,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-vllm-sr-d3-v1"
+      ],
+      "notes": "vllm-sr/d3@20f37b9a, vllm serve from its maker's vllm-sr venv, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
+      "gpu_hours": 0.2183556401729584,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "Drex Max v1.2",
       "display_name": "Drex Max v1.2",
       "tag": "",
@@ -13858,6 +13914,34 @@
       ],
       "notes": "TypeSafe decisions API (api.typesafe.ai, model jev-1.14.0); one question per request, 8 requests at a time (latency not comparable across different concurrency)",
       "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "d3-ultra",
+      "display_name": "d3-ultra",
+      "tag": "",
+      "model_key": "vllm-sr-d3-ultra",
+      "maker": "vLLM Semantic Router",
+      "kind": "decision",
+      "repo": "vllm-sr/d3-ultra",
+      "commit": "52ba9e7a00402f9560c7fba8c039608e7ddee7fb",
+      "params_total": 26.09,
+      "params_active": 26.09,
+      "quantization": "BF16",
+      "score_0_100": 83.10778153697439,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8873852102464959,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.04030802732421416,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-vllm-sr-d3-ultra-v1"
+      ],
+      "notes": "vllm-sr/d3-ultra@52ba9e7a, its own d3_server.py, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
+      "gpu_hours": 0.26259096437030366,
       "gpu_cost_usd": null
      },
      {
@@ -15447,6 +15531,34 @@
        }
       ],
       "invalid_rate_mean": 0.004188819075237635
+     },
+     {
+      "name": "GPT-6 Luna",
+      "display_name": "GPT-6 Luna",
+      "tag": "Decisions API",
+      "model_key": "gpt-6-luna",
+      "maker": "OpenAI",
+      "kind": "decision",
+      "repo": null,
+      "commit": null,
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 73.32044465925567,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8221362977283712,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.049511841469308815,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-gpt-6-luna-v1"
+      ],
+      "notes": "OpenAI Decisions API (model gpt-6-luna); one question per request, 1 request at a time (latency not comparable across different concurrency); probabilities come to two decimal places, 8 of 2,069 replies tie at the top probability and the recorded answer is the first tied option in option order; in 4 of those 8 the API reported the other tied option as its choice",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
      },
      {
       "name": "Cygnet",
@@ -17373,6 +17485,34 @@
       "gpu_cost_usd": null
      },
      {
+      "name": "d1-Omni-600M",
+      "display_name": "d1-Omni-600M",
+      "tag": "",
+      "model_key": "liquid-d1-omni-600m",
+      "maker": "Liquid AI",
+      "kind": "decision",
+      "repo": "LiquidAI/d1-omni-600M",
+      "commit": "02b55d7076f15129e59ab3f94783f32c4b088674",
+      "params_total": 0.59,
+      "params_active": 0.59,
+      "quantization": "FP32",
+      "score_0_100": 1.9091348477525385,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.3460608989850169,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.07478477623279456,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-liquid-d1-omni-600m-v1"
+      ],
+      "notes": "LiquidAI/d1-omni-600M@02b55d70, d1_server (Liquid's model code, d1-2B's server, env and call) on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); 8 of 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the server's reported choice",
+      "gpu_hours": 0.015456459522247314,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "Granite 4.0 350M",
       "display_name": "Granite 4.0 350M",
       "tag": "no separate thinking mode · chat",
@@ -17818,7 +17958,7 @@
      }
     ]
    },
-   "sha256": "a0d7d01177427b90aa082a4e447307a0bc45f50dfd0926d7d3d5aed541ae1feb"
+   "sha256": "5eac566f22acdcc2c35a9866501286de392c47c5c39f64d00213182f34b241b6"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
@@ -17826,10 +17966,10 @@
    "seen": "2026-12-02",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-02T02:58:41Z",
+    "updated": "2026-12-02T12:52:06Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "a0d7d01177427b90aa082a4e447307a0bc45f50dfd0926d7d3d5aed541ae1feb"
+     "sha256": "5eac566f22acdcc2c35a9866501286de392c47c5c39f64d00213182f34b241b6"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -18088,6 +18228,29 @@
       "probabilities": true,
       "decision_score": 92.1025,
       "chosen_answer_brier": 0.0676
+     },
+     {
+      "run": "grading:site-drex-max-v1-v1",
+      "model_key": "drex-max-v1",
+      "latency_s_median": 0.248,
+      "latency_s_p90": 0.398,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 281.8,
+      "recall_reference": 0.9544,
+      "recall_other": 0.769,
+      "recall_none": 0.9135,
+      "wrong_answer_recall": 0.769,
+      "false_alarm_rate": 0.0236,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 92.1837,
+      "chosen_answer_brier": 0.0655
      },
      {
       "run": "grading:site-perplexity-decider-27b-v1.3-v1",
@@ -18391,6 +18554,29 @@
       "chosen_answer_brier": null
      },
      {
+      "run": "grading:site-vllm-sr-d3-v1",
+      "model_key": "vllm-sr-d3",
+      "latency_s_median": 0.311,
+      "latency_s_p90": 0.595,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 379.9,
+      "recall_reference": 0.9352,
+      "recall_other": 0.6717,
+      "recall_none": 0.9461,
+      "wrong_answer_recall": 0.6717,
+      "false_alarm_rate": 0.0218,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 91.3855,
+      "chosen_answer_brier": 0.0698
+     },
+     {
       "run": "grading:site-drex-max-v1.1-v1",
       "model_key": "drex-max-v1.2",
       "latency_s_median": 0.44,
@@ -18506,6 +18692,29 @@
       "probabilities": true,
       "decision_score": 90.7233,
       "chosen_answer_brier": 0.0763
+     },
+     {
+      "run": "grading:site-vllm-sr-d3-ultra-v1",
+      "model_key": "vllm-sr-d3-ultra",
+      "latency_s_median": 0.37,
+      "latency_s_p90": 0.76,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 456.9,
+      "recall_reference": 0.9098,
+      "recall_other": 0.6535,
+      "recall_none": 0.9574,
+      "wrong_answer_recall": 0.6535,
+      "false_alarm_rate": 0.0155,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 90.4719,
+      "chosen_answer_brier": 0.0779
      },
      {
       "run": "grading:site-jev-1.13.0-v1",
@@ -19617,6 +19826,30 @@
       "probabilities": false,
       "decision_score": null,
       "chosen_answer_brier": null
+     },
+     {
+      "run": "grading:site-gpt-6-luna-v1",
+      "model_key": "gpt-6-luna",
+      "latency_s_median": 0.272,
+      "latency_s_p90": 0.38,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": 0.0886,
+      "cost_basis": "billed route at API list price",
+      "price_note": "uncached base-rate equivalent: all reported input tokens at OpenAI's $0.10 per 1M uncached input (Decisions guide, observed 8 Oct and again on the run day, 2 Dec); the run's cache reads and writes are priced differently and are not applied, and no billed amount is established",
+      "price_usd_per_million_input": 0.1,
+      "price_source": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability",
+      "price_date": "2026-10-08",
+      "gpu_seconds_per_1000": null,
+      "recall_reference": 0.9586,
+      "recall_other": 0.4043,
+      "recall_none": 0.8333,
+      "wrong_answer_recall": 0.4043,
+      "false_alarm_rate": 0.0305,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 85.2931,
+      "chosen_answer_brier": 0.1163
      },
      {
       "run": "grading:site-cygnet-v1",
@@ -20890,6 +21123,29 @@
       "chosen_answer_brier": null
      },
      {
+      "run": "grading:site-liquid-d1-omni-600m-v1",
+      "model_key": "liquid-d1-omni-600m",
+      "latency_s_median": 0.016,
+      "latency_s_p90": 0.019,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 26.9,
+      "recall_reference": 0.4766,
+      "recall_other": 0.5319,
+      "recall_none": 0.1153,
+      "wrong_answer_recall": 0.5319,
+      "false_alarm_rate": 0.4075,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 55.7632,
+      "chosen_answer_brier": 0.2308
+     },
+     {
       "run": "grading:chat-granite-4.0-350m-seed0-v1",
       "model_key": "granite-4.0-350m",
       "runs": [
@@ -21158,7 +21414,7 @@
      }
     ]
    },
-   "sha256": "1c7d376706ecb0aff618f50476e2617bb40ba080b2e9b8a3db6497b2fab11d53"
+   "sha256": "44bddc7926545b067fc7bfeddb4edd5d03c4e439c1ffcf234b0d903d441cb1d8"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
@@ -21167,7 +21423,7 @@
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "a0d7d01177427b90aa082a4e447307a0bc45f50dfd0926d7d3d5aed541ae1feb",
+    "feed_sha256": "5eac566f22acdcc2c35a9866501286de392c47c5c39f64d00213182f34b241b6",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -21193,7 +21449,11 @@
       "d3, d3-ultra, onejev, open-jev, drex-max-v1": "not run: no Answer Check row to compare against",
       "bison-1": "not run: added to Answer Check on 1 Dec (Ümit #20260); its five consistency forms have not been asked",
       "phone-scale chat models (1 Dec)": "not run: the 24 rows added on 1 Dec for the phone-scale models have not been asked the five consistency forms",
-      "clef-omni": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked"
+      "clef-omni": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked",
+      "drex-max-v1": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
+      "vllm-sr-d3": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
+      "vllm-sr-d3-ultra": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
+      "liquid-d1-omni-600m": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -21909,7 +22169,7 @@
      }
     ]
    },
-   "sha256": "79b530bbeedc9e5268f808d2771fd909e02ac435b630b7a4b1fcbaa0c85184a8"
+   "sha256": "e0c6555816cbd0b7baa44492acadddf39da7b61027e5175a4c0fa48adc5e5809"
   }
  }
 }

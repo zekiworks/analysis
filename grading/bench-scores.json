@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-02T02:58:22Z",
+ "updated": "2026-12-02T12:51:49Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -286,6 +286,34 @@
    ],
    "notes": "turion-ai/turion-jev-31b@866c0fc6, the card's turion_jev.serve on vLLM 0.32.0 (BF16 weights, FP8 at load, text only), on one DGX Spark (ours) as for its published runs, self-hosted; vLLM memory share 0.80 instead of the card's 0.92 (KV cache only); one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 2 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
    "gpu_hours": 0.7637274554815272,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "Drex Max",
+   "display_name": "Drex Max",
+   "tag": "",
+   "model_key": "drex-max-v1",
+   "maker": "Nace.AI",
+   "kind": "decision",
+   "repo": "nace-ai/drex-max-v1",
+   "commit": "cac65e1982a0237e996419ba559004522d9a33ac",
+   "params_total": 26.09,
+   "params_active": 26.09,
+   "quantization": "BF16",
+   "score_0_100": 86.37022716288061,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.9091348477525375,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.016220139108568905,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-drex-max-v1-v1"
+   ],
+   "notes": "nace-ai/drex-max-v1@cac65e19, the runner's drex_max_server.py around Nace's drex_max loader (drex-decision-models@e206b278), BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); 4 of 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the server's reported choice",
+   "gpu_hours": 0.1619775935014089,
    "gpu_cost_usd": null
   },
   {
@@ -653,6 +681,34 @@
    "gpu_cost_usd": null
   },
   {
+   "name": "d3",
+   "display_name": "d3",
+   "tag": "",
+   "model_key": "vllm-sr-d3",
+   "maker": "vLLM Semantic Router",
+   "kind": "decision",
+   "repo": "vllm-sr/d3",
+   "commit": "20f37b9a892acc13d4b07a4f3c4f11b2518c615c",
+   "params_total": 26.09,
+   "params_active": 26.09,
+   "quantization": "BF16",
+   "score_0_100": 84.63025616239729,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.8975350410826486,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.025939303412033834,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-vllm-sr-d3-v1"
+   ],
+   "notes": "vllm-sr/d3@20f37b9a, vllm serve from its maker's vllm-sr venv, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
+   "gpu_hours": 0.2183556401729584,
+   "gpu_cost_usd": null
+  },
+  {
    "name": "Drex Max v1.2",
    "display_name": "Drex Max v1.2",
    "tag": "",
@@ -790,6 +846,34 @@
    ],
    "notes": "TypeSafe decisions API (api.typesafe.ai, model jev-1.14.0); one question per request, 8 requests at a time (latency not comparable across different concurrency)",
    "gpu_hours": null,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "d3-ultra",
+   "display_name": "d3-ultra",
+   "tag": "",
+   "model_key": "vllm-sr-d3-ultra",
+   "maker": "vLLM Semantic Router",
+   "kind": "decision",
+   "repo": "vllm-sr/d3-ultra",
+   "commit": "52ba9e7a00402f9560c7fba8c039608e7ddee7fb",
+   "params_total": 26.09,
+   "params_active": 26.09,
+   "quantization": "BF16",
+   "score_0_100": 83.10778153697439,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.8873852102464959,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.04030802732421416,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-vllm-sr-d3-ultra-v1"
+   ],
+   "notes": "vllm-sr/d3-ultra@52ba9e7a, its own d3_server.py, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
+   "gpu_hours": 0.26259096437030366,
    "gpu_cost_usd": null
   },
   {
@@ -2379,6 +2463,34 @@
     }
    ],
    "invalid_rate_mean": 0.004188819075237635
+  },
+  {
+   "name": "GPT-6 Luna",
+   "display_name": "GPT-6 Luna",
+   "tag": "Decisions API",
+   "model_key": "gpt-6-luna",
+   "maker": "OpenAI",
+   "kind": "decision",
+   "repo": null,
+   "commit": null,
+   "params_total": null,
+   "params_active": null,
+   "quantization": null,
+   "score_0_100": 73.32044465925567,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.8221362977283712,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.049511841469308815,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-gpt-6-luna-v1"
+   ],
+   "notes": "OpenAI Decisions API (model gpt-6-luna); one question per request, 1 request at a time (latency not comparable across different concurrency); probabilities come to two decimal places, 8 of 2,069 replies tie at the top probability and the recorded answer is the first tied option in option order; in 4 of those 8 the API reported the other tied option as its choice",
+   "gpu_hours": null,
+   "gpu_cost_usd": null
   },
   {
    "name": "Cygnet",
@@ -4302,6 +4414,34 @@
    ],
    "notes": "nvidia/Nemotron-Labs-Sigma-3B-instruct@057a0843, BF16, a local OpenAI-compatible wrapper, sigma_server.py (Transformers custom code, DDIM 32 steps per 32-token block, guidance 3, score temperature 0.3; one request at a time per copy) on one RTX PRO 6000 (ours), self-hosted; the wrapper makes two local fixes to the release's loading. It builds the noise schedule from the checkpoint's own projected_bernstein tensors, because the release's config builds a legacy schedule that leaves them unused. Its stop check reads special tokens, because the release's decode skips its own end-of-turn token. The server's per-reply sampler record was not kept by our client; one question per request, 5 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Reading) for part of the run, so its latency and GPU time are shared-load figures; thinking off; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 436 of 2069 replies (21%) had no answer marker and count wrong (0 of them cut off at the 8,192-token context (prompt plus reply; the server caps each reply at 8,192 minus its prompt in the model's own tokens)); every reply kept; before the run, 1 published-cohort pair was sent in test requests whose outputs were not kept, so its scored row comes from a later request",
    "gpu_hours": 4.647603207788421,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "d1-Omni-600M",
+   "display_name": "d1-Omni-600M",
+   "tag": "",
+   "model_key": "liquid-d1-omni-600m",
+   "maker": "Liquid AI",
+   "kind": "decision",
+   "repo": "LiquidAI/d1-omni-600M",
+   "commit": "02b55d7076f15129e59ab3f94783f32c4b088674",
+   "params_total": 0.59,
+   "params_active": 0.59,
+   "quantization": "FP32",
+   "score_0_100": 1.9091348477525385,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.3460608989850169,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.07478477623279456,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-liquid-d1-omni-600m-v1"
+   ],
+   "notes": "LiquidAI/d1-omni-600M@02b55d70, d1_server (Liquid's model code, d1-2B's server, env and call) on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); 8 of 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the server's reported choice",
+   "gpu_hours": 0.015456459522247314,
    "gpu_cost_usd": null
   },
   {
