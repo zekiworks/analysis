@@ -456,7 +456,10 @@ function checkbox(r){return '<input type="checkbox" aria-label="'+safe(r.name)+'
 // A setup note in brackets after the name ('Turion Jev 31B (decision model, plain vLLM)') goes to the setup line, so the
 // bold name stays short on a phone (codex #16245); the record keeps its full name
 function splitName(r){const m=/^(.+?) \(([^()]+)\)$/.exec(r.name||'');return m&&!/^(open|closed)$/i.test(m[2])?[m[1],m[2]]:[r.name,null]}
-function recButton(r){const [name,note]=splitName(r);return '<button class="rowName" data-detail="'+r.id+'" aria-label="'+safe(r.name)+'">'+branded(r,safe(name))+'</button><span class="sub">'+safe([note,r.setup||r.tag||r.ref||r.track, r.seeds?r.seeds.length+' run average':null].filter(Boolean).join(' · '))+'</span>'}
+// the line under a model is its setting only, short (Ümit #21216): no repeat of the name, no repository@commit, file
+// path or long hash; the whole line stays on hover and in the details
+function shortSetup(r,name){const full=r.setup||r.tag||r.track||'';return [full,full.split(' \u00b7 ').filter(p=>p&&p!==r.name&&p!==name&&!/@|\/|[0-9a-f]{10,}/i.test(p)&&p.length<=40).join(' \u00b7 ')]}
+function recButton(r){const [name,note]=splitName(r);const [full,short]=shortSetup(r,name);return '<button class="rowName" data-detail="'+r.id+'" aria-label="'+safe(r.name)+'" title="'+safe([r.name,full].filter(Boolean).join(' \u00b7 '))+'">'+branded(r,safe(name))+'</button><span class="sub">'+safe([note,short, r.seeds?r.seeds.length+' run average':null].filter(Boolean).join(' · '))+'</span>'}
 // Copy link follows the newest snapshot; Copy this version pins the one shown (audit 30 Nov)
 function headingActions(){return '<div class="actions">'+(s.section==='Backgammon'?'<button class="outline" data-dec-open="">'+ic('board')+' '+safe(L('Every decision'))+'</button>':'')+'<button class="outline" data-act="share">'+ic('link')+' Copy link</button><button class="outline" data-act="version">'+ic('copy')+' Copy this version</button>'+(s.ids.length?'<button class="primary" data-goto="compare">'+ic('compare')+' Selected ('+s.ids.length+')</button>':'')+'</div>'}
 function versionURL(){const p=new URLSearchParams(serialize());p.set('snapshot',s.snapshot);return location.origin+location.pathname+'?'+p}
