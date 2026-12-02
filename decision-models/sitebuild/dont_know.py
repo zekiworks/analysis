@@ -1864,7 +1864,7 @@ def check_high_confidence(site: Site, high: dict[str, Any]) -> None:
 
 def high_face(site: Site, high: dict[str, Any]) -> str:
     """The section on the tab's face: the rule, every decision setup's answers at the threshold, d1-ultra's repeats, the
-    three models Artificial Analysis ties at 65 across cutoffs, and d1-ultra in English."""
+    three models Artificial Analysis's Decision Index v1.0 tied at 65 across cutoffs, and d1-ultra in English."""
     digits = site.config["percent_digits"]
     threshold = f"{100 * high['threshold']:g}%"
 
@@ -1932,9 +1932,9 @@ def high_face(site: Site, high: dict[str, Any]) -> str:
             f'<p class="note">Ordered by % wrong (wrong / answers kept), then by answers kept, more first; a setup that '
             f"keeps no answers is last ({NO_ANSWERS}: its % wrong is undefined).</p>"
             f"{main}{repeats}"
-            f"<h3>The three models Artificial Analysis ties at 65</h3>"
-            f'<p class="note">The three models its Decision Index v1.0 puts level at 65 (<a href="'
-            f'{esc(site.config["aa_decision_index"]["post"])}">its post</a>), each with its Text tab run and its repeat runs, '
+            f"<h3>The three models Artificial Analysis's Decision Index v1.0 tied at 65</h3>"
+            f'<p class="note">The three models its Decision Index v1.0 put level at 65 (<a href="'
+            f'{esc(site.config["aa_decision_index"]["thread"]["post"])}">its post</a>), each with its Text tab run and its repeat runs, '
             "one row per run. Each column is a cutoff: % wrong of the answers kept at that probability or higher, with "
             "wrong of kept below.</p>"
             f"{board(cut_heads, cut_rows)}"

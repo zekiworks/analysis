@@ -2263,6 +2263,8 @@ def export(records: list[dict[str, Any]], analysis: dict[str, Any]) -> dict[str,
                     "concurrency": in_flight.pop() if len(in_flight) == 1 else None,
                     **{key: latency.get(key) for key in ("requests", "median_request_seconds", "p90_request_seconds")},
                 },
+                # The runs' cost from their own records, pooled over all of them (pooled_cost).
+                **pooled_cost(records),
             }
         )
     # Batched setups first, then by mean accuracy.
@@ -2680,6 +2682,8 @@ def dont_know(records: list[dict[str, Any]], data: dict[str, Any], by_record: di
                 **{key: head[key] for key in ("right", "wrong", "dont_know", "invalid")},
                 # The rule on empty and broken chat replies in its first run, as for a Text tab run (`runs[].invalid_replies`).
                 "invalid_replies": found[0].get("invalid_replies"),
+                # Its first run's cost and time per request from its own record, as for an English run (run_measures).
+                **run_measures(found[0]),
                 **{key: head[key] for key in metrics},
                 "spread": None
                 if len(values) == 1
@@ -2958,6 +2962,7 @@ def dont_know_option_word(records: list[dict[str, Any]], section: dict[str, Any]
             "prompt_version": None,
             **{key: got[key] for key in ("right", "wrong", "dont_know", "invalid", "accuracy", "attempt_rate", "non_hallucination")},
             "mean_dont_know_probability": got["mean_option_probability"],
+            **run_measures(record),
         }
 
     models, not_run = [], []
@@ -3567,6 +3572,11 @@ ENGLISH_MACHINE = {
 }
 
 
+def machine_of(where: str | None) -> str | None:
+    """The machine of ours a hardware text names: "RTX PRO 6000" or "DGX Spark"; None when it names neither."""
+    return next((machine for machine in ("RTX PRO 6000", "DGX Spark") if machine in (where or "")), None)
+
+
 def english_where(provider: str, model: str, billing: str, hardware: str | None) -> str:
     """Where a setup's English runs ran, as the English pages and the data name it (Ümit #10906): "RTX PRO 6000" or
     "DGX Spark" for a self-hosted setup (its ENGLISH_MACHINE, else the machine its hardware names; check_machines.py
@@ -3574,10 +3584,101 @@ def english_where(provider: str, model: str, billing: str, hardware: str | None)
     if billing != "local":
         return "hosted API"
     where = ENGLISH_MACHINE.get((provider, model)) or hardware or ""
-    for machine in ("RTX PRO 6000", "DGX Spark"):
-        if machine in where:
-            return machine
-    raise ValueError(f"{model} ({provider}): its English runs' machine {where!r} is no machine of ours")
+    machine = machine_of(where)
+    if machine is None:
+        raise ValueError(f"{model} ({provider}): its English runs' machine {where!r} is no machine of ours")
+    return machine
+
+
+# A run on our DGX Spark has no price in its record: the runner's GPU-time rate is the RTX PRO 6000's and it leaves the
+# Spark runs out (SPARK_RUNS in benchmark_ollama.py, #4055). Every published run shows a cost (Ümit #21715) and never an
+# unsupported one (grading #21725): a self-hosted run on a Spark with a recorded request time is priced as Logic & Math
+# and Answer Check price the Spark, its request time on the one GB10 x $2.49 per GPU-hour (the RTX PRO 6000's
+# on-demand rate, GPU_RATE in benchmark_ollama.py), a rental equivalent of our own GPU, not an invoice.
+SPARK_PRICE = {
+    "basis": "DGX Spark (GB10) GPU time × $2.49/GPU-hour, rental equivalent, not an invoice (the run's request time on "
+             "the one GB10; other loads on the same Spark at the time not deducted)",
+    "source": "https://www.runpod.io/pricing",
+    "date": "2026-11-05",
+    "change": None,
+    "applies_to": "gpu",
+    "gpu": "DGX Spark (GB10)",
+    "gpus": 1,
+    "usd_per_gpu_hour": 2.49,
+    "text": "$2.49 per GPU-hour, 1 GPU (the DGX Spark's GB10), for the run's request time",
+}
+
+
+def run_cost(record: dict[str, Any], billing: str, machine: str | None, label: str) -> tuple[dict[str, Any] | None, str | None]:
+    """A run's cost from its own report record, and why it has none: its tokens at the price the runner records with
+    it (its cost basis from its billing and the price, as for a main run; a GPU-time estimate also gives the request time
+    it counts), else for a self-hosted run on a DGX Spark with a request time its GPU time at SPARK_PRICE. Without either
+    the cost is None, never 0, with the reason."""
+    cost, price = record.get("cost_usd"), record.get("price")
+    if (cost is None) != (price is None):
+        raise ValueError(f"{label}: a cost needs its price, and a price its cost")
+    if price is None and billing == "local" and machine == "DGX Spark" and (record.get("timed_seconds") or 0) > 0:
+        cost, price = record["timed_seconds"] / 3600 * SPARK_PRICE["gpus"] * SPARK_PRICE["usd_per_gpu_hour"], SPARK_PRICE
+    if price is None:
+        if billing != "local":
+            return None, f"Not available: no {billing} price is recorded with run {record['run_id']}"
+        if machine == "DGX Spark":
+            return None, f"Not available: run {record['run_id']} on our DGX Spark has no recorded request time to price"
+        return None, (f"Not available: run {record['run_id']} on our GPUs has no list price for the same model or "
+                      "weights and no GPU-time estimate in its record")
+    applies = price.get("applies_to", "billed")
+    if applies not in COST_BASES[billing]:
+        raise ValueError(f"{label}: billed as {billing!r}, but its price applies to {applies!r}")
+    return {
+        "usd": cost, "per_1000": 1000 * cost / record["evaluated"], "basis": COST_BASES[billing][applies],
+        "billing": billing, "tokens": {kind: record.get(kind, 0) for kind in TOKEN_KINDS}, "requests": record.get("requests"),
+        "price": price, "upper_bound": upper_bound_cost(record),
+        **({"request_seconds": record["timed_seconds"]} if applies == "gpu" else {}),
+    }, None
+
+
+def record_latency(record: dict[str, Any]) -> dict[str, Any] | None:
+    """A run's median and 90th-percentile time per request as the runner measured it, with its requests in flight and
+    questions per request; None for a run without request times."""
+    return None if record.get("median_request_seconds") is None else {
+        "median_request_seconds": record["median_request_seconds"],
+        "p90_request_seconds": record.get("p90_request_seconds"),
+        "concurrency": record.get("concurrency"),
+        "questions_per_request": record["batch_size"],
+    }
+
+
+def run_measures(record: dict[str, Any]) -> dict[str, Any]:
+    """A run's `cost` (run_cost), `cost_note` (why it has no cost; None with one) and `latency` (record_latency) from its
+    own report record, for an entry that publishes the run: the machine is its English runs' (english_where) for a run
+    in English, else the one its hardware names."""
+    provider, model, mode = record.get("provider", "ollama"), record["model"], record.get("perplexity_mode")
+    info = model_info(provider, model, mode)
+    billing = info.get("billing", PROVIDERS[provider]["billing"])
+    machine = (english_where(provider, model, billing, info.get("hardware")) if record.get("english")
+               else "hosted API" if billing != "local" else machine_of(info.get("hardware")))
+    cost, note = run_cost(record, billing, machine, f"{model} ({provider}), run {record['run_id']}")
+    return {"cost": cost, "cost_note": note, "latency": record_latency(record)}
+
+
+def pooled_cost(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """The `cost` and `cost_note` of runs repeated on the same questions with the same settings: their costs from their
+    own records (run_measures) summed, per 1,000 of all the questions they answered, with their shared basis and the
+    first run's price; None with the first reason where a run has no cost, or where the runs are priced on different
+    bases."""
+    costs = [run_measures(record) for record in records]
+    missing = [item["cost_note"] for item in costs if item["cost"] is None]
+    if missing:
+        return {"cost": None, "cost_note": missing[0]}
+    bases = {item["cost"]["basis"] for item in costs}
+    if len(bases) != 1:
+        return {"cost": None, "cost_note": f"Not available: its runs are priced on different bases ({', '.join(sorted(bases))})"}
+    usd = sum(item["cost"]["usd"] for item in costs)
+    return {"cost": {"runs": [record["run_id"] for record in records], "usd": usd,
+                     "per_1000": 1000 * usd / sum(record["evaluated"] for record in records), "basis": bases.pop(),
+                     "billing": costs[0]["cost"]["billing"], "price": costs[0]["cost"]["price"],
+                     "upper_bound": any(item["cost"]["upper_bound"] for item in costs)},
+            "cost_note": None}
 
 
 def english_reading(records: list[dict[str, Any]], data: dict[str, Any]) -> dict[str, Any] | None:
@@ -3617,41 +3718,23 @@ def english_reading(records: list[dict[str, Any]], data: dict[str, Any]) -> dict
             raise ValueError(f"{label}: needs at most one Text tab run of {text_model} with {batch_size} question"
                              f"{'' if batch_size == 1 else 's'} per request, found {[run['run'] for run in paired]}")
         first = found[0]
-        # Cost and time per request of the first English run, beside its Text tab run's (Ümit via Zeki #1189): the run's
-        # tokens at the price the runner records with it (its cost basis from its billing and the price, as for a main
-        # run; a GPU-time estimate also gives the request time it counts), and its
-        # median and 90th-percentile time per request as the runner measured it.
+        # Cost and time per request of the first English run, beside its Text tab run's (Ümit via Zeki #1189), from its
+        # own record (run_measures: the price the runner records with it, else a DGX Spark run's GPU time).
         info = model_info(provider, model, mode)
         billing = info.get("billing", PROVIDERS[provider]["billing"])
-        cost, price = first.get("cost_usd"), first.get("price")
-        if (cost is None) != (price is None):
-            raise ValueError(f"{label}: a cost needs its price, and a price its cost")
-        applies = None if price is None else price.get("applies_to", "billed")
-        if price is not None and applies not in COST_BASES[billing]:
-            raise ValueError(f"{label}: billed as {billing!r}, but its price applies to {applies!r}")
-        tokens = {kind: first.get(kind, 0) for kind in TOKEN_KINDS}
-        english_cost = None if cost is None else {
-            "usd": cost, "per_1000": 1000 * cost / first["evaluated"], "basis": COST_BASES[billing][applies],
-            "billing": billing, "tokens": tokens, "requests": first.get("requests"), "price": price,
-            "upper_bound": upper_bound_cost(first),
-            **({"request_seconds": first["timed_seconds"]} if applies == "gpu" else {}),
-        }
-        english_latency = None if first.get("median_request_seconds") is None else {
-            "median_request_seconds": first["median_request_seconds"],
-            "p90_request_seconds": first.get("p90_request_seconds"),
-            "concurrency": first.get("concurrency"),
-            "questions_per_request": batch_size,
-        }
+        measures = run_measures(first)
+        english_cost, english_latency = measures["cost"], measures["latency"]
+        price = None if english_cost is None else english_cost["price"]
         if not paired:
             # An English-only setup (Ümit's small models, bus #3446): no Text tab run of the same setup, so no Turkish
             # side, no paired test and no Holm adjustment; it carries what the pages need without a Text tab run.
             if model not in SIZES:
                 raise ValueError(f"{label}: its model has no size record; add one to SIZES")
-            if cost is None and billing != "local":
+            if english_cost is None and billing != "local":
                 raise ValueError(f"{label}: billed as {billing!r} without a price")
             if billing == "local" and "hardware" not in info:
                 raise ValueError(f"{label}: runs on our GPUs; add its hardware to MODELS")
-            if applies == "gpu" and not info["hardware"].startswith(f"{price['gpus']} × "):
+            if price is not None and price.get("applies_to") == "gpu" and not info["hardware"].startswith(f"{price['gpus']} × "):
                 raise ValueError(f"{label}: its GPU-time price counts {price['gpus']} GPUs, its hardware {info['hardware']!r}")
             english_only.append(
                 {
@@ -3673,6 +3756,7 @@ def english_reading(records: list[dict[str, Any]], data: dict[str, Any]) -> dict
                     "english_where": english_where(provider, model, billing, info.get("hardware")),
                     "note": " ".join(note for note in (info.get("note"), RUN_NOTES.get(first["run_id"])) if note) or None,
                     "cost": {"english": english_cost},
+                    "cost_note": {"english": measures["cost_note"]},
                     "latency": {"english": english_latency},
                 }
             )
@@ -3701,6 +3785,7 @@ def english_reading(records: list[dict[str, Any]], data: dict[str, Any]) -> dict
                         "upper_bound": turkish["cost_upper_bound"],
                     },
                 },
+                "cost_note": {"english": measures["cost_note"]},
                 "latency": {
                     "english": english_latency,
                     "turkish": None if text_latency is None else {
@@ -4016,6 +4101,8 @@ def english_dont_know(records: list[dict[str, Any]], dont_know_section: dict[str
             raise ValueError(f"{label}: asked {size} questions per request, its English reading run {asked}")
         group = group_of(provider, model)
         subset = subsets.pop((provider, model, thinking, size, mode), None)
+        # Its first English run, with that run's cost and time per request from its own record (run_measures).
+        english_side = {"run": runs[0], "runs": runs, "invalid_replies": found[0].get("invalid_replies"), **run_measures(found[0])}
         if "turkish_run" not in reading[0]:
             if subset is not None:
                 raise ValueError(f"{label}: an English-only setup with Turkish \"I don't know\" runs "
@@ -4023,7 +4110,7 @@ def english_dont_know(records: list[dict[str, Any]], dont_know_section: dict[str
             english_only.append({"name": reading[0]["name"], "model": model, "provider": provider, "group": group,
                                  "text_run": None, "reading_run": reading[0]["run"], "reason": ENGLISH_ONLY_SETUP,
                                  "running": False,
-                                 "english": {"run": runs[0], "runs": runs, "invalid_replies": found[0].get("invalid_replies")}})
+                                 "english": dict(english_side)})
             continue
         text_run = reading[0]["turkish_run"]
         hallucination = [item for item in full if item["original_run"] == text_run
@@ -4040,7 +4127,7 @@ def english_dont_know(records: list[dict[str, Any]], dont_know_section: dict[str
         if reason is not None or (group == "chat" and subset is None and not hallucination):
             english_only.append({"name": reading[0]["name"], "model": model, "provider": provider, "group": group,
                                  "text_run": text_run, "reason": reason or running_reason(), "running": reason is None,
-                                 "english": {"run": runs[0], "runs": runs, "invalid_replies": found[0].get("invalid_replies")}})
+                                 "english": dict(english_side)})
             continue
         if subset is not None:
             turkish = [record["run_id"] for record in subset]
@@ -4060,9 +4147,9 @@ def english_dont_know(records: list[dict[str, Any]], dont_know_section: dict[str
                 "provider": provider,
                 "group": group,
                 "text_run": text_run,
-                "english": {"run": runs[0], "runs": runs, "invalid_replies": found[0].get("invalid_replies")},
+                "english": dict(english_side),
                 "turkish": {"run": turkish[0], "runs": turkish, "subset": subset is not None,
-                            "invalid_replies": by_record[turkish[0]].get("invalid_replies")},
+                            "invalid_replies": by_record[turkish[0]].get("invalid_replies"), **run_measures(by_record[turkish[0]])},
             }
         )
     if subsets:
@@ -4074,7 +4161,8 @@ def english_dont_know(records: list[dict[str, Any]], dont_know_section: dict[str
     turkish_only = [{"name": reading_by_text[row["original_run"]]["name"], "model": row["model"], "provider": row["provider"],
                      "group": row["group"], "text_run": row["original_run"], "reason": running_reason(), "running": True,
                      "turkish": {"run": row["run"], "runs": row["runs"], "subset": False,
-                                 "invalid_replies": row["invalid_replies"]}}
+                                 "invalid_replies": row["invalid_replies"],
+                                 **{key: row[key] for key in ("cost", "cost_note", "latency")}}}
                     for row in full if row["group"] == "chat" and row["run"] not in paired_rows
                     and row["original_run"] in reading_by_text]
     return {"models": models, "english_only": english_only, "turkish_only": turkish_only,
@@ -4739,7 +4827,7 @@ def dont_know_same_answers(data: dict[str, Any], answers: dict[str, Any], public
     }
 
 
-# The three models Artificial Analysis's Decision Index v1.0 puts level at 65 (page_config `aa_decision_index`), each with
+# The three models Artificial Analysis's Decision Index v1.0 put level at 65 (page_config `aa_decision_index.thread`'s post), each with
 # its Text tab run and its repeat runs (results.json `repeats`, variant null), in that order.
 HIGH_CONFIDENCE_FAMILY = (
     ("Liquid d1-ultra", 199, (200, 201, 202, 203)),
@@ -5003,24 +5091,21 @@ def without_held(analysis: dict[str, Any], by_run: dict[int, dict[str, Any]], he
 
 def repeat_check_run(record: dict[str, Any]) -> dict[str, Any]:
     """A Text or English run's facts for the repeat checks, from its report record as the main runs take them: its id,
-    repeat number, start date, hardware and number format (a run on our GPUs, MODELS), access, cost basis and cost."""
+    repeat number, start date, hardware and number format (a run on our GPUs, MODELS), access, cost basis and cost
+    (run_cost; an English run on its English runs' machine, as english_reading prices it, a Text run as the Text tab)."""
     provider = record.get("provider", "ollama")
     info = model_info(provider, record["model"], record.get("perplexity_mode"))
     billing = info.get("billing", PROVIDERS[provider]["billing"])
-    cost, price = record.get("cost_usd"), record.get("price")
-    if (cost is None) != (price is None):
-        raise ValueError(f"repeat_checks: run {record['run_id']}: a cost needs its price, and a price its cost")
-    applies = None if price is None else price.get("applies_to", "billed")
-    if price is not None and applies not in COST_BASES[billing]:
-        raise ValueError(f"repeat_checks: run {record['run_id']}: billed as {billing!r}, but its price applies to {applies!r}")
+    machine = english_where(provider, record["model"], billing, info.get("hardware")) if record.get("english") else None
+    cost, _ = run_cost(record, billing, machine, f"repeat_checks: run {record['run_id']}")
     return {
         "run": record["run_id"],
         "repeat": record.get("repeat"),
         "date": record["started"][:10],
         "hardware": info.get("hardware") if billing == "local" else None,
         "access": access_text(provider, info, record),
-        "cost_basis": None if cost is None else COST_BASES[billing][applies],
-        "usd": cost,
+        "cost_basis": None if cost is None else cost["basis"],
+        "usd": None if cost is None else cost["usd"],
     }
 
 

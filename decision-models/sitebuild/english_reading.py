@@ -453,16 +453,37 @@ def measure_value(model: dict[str, Any], measure: str, side: str) -> float | Non
     return entry["per_1000"] if measure == "cost" else entry["median_request_seconds"]
 
 
-def cost_title(site: Site, model: dict[str, Any]) -> str:
-    """A cost value's tooltip attribute: site.cost_tip of the setup (setup_run), or nothing for plain API price."""
-    tip = site.cost_tip(setup_run(site, model))
+def spark_tip(entry: dict[str, Any] | None) -> str | None:
+    """How an English cost priced from our DGX Spark's GPU time was counted (its price's gpu, export_results.py
+    SPARK_PRICE; Ümit #21715, grading #21725), for its tooltip; None for any other cost."""
+    price = (entry or {}).get("price") or {}
+    if price.get("applies_to") != "gpu" or not str(price.get("gpu", "")).startswith("DGX Spark"):
+        return None
+    return (f"English cost: DGX Spark (GB10) GPU time × ${price['usd_per_gpu_hour']:.2f}/GPU-hour (the run's request "
+            "time), a rental equivalent, not an invoice.")
+
+
+def cost_title(site: Site, model: dict[str, Any], entry: dict[str, Any] | None) -> str:
+    """A cost value's tooltip attribute: spark_tip for an English cost from DGX Spark GPU time, else site.cost_tip of
+    the setup (setup_run), or nothing for plain API price."""
+    tip = spark_tip(entry) or site.cost_tip(setup_run(site, model))
     return f' title="{esc(tip)}"' if tip else ""
 
 
 def cost_note(site: Site, models: list[dict[str, Any]], sides: tuple[str, ...]) -> str:
     """The cost line under a cost chart or table (site.cost_note), with the upper-bound note where an English cost is
-    marked and the Text tab runs' note does not already say it."""
-    note = site.cost_note(setup_run(site, model) for model in models)
+    marked and the Text tab runs' note does not already say it. English costs from DGX Spark GPU time (spark_tip) are
+    named apart: on an English-only chart their setups leave the Text tab runs' note (which says how the Turkish side
+    was counted), and beside Turkish that note's No list price is the Turkish side's."""
+    spark = [model for model in models if "english" in sides and spark_tip(model["cost"]["english"])]
+    shown = [model for model in models if "turkish" in sides or model not in spark]
+    note = site.cost_note(setup_run(site, model) for model in shown)
+    if spark:
+        if "turkish" in sides:
+            note = note.replace("No list price:", "No list price in Turkish:")
+        rate = spark[0]["cost"]["english"]["price"]["usd_per_gpu_hour"]
+        note += (f" English costs of {joined([label(site, model) for model in spark])}: DGX Spark (GB10) GPU time × "
+                 f"${rate:.2f}/GPU-hour (the run's request time), a rental equivalent, not an invoice.")
     upper = upper_note(site, models, sides)
     return note if not upper or upper[0] in note else f"{note} {upper[0]}"
 
@@ -512,7 +533,7 @@ def measure_cell(site: Site, model: dict[str, Any], measure: str, side: str) -> 
         return missing(site, model, measure)
     entry = model[measure][side]
     if measure == "cost":
-        return (f'<span{cost_title(site, model)}>{cost_value(value, upper_mark(site, entry), dollar=False)}</span>'
+        return (f'<span{cost_title(site, model, entry)}>{cost_value(value, upper_mark(site, entry), dollar=False)}</span>'
                 f'<span class="small">{esc(BASIS_WORDS[entry["basis"]])}</span>')
     flight = entry["concurrency"]
     sample = sample_size(site, model, side)
@@ -621,7 +642,8 @@ def measure_card(site: Site, data: dict[str, Any], group: str, measure: str, sid
         bars = [{"value": position(value), "colour": colour, **({"kind": side} if paired else {})}
                 for side in sides if (value := measure_value(model, measure, side)) is not None]
         text = " · ".join(short(model, side) for side in sides)
-        tip = site.cost_tip(setup_run(site, model)) if cost else None
+        tip = " ".join(filter(None, (site.cost_tip(setup_run(site, model)),
+                                     *(spark_tip(model["cost"][side]) for side in sides)))) if cost else None
         rows.append({"label": site.title(setup_run(site, model)), "tag": site.tag(setup_run(site, model)),
                      "family": families[setup_key(model)]["name"], "href": link(site, model), "bars": bars, "html": text,
                      "class_key": site.model_class(setup_run(site, model)),

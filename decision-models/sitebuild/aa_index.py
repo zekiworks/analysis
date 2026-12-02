@@ -1,6 +1,7 @@
 """Artificial Analysis's Decision Index models on our benchmark (aa-decision-index/): our numbers for the decision models
-of Artificial Analysis's Decision Index v1.0, as its post of 22 October 2026 lists them (page_config.json's
-aa_decision_index), in two charts and one table, after the cards of our thread on X (aa_decision_index.thread). It
+of Artificial Analysis's Decision Index (page_config.json's aa_decision_index: its version, its models in its order and
+the date of the list), in four charts and one table, after the cards of our thread on X in reply to an earlier version
+(aa_decision_index.thread). It
 needs no JavaScript, ranks nothing new and changes no number of the other pages: every value is results.json's or
 vision.json's, as the Text, Page images and Hallucination tabs show it."""
 
@@ -21,7 +22,7 @@ NOT_RUN = '<span class="nm">Not run</span>'
 
 
 def entries(site: Site) -> tuple[list[tuple[str, dict[str, Any]]], list[str]]:
-    """AA's models with our setup for each, and the names of those not in our benchmark; the build stops when a run is
+    """AA's models with our setup for each, and the names of those with no Text tab run yet; the build stops when a run is
     missing, is not a decision model, comes twice or asks more than one question per request (the page says one)."""
     pairs, absent, seen = [], [], set()
     for item in site.config["aa_decision_index"]["models"]:
@@ -78,7 +79,8 @@ def reply_cards(site: Site, scope: str) -> str:
             f'<figcaption class="note">Card {index} of {len(thread["cards"])} · PNG, {width:,} × {height:,}</figcaption></figure>')
     return (f"<section class=\"card\" id=\"reply-charts\"><h2>Our {bp.in_words(len(thread['cards']))} reply charts</h2>"
             f"{''.join(figures)}<p class=\"note\">{scope}</p>"
-            f"<p class=\"note\">The cards of our thread on X in reply to Artificial Analysis's post, in the thread's order "
+            f"<p class=\"note\">The cards of our thread on X in reply to Artificial Analysis's <a href=\"{esc(thread['post'])}\">post "
+            f"of {bp.long_date(thread['date'])}</a> on its Decision Index {esc(thread['version'])}, in the thread's order "
             f"(results {esc(thread['results'])}); each opens as an image.</p>"
             f"<p class=\"note\">{esc(thread['note'])}</p></section>")
 
@@ -238,23 +240,24 @@ def build(site: Site) -> dict[str, str]:
             notes.append(f"{esc(plain(run))}: latency from its repeat runs "
                          f"(runs {esc(joined([str(number) for number in run['latency']['runs']]))}), "
                          f"{latency_text(latency(run))} median per request.")
+    notes += [f"Artificial Analysis's {esc(item['name'])}: {esc(item['note'])}" for item in config["models"] if item.get("note")]
     several = [plain(run) for _, run, model in ran if len(model["runs"]) > 1]
-    post = config["post"]
-    not_ours = f"; {esc(joined(absent))} {'is' if len(absent) == 1 else 'are'} not" if absent else ""
+    post, version = config["post"], esc(config["version"])
+    pending = f"; {esc(joined(absent))} {'has' if len(absent) == 1 else 'have'} no Text tab run yet" if absent else ""
     body = f"""    <section class="card">
       <p class="eyebrow">Compared with Artificial Analysis</p>
       <h1>{esc(TITLE)}</h1>
       <nav class="face-nav" aria-label="On this page"><a href="#reply-charts">Reply charts</a><a href="#chart-accuracy">Accuracy</a><a href="#chart-non-hallucination">Non-hallucination</a><a href="#chart-cost">Cost</a><a href="#chart-latency">Latency</a><a href="#table">Every number</a></nav>
     </section>
-    {reply_cards(site, f"Our numbers for {len(pairs)} of the {len(pairs) + len(absent)} decision models of Artificial Analysis's Decision Index v1.0; our tests differ from theirs, so the two rank different things.")}
+    {reply_cards(site, f"Our numbers for {len(pairs)} of the {len(pairs) + len(absent)} decision models of Artificial Analysis's Decision Index {version}; our tests differ from theirs, so the two rank different things.")}
     <section class="charts" aria-label="Charts">{charts}</section>
     <section class="card" id="table">
       <h2>Every number, model by model</h2>
-      <p class="note">Ranked by accuracy. Accuracy, reading and grammar: each model's run on the <a href="{rel(PATH, "")}">Text tab</a>, one question per request, on all its questions and on each part. Page images: the <a href="{rel(PATH, "vision/")}">Page images tab</a>, the page's picture alone (condition B). Non-hallucination and attempt rates: the <a href="{rel(PATH, "dont-know/")}">Hallucination tab</a>, each model's first run{" (" + esc(joined(several)) + " have five; that tab gives their range)" if several else ""}. Cost: estimated from list prices and the token use recorded in each run, per 1,000 questions as on the Text tab, and the same times 1,000 for comparison with Artificial Analysis's cost per 1 million tasks. Artificial Analysis's Elephant 9B is Base Labs' elephant-1, our Elephant-1.</p>
+      <p class="note">Ranked by accuracy. Accuracy, reading and grammar: each model's run on the <a href="{rel(PATH, "")}">Text tab</a>, one question per request, on all its questions and on each part. Page images: the <a href="{rel(PATH, "vision/")}">Page images tab</a>, the page's picture alone (condition B). Non-hallucination and attempt rates: the <a href="{rel(PATH, "dont-know/")}">Hallucination tab</a>, each model's first run{" (" + esc(joined(several)) + " have five; that tab gives their range)" if several else ""}. Cost: estimated from list prices and the token use recorded in each run, per 1,000 questions as on the Text tab, and the same times 1,000 for comparison with Artificial Analysis's cost per 1 million tasks.</p>
       {table}
       <ul class="note">{"".join(f"<li>{note}</li>" for note in notes)}</ul>
-      <p class="note">Artificial Analysis's <a href="{esc(post)}">post of {bp.long_date(config["date"])}</a> ranks {len(pairs) + len(absent)} decision models on its Decision Index v1.0, a weighted average of four of its own evaluations ({esc(config["evaluations"])}). {len(pairs)} of them are on our leaderboard{not_ours}. This page gathers our numbers for those {len(pairs)}, from our published results, and opens with our reply charts. It ranks nothing new and changes no number on the other pages.</p>
+      <p class="note">Artificial Analysis's <a href="{esc(post)}">Decision Index {version}</a>, as its chart of {bp.long_date(config["date"])} shows it, ranks {len(pairs) + len(absent)} decision models by a weighted average of {esc(config["evaluations"])}; each score is {esc(config["scale"])}. {len(pairs)} of them are on our Text tab{pending}. This page gathers our numbers for those {len(pairs)}, from our published results, and opens with our reply charts. It ranks nothing new and changes no number on the other pages.</p>
       <p class="note">Download: <a href="{rel(PATH, "results.json")}" download>results.json</a> (the Text and Hallucination tabs' numbers) and <a href="{rel(PATH, "vision.json")}" download>vision.json</a> (the Page images tab's).</p>
     </section>"""
-    return {PATH: site.page(PATH, TITLE, f"Our numbers for the {len(pairs)} decision models of Artificial Analysis's Decision Index v1.0 that are on "
+    return {PATH: site.page(PATH, TITLE, f"Our numbers for the {len(pairs)} decision models of Artificial Analysis's Decision Index {version} that are on "
                             "our benchmark: accuracy, reading and grammar, page images, non-hallucination and attempt rates, cost and latency.", body)}

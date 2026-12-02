@@ -876,16 +876,18 @@ python3 -m http.server 8000                                # preview at http://1
     (`vision/`), Method (`method/`: the tests, the view bar's rows and the top links, then the Turkish test's method)
     and Data (`data/`: the downloads and both changelogs). `sitebuild/site.py` holds the shared page shell.
   - **Artificial Analysis's Decision Index models** (`aa-decision-index/`, `sitebuild/aa_index.py`): our numbers
-    for the models of Artificial Analysis's Decision Index v1.0 as its post of 22 October 2026 lists them
-    (`page_config.json`'s `aa_decision_index`, by run id; a run that is missing or not a decision model stops the
+    for the models of Artificial Analysis's Decision Index v2.1 as its chart of 2 December 2026 shows them, in its
+    order (`page_config.json`'s `aa_decision_index`, by run id, null for a model with no Text tab run yet, which the
+    page names as such; a run that is missing or not a decision model stops the
     build): charts of accuracy, the non-hallucination rate, cost in US dollars per 1M questions (`hbars` with a dollar
     axis) and the median latency per request (a seconds axis, with how many requests each model had in flight), and one
     table with accuracy, reading, grammar, page images
     (picture alone), non-hallucination with the share answered and the error rate, cost per 1,000 and per 1M questions and the median latency per
     request, every value from
-    `results.json` and `vision.json`. It opens with the cards of our thread on X, as made for the thread and never
+    `results.json` and `vision.json`. It opens with the cards of our thread on X in reply to Decision Index v1.0 (its
+    post of 22 October 2026), as made for the thread and never
     redrawn (PNG files in `aa-decision-index/`), in the thread's order, each with its alt text from the thread, the
-    thread's results version and a note (`page_config.json`'s `aa_decision_index.thread`); the build stops when a
+    thread's results version and a note saying the cards answer v1.0 (`page_config.json`'s `aa_decision_index.thread`); the build stops when a
     card's file is missing or not a PNG, or its alt text is empty. Nothing links the page from the navigation bar.
   - **`data/picks.json`**: each leaderboard setup's outcome on each scored question, reading and grammar apart, in the
     order of the book (`R` right, `W` wrong, `N` no valid answer), for Compare's paired tests; written from

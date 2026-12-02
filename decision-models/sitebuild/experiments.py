@@ -65,7 +65,7 @@ def cards(site: Site) -> list[tuple[str, str, str, str]]:
     if aa and (ROOT / "aa-decision-index" / "index.html").exists():
         ours = sum(1 for model in aa["models"] if model.get("run"))
         found.append(("aa-decision-index/", "Artificial Analysis comparison",
-                      "Our numbers for the decision models of Artificial Analysis's Decision Index v1.0.",
+                      f"Our numbers for the decision models of Artificial Analysis's Decision Index {aa['version']}.",
                       f"Done: {bp.count(ours)} of its {plural(len(aa['models']), 'model')} in our benchmark"))
     return found
 

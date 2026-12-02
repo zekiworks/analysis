@@ -2527,13 +2527,18 @@
     }
   },
   "aa_decision_index": {
-    "about": "Artificial Analysis's Decision Index v1.0 as its post of 22 October 2026 lists it: its models in its order, each with our Text tab setup by run id (null: not in our benchmark). sitebuild/aa_index.py builds aa-decision-index/ from it.",
-    "post": "https://x.com/ArtificialAnlys/status/2113360449156890662",
-    "date": "2026-10-22",
-    "evaluations": "AA-Omniscience-Decision, HLE-MultiChoice, When2Call and WildGuardTest",
+    "about": "Artificial Analysis's Decision Index as its v2.1 chart of 2 December 2026 shows it (Ümit #22016, #22043): its 19 decision models in its order, each with our Text tab setup by run id (the setup the Text tab shows, one question per request) or null while it has no Text tab run (Celeris-1.1 Decision and Clef-Omni: their Turkish main-bench runs are on hold, Ümit), and an optional `note` the page lists. `version`, `post` (AA's index page), `date`, `evaluations` and `scale` are the page's words for the index. sitebuild/aa_index.py builds aa-decision-index/ from it; `thread` is our X thread's reply cards to Decision Index v1.0 (its post and date).",
+    "version": "v2.1",
+    "post": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+    "date": "2026-12-02",
+    "evaluations": "the Decision Score on AA-Paperclip, EvalSafe-O*NET-AA, When2Call, AA-Omniscience-Decision v1.1 and HLE-MultiChoice v1.1, and the Symmetry Score on AA-Symmetry v1.1",
+    "scale": "accuracy less the Brier score of the chosen answer's probability, from 0 to 100 where 100 is certain and right",
     "thread": {
+      "version": "v1.0",
+      "post": "https://x.com/ArtificialAnlys/status/2113360449156890662",
+      "date": "2026-10-22",
       "results": "8f69ed8d",
-      "note": "Artificial Analysis does not name its GLiDE version. The rest of this page uses Fastino's hosted GLiDE; the cards show GLiDE v1.2, which we ran on our GPU.",
+      "note": "The cards answer Decision Index v1.0, not the v2.1 list the rest of this page follows. Decision Index v1.0 did not name its GLiDE version; the cards show GLiDE v1.2, which we ran on our GPU.",
       "cards": [
         {
           "file": "d1-english.png",
@@ -2559,48 +2564,71 @@
     },
     "models": [
       {
-        "name": "d1-ultra",
-        "run": 199
+        "name": "d1.3-ultra",
+        "run": 1652
       },
       {
-        "name": "SubQ Snap 1.1",
-        "run": 346
+        "name": "Bison 31B",
+        "run": 1648,
+        "note": "Base Labs' bison-1, our bison-1."
+      },
+      {
+        "name": "d1.2-ultra",
+        "run": 1347
+      },
+      {
+        "name": "Drex Max v1.1",
+        "run": 326
+      },
+      {
+        "name": "SubQ Snap 1.2",
+        "run": 1406
+      },
+      {
+        "name": "GLiDE v1.2",
+        "run": 248,
+        "note": "Fastino's released GLiDE v1.2, which we ran on our GPU; the Text tab's other GLiDE row is Fastino's hosted GLiDE as it answered on 6 October 2026, before a change on Fastino's side."
+      },
+      {
+        "name": "Decider v1.3",
+        "run": 1134
+      },
+      {
+        "name": "d1.2",
+        "run": 1346
+      },
+      {
+        "name": "Microsoft-Decision-1.1",
+        "run": 1425
       },
       {
         "name": "Elephant 9B",
-        "run": 373
+        "run": 373,
+        "note": "Base Labs' elephant-1, our Elephant-1."
       },
       {
         "name": "Jev 1.14",
         "run": 194
       },
       {
-        "name": "Decider v1.2",
-        "run": 217
+        "name": "Gemini Decision 1",
+        "run": 1021
       },
       {
-        "name": "GLiDE",
-        "run": 129
-      },
-      {
-        "name": "Microsoft-Decision-1",
-        "run": 205
+        "name": "Decider Flash v1.3",
+        "run": 1123
       },
       {
         "name": "Mercury Decide",
         "run": 204
       },
       {
-        "name": "Celeris-1 Decision",
-        "run": 150
+        "name": "Celeris-1.1 Decision",
+        "run": null
       },
       {
-        "name": "d1",
-        "run": 52
-      },
-      {
-        "name": "Decider Flash v1.2",
-        "run": 223
+        "name": "Drex 2.0",
+        "run": 334
       },
       {
         "name": "Clef",
@@ -2820,7 +2848,7 @@
       },
       "baselabs/bison-1": {
         "tag": "post-trained",
-        "source": "MODELS note: post-trained from Gemma 4 31B"
+        "source": "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/README.md (base_model: google/gemma-4-31B-it, full fine-tune by Base Labs at Baseten), read 2026-12-02"
       },
       "Cloudflare/clef": {
         "tag": "post-trained",
