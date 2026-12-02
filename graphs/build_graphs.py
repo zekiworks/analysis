@@ -220,8 +220,8 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "vera-medium-omni": "Vera Medium Omni", "knowline-4b-gen5.5": "KnowLine 4B Gen5.5",
             "knowline-9b-gen1": "KnowLine 9B Gen1", "perplexity-decider-flash-v1.3": "Perplexity Decider Flash v1.3",
             "perplexity-decider-27b-v1.3": "Perplexity Decider 27B v1.3",
-            # Ümit #21852/#21853: the AA list plus KnowLine (compactor #21856)
-            "gpt-6-luna": "GPT-6 Luna", "knowline-31b-gen2": "KnowLine 31B Gen2", "knowline-31b-gen1.5": "KnowLine 31B Gen1.5"}
+            # Ümit #21852/#21853: the AA list; KnowLine 31B Gen2/Gen1.5 are off the site (Ümit #21881), so not named here
+            "gpt-6-luna": "GPT-6 Luna", "celeris-1.1-decision": "Celeris-1.1 Decision"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
 MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
                                 "served version was not recorded."),
@@ -245,7 +245,9 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                                     "and its API reports no charge", "Base Labs on Baseten"),
                  # uncached base rate; cache pricing not applied (Zeki #21835 for the same route on Answer Check)
                  "gpt-6-luna": (0.10, "OpenAI's Decisions API list price ($0.10 per 1M uncached input tokens, output free; "
-                                "cache pricing not applied)", "OpenAI's Decisions API")}
+                                "cache pricing not applied)", "OpenAI's Decisions API"),
+                 "celeris-1.1-decision": (0.004, "Celeris's list price ($0.004 per 1M input tokens, docs.celeris.ai/pricing; "
+                                          "compactor #21891)", "Celeris's API")}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
