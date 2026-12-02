@@ -2,6 +2,12 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 7534cd81 (2 December 2026)
+
+- Drex Max v1.2, asked by its own id on Nace.AI's API (Ümit #22344): English reading 490/547 (89.6%), and the same questions with the "I don't know" option (runs 1673, 1674). Every reply names `drex-max-v1.2`; Nace serves it since retiring v1.1 on 25 November. Its own setup, apart from the November Drex Max v1.1 runs.
+- English reading for four frontier chat models through a clean route, tagged "direct": toolbench's direct subscription adapter, which sends only our prompt, with no CLI or agent context (logic #22294): Claude Opus 5.5 517/547, GPT-6.2 Sol 523/547, Qwen4 Max 510/547, Kimi K3.1 Pro 509/547 (runs 1668, 1671, 1667, 1669; reasoning high, one question per request). Nothing was billed (subscriptions); each cost is the same tokens at the model's API list price. Their earlier setups through the Claude and Codex command-line tools stay, as their own setups.
+- No other score changes.
+
 ## Results 0065265f (2 December 2026)
 
 - Every published Reading run now has a cost and a latency, from its own run record (Ümit #21715): each Turkish "Bilmiyorum" run on the Hallucination tab (131), each English "I don't know" run and its Turkish side (135 setups, and the 26 English-only setups), each option-word run (16, both words) and each Stability repeat set (49). A cost is the run's tokens at the price recorded with it, as for every other run. A repeat set's cost is now the five runs' summed cost per 1,000 of all their questions; its latency is the median over all their requests, as before. A run with no cost would show none, with the reason (`cost_note`), never 0 (grading #21725); every run has one now.

@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "0065265f",
-  "updated": "2026-12-02T15:29:27Z",
+  "results_version": "7534cd81",
+  "updated": "2026-12-02T21:54:55Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -477320,6 +477320,337 @@
     ],
     "english_only": [
       {
+        "name": "GPT-6.2 Sol",
+        "model": "openai-codex/gpt-6.2-sol",
+        "provider": "copilot",
+        "reasoning": "high",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1671,
+        "runs": [
+          1671
+        ],
+        "dates": [
+          "2026-12-02"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+        ],
+        "parameters_read": "2026-11-20",
+        "setup_of": "gpt-6.2-sol",
+        "group": "chat",
+        "access": "GitHub Copilot through Can's Copilot bridge, Copilot subscription",
+        "billing": "subscription",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": null,
+        "cost": {
+          "english": {
+            "usd": 0.588628,
+            "per_1000": 1.0761023765996345,
+            "basis": "subscription",
+            "billing": "subscription",
+            "tokens": {
+              "input_tokens": 214109,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 16041
+            },
+            "requests": 547,
+            "price": {
+              "basis": "OpenAI's API list price",
+              "source": "https://developers.openai.com/api/docs/pricing",
+              "date": "2026-11-20",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 2.0,
+                "cached_input_tokens": 0.1,
+                "cache_write_input_tokens": 2.5,
+                "cache_write_1h_input_tokens": 2.0,
+                "output_tokens": 10.0
+              },
+              "text": "$2 input, $0.10 cached input, $2.50 cache writes, $10 output per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 1.6272824120242149,
+            "p90_request_seconds": 5.775610679434612,
+            "concurrency": 2,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 523,
+          "wrong": 24,
+          "invalid": 0,
+          "accuracy": 0.9561243144424132
+        }
+      },
+      {
+        "name": "Claude Opus 5.5",
+        "model": "anthropic/claude-opus-5-5",
+        "provider": "copilot",
+        "reasoning": "high",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1668,
+        "runs": [
+          1668
+        ],
+        "dates": [
+          "2026-12-02"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://www.anthropic.com/claude-opus-5-5",
+          "https://platform.claude.com/docs/en/models/overview"
+        ],
+        "parameters_read": "2026-11-09",
+        "setup_of": "claude-opus-5-5",
+        "group": "chat",
+        "access": "GitHub Copilot through Can's Copilot bridge, Copilot subscription",
+        "billing": "subscription",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": null,
+        "cost": {
+          "english": {
+            "usd": 2.46144,
+            "per_1000": 4.499890310786106,
+            "basis": "subscription",
+            "billing": "subscription",
+            "tokens": {
+              "input_tokens": 320380,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 58996
+            },
+            "requests": 547,
+            "price": {
+              "basis": "Anthropic's API list price",
+              "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+              "date": "2026-10-08",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 4.0,
+                "cached_input_tokens": 0.2,
+                "cache_write_input_tokens": 5.0,
+                "cache_write_1h_input_tokens": 8.0,
+                "output_tokens": 20.0
+              },
+              "text": "$4 input, $0.20 cached input, $5 5-minute cache writes, $8 1-hour cache writes, $20 output per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 1.1997371660545468,
+            "p90_request_seconds": 3.9026365156285463,
+            "concurrency": 4,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 517,
+          "wrong": 30,
+          "invalid": 0,
+          "accuracy": 0.9451553930530164
+        }
+      },
+      {
+        "name": "Qwen4-Max",
+        "model": "alibaba-token-plan/qwen4-max",
+        "provider": "copilot",
+        "reasoning": "high",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1667,
+        "runs": [
+          1667
+        ],
+        "dates": [
+          "2026-12-02"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://openrouter.ai/qwen/qwen4-max"
+        ],
+        "parameters_read": "2026-11-16",
+        "setup_of": "qwen/qwen4-max",
+        "group": "chat",
+        "access": "OpenRouter chat API, Alibaba's endpoint (the maker's), fallbacks off, reasoning effort high, output cap 32,768 tokens, reasoning included; the answer schema",
+        "billing": "subscription",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": "Alibaba's closed flagship chat model (OpenRouter id qwen/qwen4-max, listed 16 November 2026)",
+        "cost": {
+          "english": {
+            "usd": 0.6824265,
+            "per_1000": 1.2475804387568556,
+            "basis": "subscription",
+            "billing": "subscription",
+            "tokens": {
+              "input_tokens": 228193,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 75586
+            },
+            "requests": 547,
+            "price": {
+              "basis": "OpenRouter's price for Alibaba's endpoint (the maker's)",
+              "source": "https://openrouter.ai/qwen/qwen4-max",
+              "date": "2026-11-16",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 1.5,
+                "cached_input_tokens": 1.5,
+                "cache_write_input_tokens": 1.5,
+                "cache_write_1h_input_tokens": 1.5,
+                "output_tokens": 4.5
+              },
+              "text": "$1.50 input, $4.50 output per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 2.3570863269269466,
+            "p90_request_seconds": 5.286025040084496,
+            "concurrency": 4,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 510,
+          "wrong": 37,
+          "invalid": 0,
+          "accuracy": 0.9323583180987203
+        }
+      },
+      {
+        "name": "Kimi K3.1 Pro",
+        "model": "kimi-code/k3.1-pro",
+        "provider": "copilot",
+        "reasoning": "high",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1669,
+        "runs": [
+          1669
+        ],
+        "dates": [
+          "2026-12-02"
+        ],
+        "parameters": 2800000000000,
+        "active_parameters": [
+          104000000000
+        ],
+        "effective_parameters": null,
+        "parameters_scope": "mixture of experts, as the model card states it",
+        "parameters_source": [
+          "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+        ],
+        "parameters_read": "2026-11-09",
+        "setup_of": "moonshotai/kimi-k3.1-pro",
+        "group": "chat",
+        "access": "OpenRouter chat API, Moonshot AI's endpoint (mxfp4), fallbacks off",
+        "billing": "subscription",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": null,
+        "cost": {
+          "english": {
+            "usd": 1.361838,
+            "per_1000": 2.4896489945155396,
+            "basis": "subscription",
+            "billing": "subscription",
+            "tokens": {
+              "input_tokens": 262379,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 83708
+            },
+            "requests": 547,
+            "price": {
+              "basis": "OpenRouter's price for Moonshot AI's endpoint (mxfp4)",
+              "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+              "date": "2026-10-28",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 2.0,
+                "cached_input_tokens": 0.2,
+                "cache_write_input_tokens": 2.0,
+                "cache_write_1h_input_tokens": 2.0,
+                "output_tokens": 10.0
+              },
+              "text": "$2 input, $0.20 cached input, $10 output per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 4.303349879104644,
+            "p90_request_seconds": 8.261488693766296,
+            "concurrency": 2,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 509,
+          "wrong": 38,
+          "invalid": 0,
+          "accuracy": 0.9305301645338209
+        }
+      },
+      {
         "name": "Sieve 31B v3",
         "model": "sthanika-ai/Sieve-31B-v3-rtx",
         "provider": "sieve",
@@ -477572,6 +477903,94 @@
           "brier": 0.06125043277740621,
           "n": 547,
           "run": 1391
+        }
+      },
+      {
+        "name": "Drex Max v1.2",
+        "model": "drex-max-v1.2",
+        "provider": "nace",
+        "reasoning": null,
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1673,
+        "runs": [
+          1673
+        ],
+        "dates": [
+          "2026-12-02"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://console.nace.ai/docs/drex/reference/models"
+        ],
+        "parameters_read": "2026-12-02",
+        "group": "decision",
+        "access": "Nace.AI System One API",
+        "billing": "api",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": "Nace.AI's hosted Drex Max v1.2 (drex-max-v1.2), asked by its own id on 2 December 2026; Nace has served it since retiring drex-max-v1.1 on 25 November, and publishes no weights or size for it. Cost at Nace's $0.06 per million input tokens, its Drex Max list price (no separate v1.2 rate is listed).",
+        "cost": {
+          "english": {
+            "usd": 0.012789,
+            "per_1000": 0.023380255941499086,
+            "basis": "api",
+            "billing": "api",
+            "tokens": {
+              "input_tokens": 213150,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 90313
+            },
+            "requests": 547,
+            "price": {
+              "basis": "Nace.AI's list price for its Drex Max models (no separate rate listed for v1.2)",
+              "source": "https://nace.ai/drex",
+              "date": "2026-12-02",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 0.06,
+                "cached_input_tokens": 0.06,
+                "cache_write_input_tokens": 0.06,
+                "cache_write_1h_input_tokens": 0.06,
+                "output_tokens": 0.0
+              },
+              "text": "$0.06 input, output free per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 0.4312311818357557,
+            "p90_request_seconds": 1.8987989138346166,
+            "concurrency": 1,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 490,
+          "wrong": 57,
+          "invalid": 0,
+          "accuracy": 0.8957952468007313
+        },
+        "decision_score": {
+          "score": 91.35742842616655,
+          "accuracy": 0.8957952468007313,
+          "brier": 0.06864667827740019,
+          "n": 547,
+          "run": 1673
         }
       },
       {
@@ -496415,6 +496834,70 @@
         }
       ],
       "english_only": [
+        {
+          "name": "Drex Max v1.2",
+          "model": "drex-max-v1.2",
+          "provider": "nace",
+          "group": "decision",
+          "text_run": null,
+          "reading_run": 1673,
+          "reason": "no Turkish run: an English-only setup",
+          "running": false,
+          "english": {
+            "run": 1674,
+            "runs": [
+              1674
+            ],
+            "invalid_replies": null,
+            "cost": {
+              "usd": 0.0137736,
+              "per_1000": 0.025180255941499086,
+              "basis": "api",
+              "billing": "api",
+              "tokens": {
+                "input_tokens": 229560,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "cache_write_1h_input_tokens": 0,
+                "output_tokens": 102507
+              },
+              "requests": 547,
+              "price": {
+                "basis": "Nace.AI's list price for its Drex Max models (no separate rate listed for v1.2)",
+                "source": "https://nace.ai/drex",
+                "date": "2026-12-02",
+                "change": null,
+                "applies_to": "billed",
+                "extra_input_per_request": 0,
+                "per_request": 0.0,
+                "rates": {
+                  "input_tokens": 0.06,
+                  "cached_input_tokens": 0.06,
+                  "cache_write_input_tokens": 0.06,
+                  "cache_write_1h_input_tokens": 0.06,
+                  "output_tokens": 0.0
+                },
+                "text": "$0.06 input, output free per 1M tokens"
+              },
+              "upper_bound": false
+            },
+            "cost_note": null,
+            "latency": {
+              "median_request_seconds": 0.43011852796189487,
+              "p90_request_seconds": 3.7795591628644614,
+              "concurrency": 2,
+              "questions_per_request": 1
+            },
+            "right": 191,
+            "wrong": 1,
+            "dont_know": 355,
+            "invalid": 0,
+            "accuracy": 0.3491773308957952,
+            "attempt_rate": 0.3510054844606947,
+            "non_hallucination": 0.9971910112359551,
+            "mean_dont_know_probability": 0.5202988762806894
+          }
+        },
         {
           "name": "SmolLM2-360M-Instruct",
           "model": "smollm2-360m",
