@@ -44,10 +44,9 @@ MODELS = {"claude-opus-5-5": ("Claude Opus 5.5", "the Claude subscription (claud
           "lfm2.5-24b-a2b-tools": ("LFM2.5-24B-A2B", "vLLM on our GPU (RTX PRO 6000), BF16, logic's shared load"),
           "lfm3-1.7b": ("LFM3-1.7B", "vLLM on our GPU (RTX PRO 6000), BF16"),
           "qwen3.5-2b": ("Qwen3.5-2B", "vLLM on our GPU (RTX PRO 6000), BF16"),
-          "smollm3-3b": ("SmolLM3-3B", "vLLM on our GPU (RTX PRO 6000), BF16"),
-          "kimi-code/k3.1-pro": ("Kimi K3.1 Pro", "the Kimi subscription through omp"),
-          "alibaba-token-plan/qwen4-max": ("Qwen4 Max", "Alibaba's token plan through omp"),
-          "xai-oauth/grok-4.7": ("Grok 4.7", "the SuperGrok subscription through omp")}
+          "smollm3-3b": ("SmolLM3-3B", "vLLM on our GPU (RTX PRO 6000), BF16")}
+# Held: Kimi K3.1 Pro, Qwen4 Max and Grok 4.7 ran through the omp relay, which added omp's own harness context to every
+# request (compactor #22276, logic #22280); their runs stay in results.sqlite, unpublished until rerun on a clean route.
 NO_SWITCH = {"lfm2.5-24b-a2b", "lfm2.5-24b-a2b-tools"}  # always thinks, no off switch
 
 
