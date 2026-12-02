@@ -208,7 +208,10 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "knowline-9b-gen2": "KnowLine 9B Gen2", "knowline-2b-gen1": "KnowLine 2B Gen1",
             # compactor's queue after GLiDE v1.2 (#21336/#21373): stems equal to their Answer Check model keys
             "vllm-sr-d3": "vLLM-SR d3", "vllm-sr-d3-ultra": "vLLM-SR d3-ultra", "onejev-27b": "OneJev-27B", "glide-27b": "GLiDE 27B",
-            "glide-2b": "GLiDE 2B", "glide-0.8b": "GLiDE 0.8B"}
+            "glide-2b": "GLiDE 2B", "glide-0.8b": "GLiDE 0.8B",
+            # paid image readers of 2 Dec on their makers' hosted APIs (Ümit #21567, compactor #21565/#21573)
+            "bison-1-baseten": "Bison 31B", "elephant-1-baseten": "Elephant 9B", "jev-1.14.0": "Jev 1.14",
+            "microsoft-decision-1.1": "Microsoft-Decision-1.1", "gemini-decision-1": "Gemini Decision 1"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
 MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
                                 "served version was not recorded."),
@@ -220,7 +223,12 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                  "liquid-d1.2": (0.02, "Liquid's API list price ($0.02 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "liquid-d1.2-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "subq-snap-1.2": (0.04, "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026)", "SubQ's API"),
-                 "drex-max-v1.1": (0.06, "Nace's list price ($0.06 per 1M input tokens, input-priced)", "Nace's API")}
+                 "drex-max-v1.1": (0.06, "Nace's list price ($0.06 per 1M input tokens, input-priced)", "Nace's API"),
+                 "bison-1-baseten": (0.10, "Base Labs' list price on Baseten ($0.10 per 1M input tokens)", "Base Labs on Baseten"),
+                 "elephant-1-baseten": (0.035, "Base Labs' list price on Baseten ($0.035 per 1M input tokens)", "Base Labs on Baseten"),
+                 "jev-1.14.0": (0.042, "TypeSafe's list price ($0.042 per 1M input tokens, output free)", "TypeSafe's API"),
+                 "microsoft-decision-1.1": (0.042, "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free)", "OpenRouter (Azure)"),
+                 "gemini-decision-1": (0.10, "Google's list price ($0.10 per 1M input tokens, output free)", "Google's Decisions API")}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
@@ -243,14 +251,17 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
             route = (f"{api[2]} (one request per question)" if api else
                      "our GPU, Liquid's d1_server (one System One request per question)" if base.startswith("d1") else
                      "our GPU, the maker's own decision-model server (one request per question)")
+            # a request the provider refused (Jev's TypeSafe API: 'Invalid image dimensions' on oversized charts,
+            # compactor #21611) is unanswered and wrong; it was not billed, so the cost averages the answered ones
+            refused = sum(1 for a in answers.values() if a.get("refused"))
             if api:
-                tokens = [(a.get("usage") or {}).get("input_tokens") for a in answers.values()]
+                tokens = [(a.get("usage") or {}).get("input_tokens") for a in answers.values() if not a.get("refused")]
                 cost = (sum(tokens) / len(tokens) * api[0] / 1e6) if tokens and None not in tokens else None
             else:
                 cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
             out.append({"set": set_name, "run": stem, "model": MC_NAMES[base], "kind": "decision",
                         "setting": "question and options only, no chart" if meta.get("no_image") else "chart, question and options",
-                        "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers),
+                        "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers) - refused,
                         "total": len(keys), "share": right / len(keys), "cut_off": None,
                         "latency_median_s": score.get("latency_median_s"), "answer_type": None, "note": meta.get("note"),
                         "params": None, "rescored_from_full_run": False, "calibration": score.get("calibration"),
@@ -267,7 +278,9 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                        f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "
                                        "not an invoice)" if cost is not None else
                                        "Our GPU: the run's time could not be dated, so its GPU time is unknown"),
-                        "caveat": MC_CAVEATS.get(base)})
+                        "caveat": " ".join(c for c in (MC_CAVEATS.get(base), f"The provider refused {refused} of the "
+                                                       f"{len(keys)} questions (the chart image too large for its API); "
+                                                       "they count as unanswered and wrong." if refused else None) if c) or None})
     # one row per model (Ümit #20074: no double rows): the run without the chart goes into its chart row's details
     floors = {(r["set"], r["model"]): r for r in out if r["no_image"]}
     rows = [r for r in out if not r["no_image"]]
