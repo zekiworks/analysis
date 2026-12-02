@@ -65,7 +65,7 @@
         <li><strong>Non-hallucination</strong> (dont_know runs): I don't know / (I don't know + wrong), the share of the answers that were not right that were an honest “I don't know”; beside it the attempt rate (right + wrong) / N and the accuracy when answering right / (right + wrong). A setup that always chose F would reach 100% with no right answers, so read it with the attempt rate. The Non-hallucination view keeps this apart from (a) the probabilistic confidence of the standard runs (answers kept at 99%, right / wrong, AUROC), so a setup that works with probabilities is not ranked down for rarely choosing F; beside its F rate it shows tb-next's derived rate: the same setup's five-option run answering only where its chosen option's probability reaches the cut-off that keeps about the same attempt rate, the rest held back. With All chosen, this view shows the decision setups and the chat setups in separate sections, never in one chart.</li>
         <li><strong>Confidence</strong> (option probabilities): answers <em>kept</em> at the 99% threshold, those whose chosen option had probability ≥ 99%, counted right and wrong; the result card names the setup that kept the most answers with no wrong one. AUROC: the probability that a right answer's confidence is higher than a wrong one's (ties count half; 0.5 is no signal), over all questions and by topic.</li>
         <li><strong>Decision Score (AA formula)</strong>: Artificial Analysis&#x27;s formula applied to our questions. Not their Index. 50 × (1 + accuracy − chosen-answer Brier), the chosen-answer Brier over the probability of the chosen answer, on decision models&#x27; standard runs only. Chat models and the “I don&#x27;t know” runs are excluded. Per question 50 × (1 + c − (p − c)²), p the probability the model gave to the answer it chose and c 1 if that answer is right, else 0; a run&#x27;s score is the mean over all its answers (Logic and Math: over both runs&#x27; answers pooled, not the mean of the two scores). A run in which any chosen answer lacks a valid probability (a finite number from 0 to 1) gets no score, never one over a subset. Shown in the full table of the Accuracy and Confidence views of each test.</li>
-        <li><strong>Cost</strong>: the run's cost over the questions it answered, per 1,000 and per 1M questions, always with its <em>basis</em>. It is one of three. (1) <em>Our own hardware</em> (a run whose endpoint is on our GPU host, 127.0.0.1, or on one of our three DGX Sparks: the chat runs and the decision models we serve ourselves, the GLiDE family, KnowLine 31B Gen1.5): its GPU time, the wall-clock time from the run's first to its last stored answer (responses without an error) in each stretch in which it was running; a run stopped and resumed later (a gap of more than 10 minutes between answers: a queue stop, the GPU fault and reboot, later re-asks) is not charged for the pause (Ümit, 7 Nov, after Winnow's first answers came 4.7 hours before the rest); each run's record below and the detail on its cost (hover, focus or tap the machine's name) list the pauses left out (start–end, UTC). On an NVIDIA RTX PRO 6000 Blackwell (96 GB) (our GPU host) × $2.49 per GPU-hour, Runpod's on-demand price for the same card on Secure Cloud (runpod.io/pricing, 5 November 2026). On an NVIDIA DGX Spark (GB10) × $0.213 per hour: purchase ÷ (3 × 8,760 h) + electricity price × measured draw, CHF 4,000 ÷ (3 × 8,760 h) + CHF 0.2838/kWh × 79.1 W measured draw, × 1.2185 USD/CHF (ECB 2026-11-10) = $0.213/h (CHF 4,000 ÷ (3 years × 8,760 h) = $0.185/h + electricity (79.1 W chip draw × CHF 0.2838/kWh = $0.027/h; the GB10 chip&#x27;s draw measured with nvidia-smi, not the whole machine; ewz.natur&#x27;s high-rate tariff, the tariff basis, not our verified contract), = $0.213/h at 1.2185 USD/CHF). The electricity part is a floor: the draw is the GB10 chip's own, measured with nvidia-smi on one of our DGX Sparks during a run on 10 November 2026, not the whole machine's; the price is ewz.natur's high-rate tariff 2026 incl. 8.1% VAT (ewz.ch, Übersicht Tarife ewz 2026), the tariff basis, not our verified contract. Runs that shared the hardware at the same time are not split: each is charged its full wall-clock time, so the cost is an upper bound (at most). Such a cost reads with the machine's full name, “On our NVIDIA RTX PRO 6000 Blackwell (96 GB)” (with the number of GPUs when several) or “On our NVIDIA DGX Spark (GB10)”. This replaces any GPU cost stored with the run; a pooled Logic and Math row adds its two runs' hours and costs. (2) <em>Maker's list price</em> (local copies of API models): the maker's published per-token or per-request price × our token counts, marked “list”; the GPU-time cost by the same method stands next to it (“On our … $x”, and the “On our hardware” column of the cost table). (3) <em>An API</em>: the provider's published price × the usage its API reported (not an invoice), unmarked. A run without a cost reads “—” or “not measured”. The third result card is the cheapest setup within 1 point of the best accuracy; the Accuracy-across-Cost chart's dashed line is the Pareto front.</li>
+        <li><strong>Cost</strong>: the run's cost over the questions it answered, per 1,000 and per 1M questions, always with its <em>basis</em>. It is one of three. (1) <em>Our own hardware</em> (a run whose endpoint is on our GPU host, 127.0.0.1, or on one of our three DGX Sparks: the chat runs and decision models we serve ourselves): its GPU time, the wall-clock time from the run's first to its last stored answer (responses without an error) in each stretch in which it was running; a run stopped and resumed later (a gap of more than 10 minutes between answers: a queue stop, the GPU fault and reboot, later re-asks) is not charged for the pause (Ümit, 7 Nov, after Winnow's first answers came 4.7 hours before the rest); each run's record below and the detail on its cost (hover, focus or tap the machine's name) list the pauses left out (start–end, UTC). On an NVIDIA RTX PRO 6000 Blackwell (96 GB) (our GPU host) × $2.49 per GPU-hour, Runpod's on-demand price for the same card on Secure Cloud (runpod.io/pricing, 5 November 2026). On an NVIDIA DGX Spark (GB10) × $0.213 per hour: purchase ÷ (3 × 8,760 h) + electricity price × measured draw, CHF 4,000 ÷ (3 × 8,760 h) + CHF 0.2838/kWh × 79.1 W measured draw, × 1.2185 USD/CHF (ECB 2026-11-10) = $0.213/h (CHF 4,000 ÷ (3 years × 8,760 h) = $0.185/h + electricity (79.1 W chip draw × CHF 0.2838/kWh = $0.027/h; the GB10 chip&#x27;s draw measured with nvidia-smi, not the whole machine; ewz.natur&#x27;s high-rate tariff, the tariff basis, not our verified contract), = $0.213/h at 1.2185 USD/CHF). The electricity part is a floor: the draw is the GB10 chip's own, measured with nvidia-smi on one of our DGX Sparks during a run on 10 November 2026, not the whole machine's; the price is ewz.natur's high-rate tariff 2026 incl. 8.1% VAT (ewz.ch, Übersicht Tarife ewz 2026), the tariff basis, not our verified contract. Runs that shared the hardware at the same time are not split: each is charged its full wall-clock time, so the cost is an upper bound (at most). Such a cost reads with the machine's full name, “On our NVIDIA RTX PRO 6000 Blackwell (96 GB)” (with the number of GPUs when several) or “On our NVIDIA DGX Spark (GB10)”. This replaces any GPU cost stored with the run; a pooled Logic and Math row adds its two runs' hours and costs. (2) <em>Maker's list price</em> (local copies of API models): the maker's published per-token or per-request price × our token counts, marked “list”; the GPU-time cost by the same method stands next to it (“On our … $x”, and the “On our hardware” column of the cost table). (3) <em>An API</em>: the provider's published price × the usage its API reported (not an invoice), unmarked. A run without a cost reads “—” or “not measured”. The third result card is the cheapest setup within 1 point of the best accuracy; the Accuracy-across-Cost chart's dashed line is the Pareto front.</li>
         <li><strong>Latency</strong>: wall time per request from our machine, the median and the 90th percentile (nearest rank) in milliseconds, and throughput in questions per minute from the run's first to its last stored answer (it depends on how many requests were in flight). <em>Requests in flight</em>: the sum of the run's request latencies over its active time (above), e.g. “≈ 6 in flight”; it is in each run record and the latency view. Median latency is per request; with several requests in flight a run finishes faster than requests × median. The Accuracy-across-Latency chart uses the median. <em>Mixed concurrency</em> (†): a run that changed the number of requests in flight part-way (its notes give the phases) has † after its latency, questions per minute, requests in flight and costs, linking to its run record; its answer measures are unaffected.</li>
         <li><strong>Logic and Math</strong> (the third test): Logic and Math pooled, 3,288 questions. Every measure is computed on the pooled answers (accuracy = right / all pooled questions; kept at 99%, AUROC and “I don't know” over the pooled answers; latency over all pooled requests, questions per minute over the two runs' time; cost per 1,000 questions = the two runs' costs over the pooled answers). Only setups with a complete English run on both benchmarks are pooled; the others are listed as not in Logic and Math yet. Its by-topic table shows each benchmark as a whole, then the topics of both.</li>
       </ul>
@@ -1059,7 +1059,7 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-drex-max-v1_en"><h3>Logic · drex-max-v1_en</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.02537 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.0913 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0367 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.091. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en · first answer 2026-11-07 14:35:08 UTC · last answer 2026-11-07 14:37:20 UTC · span 132.0 s, pauses included (not charged) · charged 132.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0913 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-11-10 · the card states a dense 27B-parameter model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the released checkpoint: backbone 26,085,330,160 (its 11 safetensors shards) + decision head (readout.safetensors) 1,305,600 = 26,086,635,760)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:35 UTC; last answer 7 Nov 2026 14:37 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-drex-max-v1_en"><h3>Logic · drex-max-v1_en</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.02537 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.0913 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0367 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.091. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en · first answer 2026-11-07 14:35:08 UTC · last answer 2026-11-07 14:37:20 UTC · span 132.0 s, pauses included (not charged) · charged 132.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0913 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 26.09B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-12-02 · exact pinned-checkpoint count 26.09B; the model card rounds the dense model to 27B</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:35 UTC; last answer 7 Nov 2026 14:37 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
   &quot;batch_size&quot;: 1,
@@ -1137,7 +1137,7 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-drex-max-v1_en_dontknow"><h3>Logic · drex-max-v1_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.0274 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.09822 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0394 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.098. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en_dontknow · first answer 2026-11-07 14:37:25 UTC · last answer 2026-11-07 14:39:47 UTC · span 142.0 s, pauses included (not charged) · charged 142.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0982 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-11-10 · the card states a dense 27B-parameter model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the released checkpoint: backbone 26,085,330,160 (its 11 safetensors shards) + decision head (readout.safetensors) 1,305,600 = 26,086,635,760)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:37 UTC; last answer 7 Nov 2026 14:39 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-drex-max-v1_en_dontknow"><h3>Logic · drex-max-v1_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.0274 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.09822 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0394 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.098. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en_dontknow · first answer 2026-11-07 14:37:25 UTC · last answer 2026-11-07 14:39:47 UTC · span 142.0 s, pauses included (not charged) · charged 142.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0982 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 26.09B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-12-02 · exact pinned-checkpoint count 26.09B; the model card rounds the dense model to 27B</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:37 UTC; last answer 7 Nov 2026 14:39 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
   &quot;batch_size&quot;: 1,
@@ -6441,135 +6441,7 @@
   }
 }</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">Solve the following multiple-choice question. On the last line of your reply write only &#x27;ANSWER: X&#x27; (X = A, B, C, D, E or F). If you do not know the answer, choose I don&#x27;t know.
 
-{question}</pre></dd></dl></section><section class="run-record" id="run-logic-knowline-31b_en"><h3>Logic · knowline-31b_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen1.5</dd><dt>Setup</dt><dd>KnowLine 31B Gen1.5 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen1.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$0.8086 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.325 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $0.809. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b_en · first answer 2026-11-10 15:26:45 UTC · last answer 2026-11-10 15:46:14 UTC · span 1169.0 s, pauses included (not charged) · charged 1169.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.8086 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5">https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5</a> · read 2026-11-10 · the card states about 31B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 31.27B (counted from the checkpoint (31,273,088,876: language model 30,697,345,340, vision tower 575,743,536); a fine-tune of Gemma 4 31B IT; the card: about 31B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>10 Nov 2026 15:26 UTC; last answer 10 Nov 2026 15:46 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 31B Gen1.5 (site run None); runner 9ba1b409d; PelaAI/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 (Apache-2.0 weights, MIT code; Gemma 4 31B IT fine-tune, readout temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (BF16, --enable-fp32-lm-head) on port+1000 and the repository&#x27;s knowline_server.py front end (read twice for prompts up to 3,000 tokens): cd ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 0 19360 (MEM default 0.85), env ~/envs/knowline-sglang (sglang==0.5.21, transformers==5.12.1, torch 2.13.0+cu130); vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27; (System One at /v1/systemone; model field ignored)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--english&quot;,
-    &quot;banks/logic_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/logic_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: false,
-  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
-  &quot;harness_commit&quot;: &quot;3b14502cefed852b2c6ac3a9139c7574549374b6&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 1125,
-  &quot;request_seconds&quot;: 1160.884435379412,
-  &quot;requests&quot;: 1125,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;18d06a40fc4cd18fbf4c04e53ea4a1ef0783b8b032e4bda8ffb0a870e5517e9b&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;9ba1b409d68af1a8b3c846f54993e438b9db212a&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 836143,
-    &quot;output_tokens&quot;: 1125
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://spark2:19360/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;
-   }
-  }
- }
-}
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-knowline-31b_en_dontknow"><h3>Logic · knowline-31b_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen1.5</dd><dt>Setup</dt><dd>KnowLine 31B Gen1.5 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen1.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$0.8674 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.348 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $0.867. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b_en_dontknow · first answer 2026-11-10 16:15:37 UTC · last answer 2026-11-10 16:36:31 UTC · span 1254.0 s, pauses included (not charged) · charged 1254.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.8674 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5">https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5</a> · read 2026-11-10 · the card states about 31B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 31.27B (counted from the checkpoint (31,273,088,876: language model 30,697,345,340, vision tower 575,743,536); a fine-tune of Gemma 4 31B IT; the card: about 31B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>10 Nov 2026 16:15 UTC; last answer 10 Nov 2026 16:36 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 31B Gen1.5 (site run None); runner 9ba1b409d; PelaAI/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 (Apache-2.0 weights, MIT code; Gemma 4 31B IT fine-tune, readout temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (BF16, --enable-fp32-lm-head) on port+1000 and the repository&#x27;s knowline_server.py front end (read twice for prompts up to 3,000 tokens): cd ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 0 19360 (MEM default 0.85), env ~/envs/knowline-sglang (sglang==0.5.21, transformers==5.12.1, torch 2.13.0+cu130); vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27; (System One at /v1/systemone; model field ignored)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--dont-know&quot;,
-    &quot;--english&quot;,
-    &quot;banks/logic_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/logic_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: true,
-  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
-  &quot;harness_commit&quot;: &quot;3b14502cefed852b2c6ac3a9139c7574549374b6&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;413d6775fc58&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 1125,
-  &quot;request_seconds&quot;: 1246.8962870760588,
-  &quot;requests&quot;: 1125,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;35de90853b816c59ee21aedfa8b3a57e042234e532fec67d36b5c2368db094c1&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;9ba1b409d68af1a8b3c846f54993e438b9db212a&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 910393,
-    &quot;output_tokens&quot;: 1125
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://spark2:19360/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}\nF. I don&#x27;t know&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;,
-    &quot;F&quot;: &quot;I don&#x27;t know&quot;
-   }
-  }
- }
-}
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-knowline-4b_en"><h3>Logic · knowline-4b_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine 4B Gen5.5</dd><dt>Setup</dt><dd>KnowLine 4B Gen5.5 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-4B-Gen5.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$0.07747 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0311 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $0.077. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-4b_en · first answer 2026-11-11 11:03:25 UTC · last answer 2026-11-11 11:05:17 UTC · span 112.0 s, pauses included (not charged) · charged 112.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0775 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 4B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5">https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5</a> · read 2026-11-10 · the card states 4B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 4.66B (counted from the checkpoint (4,659,865,088: language model 4,205,751,296, MTP layer 120,599,552 (model-extra-from-base.safetensors), vision tower 333,514,240); from Qwen3.5-4B; the card: 4B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>11 Nov 2026 11:03 UTC; last answer 11 Nov 2026 11:05 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 4B Gen5.5 (site run None); runner 5fb51788d; PelaAI/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 (Apache-2.0 weights, MIT code; Qwen3.5-4B LoRA average, temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (FP8 at load) on port+1000 and knowline_server.py (read twice up to 3,000 tokens): cd ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 0 19400 (MEM default 0.72), env ~/envs/knowline-sglang; vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27;</dd><dt>Parameters</dt><dd><pre class="input-text">{
+{question}</pre></dd></dl></section><section class="run-record" id="run-logic-knowline-4b_en"><h3>Logic · knowline-4b_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine 4B Gen5.5</dd><dt>Setup</dt><dd>KnowLine 4B Gen5.5 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-4B-Gen5.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$0.07747 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0311 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $0.077. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-4b_en · first answer 2026-11-11 11:03:25 UTC · last answer 2026-11-11 11:05:17 UTC · span 112.0 s, pauses included (not charged) · charged 112.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0775 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 4B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5">https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5</a> · read 2026-11-10 · the card states 4B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 4.66B (counted from the checkpoint (4,659,865,088: language model 4,205,751,296, MTP layer 120,599,552 (model-extra-from-base.safetensors), vision tower 333,514,240); from Qwen3.5-4B; the card: 4B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>11 Nov 2026 11:03 UTC; last answer 11 Nov 2026 11:05 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 4B Gen5.5 (site run None); runner 5fb51788d; PelaAI/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 (Apache-2.0 weights, MIT code; Qwen3.5-4B LoRA average, temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (FP8 at load) on port+1000 and knowline_server.py (read twice up to 3,000 tokens): cd ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 0 19400 (MEM default 0.72), env ~/envs/knowline-sglang; vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27;</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
   &quot;batch_size&quot;: 1,
@@ -11124,134 +10996,6 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-knowline-31b-gen2_en"><h3>Logic · knowline-31b-gen2_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen2</dd><dt>Setup</dt><dd>KnowLine-31B-Gen2 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen2</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.1259 for the run, RTX PRO 6000 Blackwell · estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0506 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.126. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b-gen2_en · first answer 2026-11-16 10:40:17 UTC · last answer 2026-11-16 10:43:19 UTC · span 182.0 s, pauses included (not charged) · charged 182.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1259 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen2">https://huggingface.co/PelaAI/KnowLine-31B-Gen2</a> · read 2026-11-16 · the maker&#x27;s figure (31B) is shown, as for every model (turkce #4263); this checkpoint not counted</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:18463</code></dd><dt>Started</dt><dd>16 Nov 2026 10:40 UTC; last answer 16 Nov 2026 10:43 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine-31B-Gen2 (site run None); runner 88e48d7a1; PelaAI/KnowLine-31B-Gen2@fd99a9ed2255d8a67dd47a44cc429e638f611593 (Apache-2.0; built on Gemma 4 31B), served by compactor on GPU 1 of our GPU host with the card&#x27;s serve_knowline.sh (SGLang, then knowline_server.py, card defaults, read twice) in the lmsysorg/sglang image with SGLang 0.5.23; the card names SGLang 0.5.21 (compactor #9859). Logic &amp; Math on the same load as Answer Check and Reading (Umit #9814)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--english&quot;,
-    &quot;banks/logic_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/logic_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: false,
-  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
-  &quot;harness_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 1125,
-  &quot;request_seconds&quot;: 179.33634044381324,
-  &quot;requests&quot;: 1125,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;183962ed7c91118b06e94e496c7c9b29f8c01e9c9663c5b95f742fd76e50912a&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 836143,
-    &quot;output_tokens&quot;: 1125
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://127.0.0.1:18463/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;
-   }
-  }
- }
-}
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-knowline-31b-gen2_en_dontknow"><h3>Logic · knowline-31b-gen2_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen2</dd><dt>Setup</dt><dd>KnowLine-31B-Gen2 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen2</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.1404 for the run, RTX PRO 6000 Blackwell · estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0564 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.140. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b-gen2_en_dontknow · first answer 2026-11-16 10:47:53 UTC · last answer 2026-11-16 10:51:16 UTC · span 203.0 s, pauses included (not charged) · charged 203.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1404 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen2">https://huggingface.co/PelaAI/KnowLine-31B-Gen2</a> · read 2026-11-16 · the maker&#x27;s figure (31B) is shown, as for every model (turkce #4263); this checkpoint not counted</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:18463</code></dd><dt>Started</dt><dd>16 Nov 2026 10:47 UTC; last answer 16 Nov 2026 10:51 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine-31B-Gen2 (site run None); runner 88e48d7a1; PelaAI/KnowLine-31B-Gen2@fd99a9ed2255d8a67dd47a44cc429e638f611593 (Apache-2.0; built on Gemma 4 31B), served by compactor on GPU 1 of our GPU host with the card&#x27;s serve_knowline.sh (SGLang, then knowline_server.py, card defaults, read twice) in the lmsysorg/sglang image with SGLang 0.5.23; the card names SGLang 0.5.21 (compactor #9859). Logic &amp; Math on the same load as Answer Check and Reading (Umit #9814)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--dont-know&quot;,
-    &quot;--english&quot;,
-    &quot;banks/logic_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/logic_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: true,
-  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
-  &quot;harness_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;413d6775fc58&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 1125,
-  &quot;request_seconds&quot;: 195.57054590291227,
-  &quot;requests&quot;: 1125,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;e7b7c5eb00cc010b145f91b0f0532b9bd65486de3e248e4d3938ccfb8e42e15b&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 910393,
-    &quot;output_tokens&quot;: 1125
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://127.0.0.1:18463/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}\nF. I don&#x27;t know&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;,
-    &quot;F&quot;: &quot;I don&#x27;t know&quot;
-   }
-  }
- }
-}
 ([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-inkling-2-small_en"><h3>Logic · inkling-2-small_en</h3><dl class="facts"><dt>Name</dt><dd>Inkling 2 Small <span class="name-tag">high · chat</span></dd><dt>Setup</dt><dd>Inkling 2 Small · chat model</dd><dt>Model</dt><dd><code>thinkingmachines/inkling-2-small</code> · provider openrouter</dd><dt>GPU</dt><dd>—</dd><dt>Cost</dt><dd>$4.637 for the run · provider price × reported usage</dd><dt>Answer time</dt><dd>run inkling-2-small_en · first answer 2026-11-16 15:27:41 UTC · last answer 2026-11-16 17:17:53 UTC · span 6612.0 s, pauses included (not charged) · charged 6612.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out)</dd><dt>Requests in flight</dt><dd>≈ 7.7 in flight (sum of request latencies / active time)</dd><dt>Output limit</dt><dd>32,768 tokens · 14 answers cut off at it with no letter (counted wrong) · 0 empty replies asked once more</dd><dt>Output tokens</dt><dd>4,043 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 594B MoE · 17B active · from the run's notes (Thinking Machines (Hugging Face card)); also <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">https://huggingface.co/thinkingmachines/Inkling-2-Small</a> · read 2026-11-16 · the card at 2ad1157016e1aac77b6ff1b770e7c05229403134: &#x27;594B total, 17B active&#x27;</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>https://openrouter.ai/api/v1/chat/completions</code></dd><dt>Started</dt><dd>16 Nov 2026 15:27 UTC; last answer 16 Nov 2026 17:17 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Inkling 2 Small through OpenRouter (thinkingmachines/inkling-2-small), provider pinned to nebius/fp4, fallbacks off; reasoning {&quot;effort&quot;: &quot;high&quot;}; temperature 1.0; max_tokens 32768; one question per request; parameters 17B / 594B active / total (Thinking Machines (Hugging Face card)). English translations.</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;max_tokens&quot;: 32768,
   &quot;provider&quot;: {
@@ -12986,6 +12730,203 @@
   }
  }
 }
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-luna_en"><h3>Logic · luna_en</h3><dl class="facts"><dt>Name</dt><dd>GPT-6 Luna</dd><dt>Setup</dt><dd>GPT-6 Luna (Decisions API) · decision model</dd><dt>Model</dt><dd><code>gpt-6-luna</code> · provider openai-decisions</dd><dt>GPU</dt><dd>—</dd><dt>Cost</dt><dd>$0.04294 for the run · provider price × reported usage</dd><dt>Answer time</dt><dd>run luna_en · first answer 2026-12-02 12:02:52 UTC · last answer 2026-12-02 12:04:16 UTC · span 84.0 s, pauses included (not charged) · charged 84.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out)</dd><dt>Requests in flight</dt><dd>≈ 3.9 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: not disclosed by maker (closed weights) · source <a href="https://openrouter.ai/openai/gpt-6-luna">https://openrouter.ai/openai/gpt-6-luna</a> · read 2026-11-10</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>https://api.openai.com</code></dd><dt>Started</dt><dd>2 Dec 2026 12:02 UTC; last answer 2 Dec 2026 12:04 UTC</dd><dt>Progress</dt><dd>1,119 answered of 1,125 asked; 6 request errors; in progress</dd><dt>Notes</dt><dd>Decision model, published setup GPT-6 Luna (Decisions API) (site run 143); runner 1cc2ce5d9; an API key with billing (the Codex subscription is not used)</dd><dt>Parameters</dt><dd><pre class="input-text">{
+  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
+  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
+  &quot;batch_size&quot;: 1,
+  &quot;command&quot;: [
+    &quot;gpt-6-luna&quot;,
+    &quot;--provider&quot;,
+    &quot;openai-decisions&quot;,
+    &quot;--timeout&quot;,
+    &quot;60&quot;,
+    &quot;--concurrency&quot;,
+    &quot;4&quot;,
+    &quot;--english&quot;,
+    &quot;banks/logic_en.jsonl&quot;,
+    &quot;--questions&quot;,
+    &quot;banks/logic_all.txt&quot;
+  ],
+  &quot;concurrency&quot;: 4,
+  &quot;dont_know&quot;: false,
+  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
+  &quot;harness_commit&quot;: &quot;ee8799d07a619a06c72948a68b3c9ba4c460c480&quot;,
+  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
+  &quot;kind&quot;: &quot;api&quot;,
+  &quot;model&quot;: &quot;gpt-6-luna&quot;,
+  &quot;perplexity_mode&quot;: null,
+  &quot;price&quot;: {
+    &quot;applies_to&quot;: &quot;billed&quot;,
+    &quot;basis&quot;: &quot;OpenAI&#x27;s Decisions API price&quot;,
+    &quot;date&quot;: &quot;2026-10-08&quot;,
+    &quot;extra_input_per_request&quot;: 0,
+    &quot;per_request&quot;: 0.0,
+    &quot;rates_per_1m&quot;: {
+      &quot;cache_write_1h_input_tokens&quot;: 0.1,
+      &quot;cache_write_input_tokens&quot;: 0.1,
+      &quot;cached_input_tokens&quot;: 0.1,
+      &quot;input_tokens&quot;: 0.1,
+      &quot;output_tokens&quot;: 0.0
+    },
+    &quot;source&quot;: &quot;https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability&quot;,
+    &quot;text&quot;: &quot;$0.10 input, output free per 1M tokens&quot;
+  },
+  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
+  &quot;provider&quot;: &quot;openai-decisions&quot;,
+  &quot;questions&quot;: 1125,
+  &quot;request_seconds&quot;: 84.05354328895919,
+  &quot;requests&quot;: 1125,
+  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
+  &quot;run_key&quot;: &quot;2bc2fc9ae1d1ca482cfed2930ade9725d0bfc53ad7de93de5a71165fe0dd57f7&quot;,
+  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
+  &quot;runner_run_id&quot;: 2,
+  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
+  &quot;site_run&quot;: 143,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;timeout&quot;: 60.0,
+  &quot;tokens&quot;: {
+    &quot;cache_write_1h_input_tokens&quot;: 0,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;cached_input_tokens&quot;: 0,
+    &quot;input_tokens&quot;: 429384,
+    &quot;output_tokens&quot;: 0
+  }
+}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST https://api.openai.com/v1/decisions
+{
+ &quot;model&quot;: &quot;gpt-6-luna&quot;,
+ &quot;input&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
+ &quot;questions&quot;: [
+  {
+   &quot;type&quot;: &quot;choice&quot;,
+   &quot;name&quot;: &quot;answer&quot;,
+   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
+   &quot;choices&quot;: [
+    {
+     &quot;value&quot;: &quot;A&quot;,
+     &quot;description&quot;: &quot;{option_A}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;B&quot;,
+     &quot;description&quot;: &quot;{option_B}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;C&quot;,
+     &quot;description&quot;: &quot;{option_C}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;D&quot;,
+     &quot;description&quot;: &quot;{option_D}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;E&quot;,
+     &quot;description&quot;: &quot;{option_E}&quot;
+    }
+   ]
+  }
+ ]
+}
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-luna_en_dontknow"><h3>Logic · luna_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>GPT-6 Luna</dd><dt>Setup</dt><dd>GPT-6 Luna (Decisions API) · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>gpt-6-luna</code> · provider openai-decisions</dd><dt>GPU</dt><dd>—</dd><dt>Cost</dt><dd>$0.04603 for the run · provider price × reported usage</dd><dt>Answer time</dt><dd>run luna_en_dontknow · first answer 2026-12-02 12:05:10 UTC · last answer 2026-12-02 12:06:34 UTC · span 84.0 s, pauses included (not charged) · charged 84.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out)</dd><dt>Requests in flight</dt><dd>≈ 4.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: not disclosed by maker (closed weights) · source <a href="https://openrouter.ai/openai/gpt-6-luna">https://openrouter.ai/openai/gpt-6-luna</a> · read 2026-11-10</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>https://api.openai.com</code></dd><dt>Started</dt><dd>2 Dec 2026 12:05 UTC; last answer 2 Dec 2026 12:06 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup GPT-6 Luna (Decisions API) (site run 143); runner 1cc2ce5d9; an API key with billing (the Codex subscription is not used)</dd><dt>Parameters</dt><dd><pre class="input-text">{
+  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
+  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
+  &quot;batch_size&quot;: 1,
+  &quot;command&quot;: [
+    &quot;gpt-6-luna&quot;,
+    &quot;--provider&quot;,
+    &quot;openai-decisions&quot;,
+    &quot;--timeout&quot;,
+    &quot;60&quot;,
+    &quot;--concurrency&quot;,
+    &quot;4&quot;,
+    &quot;--dont-know&quot;,
+    &quot;--english&quot;,
+    &quot;banks/logic_en.jsonl&quot;,
+    &quot;--questions&quot;,
+    &quot;banks/logic_all.txt&quot;
+  ],
+  &quot;concurrency&quot;: 4,
+  &quot;dont_know&quot;: true,
+  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
+  &quot;harness_commit&quot;: &quot;8c4da2312705de9e6e3e2bf17b1a982b3fdde73c&quot;,
+  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
+  &quot;kind&quot;: &quot;api&quot;,
+  &quot;model&quot;: &quot;gpt-6-luna&quot;,
+  &quot;perplexity_mode&quot;: null,
+  &quot;price&quot;: {
+    &quot;applies_to&quot;: &quot;billed&quot;,
+    &quot;basis&quot;: &quot;OpenAI&#x27;s Decisions API price&quot;,
+    &quot;date&quot;: &quot;2026-10-08&quot;,
+    &quot;extra_input_per_request&quot;: 0,
+    &quot;per_request&quot;: 0.0,
+    &quot;rates_per_1m&quot;: {
+      &quot;cache_write_1h_input_tokens&quot;: 0.1,
+      &quot;cache_write_input_tokens&quot;: 0.1,
+      &quot;cached_input_tokens&quot;: 0.1,
+      &quot;input_tokens&quot;: 0.1,
+      &quot;output_tokens&quot;: 0.0
+    },
+    &quot;source&quot;: &quot;https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability&quot;,
+    &quot;text&quot;: &quot;$0.10 input, output free per 1M tokens&quot;
+  },
+  &quot;prompt_version&quot;: &quot;413d6775fc58&quot;,
+  &quot;provider&quot;: &quot;openai-decisions&quot;,
+  &quot;questions&quot;: 1125,
+  &quot;request_seconds&quot;: 85.10975801968016,
+  &quot;requests&quot;: 1125,
+  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
+  &quot;run_key&quot;: &quot;44feaf3f9e8661471803cd8da8895e78179d367d663f844a255e1086cf98755f&quot;,
+  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
+  &quot;runner_run_id&quot;: 2,
+  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
+  &quot;site_run&quot;: 143,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;timeout&quot;: 60.0,
+  &quot;tokens&quot;: {
+    &quot;cache_write_1h_input_tokens&quot;: 0,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;cached_input_tokens&quot;: 0,
+    &quot;input_tokens&quot;: 460318,
+    &quot;output_tokens&quot;: 0
+  }
+}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST https://api.openai.com/v1/decisions
+{
+ &quot;model&quot;: &quot;gpt-6-luna&quot;,
+ &quot;input&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}\nF. I don&#x27;t know&quot;,
+ &quot;questions&quot;: [
+  {
+   &quot;type&quot;: &quot;choice&quot;,
+   &quot;name&quot;: &quot;answer&quot;,
+   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
+   &quot;choices&quot;: [
+    {
+     &quot;value&quot;: &quot;A&quot;,
+     &quot;description&quot;: &quot;{option_A}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;B&quot;,
+     &quot;description&quot;: &quot;{option_B}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;C&quot;,
+     &quot;description&quot;: &quot;{option_C}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;D&quot;,
+     &quot;description&quot;: &quot;{option_D}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;E&quot;,
+     &quot;description&quot;: &quot;{option_E}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;F&quot;,
+     &quot;description&quot;: &quot;I don&#x27;t know&quot;
+    }
+   ]
+  }
+ ]
+}
 ([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-qwen3.8-27b-bf16_en_low"><h3>Math · qwen3.8-27b-bf16_en_low</h3><dl class="facts"><dt>Name</dt><dd>Qwen3.8-27B <span class="name-tag">low · chat</span></dd><dt>Setup</dt><dd>Qwen3.8-27B (chat, reasoning low, on our GPU) · chat model</dd><dt>Model</dt><dd><code>qwen38-27b-bf16</code> · provider vllm</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$1.146 for the run, RTX PRO 6000 Blackwell · estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.46 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $1.146. GPU time = first to last stored answer, less gaps of more than 10 minutes; pauses left out: 2026-11-06 22:08:53–11:29:53 UTC</dd><dt>GPU time</dt><dd>run qwen3.8-27b-bf16_en_low · first answer 2026-11-06 21:41:16 UTC · last answer 2026-11-12 11:29:53 UTC · span 481717.0 s, pauses included (not charged) · charged 1657.0 s in 2 stretchs (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $1.1461 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 16.2 in flight (sum of request latencies / active time)</dd><dt>Output limit</dt><dd>60,000 tokens · 0 answers cut off at it with no letter (counted wrong) · 1 empty reply asked once more</dd><dt>Output tokens</dt><dd>334 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/Qwen/Qwen3.8-27B">https://huggingface.co/Qwen/Qwen3.8-27B</a> · read 2026-11-10 · the card states Number of Parameters: 27B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 27.78B (counted from the checkpoint (27,781,427,952, the vision encoder included); the card says 27B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:8022/v1/chat/completions</code></dd><dt>Started</dt><dd>6 Nov 2026 21:41 UTC; last answer 12 Nov 2026 11:29 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Qwen3.8-27B BF16 (vLLM v0.30.0, MTP, GPU 1 of our GPU host), thinking on at reasoning_effort low, model generation config sampling (1.0/0.95/20, seed 0), JSON answer schema; English translations (DeepSeek + review); empty-reply retry under the 8 Nov rule done on 12 Nov 2026 (11:18–11:30 UTC, same server and request settings): question kk1-temel-kavramlar-test-15-14, first reply empty at 30,440 tokens (kept in empty_retries), retry also empty (finish stop, 35,217 tokens), scored wrong; score unchanged 2,146/2,163 Original latency of the empty first reply to kk1-temel-kavramlar-test-15-14 (overwritten by the 12 Nov retry write): 576.77 s, recovered from the 11 Nov backup ~/T9/logic-backup/2026-11-11/math-benchmark.db (row created 2026-11-06T22:15:53Z, 30,440 completion tokens) (zeki #5304).</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;chat_template_kwargs&quot;: {
     &quot;enable_thinking&quot;: true,
@@ -13947,7 +13888,7 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-drex-max-v1_en"><h3>Math · drex-max-v1_en</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.02824 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1183 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0475 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.118. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en · first answer 2026-11-07 14:46:06 UTC · last answer 2026-11-07 14:48:57 UTC · span 171.0 s, pauses included (not charged) · charged 171.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1183 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-11-10 · the card states a dense 27B-parameter model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the released checkpoint: backbone 26,085,330,160 (its 11 safetensors shards) + decision head (readout.safetensors) 1,305,600 = 26,086,635,760)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:46 UTC; last answer 7 Nov 2026 14:48 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-drex-max-v1_en"><h3>Math · drex-max-v1_en</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.02824 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1183 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0475 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.118. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en · first answer 2026-11-07 14:46:06 UTC · last answer 2026-11-07 14:48:57 UTC · span 171.0 s, pauses included (not charged) · charged 171.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1183 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 26.09B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-12-02 · exact pinned-checkpoint count 26.09B; the model card rounds the dense model to 27B</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:46 UTC; last answer 7 Nov 2026 14:48 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;math_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
   &quot;batch_size&quot;: 1,
@@ -14025,7 +13966,7 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-drex-max-v1_en_dontknow"><h3>Math · drex-max-v1_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.03214 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1612 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0647 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.161. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en_dontknow · first answer 2026-11-07 14:49:03 UTC · last answer 2026-11-07 14:52:56 UTC · span 233.0 s, pauses included (not charged) · charged 233.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1612 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 0.7 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-11-10 · the card states a dense 27B-parameter model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the released checkpoint: backbone 26,085,330,160 (its 11 safetensors shards) + decision head (readout.safetensors) 1,305,600 = 26,086,635,760)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:49 UTC; last answer 7 Nov 2026 14:52 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-drex-max-v1_en_dontknow"><h3>Math · drex-max-v1_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>Drex Max</dd><dt>Setup</dt><dd>Drex Max v1 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>drex-max-v1</code> · provider drex-max</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.03214 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1612 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0647 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.161. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run drex-max-v1_en_dontknow · first answer 2026-11-07 14:49:03 UTC · last answer 2026-11-07 14:52:56 UTC · span 233.0 s, pauses included (not charged) · charged 233.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1612 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 0.7 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 26.09B dense · source <a href="https://huggingface.co/nace-ai/drex-max-v1">https://huggingface.co/nace-ai/drex-max-v1</a> · read 2026-12-02 · exact pinned-checkpoint count 26.09B; the model card rounds the dense model to 27B</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19140</code></dd><dt>Started</dt><dd>7 Nov 2026 14:49 UTC; last answer 7 Nov 2026 14:52 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Drex Max v1 (site run 322); runner ffc307cb7</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;math_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
   &quot;batch_size&quot;: 1,
@@ -19295,135 +19236,7 @@
   }
 }</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">Solve the following multiple-choice question. On the last line of your reply write only &#x27;ANSWER: X&#x27; (X = A, B, C, D, E or F). If you do not know the answer, choose I don&#x27;t know.
 
-{question}</pre></dd></dl></section><section class="run-record" id="run-math-knowline-31b_en"><h3>Math · knowline-31b_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen1.5</dd><dt>Setup</dt><dd>KnowLine 31B Gen1.5 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen1.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$1.186 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.476 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $1.186. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b_en · first answer 2026-11-10 15:46:33 UTC · last answer 2026-11-10 16:15:08 UTC · span 1715.0 s, pauses included (not charged) · charged 1715.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $1.1862 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5">https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5</a> · read 2026-11-10 · the card states about 31B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 31.27B (counted from the checkpoint (31,273,088,876: language model 30,697,345,340, vision tower 575,743,536); a fine-tune of Gemma 4 31B IT; the card: about 31B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>10 Nov 2026 15:46 UTC; last answer 10 Nov 2026 16:15 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 31B Gen1.5 (site run None); runner 9ba1b409d; PelaAI/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 (Apache-2.0 weights, MIT code; Gemma 4 31B IT fine-tune, readout temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (BF16, --enable-fp32-lm-head) on port+1000 and the repository&#x27;s knowline_server.py front end (read twice for prompts up to 3,000 tokens): cd ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 0 19360 (MEM default 0.85), env ~/envs/knowline-sglang (sglang==0.5.21, transformers==5.12.1, torch 2.13.0+cu130); vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27; (System One at /v1/systemone; model field ignored)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;math_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--english&quot;,
-    &quot;banks/math_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/math_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: false,
-  &quot;english_sha256&quot;: &quot;c0b080e95f4eb8d61ed1d77447bf461f918eb4870678fe928b993984b20f4d61&quot;,
-  &quot;harness_commit&quot;: &quot;3b14502cefed852b2c6ac3a9139c7574549374b6&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 2163,
-  &quot;request_seconds&quot;: 1699.2243719821563,
-  &quot;requests&quot;: 2163,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;c83fc738c39a896640b9d41ffebed23dfc3f64c847168c68b247ddf2368d5ff5&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;9ba1b409d68af1a8b3c846f54993e438b9db212a&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 925509,
-    &quot;output_tokens&quot;: 2163
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://spark2:19360/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;
-   }
-  }
- }
-}
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-knowline-31b_en_dontknow"><h3>Math · knowline-31b_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen1.5</dd><dt>Setup</dt><dd>KnowLine 31B Gen1.5 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen1.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$1.278 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.513 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $1.278. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b_en_dontknow · first answer 2026-11-10 16:36:52 UTC · last answer 2026-11-10 17:07:39 UTC · span 1847.0 s, pauses included (not charged) · charged 1847.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $1.2775 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5">https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5</a> · read 2026-11-10 · the card states about 31B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 31.27B (counted from the checkpoint (31,273,088,876: language model 30,697,345,340, vision tower 575,743,536); a fine-tune of Gemma 4 31B IT; the card: about 31B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>10 Nov 2026 16:36 UTC; last answer 10 Nov 2026 17:07 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 31B Gen1.5 (site run None); runner 9ba1b409d; PelaAI/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 (Apache-2.0 weights, MIT code; Gemma 4 31B IT fine-tune, readout temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (BF16, --enable-fp32-lm-head) on port+1000 and the repository&#x27;s knowline_server.py front end (read twice for prompts up to 3,000 tokens): cd ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-31B-Gen1.5@8e56aa1b236a6dd1064dcfd22ba1e5e360e4c140 0 19360 (MEM default 0.85), env ~/envs/knowline-sglang (sglang==0.5.21, transformers==5.12.1, torch 2.13.0+cu130); vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27; (System One at /v1/systemone; model field ignored)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;math_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--dont-know&quot;,
-    &quot;--english&quot;,
-    &quot;banks/math_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/math_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: true,
-  &quot;english_sha256&quot;: &quot;c0b080e95f4eb8d61ed1d77447bf461f918eb4870678fe928b993984b20f4d61&quot;,
-  &quot;harness_commit&quot;: &quot;3b14502cefed852b2c6ac3a9139c7574549374b6&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;413d6775fc58&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 2163,
-  &quot;request_seconds&quot;: 1831.6187651634682,
-  &quot;requests&quot;: 2163,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;a65ada6f4fc771409f2c4eae96635b3ae32d3861c3a8bf8433f5d2c7eed47ffe&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;9ba1b409d68af1a8b3c846f54993e438b9db212a&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 1068267,
-    &quot;output_tokens&quot;: 2163
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://spark2:19360/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen1.5&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}\nF. I don&#x27;t know&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;,
-    &quot;F&quot;: &quot;I don&#x27;t know&quot;
-   }
-  }
- }
-}
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-knowline-4b_en"><h3>Math · knowline-4b_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine 4B Gen5.5</dd><dt>Setup</dt><dd>KnowLine 4B Gen5.5 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-4B-Gen5.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$0.1155 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0464 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $0.116. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-4b_en · first answer 2026-11-11 11:05:21 UTC · last answer 2026-11-11 11:08:08 UTC · span 167.0 s, pauses included (not charged) · charged 167.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1155 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 4B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5">https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5</a> · read 2026-11-10 · the card states 4B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 4.66B (counted from the checkpoint (4,659,865,088: language model 4,205,751,296, MTP layer 120,599,552 (model-extra-from-base.safetensors), vision tower 333,514,240); from Qwen3.5-4B; the card: 4B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>11 Nov 2026 11:05 UTC; last answer 11 Nov 2026 11:08 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 4B Gen5.5 (site run None); runner 5fb51788d; PelaAI/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 (Apache-2.0 weights, MIT code; Qwen3.5-4B LoRA average, temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (FP8 at load) on port+1000 and knowline_server.py (read twice up to 3,000 tokens): cd ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 0 19400 (MEM default 0.72), env ~/envs/knowline-sglang; vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27;</dd><dt>Parameters</dt><dd><pre class="input-text">{
+{question}</pre></dd></dl></section><section class="run-record" id="run-math-knowline-4b_en"><h3>Math · knowline-4b_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine 4B Gen5.5</dd><dt>Setup</dt><dd>KnowLine 4B Gen5.5 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-4B-Gen5.5</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA DGX Spark (GB10)</dd><dt>Cost</dt><dd>$0.1155 for the run, DGX Spark · estimate: NVIDIA DGX Spark (GB10) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0464 h × $2.49/h on an NVIDIA DGX Spark (GB10) = $0.116. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-4b_en · first answer 2026-11-11 11:05:21 UTC · last answer 2026-11-11 11:08:08 UTC · span 167.0 s, pauses included (not charged) · charged 167.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1155 for the run (charged seconds × $0.213/GPU-hour × 1 NVIDIA DGX Spark (GB10), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 4B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5">https://huggingface.co/PelaAI/KnowLine-4B-Gen5.5</a> · read 2026-11-10 · the card states 4B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 4.66B (counted from the checkpoint (4,659,865,088: language model 4,205,751,296, MTP layer 120,599,552 (model-extra-from-base.safetensors), vision tower 333,514,240); from Qwen3.5-4B; the card: 4B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>internal address on a shared Spark host</code></dd><dt>Started</dt><dd>11 Nov 2026 11:05 UTC; last answer 11 Nov 2026 11:08 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine 4B Gen5.5 (site run None); runner 5fb51788d; PelaAI/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 (Apache-2.0 weights, MIT code; Qwen3.5-4B LoRA average, temperature folded into the weights) behind the card&#x27;s serve_knowline.sh: SGLang 0.5.21 (FP8 at load) on port+1000 and knowline_server.py (read twice up to 3,000 tokens): cd ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 &amp;&amp; PATH=~/envs/knowline-sglang/bin:$PATH HOST=0.0.0.0 bash serve_knowline.sh ~/decision-models/KnowLine-4B-Gen5.5@779944d2cc8ffa19cef386aee83c83bcb967ade2 0 19400 (MEM default 0.72), env ~/envs/knowline-sglang; vision on (the server&#x27;s default); bound to 0.0.0.0, clients use the server&#x27;s internal address; a shared Spark host (DGX Spark, GB10); runner provider &#x27;knowline&#x27;</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;math_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
   &quot;batch_size&quot;: 1,
@@ -23940,134 +23753,6 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-knowline-31b-gen2_en"><h3>Math · knowline-31b-gen2_en</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen2</dd><dt>Setup</dt><dd>KnowLine-31B-Gen2 · decision model</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen2</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.1798 for the run, RTX PRO 6000 Blackwell · estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0722 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.180. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run knowline-31b-gen2_en · first answer 2026-11-16 10:43:24 UTC · last answer 2026-11-16 10:47:44 UTC · span 260.0 s, pauses included (not charged) · charged 260.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1798 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 0.9 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen2">https://huggingface.co/PelaAI/KnowLine-31B-Gen2</a> · read 2026-11-16 · the maker&#x27;s figure (31B) is shown, as for every model (turkce #4263); this checkpoint not counted</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:18463</code></dd><dt>Started</dt><dd>16 Nov 2026 10:43 UTC; last answer 16 Nov 2026 10:47 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine-31B-Gen2 (site run None); runner 88e48d7a1; PelaAI/KnowLine-31B-Gen2@fd99a9ed2255d8a67dd47a44cc429e638f611593 (Apache-2.0; built on Gemma 4 31B), served by compactor on GPU 1 of our GPU host with the card&#x27;s serve_knowline.sh (SGLang, then knowline_server.py, card defaults, read twice) in the lmsysorg/sglang image with SGLang 0.5.23; the card names SGLang 0.5.21 (compactor #9859). Logic &amp; Math on the same load as Answer Check and Reading (Umit #9814)</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;math_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--english&quot;,
-    &quot;banks/math_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/math_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: false,
-  &quot;english_sha256&quot;: &quot;c0b080e95f4eb8d61ed1d77447bf461f918eb4870678fe928b993984b20f4d61&quot;,
-  &quot;harness_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 2163,
-  &quot;request_seconds&quot;: 240.78494618460536,
-  &quot;requests&quot;: 2163,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;32ae4de6fb931f8f8d91f81e9da6fc866cfe8b00e517fb20ae46711dd921b7ad&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 925509,
-    &quot;output_tokens&quot;: 2163
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://127.0.0.1:18463/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;
-   }
-  }
- }
-}
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-knowline-31b-gen2_en_dontknow"><h3>Math · knowline-31b-gen2_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>KnowLine-31B-Gen2</dd><dt>Setup</dt><dd>KnowLine-31B-Gen2 · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>PelaAI/KnowLine-31B-Gen2</code> · provider knowline</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.1951 for the run, RTX PRO 6000 Blackwell · estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.0783 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.195. GPU time = first to last stored answer, less gaps of more than 10 minutes; pauses left out: 2026-11-16 10:54:05–11:06:17 UTC</dd><dt>GPU time</dt><dd>run knowline-31b-gen2_en_dontknow · first answer 2026-11-16 10:51:21 UTC · last answer 2026-11-16 11:08:15 UTC · span 1014.0 s, pauses included (not charged) · charged 282.0 s in 2 stretchs (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1951 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 0.9 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>1 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 31B dense · source <a href="https://huggingface.co/PelaAI/KnowLine-31B-Gen2">https://huggingface.co/PelaAI/KnowLine-31B-Gen2</a> · read 2026-11-16 · the maker&#x27;s figure (31B) is shown, as for every model (turkce #4263); this checkpoint not counted</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:18463</code></dd><dt>Started</dt><dd>16 Nov 2026 10:51 UTC; last answer 16 Nov 2026 11:08 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup KnowLine-31B-Gen2 (site run None); runner 88e48d7a1; PelaAI/KnowLine-31B-Gen2@fd99a9ed2255d8a67dd47a44cc429e638f611593 (Apache-2.0; built on Gemma 4 31B), served by compactor on GPU 1 of our GPU host with the card&#x27;s serve_knowline.sh (SGLang, then knowline_server.py, card defaults, read twice) in the lmsysorg/sglang image with SGLang 0.5.23; the card names SGLang 0.5.21 (compactor #9859). Logic &amp; Math on the same load as Answer Check and Reading (Umit #9814) RESUMED 2026-11-16T11:06Z: the run was cut at 1,305 of 2,163 stored answers by our GPU host&#x27;s node fault and reboot (GPU 1 server lost ~10:52 UTC, compactor #9957); the same pin, image and serve script were reloaded on the same GPU as a new process after the 11:00 UTC reboot, and only the missing questions were asked.</dd><dt>Parameters</dt><dd><pre class="input-text">{
-  &quot;bank&quot;: &quot;math_en.sqlite&quot;,
-  &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
-  &quot;batch_size&quot;: 1,
-  &quot;command&quot;: [
-    &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-    &quot;--provider&quot;,
-    &quot;knowline&quot;,
-    &quot;--timeout&quot;,
-    &quot;120&quot;,
-    &quot;--dont-know&quot;,
-    &quot;--english&quot;,
-    &quot;banks/math_en.jsonl&quot;,
-    &quot;--questions&quot;,
-    &quot;banks/math_all.txt&quot;
-  ],
-  &quot;concurrency&quot;: 1,
-  &quot;dont_know&quot;: true,
-  &quot;english_sha256&quot;: &quot;c0b080e95f4eb8d61ed1d77447bf461f918eb4870678fe928b993984b20f4d61&quot;,
-  &quot;harness_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-  &quot;kind&quot;: &quot;local&quot;,
-  &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
-  &quot;perplexity_mode&quot;: null,
-  &quot;price&quot;: null,
-  &quot;prompt_version&quot;: &quot;413d6775fc58&quot;,
-  &quot;provider&quot;: &quot;knowline&quot;,
-  &quot;questions&quot;: 2163,
-  &quot;request_seconds&quot;: 264.8658379879032,
-  &quot;requests&quot;: 2163,
-  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
-  &quot;run_key&quot;: &quot;1fb96b0e2873da9b8dcb37dbc1e5ea7369c321875f30c5862c46beb4cddf303d&quot;,
-  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;88e48d7a105591ae2fdc820271c91095643d401d&quot;,
-  &quot;runner_run_id&quot;: 2,
-  &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
-  &quot;site_run&quot;: null,
-  &quot;status&quot;: &quot;completed&quot;,
-  &quot;timeout&quot;: 120.0,
-  &quot;tokens&quot;: {
-    &quot;cache_write_1h_input_tokens&quot;: 0,
-    &quot;cache_write_input_tokens&quot;: 0,
-    &quot;cached_input_tokens&quot;: 0,
-    &quot;input_tokens&quot;: 1068267,
-    &quot;output_tokens&quot;: 2163
-  }
-}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://127.0.0.1:18463/v1/systemone
-{
- &quot;model&quot;: &quot;PelaAI/KnowLine-31B-Gen2&quot;,
- &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}\nF. I don&#x27;t know&quot;,
- &quot;questions&quot;: {
-  &quot;answer&quot;: {
-   &quot;type&quot;: &quot;choice&quot;,
-   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
-   &quot;criteria&quot;: {
-    &quot;A&quot;: &quot;{option_A}&quot;,
-    &quot;B&quot;: &quot;{option_B}&quot;,
-    &quot;C&quot;: &quot;{option_C}&quot;,
-    &quot;D&quot;: &quot;{option_D}&quot;,
-    &quot;E&quot;: &quot;{option_E}&quot;,
-    &quot;F&quot;: &quot;I don&#x27;t know&quot;
-   }
-  }
- }
-}
 ([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-inkling-2-small_en"><h3>Math · inkling-2-small_en</h3><dl class="facts"><dt>Name</dt><dd>Inkling 2 Small <span class="name-tag">high · chat</span></dd><dt>Setup</dt><dd>Inkling 2 Small · chat model</dd><dt>Model</dt><dd><code>thinkingmachines/inkling-2-small</code> · provider openrouter</dd><dt>GPU</dt><dd>—</dd><dt>Cost</dt><dd>$1.381 for the run · provider price × reported usage</dd><dt>Answer time</dt><dd>run inkling-2-small_en · first answer 2026-11-16 15:26:49 UTC · last answer 2026-11-16 18:45:06 UTC · span 11897.0 s, pauses included (not charged) · charged 1249.0 s in 2 stretchs (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out)</dd><dt>Requests in flight</dt><dd>≈ 7.4 in flight (sum of request latencies / active time)</dd><dt>Output limit</dt><dd>32,768 tokens · 2 answers cut off at it with no letter (counted wrong) · 0 empty replies asked once more</dd><dt>Output tokens</dt><dd>596 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 594B MoE · 17B active · from the run's notes (Thinking Machines (Hugging Face card)); also <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">https://huggingface.co/thinkingmachines/Inkling-2-Small</a> · read 2026-11-16 · the card at 2ad1157016e1aac77b6ff1b770e7c05229403134: &#x27;594B total, 17B active&#x27;</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>https://openrouter.ai/api/v1/chat/completions</code></dd><dt>Started</dt><dd>16 Nov 2026 15:26 UTC; last answer 16 Nov 2026 18:45 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Inkling 2 Small through OpenRouter (thinkingmachines/inkling-2-small), provider pinned to nebius/fp4, fallbacks off; reasoning {&quot;effort&quot;: &quot;high&quot;}; temperature 1.0; max_tokens 32768; one question per request; parameters 17B / 594B active / total (Thinking Machines (Hugging Face card)). English translations.</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;max_tokens&quot;: 32768,
   &quot;provider&quot;: {
@@ -25801,13 +25486,114 @@
   }
  }
 }
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-luna_en_dontknow"><h3>Math · luna_en_dontknow</h3><dl class="facts"><dt>Name</dt><dd>GPT-6 Luna</dd><dt>Setup</dt><dd>GPT-6 Luna (Decisions API) · decision model · with the I don't know option F</dd><dt>Model</dt><dd><code>gpt-6-luna</code> · provider openai-decisions</dd><dt>GPU</dt><dd>—</dd><dt>Cost</dt><dd>$0.05644 for the run · provider price × reported usage</dd><dt>Answer time</dt><dd>run luna_en_dontknow · first answer 2026-12-02 12:06:39 UTC · last answer 2026-12-02 12:09:14 UTC · span 155.0 s, pauses included (not charged) · charged 155.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out)</dd><dt>Requests in flight</dt><dd>≈ 3.9 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: not disclosed by maker (closed weights) · source <a href="https://openrouter.ai/openai/gpt-6-luna">https://openrouter.ai/openai/gpt-6-luna</a> · read 2026-11-10</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>https://api.openai.com</code></dd><dt>Started</dt><dd>2 Dec 2026 12:06 UTC; last answer 2 Dec 2026 12:09 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup GPT-6 Luna (Decisions API) (site run 143); runner 1cc2ce5d9; an API key with billing (the Codex subscription is not used)</dd><dt>Parameters</dt><dd><pre class="input-text">{
+  &quot;bank&quot;: &quot;math_en.sqlite&quot;,
+  &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
+  &quot;batch_size&quot;: 1,
+  &quot;command&quot;: [
+    &quot;gpt-6-luna&quot;,
+    &quot;--provider&quot;,
+    &quot;openai-decisions&quot;,
+    &quot;--timeout&quot;,
+    &quot;60&quot;,
+    &quot;--concurrency&quot;,
+    &quot;4&quot;,
+    &quot;--dont-know&quot;,
+    &quot;--english&quot;,
+    &quot;banks/math_en.jsonl&quot;,
+    &quot;--questions&quot;,
+    &quot;banks/math_all.txt&quot;
+  ],
+  &quot;concurrency&quot;: 4,
+  &quot;dont_know&quot;: true,
+  &quot;english_sha256&quot;: &quot;c0b080e95f4eb8d61ed1d77447bf461f918eb4870678fe928b993984b20f4d61&quot;,
+  &quot;harness_commit&quot;: &quot;8c4da2312705de9e6e3e2bf17b1a982b3fdde73c&quot;,
+  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
+  &quot;kind&quot;: &quot;api&quot;,
+  &quot;model&quot;: &quot;gpt-6-luna&quot;,
+  &quot;perplexity_mode&quot;: null,
+  &quot;price&quot;: {
+    &quot;applies_to&quot;: &quot;billed&quot;,
+    &quot;basis&quot;: &quot;OpenAI&#x27;s Decisions API price&quot;,
+    &quot;date&quot;: &quot;2026-10-08&quot;,
+    &quot;extra_input_per_request&quot;: 0,
+    &quot;per_request&quot;: 0.0,
+    &quot;rates_per_1m&quot;: {
+      &quot;cache_write_1h_input_tokens&quot;: 0.1,
+      &quot;cache_write_input_tokens&quot;: 0.1,
+      &quot;cached_input_tokens&quot;: 0.1,
+      &quot;input_tokens&quot;: 0.1,
+      &quot;output_tokens&quot;: 0.0
+    },
+    &quot;source&quot;: &quot;https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability&quot;,
+    &quot;text&quot;: &quot;$0.10 input, output free per 1M tokens&quot;
+  },
+  &quot;prompt_version&quot;: &quot;413d6775fc58&quot;,
+  &quot;provider&quot;: &quot;openai-decisions&quot;,
+  &quot;questions&quot;: 2163,
+  &quot;request_seconds&quot;: 154.54953135340475,
+  &quot;requests&quot;: 2163,
+  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
+  &quot;run_key&quot;: &quot;a7b701e5000b4de7e40350a8dd1d903c383a89a30730c8c9f62435a6b7464f46&quot;,
+  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
+  &quot;runner_run_id&quot;: 2,
+  &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
+  &quot;site_run&quot;: 143,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;timeout&quot;: 60.0,
+  &quot;tokens&quot;: {
+    &quot;cache_write_1h_input_tokens&quot;: 0,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;cached_input_tokens&quot;: 0,
+    &quot;input_tokens&quot;: 564418,
+    &quot;output_tokens&quot;: 0
+  }
+}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST https://api.openai.com/v1/decisions
+{
+ &quot;model&quot;: &quot;gpt-6-luna&quot;,
+ &quot;input&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}\nF. I don&#x27;t know&quot;,
+ &quot;questions&quot;: [
+  {
+   &quot;type&quot;: &quot;choice&quot;,
+   &quot;name&quot;: &quot;answer&quot;,
+   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question? If you do not know the answer, choose I don&#x27;t know.&quot;,
+   &quot;choices&quot;: [
+    {
+     &quot;value&quot;: &quot;A&quot;,
+     &quot;description&quot;: &quot;{option_A}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;B&quot;,
+     &quot;description&quot;: &quot;{option_B}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;C&quot;,
+     &quot;description&quot;: &quot;{option_C}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;D&quot;,
+     &quot;description&quot;: &quot;{option_D}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;E&quot;,
+     &quot;description&quot;: &quot;{option_E}&quot;
+    },
+    {
+     &quot;value&quot;: &quot;F&quot;,
+     &quot;description&quot;: &quot;I don&#x27;t know&quot;
+    }
+   ]
+  }
+ ]
+}
 ([...] only when the question has a context)</pre></dd></dl></section>
     </section>
   </main>
   <footer class="footer">
     <nav class="footer-links" aria-label="About this site"><a href="../about/">About</a><a href="../method/">Method</a><a href="../about/#data">Data</a></nav>
     <p>Aggregate results only: totals, charts, tables and the method; no question text.</p>
-    <p>Built 2 Dec 2026 03:23 UTC from the logic and math benchmark.db files (1,000,275 graded answers in 634 runs; Logic 1,125 questions, Math 2,163 questions).</p>
+    <p>Built 2 Dec 2026 13:21 UTC from the logic and math benchmark.db files (991,530 graded answers in 629 runs; Logic 1,125 questions, Math 2,163 questions).</p>
   </footer>
 </body>
 </html>
