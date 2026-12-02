@@ -702,9 +702,6 @@ class Data:
         owned = {id(model["run"]) for model in self.models.values() if model["run"] is not None}
         rows.sort(key=lambda row: id(self.run_of(row)) not in owned if self.run_of(row) is not None else True)
         for row in rows:
-            # a tag the name already ends with is said once: 'GLiDE v1.2' with tag 'v1.2' (compactor #22088, grading #22087)
-            if row.get("tag") and row["name"].lower().endswith(row["tag"].strip().lower()):
-                row = {**row, "tag": ""}
             key, repo, name = row_keys(row)
             # A Reading model_key the shared names table maps to the other sites' (its row's source_model_key).
             key = names.key_aliases().get(key, key) if key else key

@@ -463,6 +463,12 @@ PRICES: dict[tuple[str, str], Price] = {
         "Nace.AI's list price (launch price $0.03 per 1M input tokens, 50% off, is what Nace bills)",
         "https://nace.ai/drex", "2026-10-30", 0.06,
     ),
+    # drex-max-v1.2: what Nace serves since retiring drex-max-v1.1 on 25 Nov (every reply names it, zeki #21435); asked
+    # by its own id from 2 Dec (Ümit #22094). Nace lists no separate rate, so the drex-max family's $0.06 applies.
+    ("nace", "drex-max-v1.2"): Price(
+        "Nace.AI's list price for its Drex Max models (no separate rate listed for v1.2)",
+        "https://nace.ai/drex", "2026-12-02", 0.06,
+    ),
     # Nace.AI's Drex 2.0 (drex-v2.0, released 6 October 2026; console.nace.ai/docs/drex/reference/models and pricing,
     # read 30 October 2026): $0.06 per 1M input tokens, output not billed; text only (images need Drex Max).
     ("nace", "drex-v2.0"): Price("Nace.AI's list price", "https://console.nace.ai/docs/drex/reference/pricing", "2026-10-30", 0.06),
