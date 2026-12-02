@@ -9,7 +9,7 @@
     "bench": "logic",
     "title": "Logic",
     "url": "https://zekiworks.github.io/analysis/logic/logic/",
-    "updated": "2026-12-02T15:52:36Z",
+    "updated": "2026-12-02T16:25:30Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 1,125 Logic questions right (accuracy 100%)"
@@ -3247,6 +3247,38 @@
       "gpu_cost_usd": 0.0913
      },
      {
+      "repo": null,
+      "commit": null,
+      "model_key": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "display_name": "GPT-6 Luna",
+      "tag": "",
+      "class_label": "Closed · Efficient",
+      "base_model": null,
+      "setup_label": "GPT-6 Luna (Decisions API)",
+      "maker": "OpenAI",
+      "kind": "decision",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 21.111111111111107,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.3688888888888889,
+       "questions": 1125,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "logic:luna_en",
+       "logic:luna_en_dontknow"
+      ],
+      "notes": "hosted API (the maker's service); 6 explicit provider refusals counted wrong on the full frozen denominator; the refusals have no imputed probabilities, so no full-cohort calibration metric is published; no calibration error: some answers lack a valid probability for the chosen option",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
       "repo": "fastino/GLiDE-2B",
       "commit": "00f122c120cdeed82284106cb77d9bab5a50ad16",
       "model_key": "glide-2b",
@@ -3760,7 +3792,7 @@
      }
     ]
    },
-   "sha256": "838a4db737d5d14f834ece9b8ad0b03ae92be6d2b551b50ef5a89048dd82dd97"
+   "sha256": "449064c0b0dabb658d9024021e9250f6d164a805e55d5452eb67e8c96f2244ef"
   },
   "math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-math.json",
@@ -3770,7 +3802,7 @@
     "bench": "math",
     "title": "Math",
     "url": "https://zekiworks.github.io/analysis/logic/math/",
-    "updated": "2026-12-02T15:52:36Z",
+    "updated": "2026-12-02T16:25:30Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 2,163 Math questions right (accuracy 100%)"
@@ -7520,7 +7552,7 @@
      }
     ]
    },
-   "sha256": "85ceb67ec89465dd03362f03fa067201f0742cd6b25d3656512c4b50bd451998"
+   "sha256": "8550358020619655aef714f15f3fd5181b02a578569801c25f2e1a75f046562b"
   },
   "logic-math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores.json",
@@ -7530,7 +7562,7 @@
     "bench": "logic-math",
     "title": "Logic & Math",
     "url": "https://zekiworks.github.io/analysis/logic/",
-    "updated": "2026-12-02T15:52:36Z",
+    "updated": "2026-12-02T16:25:30Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
@@ -11444,7 +11476,7 @@
      }
     ]
    },
-   "sha256": "f258117b8ea1a86f1774065c1845777f3c98a2cc3d49a63134a9884917cc742f"
+   "sha256": "ab36d3c4c5e5964d691cbc9c64c4ba2c4969d42c53ab5dab83bd410a1e841e94"
   },
   "backgammon": {
    "url": "https://zekiworks.github.io/analysis/backgammon/bench-scores.json",
