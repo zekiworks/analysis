@@ -219,7 +219,9 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             # next on bariton GPU 1, free, stems as Answer Check keys (compactor #21680; antigravity #21677)
             "vera-medium-omni": "Vera Medium Omni", "knowline-4b-gen5.5": "KnowLine 4B Gen5.5",
             "knowline-9b-gen1": "KnowLine 9B Gen1", "perplexity-decider-flash-v1.3": "Perplexity Decider Flash v1.3",
-            "perplexity-decider-27b-v1.3": "Perplexity Decider 27B v1.3"}
+            "perplexity-decider-27b-v1.3": "Perplexity Decider 27B v1.3",
+            # Ümit #21852/#21853: the AA list plus KnowLine (compactor #21856)
+            "gpt-6-luna": "GPT-6 Luna", "knowline-31b-gen2": "KnowLine 31B Gen2", "knowline-31b-gen1.5": "KnowLine 31B Gen1.5"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
 MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
                                 "served version was not recorded."),
@@ -240,7 +242,10 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                  # no published per-token rate: Baseten's Joey-1 page lists none and the API returns no charge, so the
                  # cost is not established (compactor #21666), never borrowed from Elephant's rate
                  "joey-1-baseten": (None, "Not established: Base Labs publishes no per-token price for Joey-1 on Baseten, "
-                                    "and its API reports no charge", "Base Labs on Baseten")}
+                                    "and its API reports no charge", "Base Labs on Baseten"),
+                 # uncached base rate; cache pricing not applied (Zeki #21835 for the same route on Answer Check)
+                 "gpt-6-luna": (0.10, "OpenAI's Decisions API list price ($0.10 per 1M uncached input tokens, output free; "
+                                "cache pricing not applied)", "OpenAI's Decisions API")}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
@@ -295,7 +300,12 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                        "Our GPU: the run's time could not be dated, so its GPU time is unknown"),
                         "caveat": " ".join(c for c in (MC_CAVEATS.get(base), f"The provider refused {refused} of the "
                                                        f"{len(keys)} questions (the chart image too large for its API); "
-                                                       "they count as unanswered and wrong." if refused else None) if c) or None})
+                                                       "they count as unanswered and wrong." if refused else None) if c) or None,
+                        # per-question outcomes for paired tests (Ümit #21852): one character per question, in the
+                        # set's fixed order (its private ids sorted), the same in every row: 1 right, 0 wrong, - none
+                        "outcomes": "".join("-" if answers.get(qid, {}).get("choice") is None else
+                                            "1" if answers[qid]["choice"] == key else "0"
+                                            for qid, key in sorted(keys.items()))})
     # one row per model (Ümit #20074: no double rows): the run without the chart goes into its chart row's details
     floors = {(r["set"], r["model"]): r for r in out if r["no_image"]}
     rows = [r for r in out if not r["no_image"]]
@@ -345,7 +355,11 @@ def main() -> int:
     feed = {"bench": "Graphs", "source": str(evals), "sets": {k: v[1] for k, v in SETS.items()},
             "sample_margin": "95% sampling margin about ±1.7 points at 90% right, up to ±2.9 at 50% (codex #19815); "
                              "answer-key uncertainty is separate",
-            "keys_checked_by_a_person": False, "rows": rows}
+            "keys_checked_by_a_person": False,
+            "outcomes": "Decision-model rows (sets mc-*) carry 'outcomes': one character per question of the set, in one "
+                        "fixed order shared by every row of that set, 1 right, 0 wrong, - unanswered; for paired tests "
+                        "between models (McNemar). The questions themselves stay private.",
+            "rows": rows}
     out_path.write_text(json.dumps(feed, indent=1, ensure_ascii=False) + "\n")
     for r in rows:
         print(r["set"], r["model"], f"{r['right']}/{r['total']}", f"{100 * r['share']:.1f}%")
