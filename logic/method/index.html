@@ -299,7 +299,7 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-glide-v1.2_en"><h3>Logic · glide-v1.2_en</h3><dl class="facts"><dt>Name</dt><dd>GLiDE <span class="name-tag">v1.2</span></dd><dt>Setup</dt><dd>Fastino GLiDE v1.2 · decision model</dd><dt>Model</dt><dd><code>glide-v1.2</code> · provider glide</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.01561 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.09199 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0369 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.092. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run glide-v1.2_en · first answer 2026-11-07 13:43:06 UTC · last answer 2026-11-07 13:45:19 UTC · span 133.0 s, pauses included (not charged) · charged 133.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0920 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/fastino/GLiDE">https://huggingface.co/fastino/GLiDE</a> · read 2026-11-10 · the card states a 27B GLiDE decision model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the checkpoint (26,086,635,760: language model, vision encoder, readout); Fastino&#x27;s blog says 26.09B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19110</code></dd><dt>Started</dt><dd>7 Nov 2026 13:43 UTC; last answer 7 Nov 2026 13:45 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Fastino GLiDE v1.2 (site run 248); runner ffc307cb7; published on a DGX Spark (GB10); gpu-lanes runs it on an RTX PRO 6000</dd><dt>Parameters</dt><dd><pre class="input-text">{
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-glide-v1.2_en"><h3>Logic · glide-v1.2_en</h3><dl class="facts"><dt>Name</dt><dd>GLiDE <span class="name-tag">v1.2</span></dd><dt>Setup</dt><dd>Fastino GLiDE v1.2 · decision model</dd><dt>Model</dt><dd><code>glide-v1.2</code> · provider glide</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.01561 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.09199 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0369 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.092. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run glide-v1.2_en · first answer 2026-11-07 13:43:06 UTC · last answer 2026-11-07 13:45:19 UTC · span 133.0 s, pauses included (not charged) · charged 133.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0920 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/fastino/GLiDE">https://huggingface.co/fastino/GLiDE</a> · read 2026-11-10 · the card states a 27B GLiDE decision model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the checkpoint (26,086,635,760: language model, vision encoder, readout); Fastino&#x27;s blog says 26.09B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19110</code></dd><dt>Started</dt><dd>7 Nov 2026 13:43 UTC; last answer 7 Nov 2026 13:45 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Fastino GLiDE v1.2 (site run 248); runner 1cc2ce5d9; published on a DGX Spark (GB10); gpu-lanes runs it on an RTX PRO 6000</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
   &quot;batch_size&quot;: 1,
@@ -346,7 +346,7 @@
   &quot;results_db&quot;: &quot;(local file, not published)&quot;,
   &quot;run_key&quot;: &quot;a5c2e5a548f4ccec5d3df09af8920773576e117443270d45cf416b143b8aff3a&quot;,
   &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;ffc307cb723143e7a64ecd4cd1865f8eaa2e6e12&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
   &quot;runner_run_id&quot;: 2,
   &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
   &quot;site_run&quot;: 248,
@@ -12908,6 +12908,84 @@
   }
  }
 }
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-logic-clef-omni_en"><h3>Logic · clef-omni_en</h3><dl class="facts"><dt>Name</dt><dd>Clef-Omni</dd><dt>Setup</dt><dd>Clef-Omni · decision model</dd><dt>Model</dt><dd><code>clef-omni</code> · provider clef</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.07287 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.0913 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0367 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.091. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run clef-omni_en · first answer 2026-12-01 20:23:53 UTC · last answer 2026-12-01 20:26:05 UTC · span 132.0 s, pauses included (not charged) · charged 132.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.0913 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: not on record yet</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:18464</code></dd><dt>Started</dt><dd>1 Dec 2026 20:23 UTC; last answer 1 Dec 2026 20:26 UTC</dd><dt>Progress</dt><dd>1,125 answered of 1,125 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Clef-Omni (site run None); runner 1cc2ce5d9; Cloudflare/clef-omni at f32dfc060386af3eadec676c64b34f24ece2bcde</dd><dt>Parameters</dt><dd><pre class="input-text">{
+  &quot;bank&quot;: &quot;logic_en.sqlite&quot;,
+  &quot;bank_sha256&quot;: &quot;22e405875f10e1c8b4f401786b85b203b9001479c0dbd22ad09300ec75693172&quot;,
+  &quot;batch_size&quot;: 1,
+  &quot;command&quot;: [
+    &quot;clef-omni&quot;,
+    &quot;--provider&quot;,
+    &quot;clef&quot;,
+    &quot;--timeout&quot;,
+    &quot;120&quot;,
+    &quot;--english&quot;,
+    &quot;banks/logic_en.jsonl&quot;,
+    &quot;--questions&quot;,
+    &quot;banks/logic_all.txt&quot;
+  ],
+  &quot;concurrency&quot;: 1,
+  &quot;dont_know&quot;: false,
+  &quot;english_sha256&quot;: &quot;9435c6570e1f49c0dafeff7c17dedf1c58df4a1fefbdafb7f9251e81c37d9ebc&quot;,
+  &quot;harness_commit&quot;: &quot;44a257d25bfc76cd1c764e21bade7c2dcf17e765&quot;,
+  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
+  &quot;kind&quot;: &quot;local&quot;,
+  &quot;model&quot;: &quot;clef-omni&quot;,
+  &quot;perplexity_mode&quot;: null,
+  &quot;price&quot;: {
+    &quot;applies_to&quot;: &quot;maker&quot;,
+    &quot;basis&quot;: &quot;Cloudflare&#x27;s list price for the same model&quot;,
+    &quot;date&quot;: &quot;2026-11-09&quot;,
+    &quot;extra_input_per_request&quot;: 0,
+    &quot;per_request&quot;: 0.0,
+    &quot;rates_per_1m&quot;: {
+      &quot;cache_write_1h_input_tokens&quot;: 0.15,
+      &quot;cache_write_input_tokens&quot;: 0.15,
+      &quot;cached_input_tokens&quot;: 0.15,
+      &quot;input_tokens&quot;: 0.15,
+      &quot;output_tokens&quot;: 0.0
+    },
+    &quot;source&quot;: &quot;https://developers.cloudflare.com/workers-ai/models/clef-omni/&quot;,
+    &quot;text&quot;: &quot;$0.15 input, output free per 1M tokens&quot;
+  },
+  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
+  &quot;provider&quot;: &quot;clef&quot;,
+  &quot;questions&quot;: 1125,
+  &quot;request_seconds&quot;: 129.30927028297447,
+  &quot;requests&quot;: 1125,
+  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
+  &quot;run_key&quot;: &quot;beb7a95905c6d9b1eff09230fd15183624c468c18e8ae6770fa79c435ea01d50&quot;,
+  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
+  &quot;runner_run_id&quot;: 2,
+  &quot;selection_sha256&quot;: &quot;6a30d4def0bdb04adb92407cff7341c4cef595219cd7daf19cca161acda5f274&quot;,
+  &quot;site_run&quot;: null,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;timeout&quot;: 120.0,
+  &quot;tokens&quot;: {
+    &quot;cache_write_1h_input_tokens&quot;: 0,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;cached_input_tokens&quot;: 0,
+    &quot;input_tokens&quot;: 485832,
+    &quot;output_tokens&quot;: 0
+  }
+}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://127.0.0.1:18464/v1/systemone
+{
+ &quot;model&quot;: &quot;clef-omni&quot;,
+ &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
+ &quot;questions&quot;: {
+  &quot;answer&quot;: {
+   &quot;type&quot;: &quot;choice&quot;,
+   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
+   &quot;criteria&quot;: {
+    &quot;A&quot;: &quot;{option_A}&quot;,
+    &quot;B&quot;: &quot;{option_B}&quot;,
+    &quot;C&quot;: &quot;{option_C}&quot;,
+    &quot;D&quot;: &quot;{option_D}&quot;,
+    &quot;E&quot;: &quot;{option_E}&quot;
+   }
+  }
+ }
+}
 ([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-qwen3.8-27b-bf16_en_low"><h3>Math · qwen3.8-27b-bf16_en_low</h3><dl class="facts"><dt>Name</dt><dd>Qwen3.8-27B <span class="name-tag">low · chat</span></dd><dt>Setup</dt><dd>Qwen3.8-27B (chat, reasoning low, on our GPU) · chat model</dd><dt>Model</dt><dd><code>qwen38-27b-bf16</code> · provider vllm</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$1.146 for the run, RTX PRO 6000 Blackwell · estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) active GPU time × $2.49/GPU-hour · GPU time, at most: 0.46 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $1.146. GPU time = first to last stored answer, less gaps of more than 10 minutes; pauses left out: 2026-11-06 22:08:53–11:29:53 UTC</dd><dt>GPU time</dt><dd>run qwen3.8-27b-bf16_en_low · first answer 2026-11-06 21:41:16 UTC · last answer 2026-11-12 11:29:53 UTC · span 481717.0 s, pauses included (not charged) · charged 1657.0 s in 2 stretchs (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $1.1461 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 16.2 in flight (sum of request latencies / active time)</dd><dt>Output limit</dt><dd>60,000 tokens · 0 answers cut off at it with no letter (counted wrong) · 1 empty reply asked once more</dd><dt>Output tokens</dt><dd>334 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/Qwen/Qwen3.8-27B">https://huggingface.co/Qwen/Qwen3.8-27B</a> · read 2026-11-10 · the card states Number of Parameters: 27B (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 27.78B (counted from the checkpoint (27,781,427,952, the vision encoder included); the card says 27B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:8022/v1/chat/completions</code></dd><dt>Started</dt><dd>6 Nov 2026 21:41 UTC; last answer 12 Nov 2026 11:29 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Qwen3.8-27B BF16 (vLLM v0.30.0, MTP, GPU 1 of our GPU host), thinking on at reasoning_effort low, model generation config sampling (1.0/0.95/20, seed 0), JSON answer schema; English translations (DeepSeek + review); empty-reply retry under the 8 Nov rule done on 12 Nov 2026 (11:18–11:30 UTC, same server and request settings): question kk1-temel-kavramlar-test-15-14, first reply empty at 30,440 tokens (kept in empty_retries), retry also empty (finish stop, 35,217 tokens), scored wrong; score unchanged 2,146/2,163 Original latency of the empty first reply to kk1-temel-kavramlar-test-15-14 (overwritten by the 12 Nov retry write): 576.77 s, recovered from the 11 Nov backup ~/T9/logic-backup/2026-11-11/math-benchmark.db (row created 2026-11-06T22:15:53Z, 30,440 completion tokens) (zeki #5304).</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;chat_template_kwargs&quot;: {
     &quot;enable_thinking&quot;: true,
@@ -13257,7 +13335,7 @@
   }
  }
 }
-([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-glide-v1.2_en"><h3>Math · glide-v1.2_en</h3><dl class="facts"><dt>Name</dt><dd>GLiDE <span class="name-tag">v1.2</span></dd><dt>Setup</dt><dd>Fastino GLiDE v1.2 · decision model</dd><dt>Model</dt><dd><code>glide-v1.2</code> · provider glide</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.01632 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1252 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0503 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.125. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run glide-v1.2_en · first answer 2026-11-07 13:54:15 UTC · last answer 2026-11-07 13:57:16 UTC · span 181.0 s, pauses included (not charged) · charged 181.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1252 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/fastino/GLiDE">https://huggingface.co/fastino/GLiDE</a> · read 2026-11-10 · the card states a 27B GLiDE decision model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the checkpoint (26,086,635,760: language model, vision encoder, readout); Fastino&#x27;s blog says 26.09B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19110</code></dd><dt>Started</dt><dd>7 Nov 2026 13:54 UTC; last answer 7 Nov 2026 13:57 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Fastino GLiDE v1.2 (site run 248); runner ffc307cb7; published on a DGX Spark (GB10); gpu-lanes runs it on an RTX PRO 6000</dd><dt>Parameters</dt><dd><pre class="input-text">{
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-glide-v1.2_en"><h3>Math · glide-v1.2_en</h3><dl class="facts"><dt>Name</dt><dd>GLiDE <span class="name-tag">v1.2</span></dd><dt>Setup</dt><dd>Fastino GLiDE v1.2 · decision model</dd><dt>Model</dt><dd><code>glide-v1.2</code> · provider glide</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.01632 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1252 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0503 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.125. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run glide-v1.2_en · first answer 2026-11-07 13:54:15 UTC · last answer 2026-11-07 13:57:16 UTC · span 181.0 s, pauses included (not charged) · charged 181.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1252 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 1.0 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: 27B dense · source <a href="https://huggingface.co/fastino/GLiDE">https://huggingface.co/fastino/GLiDE</a> · read 2026-11-10 · the card states a 27B GLiDE decision model (Ümit/jevgammon #4260: the maker&#x27;s figure is shown); checkpoint count 26.09B (counted from the checkpoint (26,086,635,760: language model, vision encoder, readout); Fastino&#x27;s blog says 26.09B)</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:19110</code></dd><dt>Started</dt><dd>7 Nov 2026 13:54 UTC; last answer 7 Nov 2026 13:57 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Fastino GLiDE v1.2 (site run 248); runner 1cc2ce5d9; published on a DGX Spark (GB10); gpu-lanes runs it on an RTX PRO 6000</dd><dt>Parameters</dt><dd><pre class="input-text">{
   &quot;bank&quot;: &quot;math_en.sqlite&quot;,
   &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
   &quot;batch_size&quot;: 1,
@@ -13304,7 +13382,7 @@
   &quot;results_db&quot;: &quot;(local file, not published)&quot;,
   &quot;run_key&quot;: &quot;f04fc73f56e3d4138b2aefe644f6cfb8480931d8fddd56841e1ec388d99fa422&quot;,
   &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
-  &quot;runner_commit&quot;: &quot;ffc307cb723143e7a64ecd4cd1865f8eaa2e6e12&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
   &quot;runner_run_id&quot;: 2,
   &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
   &quot;site_run&quot;: 248,
@@ -25645,13 +25723,91 @@
   }
  }
 }
+([...] only when the question has a context)</pre></dd></dl></section><section class="run-record" id="run-math-clef-omni_en"><h3>Math · clef-omni_en</h3><dl class="facts"><dt>Name</dt><dd>Clef-Omni</dd><dt>Setup</dt><dd>Clef-Omni · decision model</dd><dt>Model</dt><dd><code>clef-omni</code> · provider clef</dd><dt>GPU</dt><dd>NVIDIA RTX PRO 6000 Blackwell (96 GB)</dd><dt>Cost</dt><dd>$0.09061 for the run, list · maker&#x27;s list price; RTX PRO 6000 Blackwell: $0.1591 (estimate: NVIDIA RTX PRO 6000 Blackwell (96 GB) time while the run was running, first to last answer × $2.49/h) · GPU time, at most: 0.0639 h × $2.49/h on an NVIDIA RTX PRO 6000 Blackwell (96 GB) = $0.159. GPU time = first to last stored answer, less gaps of more than 10 minutes; no pauses over 10 minutes</dd><dt>GPU time</dt><dd>run clef-omni_en · first answer 2026-12-01 20:26:09 UTC · last answer 2026-12-01 20:29:59 UTC · span 230.0 s, pauses included (not charged) · charged 230.0 s in 1 stretch (estimated from the answer times: a gap of more than 10 minutes between answers is taken as the run being stopped and resumed, and left out) · GPU-time cost $0.1591 for the run (charged seconds × $2.49/GPU-hour × 1 NVIDIA RTX PRO 6000 Blackwell (96 GB), at most)</dd><dt>Requests in flight</dt><dd>≈ 0.9 in flight (sum of request latencies / active time)</dd><dt>Output tokens</dt><dd>0 per answer on average (reasoning included)</dd><dt>Model size</dt><dd>Parameters: not on record yet</dd><dt>Input</dt><dd>text, English</dd><dt>Endpoint</dt><dd><code>http://127.0.0.1:18464</code></dd><dt>Started</dt><dd>1 Dec 2026 20:26 UTC; last answer 1 Dec 2026 20:29 UTC</dd><dt>Progress</dt><dd>2,163 answered of 2,163 asked; 0 request errors; complete</dd><dt>Notes</dt><dd>Decision model, published setup Clef-Omni (site run None); runner 1cc2ce5d9; Cloudflare/clef-omni at f32dfc060386af3eadec676c64b34f24ece2bcde</dd><dt>Parameters</dt><dd><pre class="input-text">{
+  &quot;bank&quot;: &quot;math_en.sqlite&quot;,
+  &quot;bank_sha256&quot;: &quot;5ae5d81916a347f75aecd53f7b9a8f77518164845b344d54bdea605a092a7a33&quot;,
+  &quot;batch_size&quot;: 1,
+  &quot;command&quot;: [
+    &quot;clef-omni&quot;,
+    &quot;--provider&quot;,
+    &quot;clef&quot;,
+    &quot;--timeout&quot;,
+    &quot;120&quot;,
+    &quot;--english&quot;,
+    &quot;banks/math_en.jsonl&quot;,
+    &quot;--questions&quot;,
+    &quot;banks/math_all.txt&quot;
+  ],
+  &quot;concurrency&quot;: 1,
+  &quot;dont_know&quot;: false,
+  &quot;english_sha256&quot;: &quot;c0b080e95f4eb8d61ed1d77447bf461f918eb4870678fe928b993984b20f4d61&quot;,
+  &quot;harness_commit&quot;: &quot;44a257d25bfc76cd1c764e21bade7c2dcf17e765&quot;,
+  &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
+  &quot;kind&quot;: &quot;local&quot;,
+  &quot;model&quot;: &quot;clef-omni&quot;,
+  &quot;perplexity_mode&quot;: null,
+  &quot;price&quot;: {
+    &quot;applies_to&quot;: &quot;maker&quot;,
+    &quot;basis&quot;: &quot;Cloudflare&#x27;s list price for the same model&quot;,
+    &quot;date&quot;: &quot;2026-11-09&quot;,
+    &quot;extra_input_per_request&quot;: 0,
+    &quot;per_request&quot;: 0.0,
+    &quot;rates_per_1m&quot;: {
+      &quot;cache_write_1h_input_tokens&quot;: 0.15,
+      &quot;cache_write_input_tokens&quot;: 0.15,
+      &quot;cached_input_tokens&quot;: 0.15,
+      &quot;input_tokens&quot;: 0.15,
+      &quot;output_tokens&quot;: 0.0
+    },
+    &quot;source&quot;: &quot;https://developers.cloudflare.com/workers-ai/models/clef-omni/&quot;,
+    &quot;text&quot;: &quot;$0.15 input, output free per 1M tokens&quot;
+  },
+  &quot;prompt_version&quot;: &quot;47f5776e71db&quot;,
+  &quot;provider&quot;: &quot;clef&quot;,
+  &quot;questions&quot;: 2163,
+  &quot;request_seconds&quot;: 212.76992225449067,
+  &quot;requests&quot;: 2163,
+  &quot;results_db&quot;: &quot;(local file, not published)&quot;,
+  &quot;run_key&quot;: &quot;ab435ec417f1306f70d7585e6ff4454f9c8d8aae759b77144b9a989ce49a86c7&quot;,
+  &quot;runner&quot;: &quot;benchmark_ollama.py&quot;,
+  &quot;runner_commit&quot;: &quot;1cc2ce5d9e9148092d004abf953cbbbffa12110a&quot;,
+  &quot;runner_run_id&quot;: 2,
+  &quot;selection_sha256&quot;: &quot;31614a3d3234dcf437f693c611a53ed05cee2bf1e8ad7596cdacb74a2b9e2c6d&quot;,
+  &quot;site_run&quot;: null,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;timeout&quot;: 120.0,
+  &quot;tokens&quot;: {
+    &quot;cache_write_1h_input_tokens&quot;: 0,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;cached_input_tokens&quot;: 0,
+    &quot;input_tokens&quot;: 604080,
+    &quot;output_tokens&quot;: 0
+  }
+}</pre></dd><dt>Prompt template</dt><dd><pre class="input-text">POST http://127.0.0.1:18464/v1/systemone
+{
+ &quot;model&quot;: &quot;clef-omni&quot;,
+ &quot;state&quot;: &quot;[Shared text / context:\n{context}\n\n]{question}\n\nOptions:\nA. {option_A}\nB. {option_B}\nC. {option_C}\nD. {option_D}\nE. {option_E}&quot;,
+ &quot;questions&quot;: {
+  &quot;answer&quot;: {
+   &quot;type&quot;: &quot;choice&quot;,
+   &quot;instructions&quot;: &quot;Which option is the correct answer to this English multiple-choice question?&quot;,
+   &quot;criteria&quot;: {
+    &quot;A&quot;: &quot;{option_A}&quot;,
+    &quot;B&quot;: &quot;{option_B}&quot;,
+    &quot;C&quot;: &quot;{option_C}&quot;,
+    &quot;D&quot;: &quot;{option_D}&quot;,
+    &quot;E&quot;: &quot;{option_E}&quot;
+   }
+  }
+ }
+}
 ([...] only when the question has a context)</pre></dd></dl></section>
     </section>
   </main>
   <footer class="footer">
     <nav class="footer-links" aria-label="About this site"><a href="../about/">About</a><a href="../method/">Method</a><a href="../about/#data">Data</a></nav>
     <p>Aggregate results only: totals, charts, tables and the method; no question text.</p>
-    <p>Built 1 Dec 2026 01:51 UTC from the logic and math benchmark.db files (996,987 graded answers in 632 runs; Logic 1,125 questions, Math 2,163 questions).</p>
+    <p>Built 2 Dec 2026 03:23 UTC from the logic and math benchmark.db files (1,000,275 graded answers in 634 runs; Logic 1,125 questions, Math 2,163 questions).</p>
   </footer>
 </body>
 </html>
