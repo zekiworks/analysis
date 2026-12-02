@@ -5157,6 +5157,41 @@
   },
   {
    "set": "mc-hard",
+   "run": "clef-flash",
+   "model": "Clef-Flash",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 234,
+   "answered": 356,
+   "total": 356,
+   "share": 0.6573033707865169,
+   "cut_off": null,
+   "latency_median_s": 0.134,
+   "answer_type": null,
+   "note": "Cloudflare/clef-flash@fde727a2 through Clef's own server.py (BF16), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4382,
+    "ece": 0.0367,
+    "auroc": 0.8121,
+    "mean_chosen_probability": 0.6845
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00010102996254681649,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 164,
+    "total": 356,
+    "share": 0.4606741573033708
+   }
+  },
+  {
+   "set": "mc-hard",
    "run": "clef-omni",
    "model": "Clef-Omni",
    "kind": "decision",
@@ -5367,6 +5402,37 @@
   },
   {
    "set": "mc-hard",
+   "run": "drex-max-v1.1",
+   "model": "Drex Max v1.1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Nace's API (one request per question)",
+   "right": 270,
+   "answered": 356,
+   "total": 356,
+   "share": 0.7584269662921348,
+   "cut_off": null,
+   "latency_median_s": 0.828,
+   "answer_type": null,
+   "note": "drex-max-v1.1 on Nace's API, $0.06 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3357,
+    "ece": 0.0683,
+    "auroc": 0.8258,
+    "mean_chosen_probability": 0.7077
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 5.085202247191011e-05,
+   "cost_basis": "Nace's list price ($0.06 per 1M input tokens, input-priced), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-hard",
    "run": "drex-max-v1",
    "model": "Drex Max v1",
    "kind": "decision",
@@ -5402,6 +5468,41 @@
   },
   {
    "set": "mc-hard",
+   "run": "glide-v1.2",
+   "model": "GLiDE v1.2",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 270,
+   "answered": 356,
+   "total": 356,
+   "share": 0.7584269662921348,
+   "cut_off": null,
+   "latency_median_s": 0.25,
+   "answer_type": null,
+   "note": "fastino/GLiDE@a7e45896 through its own glide.server (BF16), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3321,
+    "ece": 0.1342,
+    "auroc": 0.8122,
+    "mean_chosen_probability": 0.6262
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.0001709737827715356,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 205,
+    "total": 356,
+    "share": 0.5758426966292135
+   }
+  },
+  {
+   "set": "mc-hard",
    "run": "liquid-d1.2-ultra",
    "model": "Liquid d1.2-ultra",
    "kind": "decision",
@@ -5429,7 +5530,11 @@
    "cost_per_question_usd": 4.948496629213483e-05,
    "cost_basis": "Liquid's API list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 147,
+    "total": 356,
+    "share": 0.41292134831460675
+   }
   },
   {
    "set": "mc-hard",
@@ -5500,6 +5605,72 @@
     "total": 356,
     "share": 0.3904494382022472
    }
+  },
+  {
+   "set": "mc-hard",
+   "run": "subq-snap-1.2",
+   "model": "SubQ Snap 1.2",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "SubQ's API (one request per question)",
+   "right": 251,
+   "answered": 356,
+   "total": 356,
+   "share": 0.7050561797752809,
+   "cut_off": null,
+   "latency_median_s": 0.495,
+   "answer_type": null,
+   "note": "subq-snap-1.2 on SubQ's API, $0.04 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3815,
+    "ece": 0.0447,
+    "auroc": 0.8384,
+    "mean_chosen_probability": 0.6959
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 3.3901348314606744e-05,
+   "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": {
+    "right": 166,
+    "total": 356,
+    "share": 0.46629213483146065
+   }
+  },
+  {
+   "set": "mc-sample",
+   "run": "clef-flash",
+   "model": "Clef-Flash",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 834,
+   "answered": 929,
+   "total": 929,
+   "share": 0.8977395048439182,
+   "cut_off": null,
+   "latency_median_s": 0.123,
+   "answer_type": null,
+   "note": "Cloudflare/clef-flash@fde727a2 through Clef's own server.py (BF16), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1571,
+    "ece": 0.065,
+    "auroc": 0.8971,
+    "mean_chosen_probability": 0.8396
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 9.008790814495875e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
   },
   {
    "set": "mc-sample",
@@ -5720,6 +5891,37 @@
   },
   {
    "set": "mc-sample",
+   "run": "glide-v1.2",
+   "model": "GLiDE v1.2",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 888,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9558665231431647,
+   "cut_off": null,
+   "latency_median_s": 0.225,
+   "answer_type": null,
+   "note": "fastino/GLiDE@a7e45896 through its own glide.server (BF16), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.061,
+    "ece": 0.0768,
+    "auroc": 0.9712,
+    "mean_chosen_probability": 0.8791
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 0.00015709544312881237,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
    "run": "liquid-d1.2-ultra",
    "model": "Liquid d1.2-ultra",
    "kind": "decision",
@@ -5808,6 +6010,81 @@
    "hallucination": null,
    "cost_per_question_usd": 4.3309007534983855e-05,
    "cost_basis": "Liquid's API list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "subq-snap-1.2",
+   "model": "SubQ Snap 1.2",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "SubQ's API (one request per question)",
+   "right": 891,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9590958019375673,
+   "cut_off": null,
+   "latency_median_s": 0.43,
+   "answer_type": null,
+   "note": "subq-snap-1.2 on SubQ's API, $0.04 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0665,
+    "ece": 0.055,
+    "auroc": 0.9549,
+    "mean_chosen_probability": 0.9054
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 2.986114101184069e-05,
+   "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "clef-flash",
+   "model": "Clef-Flash",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 831,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8123167155425219,
+   "cut_off": null,
+   "latency_median_s": 0.124,
+   "answer_type": null,
+   "note": "Cloudflare/clef-flash@fde727a2 through Clef's own server.py (BF16), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.2707,
+    "ece": 0.0499,
+    "auroc": 0.8697,
+    "mean_chosen_probability": 0.8015
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 97.9,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.9,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 89.2,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 9.262789182144022e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
    "no_chart": null
   },
@@ -6121,6 +6398,94 @@
   },
   {
    "set": "mc-notshown",
+   "run": "glide-v1.2",
+   "model": "GLiDE v1.2",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 888,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8680351906158358,
+   "cut_off": null,
+   "latency_median_s": 0.227,
+   "answer_type": null,
+   "note": "fastino/GLiDE@a7e45896 through its own glide.server (BF16), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1737,
+    "ece": 0.0693,
+    "auroc": 0.9571,
+    "mean_chosen_probability": 0.8148
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 93.6,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.4,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 94.9,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 0.00015956337569240797,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "liquid-d1.2-ultra",
+   "model": "Liquid d1.2-ultra",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Liquid's Decisions API (one request per question)",
+   "right": 888,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8680351906158358,
+   "cut_off": null,
+   "latency_median_s": 0.353,
+   "answer_type": null,
+   "note": "d1.2-ultra on Liquid's API, $0.042 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1712,
+    "ece": 0.0656,
+    "auroc": 0.955,
+    "mean_chosen_probability": 0.8043
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 89.4,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.0,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 94.5,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 4.413727859237537e-05,
+   "cost_basis": "Liquid's API list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
    "run": "liquid-d1.2",
    "model": "Liquid d1.2",
    "kind": "decision",
@@ -6204,6 +6569,50 @@
    },
    "cost_per_question_usd": 4.413727859237537e-05,
    "cost_basis": "Liquid's API list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "subq-snap-1.2",
+   "model": "SubQ Snap 1.2",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "SubQ's API (one request per question)",
+   "right": 895,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8748778103616813,
+   "cut_off": null,
+   "latency_median_s": 0.433,
+   "answer_type": null,
+   "note": "subq-snap-1.2 on SubQ's API, $0.04 per 1M input (Ümit's OK, #21318/#21325)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1673,
+    "ece": 0.0292,
+    "auroc": 0.9533,
+    "mean_chosen_probability": 0.8495
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 88.3,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.1,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 95.2,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 3.0402580645161294e-05,
+   "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
    "caveat": null,
    "no_chart": null
   }
