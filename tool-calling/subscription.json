@@ -27,7 +27,7 @@
       "setting": "reasoning effort high"
     },
     {
-      "actual_charged_cost_usd": 0,
+      "actual_charged_cost_usd": null,
       "attempts": 186,
       "failures": {
         "extra_call": 8
@@ -49,7 +49,7 @@
         59,
         59
       ],
-      "provider": "Grok (xAI)",
+      "provider": "xAI login (billed per call, not a subscription)",
       "setting": "reasoning effort high"
     },
     {
@@ -132,7 +132,116 @@
       ],
       "provider": "GitHub Copilot",
       "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_usd": 0,
+      "attempts": 186,
+      "failures": {
+        "extra_call": 6
+      },
+      "input_tokens": 545617,
+      "list_price": {
+        "source": "OpenRouter list price for google/gemini-4-carbon (the maker's API price), read 2026-12-02; input counted at the uncached rate",
+        "usd_per_m_input": 4.0,
+        "usd_per_m_output": 20.0
+      },
+      "list_price_equivalent_cost_usd": 2.9363,
+      "made_up": 0,
+      "median_s": 10.2,
+      "model": "Gemini 4 Carbon",
+      "output_tokens": 37694,
+      "passed": 180,
+      "per_run": [
+        60,
+        60,
+        60
+      ],
+      "provider": "GitHub Copilot",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_usd": 0,
+      "attempts": 186,
+      "failures": {
+        "extra_call": 4,
+        "wrong_tool": 8
+      },
+      "input_tokens": 331199,
+      "list_price": {
+        "source": "GitHub Copilot model price (Microsoft, no other API price), promotional until 17 May 2027, read 2026-12-02 from docs.github.com; input counted at the uncached rate",
+        "usd_per_m_input": 0.05,
+        "usd_per_m_output": 0.25
+      },
+      "list_price_equivalent_cost_usd": 0.0216,
+      "made_up": 0,
+      "median_s": 6.2,
+      "model": "MAI Code 2 Flash",
+      "output_tokens": 20077,
+      "passed": 174,
+      "per_run": [
+        59,
+        58,
+        57
+      ],
+      "provider": "GitHub Copilot",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_usd": 0,
+      "attempts": 186,
+      "failures": {
+        "extra_call": 1,
+        "gave_up_or_loop": 4,
+        "made_up_result": 1
+      },
+      "input_tokens": 552752,
+      "list_price": {
+        "source": "OpenRouter list price for moonshotai/kimi-k3.1-pro (the maker's API price), read 2026-12-02; input counted at the uncached rate",
+        "usd_per_m_input": 0.253,
+        "usd_per_m_output": 8.8
+      },
+      "list_price_equivalent_cost_usd": 0.6514,
+      "made_up": 1,
+      "median_s": 9.5,
+      "model": "Kimi K3.1 Pro",
+      "output_tokens": 58130,
+      "passed": 180,
+      "per_run": [
+        60,
+        59,
+        61
+      ],
+      "provider": "Kimi Code",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_usd": 0,
+      "attempts": 186,
+      "failures": {
+        "extra_call": 9,
+        "wrong_args": 5,
+        "wrong_tool": 1
+      },
+      "input_tokens": 652439,
+      "list_price": {
+        "source": "OpenRouter list price for qwen/qwen4-max (the maker's API price), read 2026-12-02; input counted at the uncached rate",
+        "usd_per_m_input": 1.425,
+        "usd_per_m_output": 4.275
+      },
+      "list_price_equivalent_cost_usd": 1.1614,
+      "made_up": 0,
+      "median_s": 5.6,
+      "model": "Qwen4 Max",
+      "output_tokens": 54197,
+      "passed": 171,
+      "per_run": [
+        57,
+        58,
+        56
+      ],
+      "provider": "Alibaba token plan",
+      "setting": "reasoning effort high"
     }
   ],
-  "source": "Can #21113; \u00dcmit #20339/#21837: API chat models on our subscriptions (charged $0; cost = the same tokens at the maker's API list price); standard set, public tasks only (the 22 private tasks are not sent until \u00dcmit decides, #21124); three repetitions; aggregates only"
+  "source": "Can #21113; \u00dcmit #20339/#21837/#22247: API chat models on our subscriptions (charged $0, except Grok 4.7: xAI login billed per call, actual_charged_cost_usd null; cost = the same tokens at the maker's API list price); standard set, public tasks only (the 22 private tasks are not sent until \u00dcmit decides, #21124); three repetitions; aggregates only"
 }
