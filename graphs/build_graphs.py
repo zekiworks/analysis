@@ -210,8 +210,12 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "vllm-sr-d3": "vLLM-SR d3", "vllm-sr-d3-ultra": "vLLM-SR d3-ultra", "onejev-27b": "OneJev-27B", "glide-27b": "GLiDE 27B",
             "glide-2b": "GLiDE 2B", "glide-0.8b": "GLiDE 0.8B",
             # paid image readers of 2 Dec on their makers' hosted APIs (Ümit #21567, compactor #21565/#21573)
-            "bison-1-baseten": "Bison 31B", "elephant-1-baseten": "Elephant 9B", "jev-1.14.0": "Jev 1.14",
-            "microsoft-decision-1.1": "Microsoft-Decision-1.1", "gemini-decision-1": "Gemini Decision 1"}
+            "bison-1-baseten": "Bison 31B", "elephant-1-baseten": "Elephant 9B", "joey-1-baseten": "Joey-1 2B",
+            "jev-1.14.0": "Jev 1.14",
+            "microsoft-decision-1.1": "Microsoft-Decision-1.1", "gemini-decision-1": "Gemini Decision 1",
+            # small image readers on our GPU, images on (compactor #21656; Ümit #21652/#21660)
+            "startlux-2b": "StartLux-Decision-v1.1-2B-Instant", "startlux-4b": "StartLux-Decision-v1.1-4B-Instant",
+            "startlux-9b": "StartLux-Decision-v1.1-9B-Instant"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
 MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
                                 "served version was not recorded."),
@@ -228,7 +232,11 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                  "elephant-1-baseten": (0.035, "Base Labs' list price on Baseten ($0.035 per 1M input tokens)", "Base Labs on Baseten"),
                  "jev-1.14.0": (0.042, "TypeSafe's list price ($0.042 per 1M input tokens, output free)", "TypeSafe's API"),
                  "microsoft-decision-1.1": (0.042, "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free)", "OpenRouter (Azure)"),
-                 "gemini-decision-1": (0.10, "Google's list price ($0.10 per 1M input tokens, output free)", "Google's Decisions API")}
+                 "gemini-decision-1": (0.10, "Google's list price ($0.10 per 1M input tokens, output free)", "Google's Decisions API"),
+                 # no published per-token rate: Baseten's Joey-1 page lists none and the API returns no charge, so the
+                 # cost is not established (compactor #21666), never borrowed from Elephant's rate
+                 "joey-1-baseten": (None, "Not established: Base Labs publishes no per-token price for Joey-1 on Baseten, "
+                                    "and its API reports no charge", "Base Labs on Baseten")}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
@@ -258,7 +266,7 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                 # Google's Decisions API reports 'total_input_tokens' (compactor #21587); the others 'input_tokens'
                 tokens = [(lambda u: u.get("input_tokens", u.get("total_input_tokens")))(a.get("usage") or {})
                           for a in answers.values() if not a.get("refused")]
-                cost = (sum(tokens) / len(tokens) * api[0] / 1e6) if tokens and None not in tokens else None
+                cost = (sum(tokens) / len(tokens) * api[0] / 1e6) if api[0] is not None and tokens and None not in tokens else None
             else:
                 cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
             out.append({"set": set_name, "run": stem, "model": MC_NAMES[base], "kind": "decision",
@@ -275,6 +283,7 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                           if score.get("hallucination_rate") else None),
                         "cost_per_question_usd": cost,
                         "cost_basis": (f"{api[1]}, on the input tokens the API reported" if api and cost is not None else
+                                       api[1] if api and api[0] is None else
                                        "API: the run kept no token counts" if api else
                                        f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
                                        f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "

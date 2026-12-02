@@ -5534,7 +5534,11 @@
    "cost_per_question_usd": 3.266522471910113e-05,
    "cost_basis": "Base Labs' list price on Baseten ($0.035 per 1M input tokens), on the input tokens the API reported",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 166,
+    "total": 356,
+    "share": 0.46629213483146065
+   }
   },
   {
    "set": "mc-hard",
@@ -5674,6 +5678,41 @@
     "right": 175,
     "total": 356,
     "share": 0.49157303370786515
+   }
+  },
+  {
+   "set": "mc-hard",
+   "run": "joey-1-baseten",
+   "model": "Joey-1 2B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 216,
+   "answered": 356,
+   "total": 356,
+   "share": 0.6067415730337079,
+   "cut_off": null,
+   "latency_median_s": 0.279,
+   "answer_type": null,
+   "note": "decision-models/baseten-joey-2b-latest on Base Labs on Baseten (joey-1, 2B), list price per its Baseten page (Ümit #21567/#21580/#21652)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.5345,
+    "ece": 0.1697,
+    "auroc": 0.7359,
+    "mean_chosen_probability": 0.459
+   },
+   "hallucination": null,
+   "cost_per_question_usd": null,
+   "cost_basis": "Not established: Base Labs publishes no per-token price for Joey-1 on Baseten, and its API reports no charge",
+   "caveat": null,
+   "no_chart": {
+    "right": 138,
+    "total": 356,
+    "share": 0.38764044943820225
    }
   },
   {
@@ -5849,6 +5888,41 @@
     "right": 139,
     "total": 356,
     "share": 0.3904494382022472
+   }
+  },
+  {
+   "set": "mc-hard",
+   "run": "microsoft-decision-1.1",
+   "model": "Microsoft-Decision-1.1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "OpenRouter (Azure) (one request per question)",
+   "right": 232,
+   "answered": 345,
+   "total": 356,
+   "share": 0.651685393258427,
+   "cut_off": null,
+   "latency_median_s": 0.466,
+   "answer_type": null,
+   "note": "microsoft/microsoft-decision-1.1 on OpenRouter (Azure), $0.042 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4146,
+    "ece": 0.0796,
+    "auroc": 0.8354,
+    "mean_chosen_probability": 0.5936
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 1.549617391304348e-05,
+   "cost_basis": "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free), on the input tokens the API reported",
+   "caveat": "The provider refused 11 of the 356 questions (the chart image too large for its API); they count as unanswered and wrong.",
+   "no_chart": {
+    "right": 194,
+    "total": 356,
+    "share": 0.5449438202247191
    }
   },
   {
@@ -6423,6 +6497,37 @@
   },
   {
    "set": "mc-sample",
+   "run": "joey-1-baseten",
+   "model": "Joey-1 2B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 765,
+   "answered": 929,
+   "total": 929,
+   "share": 0.8234660925726588,
+   "cut_off": null,
+   "latency_median_s": 0.259,
+   "answer_type": null,
+   "note": "decision-models/baseten-joey-2b-latest on Base Labs on Baseten (joey-1, 2B), list price per its Baseten page (Ümit #21567/#21580/#21652)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.254,
+    "ece": 0.1258,
+    "auroc": 0.8774,
+    "mean_chosen_probability": 0.6976
+   },
+   "hallucination": null,
+   "cost_per_question_usd": null,
+   "cost_basis": "Not established: Base Labs publishes no per-token price for Joey-1 on Baseten, and its API reports no charge",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
    "run": "knowline-2b-gen1",
    "model": "KnowLine 2B Gen1",
    "kind": "decision",
@@ -6574,6 +6679,37 @@
    "cost_per_question_usd": 4.3309007534983855e-05,
    "cost_basis": "Liquid's API list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "microsoft-decision-1.1",
+   "model": "Microsoft-Decision-1.1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "OpenRouter (Azure) (one request per question)",
+   "right": 856,
+   "answered": 907,
+   "total": 929,
+   "share": 0.9214208826695371,
+   "cut_off": null,
+   "latency_median_s": 0.449,
+   "answer_type": null,
+   "note": "microsoft/microsoft-decision-1.1 on OpenRouter (Azure), $0.042 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1248,
+    "ece": 0.0968,
+    "auroc": 0.9302,
+    "mean_chosen_probability": 0.8469
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 1.4938385887541346e-05,
+   "cost_basis": "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free), on the input tokens the API reported",
+   "caveat": "The provider refused 22 of the 929 questions (the chart image too large for its API); they count as unanswered and wrong.",
    "no_chart": null
   },
   {
@@ -7111,6 +7247,50 @@
   },
   {
    "set": "mc-notshown",
+   "run": "elephant-1-baseten",
+   "model": "Elephant 9B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 872,
+   "answered": 1022,
+   "total": 1023,
+   "share": 0.852394916911046,
+   "cut_off": null,
+   "latency_median_s": 0.268,
+   "answer_type": null,
+   "note": "decision-models/baseten-elephant-9b-latest on Base Labs on Baseten, $0.035 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.207,
+    "ece": 0.023,
+    "auroc": 0.939,
+    "mean_chosen_probability": 0.8635
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 91.5,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.4,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 93.1,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 2.9570958904109592e-05,
+   "cost_basis": "Base Labs' list price on Baseten ($0.035 per 1M input tokens), on the input tokens the API reported",
+   "caveat": "The provider refused 1 of the 1023 questions (the chart image too large for its API); they count as unanswered and wrong.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
    "run": "gemini-decision-1",
    "model": "Gemini Decision 1",
    "kind": "decision",
@@ -7283,6 +7463,50 @@
    "cost_per_question_usd": 8.517102908726179e-05,
    "cost_basis": "TypeSafe's list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": "The provider refused 26 of the 1023 questions (the chart image too large for its API); they count as unanswered and wrong.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "joey-1-baseten",
+   "model": "Joey-1 2B",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "Base Labs on Baseten (one request per question)",
+   "right": 766,
+   "answered": 1022,
+   "total": 1023,
+   "share": 0.7487781036168133,
+   "cut_off": null,
+   "latency_median_s": 0.259,
+   "answer_type": null,
+   "note": "decision-models/baseten-joey-2b-latest on Base Labs on Baseten (joey-1, 2B), list price per its Baseten page (Ümit #21567/#21580/#21652)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3514,
+    "ece": 0.0889,
+    "auroc": 0.855,
+    "mean_chosen_probability": 0.6607
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 76.6,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 5.0,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 80.2,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": null,
+   "cost_basis": "Not established: Base Labs publishes no per-token price for Joey-1 on Baseten, and its API reports no charge",
+   "caveat": "The provider refused 1 of the 1023 questions (the chart image too large for its API); they count as unanswered and wrong.",
    "no_chart": null
   },
   {
@@ -7503,6 +7727,50 @@
    "cost_per_question_usd": 4.413727859237537e-05,
    "cost_basis": "Liquid's API list price ($0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "microsoft-decision-1.1",
+   "model": "Microsoft-Decision-1.1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "OpenRouter (Azure) (one request per question)",
+   "right": 877,
+   "answered": 997,
+   "total": 1023,
+   "share": 0.8572825024437928,
+   "cut_off": null,
+   "latency_median_s": 0.445,
+   "answer_type": null,
+   "note": "microsoft/microsoft-decision-1.1 on OpenRouter (Azure), $0.042 per 1M input (Ümit's OK, #21567)",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.2071,
+    "ece": 0.0841,
+    "auroc": 0.9032,
+    "mean_chosen_probability": 0.7956
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 59.6,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 1.8,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 90.7,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 1.521748044132397e-05,
+   "cost_basis": "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free), on the input tokens the API reported",
+   "caveat": "The provider refused 26 of the 1023 questions (the chart image too large for its API); they count as unanswered and wrong.",
    "no_chart": null
   },
   {
