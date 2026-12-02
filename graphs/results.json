@@ -5787,6 +5787,41 @@
   },
   {
    "set": "mc-hard",
+   "run": "knowline-9b-gen1",
+   "model": "KnowLine 9B Gen1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 247,
+   "answered": 356,
+   "total": 356,
+   "share": 0.6938202247191011,
+   "cut_off": null,
+   "latency_median_s": 0.096,
+   "answer_type": null,
+   "note": "PelaAI/KnowLine-9B-Gen1 through its serve_knowline.sh, bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.3941,
+    "ece": 0.1073,
+    "auroc": 0.8252,
+    "mean_chosen_probability": 0.5951
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 7.382958801498128e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 159,
+    "total": 356,
+    "share": 0.44662921348314605
+   }
+  },
+  {
+   "set": "mc-hard",
    "run": "knowline-9b-gen2",
    "model": "KnowLine 9B Gen2",
    "kind": "decision",
@@ -5989,7 +6024,11 @@
    "cost_per_question_usd": 0.00021760299625468165,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 153,
+    "total": 356,
+    "share": 0.4297752808988764
+   }
   },
   {
    "set": "mc-hard",
@@ -6790,6 +6829,37 @@
    },
    "hallucination": null,
    "cost_per_question_usd": 5.211697165410836e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "knowline-9b-gen1",
+   "model": "KnowLine 9B Gen1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 875,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9418729817007535,
+   "cut_off": null,
+   "latency_median_s": 0.093,
+   "answer_type": null,
+   "note": "PelaAI/KnowLine-9B-Gen1 through its serve_knowline.sh, bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.0941,
+    "ece": 0.0995,
+    "auroc": 0.9318,
+    "mean_chosen_probability": 0.8423
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 7.14747039827772e-05,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
    "no_chart": null
@@ -7991,6 +8061,50 @@
   },
   {
    "set": "mc-notshown",
+   "run": "knowline-9b-gen1",
+   "model": "KnowLine 9B Gen1",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 873,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8533724340175953,
+   "cut_off": null,
+   "latency_median_s": 0.096,
+   "answer_type": null,
+   "note": "PelaAI/KnowLine-9B-Gen1 through its serve_knowline.sh, bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.2162,
+    "ece": 0.0502,
+    "auroc": 0.9447,
+    "mean_chosen_probability": 0.8047
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 96.8,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.3,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 93.6,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 7.302052785923754e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
    "run": "knowline-9b-gen2",
    "model": "KnowLine 9B Gen2",
    "kind": "decision",
@@ -8207,6 +8321,50 @@
    "cost_per_question_usd": 1.521748044132397e-05,
    "cost_basis": "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free), on the input tokens the API reported",
    "caveat": "The provider refused 26 of the 1023 questions (the chart image too large for its API); they count as unanswered and wrong.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "perplexity-decider-27b-v1.3",
+   "model": "Perplexity Decider 27B v1.3",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 884,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8641251221896383,
+   "cut_off": null,
+   "latency_median_s": 0.281,
+   "answer_type": null,
+   "note": "perplexity-ai/pplx-decider-v1.3@9c2ebb27 through Perplexity's pplx_decider package (runner's pplx_decider_server.py), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1887,
+    "ece": 0.0311,
+    "auroc": 0.9525,
+    "mean_chosen_probability": 0.852
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 94.7,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.5,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 94.6,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 0.0002035109156076898,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
    "no_chart": null
   },
   {
