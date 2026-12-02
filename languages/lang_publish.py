@@ -26,6 +26,14 @@ BANKS = {"english": ("osym-english", "English", 5), "french": ("osym-french", "F
          "english_broken": ("osym-english-none-v2", "English: spot the broken questions", 6),
          "french_broken": ("osym-french-none-v2", "French: spot the broken questions", 6),
          "german_broken": ("osym-german-none-v2", "German: spot the broken questions", 6)}
+# runs on the unchecked 'none' bank count on the checked one by the questions they share: every kept copy is the same
+# question with the same options in both, so a run's answers to those are its answers on the checked set (English: its
+# none set ran on 22 Nov, before the check; jack #21243)
+EARLIER = {"english_broken": "osym-english-none"}
+
+
+def bank_ids(bank: str) -> dict[int, str]:
+    return dict(sqlite3.connect(H / f"{bank}.sqlite").execute("SELECT question_id, question_number FROM questions"))
 # model id -> display name, kind, maker-like look and how the route reaches it
 MODELS = {"claude-opus-5-5": ("Claude Opus 5.5", "the Claude subscription (claude --print)"),
           "gpt-6.2-astra": ("GPT-6.2 Astra", "the ChatGPT subscription (Codex)"),
@@ -64,42 +72,23 @@ def main() -> int:
     for key, (bank, title, _) in BANKS.items():
         if bank not in sizes:
             continue
-        for run_id, model, provider, params, batch, created in db.execute(
-                "SELECT id, model, provider, request_params, batch_size, created_at FROM runs WHERE dataset = ? ORDER BY id",
-                (str(H / f"{bank}.sqlite"),)):
-            if model not in MODELS:
+        keep = set(bank_ids(bank).values())
+        for source in (bank, EARLIER.get(key)):
+            if source is None:
                 continue
-            answers = db.execute("SELECT expected_answer, predicted_answer, correct FROM answers WHERE run_id = ?",
-                                 (run_id,)).fetchall()
-            if len(answers) != sizes[bank]:
-                continue  # a smoke test or a run still going
-            name, route = MODELS[model]
-            tag = setting(model, provider, json.loads(params or "{}"), batch or 1)
-            setup = setups.setdefault((name, tag), {"name": name, "tag": tag, "kind": "chat", "model": model,
-                                                    "route": f"{route}; {batch or 1} question{'s' if (batch or 1) > 1 else ''} per request",
-                                                    "sets": {}})
-            item = {"run": run_id, "date": created[:10], "questions": len(answers),
-                    "right": sum(c for _, _, c in answers), "no_letter": sum(p is None for _, p, _ in answers),
-                    "per_request": batch or 1}
-            if key.endswith("_broken"):
-                intact = [a for a in answers if a[0] != "F"]
-                broken = [a for a in answers if a[0] == "F"]
-                item.update({"intact": len(intact), "intact_right": sum(c for _, _, c in intact),
-                             "broken": len(broken), "broken_caught": sum(c for _, _, c in broken),
-                             "flawed_on_intact": sum(p == "F" for _, p, _ in intact),
-                             "no_letter_intact": sum(p is None for _, p, _ in intact),
-                             "no_letter_broken": sum(p is None for _, p, _ in broken)})
-            timing = science_timing.mc_timing(db, run_id, model, provider, route)
-            if timing:
-                item["timing"] = timing
-            setup["sets"][key] = item  # the latest complete run of the setup
-    feed = {"about": ("ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and "
-                      "German booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions "
-                      "add a sixth option F, 'None of the options is correct', and in about half the questions the right "
-                      "option is swapped for a wrong one from another question of the same type, so F is right. Every "
-                      "swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where "
-                      "they disagreed; a copy where an original option could still be right was dropped. Questions with "
-                      "figures are left out. The questions are ÖSYM's; this file holds aggregates only."),
+            ids = bank_ids(source)
+            for run_id, model, provider, params, batch, created in db.execute(
+                    "SELECT id, model, provider, request_params, batch_size, created_at FROM runs WHERE dataset = ? ORDER BY id",
+                    (str(H / f"{source}.sqlite"),)):
+                if model not in MODELS:
+                    continue
+                answers = [(e, p, c) for q, e, p, c in db.execute(
+                    "SELECT question_id, expected_answer, predicted_answer, correct FROM answers WHERE run_id = ?", (run_id,))
+                    if ids.get(q) in keep]
+                if len(answers) != sizes[bank]:
+                    continue  # a smoke test, a run still going, or one that missed questions of the checked set
+                add(setups, key, run_id, model, provider, params, batch, created, answers, db)
+    feed = {"about": ABOUT,
             "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "sets": {key: {"title": title, "options": options, "questions": sizes[bank]}
                      for key, (bank, title, options) in BANKS.items() if bank in sizes},
@@ -108,6 +97,40 @@ def main() -> int:
     for s in feed["setups"]:
         print(s["name"], "|", s["tag"], "|", {k: f"{v['right']}/{v['questions']}" for k, v in s["sets"].items()})
     return 0
+
+
+def add(setups: dict, key: str, run_id: int, model: str, provider: str, params: str | None, batch: int | None,
+        created: str, answers: list[tuple], db: sqlite3.Connection) -> None:
+    """One complete run as its setup's entry for the set (the latest complete run of the setup wins)."""
+    name, route = MODELS[model]
+    tag = setting(model, provider, json.loads(params or "{}"), batch or 1)
+    setup = setups.setdefault((name, tag), {"name": name, "tag": tag, "kind": "chat", "model": model,
+                                            "route": f"{route}; {batch or 1} question{'s' if (batch or 1) > 1 else ''} per request",
+                                            "sets": {}})
+    item = {"run": run_id, "date": created[:10], "questions": len(answers),
+            "right": sum(c for _, _, c in answers), "no_letter": sum(p is None for _, p, _ in answers),
+            "per_request": batch or 1}
+    if key.endswith("_broken"):
+        intact = [a for a in answers if a[0] != "F"]
+        broken = [a for a in answers if a[0] == "F"]
+        item.update({"intact": len(intact), "intact_right": sum(c for _, _, c in intact),
+                     "broken": len(broken), "broken_caught": sum(c for _, _, c in broken),
+                     "flawed_on_intact": sum(p == "F" for _, p, _ in intact),
+                     "no_letter_intact": sum(p is None for _, p, _ in intact),
+                     "no_letter_broken": sum(p is None for _, p, _ in broken)})
+    timing = science_timing.mc_timing(db, run_id, model, provider, route)
+    if timing:
+        item["timing"] = timing
+    setup["sets"][key] = item
+
+
+ABOUT = ("ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and German "
+         "booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions add a sixth option "
+         "F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one "
+         "from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and "
+         "Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be "
+         "right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. The "
+         "questions are ÖSYM's; this file holds aggregates only.")
 
 
 if __name__ == "__main__":
