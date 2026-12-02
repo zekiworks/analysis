@@ -5752,6 +5752,41 @@
   },
   {
    "set": "mc-hard",
+   "run": "knowline-4b-gen5.5",
+   "model": "KnowLine 4B Gen5.5",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 234,
+   "answered": 356,
+   "total": 356,
+   "share": 0.6573033707865169,
+   "cut_off": null,
+   "latency_median_s": 0.071,
+   "answer_type": null,
+   "note": "PelaAI/KnowLine-4B-Gen5.5@779944d2 through its serve_knowline.sh, bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4378,
+    "ece": 0.1139,
+    "auroc": 0.8091,
+    "mean_chosen_probability": 0.5434
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 5.440074906367041e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 139,
+    "total": 356,
+    "share": 0.3904494382022472
+   }
+  },
+  {
+   "set": "mc-hard",
    "run": "knowline-9b-gen2",
    "model": "KnowLine 9B Gen2",
    "kind": "decision",
@@ -5989,7 +6024,11 @@
    "cost_per_question_usd": 7.188670411985019e-05,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
    "caveat": null,
-   "no_chart": null
+   "no_chart": {
+    "right": 153,
+    "total": 356,
+    "share": 0.4297752808988764
+   }
   },
   {
    "set": "mc-hard",
@@ -6024,6 +6063,41 @@
     "right": 166,
     "total": 356,
     "share": 0.46629213483146065
+   }
+  },
+  {
+   "set": "mc-hard",
+   "run": "vera-medium-omni",
+   "model": "Vera Medium Omni",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 250,
+   "answered": 356,
+   "total": 356,
+   "share": 0.702247191011236,
+   "cut_off": null,
+   "latency_median_s": 0.107,
+   "answer_type": null,
+   "note": "scar-ai/vera-medium-omni@1f23a6cf through vera-serve (PyTorch engine), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.4425,
+    "ece": 0.1248,
+    "auroc": 0.8005,
+    "mean_chosen_probability": 0.8094
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 8.742977528089888e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": {
+    "right": 167,
+    "total": 356,
+    "share": 0.4691011235955056
    }
   },
   {
@@ -6625,6 +6699,37 @@
   },
   {
    "set": "mc-sample",
+   "run": "knowline-4b-gen5.5",
+   "model": "KnowLine 4B Gen5.5",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 850,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9149623250807319,
+   "cut_off": null,
+   "latency_median_s": 0.07,
+   "answer_type": null,
+   "note": "PelaAI/KnowLine-4B-Gen5.5@779944d2 through its serve_knowline.sh, bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1221,
+    "ece": 0.1298,
+    "auroc": 0.9384,
+    "mean_chosen_probability": 0.7851
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 5.211697165410836e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
    "run": "knowline-9b-gen2",
    "model": "KnowLine 9B Gen2",
    "kind": "decision",
@@ -6811,6 +6916,37 @@
   },
   {
    "set": "mc-sample",
+   "run": "startlux-9b",
+   "model": "StartLux-Decision-v1.1-9B-Instant",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 866,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9321851453175457,
+   "cut_off": null,
+   "latency_median_s": 0.098,
+   "answer_type": null,
+   "note": "startlux-models/StartLux-Decision-v1.1-9B-Instant@18a17f73 through its maker's startlux-decide serve (images on), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1077,
+    "ece": 0.0739,
+    "auroc": 0.9301,
+    "mean_chosen_probability": 0.8583
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 6.92411194833154e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
    "run": "subq-snap-1.2",
    "model": "SubQ Snap 1.2",
    "kind": "decision",
@@ -6838,6 +6974,37 @@
    "cost_per_question_usd": 2.986114101184069e-05,
    "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
    "caveat": "The served model version was not recorded for this API run.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-sample",
+   "run": "vera-medium-omni",
+   "model": "Vera Medium Omni",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 856,
+   "answered": 929,
+   "total": 929,
+   "share": 0.9214208826695371,
+   "cut_off": null,
+   "latency_median_s": 0.1,
+   "answer_type": null,
+   "note": "scar-ai/vera-medium-omni@1f23a6cf through vera-serve (PyTorch engine), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.1225,
+    "ece": 0.0299,
+    "auroc": 0.9246,
+    "mean_chosen_probability": 0.94
+   },
+   "hallucination": null,
+   "cost_per_question_usd": 7.221923214926445e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
    "no_chart": null
   },
   {
@@ -7652,6 +7819,50 @@
   },
   {
    "set": "mc-notshown",
+   "run": "knowline-4b-gen5.5",
+   "model": "KnowLine 4B Gen5.5",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 857,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8377321603128055,
+   "cut_off": null,
+   "latency_median_s": 0.07,
+   "answer_type": null,
+   "note": "PelaAI/KnowLine-4B-Gen5.5@779944d2 through its serve_knowline.sh, bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.2396,
+    "ece": 0.0848,
+    "auroc": 0.9281,
+    "mean_chosen_probability": 0.7529
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 97.9,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.0,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 92.0,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 5.206093189964158e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
    "run": "knowline-9b-gen2",
    "model": "KnowLine 9B Gen2",
    "kind": "decision",
@@ -7916,6 +8127,50 @@
   },
   {
    "set": "mc-notshown",
+   "run": "startlux-9b",
+   "model": "StartLux-Decision-v1.1-9B-Instant",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 864,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.844574780058651,
+   "cut_off": null,
+   "latency_median_s": 0.101,
+   "answer_type": null,
+   "note": "startlux-models/StartLux-Decision-v1.1-9B-Instant@18a17f73 through its maker's startlux-decide serve (images on), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.2177,
+    "ece": 0.0327,
+    "auroc": 0.9334,
+    "mean_chosen_probability": 0.8173
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 96.8,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.6,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 92.7,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 7.099217986314761e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
    "run": "subq-snap-1.2",
    "model": "SubQ Snap 1.2",
    "kind": "decision",
@@ -7956,6 +8211,50 @@
    "cost_per_question_usd": 3.0402580645161294e-05,
    "cost_basis": "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026), on the input tokens the API reported",
    "caveat": "The served model version was not recorded for this API run.",
+   "no_chart": null
+  },
+  {
+   "set": "mc-notshown",
+   "run": "vera-medium-omni",
+   "model": "Vera Medium Omni",
+   "kind": "decision",
+   "setting": "chart, question and options",
+   "no_image": false,
+   "route": "our GPU, the maker's own decision-model server (one request per question)",
+   "right": 854,
+   "answered": 1023,
+   "total": 1023,
+   "share": 0.8347996089931574,
+   "cut_off": null,
+   "latency_median_s": 0.099,
+   "answer_type": null,
+   "note": "scar-ai/vera-medium-omni@1f23a6cf through vera-serve (PyTorch engine), bariton GPU 1 alone",
+   "params": null,
+   "rescored_from_full_run": false,
+   "calibration": {
+    "confidence_source": "the model's own probability of its chosen option",
+    "brier": 0.256,
+    "ece": 0.0834,
+    "auroc": 0.9212,
+    "mean_chosen_probability": 0.9138
+   },
+   "hallucination": {
+    "event": "an answer chosen where the chart does not answer the question",
+    "percent": 94.7,
+    "of": 94,
+    "false_not_shown": {
+     "event": "'Not shown in the chart' chosen where the chart answers",
+     "percent": 0.3,
+     "of": 929
+    },
+    "answerable_accuracy": {
+     "percent": 91.4,
+     "of": 929
+    }
+   },
+   "cost_per_question_usd": 7.099217986314761e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour, the card shared with other runs (rental equivalent, not an invoice)",
+   "caveat": null,
    "no_chart": null
   },
   {
