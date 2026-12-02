@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-01T16:55:14Z",
+ "updated": "2026-12-02T00:58:02Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -2642,6 +2642,34 @@
    ],
    "notes": "Cloudflare/clef-flash@fde727a2, the server its Logic & Math runs use, BF16, on one RTX PRO 6000 (ours), self-hosted; server probabilities are rounded to four decimal places and retained without renormalization; ECE uses the reported maximum probability; one question per request, 1 request at a time (latency not comparable across different concurrency)",
    "gpu_hours": 0.08946663268202902,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "Clef-Omni",
+   "display_name": "Clef-Omni",
+   "tag": "",
+   "model_key": "clef-omni",
+   "maker": "Cloudflare",
+   "kind": "decision",
+   "repo": "Cloudflare/clef-omni",
+   "commit": "f32dfc060386af3eadec676c64b34f24ece2bcde",
+   "params_total": 35.37,
+   "params_active": null,
+   "quantization": "BF16",
+   "score_0_100": 68.97051715804737,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.7931367810536492,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.05039627839536008,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-clef-omni-v1"
+   ],
+   "notes": "Cloudflare/clef-omni@f32dfc06 (its maker describes a Qwen3-Omni-30B-A3B backbone, about 3B active; that is the backbone's figure, not an exact count for the served classifier), Clef's own server.py on a shared self-hosted load, BF16, on one RTX PRO 6000 (ours); server probabilities are rounded to four decimal places and retained without renormalization; ECE uses the reported maximum probability; 2 of 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the server's reported choice; one question per request, 1 request at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Tool Calling) during the run, so its latency is a shared-load figure and its GPU time is the run's wall time on one shared card, not exclusive GPU use",
+   "gpu_hours": 0.23397670924663544,
    "gpu_cost_usd": null
   },
   {

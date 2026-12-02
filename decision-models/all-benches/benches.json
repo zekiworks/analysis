@@ -12971,12 +12971,12 @@
   "grading": {
    "url": "https://zekiworks.github.io/analysis/grading/bench-scores.json",
    "published": true,
-   "seen": "2026-12-01",
+   "seen": "2026-12-02",
    "file": {
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-01T16:55:14Z",
+    "updated": "2026-12-02T00:58:02Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -15619,6 +15619,34 @@
       "gpu_cost_usd": null
      },
      {
+      "name": "Clef-Omni",
+      "display_name": "Clef-Omni",
+      "tag": "",
+      "model_key": "clef-omni",
+      "maker": "Cloudflare",
+      "kind": "decision",
+      "repo": "Cloudflare/clef-omni",
+      "commit": "f32dfc060386af3eadec676c64b34f24ece2bcde",
+      "params_total": 35.37,
+      "params_active": null,
+      "quantization": "BF16",
+      "score_0_100": 68.97051715804737,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.7931367810536492,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.05039627839536008,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-clef-omni-v1"
+      ],
+      "notes": "Cloudflare/clef-omni@f32dfc06 (its maker describes a Qwen3-Omni-30B-A3B backbone, about 3B active; that is the backbone's figure, not an exact count for the served classifier), Clef's own server.py on a shared self-hosted load, BF16, on one RTX PRO 6000 (ours); server probabilities are rounded to four decimal places and retained without renormalization; ECE uses the reported maximum probability; 2 of 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the server's reported choice; one question per request, 1 request at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Tool Calling) during the run, so its latency is a shared-load figure and its GPU time is the run's wall time on one shared card, not exclusive GPU use",
+      "gpu_hours": 0.23397670924663544,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "Gemma 4 12B Unified",
       "display_name": "Gemma 4 12B Unified",
       "tag": "thinking on · chat",
@@ -17668,18 +17696,18 @@
      }
     ]
    },
-   "sha256": "e1015b150550be50d405fe9a1aca0021e72623ac36d3360e599b7169e21d06ae"
+   "sha256": "70ab8adbd590952d885beee84e793388f3223b82968a0c878ad0d3682a47f935"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
    "published": true,
-   "seen": "2026-12-01",
+   "seen": "2026-12-02",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-01T11:34:06Z",
+    "updated": "2026-12-02T00:58:21Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "e1015b150550be50d405fe9a1aca0021e72623ac36d3360e599b7169e21d06ae"
+     "sha256": "70ab8adbd590952d885beee84e793388f3223b82968a0c878ad0d3682a47f935"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -19636,6 +19664,29 @@
       "chosen_answer_brier": 0.1277
      },
      {
+      "run": "grading:site-clef-omni-v1",
+      "model_key": "clef-omni",
+      "latency_s_median": 0.236,
+      "latency_s_p90": 0.859,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 407.1,
+      "recall_reference": 0.8599,
+      "recall_other": 0.5836,
+      "recall_none": 0.8008,
+      "wrong_answer_recall": 0.5836,
+      "false_alarm_rate": 0.0989,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 83.3145,
+      "chosen_answer_brier": 0.1268
+     },
+     {
       "run": "grading:chat-gemma-4-12b-think-r2-v1",
       "model_key": "gemma-4-12b-think",
       "latency_s_median": 32.568,
@@ -20961,16 +21012,16 @@
      }
     ]
    },
-   "sha256": "58bbe98defdda063eff8d928de0b303338b14f2dbcad9721c8c5fdc75bbe4ddd"
+   "sha256": "f27934a6114218c950bb18cd19acbac61681564bf9882c3c9dd7842431347806"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
    "published": true,
-   "seen": "2026-12-01",
+   "seen": "2026-12-02",
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "e1015b150550be50d405fe9a1aca0021e72623ac36d3360e599b7169e21d06ae",
+    "feed_sha256": "70ab8adbd590952d885beee84e793388f3223b82968a0c878ad0d3682a47f935",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -20995,7 +21046,8 @@
       "knowline-31b-gen1.5": "not run: its Answer Check row was scored on a DGX Spark (SGLang), not this card",
       "d3, d3-ultra, onejev, open-jev, drex-max-v1": "not run: no Answer Check row to compare against",
       "bison-1": "not run: added to Answer Check on 1 Dec (Ümit #20260); its five consistency forms have not been asked",
-      "phone-scale chat models (1 Dec)": "not run: the 24 rows added on 1 Dec for the phone-scale models have not been asked the five consistency forms"
+      "phone-scale chat models (1 Dec)": "not run: the 24 rows added on 1 Dec for the phone-scale models have not been asked the five consistency forms",
+      "clef-omni": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -21711,7 +21763,7 @@
      }
     ]
    },
-   "sha256": "a7eb7c2f2a38aad0fc677c81ee27dc63283cfb714778666d098aae1f0f7eb659"
+   "sha256": "65e35fc0ca71a80f2c7ecb3f647ff39231c9b516ca4325f62699a933a15990df"
   }
  }
 }
