@@ -1,6 +1,6 @@
 {
  "about": "ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and German booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. The questions are ÖSYM's; this file holds aggregates only.",
- "updated": "2026-12-02T03:22:50+00:00",
+ "updated": "2026-12-02T09:19:48+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -21,6 +21,16 @@
    "title": "English: spot the broken questions",
    "options": 6,
    "questions": 3084
+  },
+  "french_broken": {
+   "title": "French: spot the broken questions",
+   "options": 6,
+   "questions": 3471
+  },
+  "german_broken": {
+   "title": "German: spot the broken questions",
+   "options": 6,
+   "questions": 3673
   }
  },
  "setups": [
@@ -130,6 +140,49 @@
   },
   {
    "name": "Kimi K3.1 Pro",
+   "tag": "high · chat",
+   "kind": "chat",
+   "model": "kimi-code/k3.1-pro",
+   "route": "the Kimi subscription through omp; 1 question per request",
+   "sets": {
+    "french": {
+     "run": 1564,
+     "date": "2026-12-02",
+     "questions": 3749,
+     "right": 3697,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 5.27,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 873,
+      "output_tokens_per_problem": 111,
+      "cost_per_1000_usd": 2.2215,
+      "cost_basis": "https://openrouter.ai/moonshotai/kimi-k3.1-pro: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "german": {
+     "run": 1570,
+     "date": "2026-12-02",
+     "questions": 3932,
+     "right": 3916,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 5.44,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 815,
+      "output_tokens_per_problem": 103,
+      "cost_per_1000_usd": 2.068,
+      "cost_basis": "https://openrouter.ai/moonshotai/kimi-k3.1-pro: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    }
+   }
+  },
+  {
+   "name": "Kimi K3.1 Pro",
    "tag": "high · chat · 16 per request",
    "kind": "chat",
    "model": "kimi-code/k3.1-pro",
@@ -175,6 +228,38 @@
       "in_flight": 32,
       "gpu_seconds": 9582,
       "cost_per_1000_usd": 1.9987,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french": {
+     "run": 1556,
+     "date": "2026-12-02",
+     "questions": 3749,
+     "right": 3286,
+     "no_letter": 9,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 81.96,
+      "problems_per_request": 1,
+      "in_flight": 32,
+      "gpu_seconds": 11521,
+      "cost_per_1000_usd": 2.1256,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german": {
+     "run": 1568,
+     "date": "2026-12-02",
+     "questions": 3932,
+     "right": 3565,
+     "no_letter": 1,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 71.04,
+      "problems_per_request": 1,
+      "in_flight": 32,
+      "gpu_seconds": 10468,
+      "cost_per_1000_usd": 1.8414,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
@@ -470,6 +555,95 @@
       "input_tokens_per_problem": 727,
       "output_tokens_per_problem": 94,
       "cost_per_1000_usd": 1.514,
+      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "german": {
+     "run": 1566,
+     "date": "2026-12-02",
+     "questions": 3932,
+     "right": 3907,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 3.04,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 671,
+      "output_tokens_per_problem": 81,
+      "cost_per_1000_usd": 1.372,
+      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "english_broken": {
+     "run": 1569,
+     "date": "2026-12-02",
+     "questions": 3084,
+     "right": 2694,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1887,
+     "broken": 1180,
+     "broken_caught": 807,
+     "flawed_on_intact": 13,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 3.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 665,
+      "output_tokens_per_problem": 215,
+      "cost_per_1000_usd": 1.9661,
+      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "french_broken": {
+     "run": 1567,
+     "date": "2026-12-02",
+     "questions": 3471,
+     "right": 2919,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1935,
+     "broken": 1498,
+     "broken_caught": 984,
+     "flawed_on_intact": 9,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 3.39,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 736,
+      "output_tokens_per_problem": 256,
+      "cost_per_1000_usd": 2.2546,
+      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "german_broken": {
+     "run": 1571,
+     "date": "2026-12-02",
+     "questions": 3673,
+     "right": 3275,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2052,
+     "broken": 1600,
+     "broken_caught": 1223,
+     "flawed_on_intact": 9,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 3.37,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 681,
+      "output_tokens_per_problem": 225,
+      "cost_per_1000_usd": 2.0342,
       "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
     }
