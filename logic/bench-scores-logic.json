@@ -2,7 +2,7 @@
  "bench": "logic",
  "title": "Logic",
  "url": "https://zekiworks.github.io/analysis/logic/logic/",
- "updated": "2026-12-02T16:25:30Z",
+ "updated": "2026-12-02T19:28:59Z",
  "score": {
   "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
   "hundred": "every one of the 1,125 Logic questions right (accuracy 100%)"
@@ -196,7 +196,7 @@
     "logic:gpt-6.2-sol-sub_en",
     "logic:gpt-6.2-sol-sub_en_dontknow"
    ],
-   "notes": "hosted API (the maker's service)",
+   "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: GPT-6.2 Sol (chat)",
    "gpu_hours": null,
    "gpu_cost_usd": null
   },
@@ -260,7 +260,7 @@
     "logic:claude-opus-5.5-sub_en",
     "logic:claude-opus-5.5-sub_en_dontknow"
    ],
-   "notes": "hosted API (the maker's service)",
+   "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: Claude Opus 5.5 (chat)",
    "gpu_hours": null,
    "gpu_cost_usd": null
   },
@@ -1801,6 +1801,38 @@
    "gpu_cost_usd": 0.06432500000000001
   },
   {
+   "repo": null,
+   "commit": null,
+   "model_key": "drex-max-v1.2",
+   "name": "Drex Max v1.2",
+   "display_name": "Drex Max v1.2",
+   "tag": "",
+   "class_label": "Closed · Undisclosed",
+   "base_model": null,
+   "setup_label": "Drex Max v1.2",
+   "maker": "Nace.AI",
+   "kind": "decision",
+   "params_total": null,
+   "params_active": null,
+   "quantization": null,
+   "score_0_100": 43.0,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.544,
+    "questions": 1125,
+    "options": 5
+   },
+   "calibration_error": 0.07490494813464266,
+   "improvement_points": null,
+   "runs": [
+    "logic:drex-max-v1.2_en",
+    "logic:drex-max-v1.2_en_dontknow"
+   ],
+   "notes": "hosted API (the maker's service)",
+   "gpu_hours": null,
+   "gpu_cost_usd": null
+  },
+  {
    "repo": "ecloudtech/Erk-14B",
    "commit": "8584b14a829d5cc803bc227f44e9012e36e8ad04",
    "model_key": "erk-14b",
@@ -2689,9 +2721,10 @@
    "calibration_error": 0.09922728888888888,
    "improvement_points": null,
    "runs": [
-    "logic:clef-omni_en"
+    "logic:clef-omni_en",
+    "logic:clef-omni_en_dontknow"
    ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); no complete 'I don't know' run",
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
    "gpu_hours": 0.03666666666666667,
    "gpu_cost_usd": 0.0913
   },
