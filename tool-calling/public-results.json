@@ -368,6 +368,41 @@
       "reason": "A decision model that picks from given options (its maker's decision server) and writes no tool calls. See Finance choice.",
       "requested_name": "Winnow-12B",
       "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model whose reviewed endpoint picks from supplied options and writes no tool calls, so Results and the harder set do not apply. See Tool choice and Finance choice A/B for its tool-use evidence.",
+      "requested_name": "Liquid d1.3-ultra",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model whose reviewed endpoint picks from supplied options and writes no tool calls, so Results and the harder set do not apply. See Tool choice and Finance choice A/B for its tool-use evidence.",
+      "requested_name": "GPT-6 Luna",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "A decision model whose reviewed endpoint picks from supplied options and writes no tool calls, so Results and the harder set do not apply. See Tool choice and Finance choice A/B for its tool-use evidence.",
+      "requested_name": "Perplexity Decider 27B v1.3",
+      "thinking_mode": null
+    },
+    {
+      "class_key": "medium",
+      "kind": "decision",
+      "reason": "A decision model whose reviewed endpoint picks from supplied options and writes no tool calls, so Results and the harder set do not apply. See Tool choice and Finance choice A/B for its tool-use evidence.",
+      "requested_name": "Clef-Omni",
+      "thinking_mode": null
+    },
+    {
+      "class_key": null,
+      "kind": "decision",
+      "reason": "A decision model whose reviewed endpoint picks from supplied options and writes no tool calls, so Results and the harder set do not apply. See Tool choice and Finance choice A/B for its tool-use evidence.",
+      "requested_name": "GLiDE v1.2",
+      "thinking_mode": null
     }
   ],
   "report_ids": [
@@ -474,7 +509,7 @@
         "wrong_tool": 6
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 9.6,
         "in_flight": 16,
@@ -1804,7 +1839,7 @@
         "exact_model_id": "LiquidAI/LFM3-1.7B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_xml",
         "plan_sha256": "be68ea7d6fff8db78ce69f2bcd5c57d389fbbb64ad349b19520f2fdf0bffdcdb",
-        "provider": "local vLLM served by @logic on bariton (#9528)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "LFM3-1.7B",
         "revision": "0dc4268b561499c648c7ba7c9466bf3d8d01517a",
         "thinking_mode": "off"
@@ -1913,7 +1948,7 @@
         "wrong_tool": 1
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 23.4,
         "in_flight": 16,
@@ -3243,7 +3278,7 @@
         "exact_model_id": "LiquidAI/LFM3-1.7B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_xml",
         "plan_sha256": "be68ea7d6fff8db78ce69f2bcd5c57d389fbbb64ad349b19520f2fdf0bffdcdb",
-        "provider": "local vLLM served by @logic on bariton (#9528)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "LFM3-1.7B",
         "revision": "0dc4268b561499c648c7ba7c9466bf3d8d01517a",
         "thinking_mode": "on"
@@ -3351,7 +3386,7 @@
         "wrong_tool": 3
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 71.2,
         "in_flight": 16,
@@ -4681,7 +4716,7 @@
         "exact_model_id": "google/gemma-4-E2B-it",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "7a83780d484d386da04982ab5478909d116f445283fd1287c2861b59ef817dd7",
-        "provider": "local vLLM served by @logic on bariton (#9534)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Gemma 4 E2B",
         "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
         "thinking_mode": "on"
@@ -4791,7 +4826,7 @@
         "wrong_tool": 3
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 12.3,
         "in_flight": 16,
@@ -6121,7 +6156,7 @@
         "exact_model_id": "openbmb/MiniCPM5-2B",
         "native_documented_call_format": "openai tool_calls via engine tool parser minicpm5",
         "plan_sha256": "86803ee94f18f9cd01ea2d7fc9dc6e2d5d25d8687d041f4acdde42cb43563b2e",
-        "provider": "local vLLM served by @logic on bariton (#9641)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "MiniCPM5-2B",
         "revision": "42433e90dad95123ab87729fd7011e7110629556",
         "thinking_mode": "off"
@@ -6229,7 +6264,7 @@
         "wrong_tool": 2
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 57.4,
         "in_flight": 16,
@@ -7559,7 +7594,7 @@
         "exact_model_id": "openbmb/MiniCPM5-2B",
         "native_documented_call_format": "openai tool_calls via engine tool parser minicpm5",
         "plan_sha256": "86803ee94f18f9cd01ea2d7fc9dc6e2d5d25d8687d041f4acdde42cb43563b2e",
-        "provider": "local vLLM served by @logic on bariton (#9641)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "MiniCPM5-2B",
         "revision": "42433e90dad95123ab87729fd7011e7110629556",
         "thinking_mode": "on"
@@ -7669,7 +7704,7 @@
         "wrong_tool": 7
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 26.0,
         "in_flight": 16,
@@ -8999,7 +9034,7 @@
         "exact_model_id": "Qwen/Qwen3.5-2B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "626ed7b1ea3e45da1962344dcaf44f43680fbed197094f93348e8bb5b41f760f",
-        "provider": "local vLLM served by @logic on bariton (#9668)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Qwen3.5-2B",
         "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
         "thinking_mode": "off"
@@ -9109,7 +9144,7 @@
         "wrong_tool": 9
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 59.4,
         "in_flight": 16,
@@ -10439,7 +10474,7 @@
         "exact_model_id": "Qwen/Qwen3.5-2B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "626ed7b1ea3e45da1962344dcaf44f43680fbed197094f93348e8bb5b41f760f",
-        "provider": "local vLLM served by @logic on bariton (#9668)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Qwen3.5-2B",
         "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
         "thinking_mode": "on"
@@ -10549,7 +10584,7 @@
         "wrong_tool": 7
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 31.2,
         "in_flight": 16,
@@ -11879,7 +11914,7 @@
         "exact_model_id": "Qwen/Qwen3.5-4B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "33242b3806efd937a42554d1ca3826924c880a69c0be0094c6ced95e6f802883",
-        "provider": "local vLLM served by @logic on bariton (#9689)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Qwen3.5 4B",
         "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
         "thinking_mode": "off"
@@ -11987,7 +12022,7 @@
         "wrong_tool": 6
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 77.9,
         "in_flight": 16,
@@ -13317,7 +13352,7 @@
         "exact_model_id": "Qwen/Qwen3.5-4B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "33242b3806efd937a42554d1ca3826924c880a69c0be0094c6ced95e6f802883",
-        "provider": "local vLLM served by @logic on bariton (#9689)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Qwen3.5 4B",
         "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
         "thinking_mode": "on"
@@ -13426,7 +13461,7 @@
         "wrong_tool": 6
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 53.3,
         "in_flight": 16,
@@ -14756,7 +14791,7 @@
         "exact_model_id": "KRAFTON/Raon-1-nano",
         "native_documented_call_format": "openai tool_calls via engine tool parser raon_1",
         "plan_sha256": "6e1ae3634eec2b60880790595cb628c260ec0721de6b32472de9144ad13800cd",
-        "provider": "local KRAFTON vLLM fork served by @logic on bariton (#9725)",
+        "provider": "local KRAFTON vLLM fork on our GPU",
         "requested_name": "Raon-1 nano",
         "revision": "fcf2d1d55e84e2f9fbe7b5d724dcfc4d861cfcee",
         "thinking_mode": "off"
@@ -14865,7 +14900,7 @@
         "wrong_tool": 4
       },
       "gpu": {
-        "card": "bariton GPU 0 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 86.8,
         "in_flight": 16,
@@ -16195,7 +16230,7 @@
         "exact_model_id": "KRAFTON/Raon-1-nano",
         "native_documented_call_format": "openai tool_calls via engine tool parser raon_1",
         "plan_sha256": "6e1ae3634eec2b60880790595cb628c260ec0721de6b32472de9144ad13800cd",
-        "provider": "local KRAFTON vLLM fork served by @logic on bariton (#9725)",
+        "provider": "local KRAFTON vLLM fork on our GPU",
         "requested_name": "Raon-1 nano",
         "revision": "fcf2d1d55e84e2f9fbe7b5d724dcfc4d861cfcee",
         "thinking_mode": "on"
@@ -16303,7 +16338,7 @@
         "wrong_args": 22
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 31.2,
         "in_flight": 16,
@@ -16315,7 +16350,7 @@
         "median": 1.136,
         "total": 431.2906226729983
       },
-      "note": "Non-maker template (\u00dcmit #10181): the maker's chat template plus the two-line fix proposed in https://github.com/google-deepmind/gemma/issues/829 (also added by Google to gemma-4-31B-it at commit ad62905): an empty thought '<|channel>thought\\n<channel|>' after a tool result with thinking off (template sha256 84d5a64c\u2026). Thinking is off by request, but the parser classed 58% of output tokens as reasoning (275 of 580 replies). The maker-template thinking-off setup stays 'Not qualified'.",
+      "note": "Non-maker template: the maker's chat template plus the two-line fix proposed in https://github.com/google-deepmind/gemma/issues/829 (also added by Google to gemma-4-31B-it at commit ad62905): an empty thought '<|channel>thought\\n<channel|>' after a tool result with thinking off (template sha256 84d5a64c\u2026). Thinking is off by request, but the parser classed 58% of output tokens as reasoning (275 of 580 replies). The maker-template thinking-off setup stays 'Not qualified'.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.8928571428571429,
@@ -17634,7 +17669,7 @@
         "exact_model_id": "google/gemma-4-E2B-it",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "8bfa9188778b61f47a72b97be9af83e2368ee584bdb2dfdc6afcfb834abca63f",
-        "provider": "local vLLM served by @logic on bariton (#10207 GPU 3 for qualification; #10260 GPU 2 for the run, identical argv/image/template)",
+        "provider": "local vLLM on our GPU (GPU for qualification; GPU for the run, identical argv/image/template)",
         "requested_name": "Gemma 4 E2B (tool-result cue template)",
         "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
         "thinking_mode": "off"
@@ -17743,7 +17778,7 @@
         "wrong_tool": 7
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 36.0,
         "in_flight": 16,
@@ -19073,7 +19108,7 @@
         "exact_model_id": "ibm-granite/granite-4.2-3b",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "58f37e31b8dba726894ed01fa351d843c747a4dc84fa5217cc5cdf90ec838975",
-        "provider": "local vLLM served by @logic on bariton (#10256)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Granite 4.2 3B",
         "revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
         "thinking_mode": "off"
@@ -19181,7 +19216,7 @@
         "wrong_tool": 11
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 157.4,
         "in_flight": 16,
@@ -20511,7 +20546,7 @@
         "exact_model_id": "ibm-granite/granite-4.2-3b",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "58f37e31b8dba726894ed01fa351d843c747a4dc84fa5217cc5cdf90ec838975",
-        "provider": "local vLLM served by @logic on bariton (#10256)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Granite 4.2 3B",
         "revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
         "thinking_mode": "on"
@@ -20620,7 +20655,7 @@
         "wrong_tool": 14
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 81.6,
         "in_flight": 16,
@@ -21950,7 +21985,7 @@
         "exact_model_id": "ibm-granite/granite-4.2-8b",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "3b5f0dd2144aa198756e97a48da4ab3f8b72bbfe57f2b7aa5567fd030db78ffd",
-        "provider": "local vLLM served by @logic on bariton (#10281)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Granite 4.2 8B",
         "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
         "thinking_mode": "off"
@@ -22058,7 +22093,7 @@
         "wrong_tool": 7
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 331.6,
         "in_flight": 16,
@@ -23388,7 +23423,7 @@
         "exact_model_id": "ibm-granite/granite-4.2-8b",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "3b5f0dd2144aa198756e97a48da4ab3f8b72bbfe57f2b7aa5567fd030db78ffd",
-        "provider": "local vLLM served by @logic on bariton (#10281)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Granite 4.2 8B",
         "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
         "thinking_mode": "on"
@@ -23495,7 +23530,7 @@
         "wrong_tool": 12
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 38.4,
         "in_flight": 16,
@@ -24825,7 +24860,7 @@
         "exact_model_id": "google/gemma-4-12B-it",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "3b5f0dd2144aa198756e97a48da4ab3f8b72bbfe57f2b7aa5567fd030db78ffd",
-        "provider": "local vLLM served by @logic on bariton (#10304)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Gemma 4 12B",
         "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
         "thinking_mode": "off"
@@ -24933,7 +24968,7 @@
         "wrong_tool": 12
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 120.8,
         "in_flight": 16,
@@ -26263,7 +26298,7 @@
         "exact_model_id": "google/gemma-4-12B-it",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "3b5f0dd2144aa198756e97a48da4ab3f8b72bbfe57f2b7aa5567fd030db78ffd",
-        "provider": "local vLLM served by @logic on bariton (#10304)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Gemma 4 12B",
         "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
         "thinking_mode": "on"
@@ -26372,7 +26407,7 @@
         "wrong_tool": 7
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 134.8,
         "in_flight": 16,
@@ -27702,7 +27737,7 @@
         "exact_model_id": "LiquidAI/LFM2.5-24B-A2B",
         "native_documented_call_format": "openai tool_calls via engine tool parser lfm2",
         "plan_sha256": "e04abde4eb3a3f7fd68eca7219421e84bc9c01e745adbe59b225ea349e1923bf",
-        "provider": "local vLLM served by @logic on bariton (#10154)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "LFM2.5-24B-A2B",
         "revision": "1769516ac588c4c558089c94f27d96b0dc67b183",
         "thinking_mode": "on"
@@ -27810,7 +27845,7 @@
         "wrong_tool": 2
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 143.6,
         "in_flight": 16,
@@ -29140,7 +29175,7 @@
         "exact_model_id": "Qwen/Qwen3.8-27B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "e04abde4eb3a3f7fd68eca7219421e84bc9c01e745adbe59b225ea349e1923bf",
-        "provider": "local vLLM served by @logic on bariton (#10154)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Qwen3.8-27B",
         "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
         "thinking_mode": "off"
@@ -29249,7 +29284,7 @@
         "wrong_tool": 4
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 314.7,
         "in_flight": 16,
@@ -30579,7 +30614,7 @@
         "exact_model_id": "Qwen/Qwen3.8-27B",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "e04abde4eb3a3f7fd68eca7219421e84bc9c01e745adbe59b225ea349e1923bf",
-        "provider": "local vLLM served by @logic on bariton (#10154)",
+        "provider": "local vLLM on our GPU",
         "requested_name": "Qwen3.8-27B",
         "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
         "thinking_mode": "on"
@@ -30683,7 +30718,7 @@
       "cost_usd": null,
       "failure_tags": {},
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 85.9,
         "in_flight": 16,
@@ -32014,7 +32049,7 @@
         "exact_model_id": "google/gemma-4-31B-it",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "55a0345336caff617a197180d441ea384d9e85c9d13222451f5c8456501914c9",
-        "provider": "local vLLM served by @logic on bariton (#10154 GPU 0 for qualification; #10267 GPU 2 for the runs, argv/image/template identical)",
+        "provider": "local vLLM on our GPU (GPU for qualification; GPU for the runs, argv/image/template identical)",
         "requested_name": "Gemma 4 31B",
         "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
         "thinking_mode": "off"
@@ -32121,7 +32156,7 @@
         "wrong_tool": 1
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 251.6,
         "in_flight": 16,
@@ -33452,7 +33487,7 @@
         "exact_model_id": "google/gemma-4-31B-it",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "55a0345336caff617a197180d441ea384d9e85c9d13222451f5c8456501914c9",
-        "provider": "local vLLM served by @logic on bariton (#10154 GPU 0 for qualification; #10267 GPU 2 for the runs, argv/image/template identical)",
+        "provider": "local vLLM on our GPU (GPU for qualification; GPU for the runs, argv/image/template identical)",
         "requested_name": "Gemma 4 31B",
         "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
         "thinking_mode": "on"
@@ -33562,7 +33597,7 @@
         "wrong_tool": 21
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 11.5,
         "in_flight": 16,
@@ -34893,7 +34928,7 @@
         "exact_model_id": "microsoft/Aion-1.0-Instruct-2.3B",
         "native_documented_call_format": "card: <|tool_call|>{\"name\": ..., \"arguments\": {...}}<|/tool_call|>, returned as openai tool_calls by the aion parser plugin",
         "plan_sha256": "722e97b803286c7a7df2ce160a2f8988be601a42a3c6408ad8046befe85289f6",
-        "provider": "local vLLM v0.30.0 served by @logic on bariton (#12609), Transformers backend (trust_remote_code: the architecture is not in any vLLM release), one RTX PRO 6000, BF16",
+        "provider": "local vLLM v0.30.0 on our GPU, Transformers backend (trust_remote_code: the architecture is not in any vLLM release), one RTX PRO 6000, BF16",
         "requested_name": "Aion 1.0 Instruct",
         "revision": "28902cbfd9f4e0347d6c853aa1301f5d559b2fc0",
         "thinking_mode": "off"
@@ -35003,7 +35038,7 @@
         "wrong_tool": 8
       },
       "gpu": {
-        "card": "bariton GPU 3 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 108.7,
         "in_flight": 16,
@@ -35015,7 +35050,7 @@
         "median": 1.789,
         "total": 754.5776576550197
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.8174603174603174,
@@ -36334,7 +36369,7 @@
         "exact_model_id": "baselabs/elephant-1",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "fe3778471f56ae2952c0087865e6234c5b8e382eb338cedb9e8bbdb3b42d9cfe",
-        "provider": "local vLLM served by @logic on bariton (#11019 qualification; #11046 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Elephant-1 (decision model, plain vLLM)",
         "revision": "b3f8a93462fb1051a9de031e94a7ff380e254072",
         "thinking_mode": "off"
@@ -36443,7 +36478,7 @@
         "wrong_tool": 5
       },
       "gpu": {
-        "card": "bariton GPU 3 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 86.5,
         "in_flight": 16,
@@ -36455,7 +36490,7 @@
         "median": 4.004,
         "total": 1269.428216190936
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9563492063492064,
@@ -37774,7 +37809,7 @@
         "exact_model_id": "baselabs/elephant-1",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "fe3778471f56ae2952c0087865e6234c5b8e382eb338cedb9e8bbdb3b42d9cfe",
-        "provider": "local vLLM served by @logic on bariton (#11019 qualification; #11046 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Elephant-1 (decision model, plain vLLM)",
         "revision": "b3f8a93462fb1051a9de031e94a7ff380e254072",
         "thinking_mode": "on"
@@ -37884,7 +37919,7 @@
         "wrong_tool": 10
       },
       "gpu": {
-        "card": "bariton GPU 3 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 913.5,
         "in_flight": 16,
@@ -37896,7 +37931,7 @@
         "median": 2.769,
         "total": 4902.111455982129
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.35714285714285715,
@@ -39215,7 +39250,7 @@
         "exact_model_id": "PelaAI/KnowLine-9B-Gen2",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "3af069bb833141a20522aea06a900c3523cde28567c73dc1d2230743650531ae",
-        "provider": "local vLLM served by @logic on bariton (#11025 qualification; #11053 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "KnowLine-9B-Gen2 (decision model, plain vLLM)",
         "revision": "8ec8eb609bc10aa6050ae3754aee419d458fae42",
         "thinking_mode": "off"
@@ -39326,7 +39361,7 @@
         "wrong_args": 12
       },
       "gpu": {
-        "card": "bariton GPU 3 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 101.8,
         "in_flight": 16,
@@ -39338,7 +39373,7 @@
         "median": 4.143,
         "total": 1386.3450061401018
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9126984126984127,
@@ -40657,7 +40692,7 @@
         "exact_model_id": "PelaAI/KnowLine-9B-Gen2",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "3af069bb833141a20522aea06a900c3523cde28567c73dc1d2230743650531ae",
-        "provider": "local vLLM served by @logic on bariton (#11025 qualification; #11053 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "KnowLine-9B-Gen2 (decision model, plain vLLM)",
         "revision": "8ec8eb609bc10aa6050ae3754aee419d458fae42",
         "thinking_mode": "on"
@@ -40764,7 +40799,7 @@
         "wrong_args": 4
       },
       "gpu": {
-        "card": "bariton GPU 3 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 145.8,
         "in_flight": 16,
@@ -40776,7 +40811,7 @@
         "median": 6.994,
         "total": 2261.1978416899874
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9682539682539683,
@@ -42095,7 +42130,7 @@
         "exact_model_id": "baselabs/mammoth-1",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "03f1b40479a5afd1079fc61366e3deaef375e2b1374e28fb8664a44a242da0f5",
-        "provider": "local vLLM served by @logic on bariton (#11035 qualification; #11104 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Mammoth-1 (decision model, plain vLLM)",
         "revision": "61cec44c281c693992e3d6ebeb44dd3402dfa186",
         "thinking_mode": "off"
@@ -42202,7 +42237,7 @@
         "wrong_args": 8
       },
       "gpu": {
-        "card": "bariton GPU 3 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 287.5,
         "in_flight": 16,
@@ -42214,7 +42249,7 @@
         "median": 15.234,
         "total": 4389.261984127086
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9523809523809523,
@@ -43533,7 +43568,7 @@
         "exact_model_id": "baselabs/mammoth-1",
         "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
         "plan_sha256": "03f1b40479a5afd1079fc61366e3deaef375e2b1374e28fb8664a44a242da0f5",
-        "provider": "local vLLM served by @logic on bariton (#11035 qualification; #11104 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Mammoth-1 (decision model, plain vLLM)",
         "revision": "61cec44c281c693992e3d6ebeb44dd3402dfa186",
         "thinking_mode": "on"
@@ -43637,7 +43672,7 @@
       "cost_usd": null,
       "failure_tags": {},
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 87.0,
         "in_flight": 16,
@@ -43649,7 +43684,7 @@
         "median": 3.626,
         "total": 1300.1719608819985
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795). Turion Jev 31B's own engine runs vLLM 0.32 with the weights quantised to FP8 and per-question-type temperatures; here: BF16 weights on vLLM 0.30.0. At the ceiling: 98% or more on both tracks (Toolbench's near-ceiling rule), so this task set cannot tell it apart from a perfect score; harder tasks would be needed to rank it further.",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets. Turion Jev 31B's own engine runs vLLM 0.32 with the weights quantised to FP8 and per-question-type temperatures; here: BF16 weights on vLLM 0.30.0. At the ceiling: 98% or more on both tracks (Toolbench's near-ceiling rule), so this task set cannot tell it apart from a perfect score; harder tasks would be needed to rank it further.",
       "overall": {
         "attempted": 252,
         "pass_rate": 1.0,
@@ -44968,7 +45003,7 @@
         "exact_model_id": "turion-ai/turion-jev-31b",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "335f681c8ce757aa963fe633bc0632c027c6c55a1f181bd2e95eb614b3ff02ff",
-        "provider": "local vLLM served by @logic on bariton (#11279); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU; plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Turion Jev 31B (decision model, plain vLLM)",
         "revision": "f981bc17c15e57f70ecadc215f4311ad8a45a13e",
         "thinking_mode": "off"
@@ -45076,7 +45111,7 @@
         "wrong_tool": 1
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 256.5,
         "in_flight": 16,
@@ -45088,7 +45123,7 @@
         "median": 12.742,
         "total": 3944.8559045388683
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795). Turion Jev 31B's own engine runs vLLM 0.32 with the weights quantised to FP8 and per-question-type temperatures; here: BF16 weights on vLLM 0.30.0.",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets. Turion Jev 31B's own engine runs vLLM 0.32 with the weights quantised to FP8 and per-question-type temperatures; here: BF16 weights on vLLM 0.30.0.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9841269841269841,
@@ -46407,7 +46442,7 @@
         "exact_model_id": "turion-ai/turion-jev-31b",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "335f681c8ce757aa963fe633bc0632c027c6c55a1f181bd2e95eb614b3ff02ff",
-        "provider": "local vLLM served by @logic on bariton (#11279); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU; plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Turion Jev 31B (decision model, plain vLLM)",
         "revision": "f981bc17c15e57f70ecadc215f4311ad8a45a13e",
         "thinking_mode": "on"
@@ -46513,7 +46548,7 @@
         "gave_up_or_loop": 5
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 84.3,
         "in_flight": 16,
@@ -46525,7 +46560,7 @@
         "median": 3.763,
         "total": 1260.546153686446
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9801587301587301,
@@ -47844,7 +47879,7 @@
         "exact_model_id": "Poindexter-Labs/Copernicus-31B",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "853d02d25debe3625c6fd6361a86273716acee3eab975bda3981b36eb163f809",
-        "provider": "local vLLM served by @logic on bariton (#11250 qualification; #11355 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Copernicus-31B (decision model, plain vLLM)",
         "revision": "ae28efb0ae759c3494a1078c0a56eda10a9adb38",
         "thinking_mode": "off"
@@ -47951,7 +47986,7 @@
         "wrong_args": 4
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 225.1,
         "in_flight": 16,
@@ -47963,7 +47998,7 @@
         "median": 11.249,
         "total": 3404.842227365123
       },
-      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets (\u00dcmit #10795).",
+      "note": "Decision model, served here as a plain chat model: its published weights on vLLM v0.30.0 with its own chat template and the engine's tool parser, not the maker's own decision engine (untested). Sampling from its card or generation_config, else the base model's presets.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.9642857142857143,
@@ -49282,7 +49317,7 @@
         "exact_model_id": "Poindexter-Labs/Copernicus-31B",
         "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
         "plan_sha256": "853d02d25debe3625c6fd6361a86273716acee3eab975bda3981b36eb163f809",
-        "provider": "local vLLM served by @logic on bariton (#11250 qualification; #11355 full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
+        "provider": "local vLLM on our GPU (qualification; full runs, identical argv); plain chat serving of the published weights, not the maker's decision engine",
         "requested_name": "Copernicus-31B (decision model, plain vLLM)",
         "revision": "ae28efb0ae759c3494a1078c0a56eda10a9adb38",
         "thinking_mode": "on"
@@ -49393,7 +49428,7 @@
         "wrong_tool": 3
       },
       "gpu": {
-        "card": "bariton GPU 2 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 13.2,
         "in_flight": 16,
@@ -50724,7 +50759,7 @@
         "exact_model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
         "native_documented_call_format": "card (1.7B: instructions_function_calling.md): tools in a system prompt, answer <tool_call>[{\"name\": ..., \"arguments\": {...}}]</tool_call>; no documented format for tool results: <tool_response> user turns (our choice, smollm2_tool_template.jinja)",
         "plan_sha256": "b4ff7baa90b10e26ba70f8d6810657e7b7eba64a00e7977d8e9f29ce4985c49c",
-        "provider": "local vLLM v0.30.0 served by @logic on bariton (#13276), one RTX PRO 6000, BF16, --max-model-len 8192",
+        "provider": "local vLLM v0.30.0 on our GPU, one RTX PRO 6000, BF16, --max-model-len 8192",
         "requested_name": "SmolLM2-1.7B-Instruct",
         "revision": "31b70e2e869a7173562077fd711b654946d38674",
         "thinking_mode": "off"
@@ -50833,7 +50868,7 @@
         "wrong_tool": 25
       },
       "gpu": {
-        "card": "bariton GPU 1 (RTX PRO 6000, 96 GB)",
+        "card": "RTX PRO 6000, 96 GB",
         "gpu_count": 1,
         "gpu_seconds": 272.4,
         "in_flight": 16,
@@ -50845,7 +50880,7 @@
         "median": 6.084,
         "total": 2221.2238365951343
       },
-      "note": "Thinking Machines' own sampling from the checkpoint's generation_config (temperature 1.0; the card recommends no other values), thinking on at reasoning_effort 0.9 (the model has no off mode), seeds 0/1/2. Shown at the maker's setting at \u00dcmit's request (#15551); the temperature-0 run it replaces scored 86.5% standard / 91.7% harder, a tie with this row on both sets in a paired test by task (p = 0.14 / 0.22). Served with the maker's vLLM recipe (inkling-2-mini image, inkling tool and reasoning parsers), the only engine that runs the published NVFP4/MXFP8 weights; own load on one GPU. 3.4B active of 26.4B total; three passes through its looped layers make 5.4B effective active per token (card). No reply hit the 32,768-token output cap.",
+      "note": "Thinking Machines' own sampling from the checkpoint's generation_config (temperature 1.0; the card recommends no other values), thinking on at reasoning_effort 0.9 (the model has no off mode), seeds 0/1/2. Shown at the maker's setting at \u00dcmit's request; the temperature-0 run it replaces scored 86.5% standard / 91.7% harder, a tie with this row on both sets in a paired test by task (p = 0.14 / 0.22). Served with the maker's vLLM recipe (inkling-2-mini image, inkling tool and reasoning parsers), the only engine that runs the published NVFP4/MXFP8 weights; own load on one GPU. 3.4B active of 26.4B total; three passes through its looped layers make 5.4B effective active per token (card). No reply hit the 32,768-token output cap.",
       "overall": {
         "attempted": 252,
         "pass_rate": 0.8174603174603174,
@@ -52164,7 +52199,7 @@
         "exact_model_id": "thinkingmachines/Inkling-2-Mini",
         "native_documented_call_format": "checkpoint template: tools declared in a tool_declare system message; calls as <|content_invoke_tool_json|>, read by vLLM's inkling tool-call parser; tool results as tool messages",
         "plan_sha256": "a70f84144dabfea5f9f1ac1661d5d035ddbf86ca106c72c6923c83e71b569be1",
-        "provider": "local vLLM (inkling-2-mini image, recipe) served by @logic on bariton, one RTX PRO 6000",
+        "provider": "local vLLM (inkling-2-mini image, recipe) on our GPU, one RTX PRO 6000",
         "requested_name": "Inkling 2 Mini",
         "revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7",
         "thinking_mode": "on"
