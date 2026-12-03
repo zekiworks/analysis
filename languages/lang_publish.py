@@ -72,7 +72,9 @@ LOCAL_DECISION = {"glide-v1.2": "GLiDE v1.2", "baselabs/bison-1": "Bison 31B",
                   "pplx-decider-v1.3": "Perplexity Decider 27B v1.3", "baselabs/elephant-1": "Elephant 9B",
                   "drex-v2.0": "Drex 2.0", "clef": "Clef", "Chinese-Decision-Pointer-4B": "Chinese Decision Pointer 4B",
                   "pplx-decider-flash-v1.3": "Perplexity Decider Flash v1.3", "clef-omni": "Clef-Omni",
-                  "Verdin-4B-v1.1": "Verdin-4B-v1.1"}
+                  "Verdin-4B-v1.1": "Verdin-4B-v1.1", "glide-2b": "GLiDE 2B"}
+# loads logic put on a DGX Spark instead of GPU 2 (Ümit #22953 'urgent'; logic #22969/#22973)
+ON_SPARK = {"glide-2b"}
 
 
 def setup_of(model: str, provider: str, url: str | None) -> tuple[str, str, str, str | None] | None:
@@ -86,7 +88,8 @@ def setup_of(model: str, provider: str, url: str | None) -> tuple[str, str, str,
         name, route = MODELS[model]
         return name, route, "chat", None
     if model in LOCAL_DECISION and provider not in ("vllm", "vllm-plain", "copilot"):
-        return LOCAL_DECISION[model], "our GPU (logic's load, RTX PRO 6000), the maker's own server", "decision", "our GPU · decision"
+        machine = "a DGX Spark" if model in ON_SPARK else "RTX PRO 6000"
+        return LOCAL_DECISION[model], f"our GPU (logic's load, {machine}), the maker's own server", "decision", "our GPU · decision"
     return None
 
 
