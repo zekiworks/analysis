@@ -21,6 +21,10 @@ const repo='https://github.com/zekiworks/analysis/blob/';
 const storeName='hilde.research.atlas.v1';
 const $=s=>document.querySelector(s);
 const safe=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+// a bar in the model's own brand colour, the one its logo uses (the exporter's shared logo/colour mapping), so a model
+// keeps its colour across ranks, filters and benches; no colour on record: the neutral bar (Ümit #23138/#23140, zeki #23141)
+// a near-black colour (Liquid's #111) gets a thin grey edge, so its bar still shows on the dark theme's track
+const barColor=r=>{const c=r.color||'';if(!/^#[0-9a-f]{6}$/i.test(c))return '';const n=parseInt(c.slice(1),16),lum=(0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255;return 'background:'+c+';'+(lum<0.15?'box-shadow:inset 0 0 0 1px #8a898a;':'')};
 const fmtNum=(x,n=1)=>Number(x).toLocaleString(s.ui==='tr'?'tr-TR':'en-US',{maximumFractionDigits:n,minimumFractionDigits:0});
 const timed=/^(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})(\d{2})?Z$/; // to the second where two commits share a minute
 const dateLabel=v=>timed.test(v||'')?(m=>new Intl.DateTimeFormat(s.ui==='tr'?'tr-TR':'en-GB',{day:'numeric',month:s.ui==='tr'?'long':'short',year:'numeric',timeZone:'UTC'}).format(new Date(m[1]+'T12:00:00Z'))+' · '+m[2]+':'+m[3]+(m[4]?':'+m[4]:'')+' UTC')(timed.exec(v)):v==='2026-11-15'?(s.ui==='tr'?'15 Kasım 2026 · sabah':'15 Nov 2026 · morning'):dates.includes(v)?new Intl.DateTimeFormat(s.ui==='tr'?'tr-TR':'en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v+'T12:00:00Z')):v;
@@ -551,7 +555,7 @@ function resultSurface(f){
   const primary=metric(one);
   const signed=primary[2]===' pp';
   const scale=signed?Math.max(1,...f.rows.map(r=>Math.abs(metric(r)[1]||0))):primary[2]===' PR'?Math.max(1,...f.rows.map(r=>Number(r.err)||0)):100;
-  content='<p class="smallnote chartHint">'+safe(measure)+' · '+(primary[2]===' PR'?'lower is better':'published scale')+'</p>'+rows.map(r=>{const [label,v,u]=metric(r);const width=v===null||label!==measure?0:Math.min(signed?50:100,Math.abs(v)/scale*(signed?50:100));const pos=signed?(v<0?'right:50%;':'left:50%;'):'';return '<div class="chartRow"><div>'+recButton(r)+'</div><div class="miniBar '+(signed?'signedBar':'')+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+pos+'width:'+width+'%"></span></div><span class="value">'+(v===null?nil:val(v,1)+safe(u===' pp'?' points':u))+'</span>'+checkbox(r)+'</div>'}).join('')
+  content='<p class="smallnote chartHint">'+safe(measure)+' · '+(primary[2]===' PR'?'lower is better':'published scale')+'</p>'+rows.map(r=>{const [label,v,u]=metric(r);const width=v===null||label!==measure?0:Math.min(signed?50:100,Math.abs(v)/scale*(signed?50:100));const pos=signed?(v<0?'right:50%;':'left:50%;'):'';return '<div class="chartRow"><div>'+recButton(r)+'</div><div class="miniBar '+(signed?'signedBar':'')+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+pos+barColor(r)+'width:'+width+'%"></span></div><span class="value">'+(v===null?nil:val(v,1)+safe(u===' pp'?' points':u))+'</span>'+checkbox(r)+'</div>'}).join('')
  }else{
   const md=s.layout==='metrics';
   const candidates=roster;
@@ -576,7 +580,7 @@ function resultSurface(f){
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
     const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
     if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
-    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
+    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
  }
