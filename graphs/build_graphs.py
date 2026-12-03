@@ -200,9 +200,10 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             # Ümit's index models that read images (compactor #21303/#21316)
             "clef-omni": "Clef-Omni", "clef": "Clef", "clef-flash": "Clef-Flash", "glide-v1.2": "GLiDE v1.2",
             "liquid-d1.2": "Liquid d1.2", "liquid-d1.2-ultra": "Liquid d1.2-ultra", "subq-snap-1.2": "SubQ Snap 1.2",
-            # Nace retired drex-max-v1.1 on 25 Nov and forwards it to v1.2; these runs kept no reply 'model', so no
-            # version is claimed and the row joins no Drex Max row elsewhere (compactor #21442/#21444, grading #21443)
-            "drex-max-v1.1": "Drex Max (requested as v1.1)",
+            # Requested through the retired drex-max-v1.1 alias on 2 Dec (02:49-02:52 CET), seven days after Nace retired
+            # it on 25 Nov and began forwarding it to v1.2: by Ümit's rule (#22674) that is v1.2 (logic #22675); the
+            # replies kept no 'model' field, so the note says how it was asked
+            "drex-max-v1.1": "Drex Max v1.2",
             # KnowLine stays among the decision models (Ümit #21346; compactor #21351); d3 and the other image readers
             # are named as compactor sends their stems
             "knowline-9b-gen2": "KnowLine 9B Gen2", "knowline-2b-gen1": "KnowLine 2B Gen1",
@@ -223,8 +224,8 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             # Ümit #21852/#21853: the AA list; KnowLine 31B Gen2/Gen1.5 are off the site (Ümit #21881), so not named here
             "gpt-6-luna": "GPT-6 Luna", "celeris-1.1-decision": "Celeris-1.1 Decision"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
-MC_CAVEATS = {"drex-max-v1.1": ("Requested as Drex Max v1.1, an alias Nace retired on 25 Nov and forwards to v1.2; the "
-                                "served version was not recorded."),
+MC_CAVEATS = {"drex-max-v1.1": ("Requested on 2 Dec through drex-max-v1.1, an alias Nace retired on 25 Nov and forwards "
+                                "to v1.2, so v1.2 answered; the replies do not name the model."),
               **{stem: "The served model version was not recorded for this API run."
                  for stem in ("liquid-d1.2", "liquid-d1.2-ultra", "subq-snap-1.2")}}
 # decision models run through their maker's API: priced at the list price on the input tokens each request reported
