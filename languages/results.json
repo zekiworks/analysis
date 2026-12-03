@@ -1,6 +1,6 @@
 {
  "about": "ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and German booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. The questions are ÖSYM's; this file holds aggregates only.",
- "updated": "2026-12-03T06:03:46+00:00",
+ "updated": "2026-12-03T06:32:48+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -712,6 +712,23 @@
       "cost_per_1000_usd": 1.1487,
       "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
+    },
+    "german": {
+     "run": 1813,
+     "date": "2026-12-03",
+     "questions": 3932,
+     "right": 3923,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 1.41,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 421,
+      "output_tokens_per_problem": 20,
+      "cost_per_1000_usd": 1.0396,
+      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
     }
    }
   },
@@ -1103,6 +1120,29 @@
       "in_flight": 32,
       "gpu_seconds": 59731,
       "cost_per_1000_usd": 11.9026,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
+     }
+    },
+    "german_broken": {
+     "run": 1806,
+     "date": "2026-12-03",
+     "questions": 3673,
+     "right": 2673,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 1819,
+     "broken": 1600,
+     "broken_caught": 854,
+     "flawed_on_intact": 116,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 90.2,
+      "problems_per_request": 1,
+      "in_flight": 32,
+      "gpu_seconds": 11373,
+      "cost_per_1000_usd": 2.1417,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
      }
     }
@@ -2008,6 +2048,30 @@
       "input_tokens_per_problem": 522,
       "output_tokens_per_problem": 251,
       "cost_per_1000_usd": 1.9111,
+      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "german_broken": {
+     "run": 1815,
+     "date": "2026-12-03",
+     "questions": 3673,
+     "right": 3311,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2053,
+     "broken": 1600,
+     "broken_caught": 1258,
+     "flawed_on_intact": 14,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 2.77,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 467,
+      "output_tokens_per_problem": 215,
+      "cost_per_1000_usd": 1.6701,
       "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
     }
