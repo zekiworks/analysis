@@ -64,7 +64,9 @@ DECISION_APIS = {("d1.3-ultra", "liquid"): ("Liquid d1.3-ultra", "Liquid's Decis
 # logic #22294), runner provider 'copilot' at that adapter's address; reasoning high; nothing billed.
 DIRECT = {"anthropic/claude-opus-5-5": "Claude Opus 5.5", "openai-codex/gpt-6.2-sol": "GPT-6.2 Sol",
           "openai-codex/gpt-6.2-astra": "GPT-6.2 Astra", "alibaba-token-plan/qwen4-max": "Qwen4 Max",
-          "kimi-code/k3.1-pro": "Kimi K3.1 Pro"}
+          "kimi-code/k3.1-pro": "Kimi K3.1 Pro",
+          # the Chinese models on the Alibaba token plan (Ümit #23242), same direct adapter
+          "alibaba-token-plan/deepseek-v4.1-flash-1017": "DeepSeek-V4.1-Flash", "alibaba-token-plan/glm-5.3": "GLM-5.3"}
 DIRECT_PORTS = (":18996/", ":18997/", ":19007/")
 # Decision models on our GPU, one load at a time on logic's queue (logic #22753), each through its maker's own server;
 # by model id as the runner asks it: display name. Cost: GPU time at $2.49 per GPU-hour.

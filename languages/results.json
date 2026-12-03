@@ -1,6 +1,6 @@
 {
  "about": "ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and German booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. The questions are ÖSYM's; this file holds aggregates only.",
- "updated": "2026-12-03T17:03:27+00:00",
+ "updated": "2026-12-03T18:31:00+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -639,6 +639,32 @@
    }
   },
   {
+   "name": "GLM-5.3",
+   "tag": "high · chat · direct",
+   "kind": "chat",
+   "model": "alibaba-token-plan/glm-5.3",
+   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1864,
+     "date": "2026-12-03",
+     "questions": 3316,
+     "right": 3231,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 1.36,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 437,
+      "output_tokens_per_problem": 62,
+      "cost_per_1000_usd": 0.6195,
+      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    }
+   }
+  },
+  {
    "name": "GLiDE 2B",
    "tag": "our GPU · decision",
    "kind": "decision",
@@ -993,6 +1019,32 @@
       "cost_per_1000_usd": 4.8087,
       "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
       "note": "batched, not comparable with one-per-request runs"
+     }
+    }
+   }
+  },
+  {
+   "name": "GPT-6.2 Astra",
+   "tag": "high · chat · direct",
+   "kind": "chat",
+   "model": "openai-codex/gpt-6.2-astra",
+   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1862,
+     "date": "2026-12-03",
+     "questions": 3316,
+     "right": 3307,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 2.41,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 406,
+      "output_tokens_per_problem": 20,
+      "cost_per_1000_usd": 4.054,
+      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
     }
    }
