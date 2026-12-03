@@ -24,7 +24,14 @@ const safe=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'
 // a bar in the model's own brand colour, the one its logo uses (the exporter's shared logo/colour mapping), so a model
 // keeps its colour across ranks, filters and benches; no colour on record: the neutral bar (Ümit #23138/#23140, zeki #23141)
 // a near-black colour (Liquid's #111) gets a thin grey edge, so its bar still shows on the dark theme's track
-const barColor=r=>{const c=r.color||'';if(!/^#[0-9a-f]{6}$/i.test(c))return '';const n=parseInt(c.slice(1),16),lum=(0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255;return 'background:'+c+';'+(lum<0.15?'box-shadow:inset 0 0 0 1px #8a898a;':'')};
+// models of one maker share its colour (Astra and Sol, Liquid's d1 line): each keeps that colour and, after the first by
+// name, gets a stripe pattern of its own, fixed by its place in the maker's alphabetical list of every loaded record, so
+// it does not change with rank or filters (zeki #23146)
+const stripeCache={size:-1,map:new Map()};
+const stripeOf=r=>{if(stripeCache.size!==records.size){const groups=new Map();for(const x of records.values())if(/^#[0-9a-f]{6}$/i.test(x.color||''))(groups.get(x.color.toLowerCase())||groups.set(x.color.toLowerCase(),new Set()).get(x.color.toLowerCase())).add(x.name);stripeCache.map=new Map();for(const [c,names] of groups)[...names].sort().forEach((n,i)=>stripeCache.map.set(c+'|'+n,i%4));stripeCache.size=records.size}return stripeCache.map.get((r.color||'').toLowerCase()+'|'+r.name)||0};
+const STRIPES=['','repeating-linear-gradient(45deg,transparent 0 5px,rgba(255,255,255,.55) 5px 7px)','repeating-linear-gradient(-45deg,transparent 0 5px,rgba(255,255,255,.55) 5px 7px)','repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.55) 6px 8px)'];
+const barColor=r=>{const c=r.color||'';if(!/^#[0-9a-f]{6}$/i.test(c))return '';const n=parseInt(c.slice(1),16),lum=(0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255,st=STRIPES[stripeOf(r)];return 'background:'+c+';'+(st?'background-image:'+st+';':'')+(lum<0.15?'box-shadow:inset 0 0 0 1px #8a898a;':'')};
+const MAKER_MARKS=new Set(['fi-bison']);
 const fmtNum=(x,n=1)=>Number(x).toLocaleString(s.ui==='tr'?'tr-TR':'en-US',{maximumFractionDigits:n,minimumFractionDigits:0});
 const timed=/^(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})(\d{2})?Z$/; // to the second where two commits share a minute
 const dateLabel=v=>timed.test(v||'')?(m=>new Intl.DateTimeFormat(s.ui==='tr'?'tr-TR':'en-GB',{day:'numeric',month:s.ui==='tr'?'long':'short',year:'numeric',timeZone:'UTC'}).format(new Date(m[1]+'T12:00:00Z'))+' · '+m[2]+':'+m[3]+(m[4]?':'+m[4]:'')+' UTC')(timed.exec(v)):v==='2026-11-15'?(s.ui==='tr'?'15 Kasım 2026 · sabah':'15 Nov 2026 · morning'):dates.includes(v)?new Intl.DateTimeFormat(s.ui==='tr'?'tr-TR':'en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v+'T12:00:00Z')):v;
@@ -362,7 +369,8 @@ function readerSources(){
 }
 function modelLogo(r){
  const color=/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#64748b';
- const logo=/^fi-[a-z0-9-]+$/.test(r.logo||'')?'<svg class="familyLogo" aria-hidden="true"><use href="model-logos.svg#'+r.logo+'"></use></svg>':'<span class="initials" aria-hidden="true">'+safe(r.name.split(/[^a-zA-Z0-9]+/).filter(Boolean).slice(0,2).map(n=>n[0]).join('').toUpperCase())+'</span>';
+ // maker marks for models without their own logo live in maker-logos.svg (Bison 31B: Base Labs; zeki #23146)
+ const logo=/^fi-[a-z0-9-]+$/.test(r.logo||'')?'<svg class="familyLogo" aria-hidden="true"><use href="'+(MAKER_MARKS.has(r.logo)?'maker-logos.svg#':'model-logos.svg#')+r.logo+'"></use></svg>':'<span class="initials" aria-hidden="true">'+safe(r.name.split(/[^a-zA-Z0-9]+/).filter(Boolean).slice(0,2).map(n=>n[0]).join('').toUpperCase())+'</span>';
  return '<span class="logoChip" style="--family:'+color+'" aria-hidden="true">'+logo+'</span>';
 }
 // total parameters, and the active (mixture of experts) or effective (Gemma E, Raon) count next to the name on every
