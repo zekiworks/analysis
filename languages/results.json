@@ -1,6 +1,6 @@
 {
  "about": "ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and German booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. The questions are ÖSYM's; this file holds aggregates only.",
- "updated": "2026-12-03T18:31:00+00:00",
+ "updated": "2026-12-03T18:41:42+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -502,6 +502,32 @@
       "output_tokens_per_problem": 144,
       "cost_per_1000_usd": 6.0725,
       "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    }
+   }
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash",
+   "tag": "high · chat · direct",
+   "kind": "chat",
+   "model": "alibaba-token-plan/deepseek-v4.1-flash-1017",
+   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1863,
+     "date": "2026-12-03",
+     "questions": 3316,
+     "right": 3271,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 1.72,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 510,
+      "output_tokens_per_problem": 286,
+      "cost_per_1000_usd": 0.2479,
+      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
     }
    }
