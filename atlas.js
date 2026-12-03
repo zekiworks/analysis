@@ -407,9 +407,6 @@ function metric(r){
  return ['Outcome',null,''];
 }
 function val(v,n=2){return has(v)?safe(fmtNum(v,n)):nil}
-// Overall Intelligence in whole points: its sampling error is about ±1.5 points at 95%, so a decimal would claim more
-// than it measures (Can #23294, jack #23292)
-function scoreDigits(r,n){return r.section==='Overall Intelligence'?0:n}
 function ciValue(r){
  if(r.ciText)return r.ciText;
  if(r.ci){const k=r.ciScale==='fraction'?100:1;return r.ci.map(x=>fmtNum(x*k,2)+(k===100?'%':'')).join(' – ')}
@@ -572,7 +569,7 @@ function resultSurface(f){
   const primary=metric(one);
   const signed=primary[2]===' pp';
   const scale=signed?Math.max(1,...f.rows.map(r=>Math.abs(metric(r)[1]||0))):primary[2]===' PR'?Math.max(1,...f.rows.map(r=>Number(r.err)||0)):100;
-  content='<p class="smallnote chartHint">'+safe(measure)+' · '+(primary[2]===' PR'?'lower is better':'published scale')+'</p>'+rows.map(r=>{const [label,v,u]=metric(r);const width=v===null||label!==measure?0:Math.min(signed?50:100,Math.abs(v)/scale*(signed?50:100));const pos=signed?(v<0?'right:50%;':'left:50%;'):'';return '<div class="chartRow"><div>'+recButton(r)+'</div><div class="miniBar '+(signed?'signedBar':'')+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+pos+barColor(r)+'width:'+width+'%"></span></div><span class="value">'+(v===null?nil:val(v,scoreDigits(r,1))+safe(u===' pp'?' points':u))+'</span>'+checkbox(r)+'</div>'}).join('')
+  content='<p class="smallnote chartHint">'+safe(measure)+' · '+(primary[2]===' PR'?'lower is better':'published scale')+'</p>'+rows.map(r=>{const [label,v,u]=metric(r);const width=v===null||label!==measure?0:Math.min(signed?50:100,Math.abs(v)/scale*(signed?50:100));const pos=signed?(v<0?'right:50%;':'left:50%;'):'';return '<div class="chartRow"><div>'+recButton(r)+'</div><div class="miniBar '+(signed?'signedBar':'')+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+pos+barColor(r)+'width:'+width+'%"></span></div><span class="value">'+(v===null?nil:val(v,1)+safe(u===' pp'?' points':u))+'</span>'+checkbox(r)+'</div>'}).join('')
  }else{
   const md=s.layout==='metrics';
   const candidates=roster;
@@ -597,7 +594,7 @@ function resultSurface(f){
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
     const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
     if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
-    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):val(m,scoreDigits(r,r.lowMetric?.digits??1))+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
+    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):val(m,r.lowMetric?.digits??1)+(u==='%'?'%':u===' pp'?' points':''))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
  }
@@ -616,7 +613,7 @@ function metricEntries(r){
  const hint=(...items)=>items.filter(Boolean).join(' · ');
  return [
  entry('Raw accuracy',p(r.acc),has(r.right)&&has(r.n)?fmtNum(r.right,2)+' / '+fmtNum(r.n,0):null),
- entry(r.indexLabel||r.besideLabel||'Normalized score',has(r.norm)?fmtNum(r.norm,scoreDigits(r,2)):null,r.normLabel||'0 = chance, 100 = every answer right; below chance is negative'),
+ entry(r.indexLabel||r.besideLabel||'Normalized score',has(r.norm)?fmtNum(r.norm,2):null,r.normLabel||'0 = chance, 100 = every answer right; below chance is negative'),
  entry(r.rankType||'Published rank',r.rank),entry('Confidence interval',ciValue(r),r.ciType),
  entry('Cost',m.cost.value,hint(m.cost.scope,m.cost.unit,m.cost.basis)),
  entry('Latency',m.time.value,hint(m.time.scope,m.time.basis)),
