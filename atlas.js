@@ -468,6 +468,9 @@ function usageCell(r,m,extended=false){
  return '<td class="usageCell"><strong>'+safe(m.value)+'</strong>'+notes.map(n=>'<span>'+safe(n)+'</span>').join('')+'</td>';
 }
 function usageColumns(r,extended=false){
+ // Overall Intelligence's decision rows: the main table points to the per-benchmark figures (they mix API and GPU
+ // estimates and request setups); the Cost & latency view and the details carry the numbers (zeki #23252)
+ if(r.usageRange&&!extended){const cell='<td class="usageCell"><button class="linkish" data-detail="'+safe(r.id)+'">See benchmark breakdown</button></td>';return cell+cell}
  const m=usage(r);
  return usageCell(r,m.cost,extended)+usageCell(r,m.time,extended);
 }
