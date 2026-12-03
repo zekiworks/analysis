@@ -1,0 +1,2043 @@
+{
+  "schema": "hilde-overall-intelligence-decision-six-family-scores-v1",
+  "status": "published decision-cohort six-family score rows; six complete families with equal weight are required",
+  "rules": {
+    "overall": "plain arithmetic mean of exactly six complete family scores; no five-family score or renormalization",
+    "languages": "85% mean of three separately chance-corrected five-option exams plus 15% pooled broken-question discrimination",
+    "chart_reading": "equal mean of mc-sample and mc-hard, each chance-corrected by its exact administered option-count baseline; chart-present only",
+    "chart_reading_failure_denominator": "Provider refusals, invalid outputs and unreadable outputs remain inside each fixed administered N and count as wrong."
+  },
+  "atlas_revision": "29fc45138277c6e5a443bb95767d60e0453d1f01",
+  "four_family_atlas_revision": "f8859f42c2011c25dd904b553c84b44117b147b0",
+  "rows": [
+    {
+      "row_key": "liquid-d1.3-ultra",
+      "model_key": "liquid-d1.3-ultra",
+      "display_name": "Liquid d1.3-ultra",
+      "setting": {
+        "setup_label": "Liquid d1.3-ultra",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 87.20292504570384,
+          "reason": null,
+          "components": {
+            "reading_english": 87.20292504570384
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 60.601633533672356,
+          "reason": null,
+          "components": {
+            "logic": 47.55555555555555,
+            "math": 73.64771151178917
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 32.24954565602837,
+          "reason": null,
+          "components": {
+            "normal": 37.08333333333333,
+            "broken_discrimination": 6.021276595744673,
+            "high_school_math": 33.59375
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 89.72408216529723,
+          "reason": null,
+          "components": {
+            "answer_check": 87.6752054132431,
+            "tool_choice": 85.43,
+            "finance_a": 97.0,
+            "finance_b": 96.5,
+            "finance_c_robustness_zero_weight": 90.3
+          }
+        },
+        "languages": {
+          "score_0_100": 92.84765047222965,
+          "reason": null,
+          "components": {
+            "english": 97.5120627261761,
+            "french": 96.89917311283007,
+            "german": 97.93362156663275,
+            "pooled_broken_discrimination": 66.77738360421306
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 81.57158665230466,
+          "reason": null,
+          "components": {
+            "mc-sample": 93.24765355961196,
+            "mc-hard": 69.89551974499734
+          }
+        }
+      },
+      "overall_score_0_100": 74.03290392087268,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "drex-2.0",
+      "model_key": "drex-2.0",
+      "display_name": "Drex 2.0",
+      "setting": {
+        "setup_label": "Drex 2.0",
+        "reasoning": "decision/default",
+        "repo": "nace-ai/drex-v2.0",
+        "commit": "e646674476744e3826caf62b834054151e2aba51",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 82.40402193784277,
+          "reason": null,
+          "components": {
+            "reading_english": 82.40402193784277
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 38.036754507628295,
+          "reason": null,
+          "components": {
+            "logic": 27.333333333333332,
+            "math": 48.740175681923255
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 26.24725177304964,
+          "reason": null,
+          "components": {
+            "normal": 32.08333333333333,
+            "broken_discrimination": 1.7872340425531874,
+            "high_school_math": 6.249999999999998
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 80.4901749637506,
+          "reason": null,
+          "components": {
+            "answer_check": 73.75543740937651,
+            "tool_choice": 75.81,
+            "finance_a": 93.90000000000002,
+            "finance_b": 94.40000000000002,
+            "finance_c_robustness_zero_weight": 86.8
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "image input unsupported by exact nace-ai/drex-v2.0@e6466744 checkpoint: released serving path drops the vision tower",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "image input unsupported by exact nace-ai/drex-v2.0@e6466744 checkpoint: released serving path drops the vision tower"
+      ]
+    },
+    {
+      "row_key": "verdin-4b-v1.1",
+      "model_key": "verdin-4b-v1.1",
+      "display_name": "Verdin-4B-v1.1",
+      "setting": {
+        "setup_label": "Verdin-4B-v1.1",
+        "reasoning": "decision/default",
+        "repo": "victorbennett/Verdin-4B-v1.1",
+        "commit": "45830d216bb7e45f43f0a482c131a7cafa6d189f",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 77.83363802559414,
+          "reason": null,
+          "components": {
+            "reading_english": 77.83363802559414
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 32.02242256125751,
+          "reason": null,
+          "components": {
+            "logic": 24.66666666666666,
+            "math": 39.37817845584835
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 14.841145833333332,
+          "reason": null,
+          "components": {
+            "normal": 17.916666666666664,
+            "broken_discrimination": 0.0,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 81.11616433059449,
+          "reason": null,
+          "components": {
+            "answer_check": 75.35041082648621,
+            "tool_choice": 81.02,
+            "finance_a": 89.90000000000002,
+            "finance_b": 87.90000000000002,
+            "finance_c_robustness_zero_weight": 79.2
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "image input unsupported by exact victorbennett/Verdin-4B-v1.1@45830d21 checkpoint: no vision tensors or image path",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "image input unsupported by exact victorbennett/Verdin-4B-v1.1@45830d21 checkpoint: no vision tensors or image path"
+      ]
+    },
+    {
+      "row_key": "bison-1",
+      "model_key": "bison-1",
+      "display_name": "Bison 31B",
+      "setting": {
+        "setup_label": "Bison 31B",
+        "reasoning": "decision/default",
+        "repo": "baselabs/bison-1",
+        "commit": "bf8350b",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 85.83180987202923,
+          "reason": null,
+          "components": {
+            "reading_english": 85.83180987202923
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 54.00762829403607,
+          "reason": null,
+          "components": {
+            "logic": 40.666666666666664,
+            "math": 67.34858992140546
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 27.450520833333332,
+          "reason": null,
+          "components": {
+            "normal": 34.166666666666664,
+            "broken_discrimination": 0.0,
+            "high_school_math": 2.3437499999999987
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 87.48811793136781,
+          "reason": null,
+          "components": {
+            "answer_check": 82.31029482841953,
+            "tool_choice": 87.93,
+            "finance_a": 93.7,
+            "finance_b": 94.2,
+            "finance_c_robustness_zero_weight": 86.8
+          }
+        },
+        "languages": {
+          "score_0_100": 92.96080874801696,
+          "reason": null,
+          "components": {
+            "english": 97.39897466827502,
+            "french": 96.96585756201652,
+            "german": 98.37868769074262,
+            "pooled_broken_discrimination": 66.77874291371526
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 80.96518680138638,
+          "reason": null,
+          "components": {
+            "mc-sample": 94.86821670530509,
+            "mc-hard": 67.06215689746767
+          }
+        }
+      },
+      "overall_score_0_100": 71.45067874669496,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "glide-2b",
+      "model_key": "glide-2b",
+      "display_name": "GLiDE 2B",
+      "setting": {
+        "setup_label": "GLiDE 2B (open)",
+        "reasoning": "decision/default",
+        "repo": "fastino/GLiDE-2B",
+        "commit": "00f122c120cdeed82284106cb77d9bab5a50ad16",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 62.52285191956125,
+          "reason": null,
+          "components": {
+            "reading_english": 62.52285191956125
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 18.13823393435044,
+          "reason": null,
+          "components": {
+            "logic": 15.333333333333329,
+            "math": 20.943134535367545
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 17.596110372340426,
+          "reason": null,
+          "components": {
+            "normal": 21.25,
+            "broken_discrimination": 0.5886524822695138,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 77.10722909618173,
+          "reason": null,
+          "components": {
+            "answer_check": 65.63557274045432,
+            "tool_choice": 85.66,
+            "finance_a": 90.2,
+            "finance_b": 77.5,
+            "finance_c_robustness_zero_weight": 31.2
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "image input unsupported by exact fastino/GLiDE-2B@00f122c1 checkpoint: no vision encoder and image requests are rejected",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "image input unsupported by exact fastino/GLiDE-2B@00f122c1 checkpoint: no vision encoder and image requests are rejected"
+      ]
+    },
+    {
+      "row_key": "glide-0.8b",
+      "model_key": "glide-0.8b",
+      "display_name": "GLiDE 0.8B",
+      "setting": {
+        "setup_label": "GLiDE 0.8B (open)",
+        "reasoning": "decision/default",
+        "repo": "fastino/GLiDE-0.8B",
+        "commit": "9eacdeec79fa48ec52a8d6f54b331376b4bbfaf0",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 50.86837294332723,
+          "reason": null,
+          "components": {
+            "reading_english": 50.86837294332723
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 13.275389120049311,
+          "reason": null,
+          "components": {
+            "logic": 11.444444444444445,
+            "math": 15.10633379565418
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 19.783854166666664,
+          "reason": null,
+          "components": {
+            "normal": 24.58333333333333,
+            "broken_discrimination": 0.0,
+            "high_school_math": 2.3437499999999987
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 69.21226147897535,
+          "reason": null,
+          "components": {
+            "answer_check": 60.77815369743836,
+            "tool_choice": 80.72,
+            "finance_a": 90.90000000000002,
+            "finance_b": 47.0,
+            "finance_c_robustness_zero_weight": 10.4
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "image input unsupported by exact fastino/GLiDE-0.8B@9eacdeec checkpoint: no vision encoder and image requests are rejected",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "image input unsupported by exact fastino/GLiDE-0.8B@9eacdeec checkpoint: no vision encoder and image requests are rejected"
+      ]
+    },
+    {
+      "row_key": "liquid-d1-2b",
+      "model_key": "liquid-d1-2b",
+      "display_name": "Liquid d1-2B",
+      "setting": {
+        "setup_label": "Liquid d1-2B (open weights)",
+        "reasoning": "decision/default",
+        "repo": "LiquidAI/d1-2B",
+        "commit": "10e7671d44e4b37700020b1eed3f594c5f2af0b4",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 57.03839122486289,
+          "reason": null,
+          "components": {
+            "reading_english": 57.03839122486289
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 17.34049930651872,
+          "reason": null,
+          "components": {
+            "logic": 13.333333333333327,
+            "math": 21.347665279704113
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 15.114539007092198,
+          "reason": null,
+          "components": {
+            "normal": 18.333333333333332,
+            "broken_discrimination": 2.985815602836883,
+            "high_school_math": 0.0
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 66.30333591106815,
+          "reason": null,
+          "components": {
+            "answer_check": 49.613339777670376,
+            "tool_choice": 75.31,
+            "finance_a": 80.1,
+            "finance_b": 79.0,
+            "finance_c_robustness_zero_weight": 39.6
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "perplexity-decider-flash-v1.3",
+      "model_key": "perplexity-decider-flash-v1.3",
+      "display_name": "Perplexity Decider Flash v1.3",
+      "setting": {
+        "setup_label": "Perplexity Decider Flash v1.3",
+        "reasoning": "decision/default",
+        "repo": "perplexity-ai/pplx-decider-flash-v1.3",
+        "commit": "d06fb3f2d97e0a52325a0d463c450cf0338f44fe",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 79.6617915904936,
+          "reason": null,
+          "components": {
+            "reading_english": 79.6617915904936
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 37.90745877639082,
+          "reason": null,
+          "components": {
+            "logic": 30.88888888888889,
+            "math": 44.926028663892744
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 13.10531914893617,
+          "reason": null,
+          "components": {
+            "normal": 16.25,
+            "broken_discrimination": 0.7021276595744697,
+            "high_school_math": 0.0
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 82.16014113098113,
+          "reason": null,
+          "components": {
+            "answer_check": 78.83035282745286,
+            "tool_choice": 83.56,
+            "finance_a": 89.09999999999998,
+            "finance_b": 81.3,
+            "finance_c_robustness_zero_weight": 63.20000000000001
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "knowline-2b-gen1",
+      "model_key": "knowline-2b-gen1",
+      "display_name": "KnowLine 2B Gen1",
+      "setting": {
+        "setup_label": "KnowLine-2B-Gen1",
+        "reasoning": "decision/default",
+        "repo": "PelaAI/KnowLine-2B-Gen1",
+        "commit": "53245d470a4ce316e32fd0d18c24e142c697f40b",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 64.12248628884825,
+          "reason": null,
+          "components": {
+            "reading_english": 64.12248628884825
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 16.880258899676374,
+          "reason": null,
+          "components": {
+            "logic": 14.666666666666666,
+            "math": 19.09385113268608
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 12.450520833333329,
+          "reason": null,
+          "components": {
+            "normal": 15.41666666666666,
+            "broken_discrimination": 0.0,
+            "high_school_math": 2.3437499999999987
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 66.01125954567424,
+          "reason": null,
+          "components": {
+            "answer_check": 61.06814886418559,
+            "tool_choice": 71.88,
+            "finance_a": 73.73333333333333,
+            "finance_b": 59.73333333333333,
+            "finance_c_robustness_zero_weight": 26.866666666666664
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "chinese-decision-pointer-4b",
+      "model_key": "chinese-decision-pointer-4b",
+      "display_name": "Chinese Decision Pointer 4B",
+      "setting": {
+        "setup_label": "Chinese Decision Pointer 4B",
+        "reasoning": "decision/default",
+        "repo": "quincyqiang/chinese-decision-pointer-4b",
+        "commit": "889f23e2655e5cba1208bb17f90526092813f5f2",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 75.54844606946983,
+          "reason": null,
+          "components": {
+            "reading_english": 75.54844606946983
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 31.746725227307753,
+          "reason": null,
+          "components": {
+            "logic": 25.444444444444443,
+            "math": 38.04900601017106
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 23.093749999999996,
+          "reason": null,
+          "components": {
+            "normal": 27.499999999999993,
+            "broken_discrimination": 0.0,
+            "high_school_math": 21.875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 83.20514596423394,
+          "reason": null,
+          "components": {
+            "answer_check": 78.10536491058483,
+            "tool_choice": 85.31,
+            "finance_a": 88.90000000000002,
+            "finance_b": 86.90000000000002,
+            "finance_c_robustness_zero_weight": 70.8
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "image input unsupported by exact quincyqiang/chinese-decision-pointer-4b@889f23e2 checkpoint: text-only Qwen3_5ForCausalLM architecture",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "image input unsupported by exact quincyqiang/chinese-decision-pointer-4b@889f23e2 checkpoint: text-only Qwen3_5ForCausalLM architecture"
+      ]
+    },
+    {
+      "row_key": "fastino-glide-v1.2",
+      "model_key": "fastino-glide-v1.2",
+      "display_name": "GLiDE v1.2",
+      "setting": {
+        "setup_label": "GLiDE v1.2",
+        "reasoning": "decision/default",
+        "repo": "fastino/GLiDE",
+        "commit": "a7e4589",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 87.88848263254113,
+          "reason": null,
+          "components": {
+            "reading_english": 87.88848263254113
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 53.16042533518261,
+          "reason": null,
+          "components": {
+            "logic": 44.0,
+            "math": 62.320850670365225
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 28.90603945035461,
+          "reason": null,
+          "components": {
+            "normal": 35.416666666666664,
+            "broken_discrimination": 0.4326241134751774,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 88.08510053165779,
+          "reason": null,
+          "components": {
+            "answer_check": 84.92025132914449,
+            "tool_choice": 88.09,
+            "finance_a": 92.7,
+            "finance_b": 91.90000000000002,
+            "finance_c_robustness_zero_weight": 89.59999999999998
+          }
+        },
+        "languages": {
+          "score_0_100": 90.8349124386246,
+          "reason": null,
+          "components": {
+            "english": 96.75814234016887,
+            "french": 96.6657775406775,
+            "german": 97.8382502543235,
+            "pooled_broken_discrimination": 55.40420600217646
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 82.00221265396897,
+          "reason": null,
+          "components": {
+            "mc-sample": 94.46307591888181,
+            "mc-hard": 69.54134938905614
+          }
+        }
+      },
+      "overall_score_0_100": 71.81286217372161,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "clef-omni",
+      "model_key": "clef-omni",
+      "display_name": "Clef-Omni",
+      "setting": {
+        "setup_label": "Clef-Omni",
+        "reasoning": "decision/default",
+        "repo": "Cloudflare/clef-omni",
+        "commit": "f32dfc0",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 76.00548446069469,
+          "reason": null,
+          "components": {
+            "reading_english": 76.00548446069469
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 42.42402527353983,
+          "reason": null,
+          "components": {
+            "logic": 30.44444444444444,
+            "math": 54.40360610263523
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 19.475820035460995,
+          "reason": null,
+          "components": {
+            "normal": 22.916666666666668,
+            "broken_discrimination": 2.929078014184383,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 71.15420686321895,
+          "reason": null,
+          "components": {
+            "answer_check": 68.97051715804737,
+            "tool_choice": 72.62,
+            "finance_a": 88.09999999999998,
+            "finance_b": 57.1,
+            "finance_c_robustness_zero_weight": 26.399999999999995
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "perplexity-decider-27b-v1.3",
+      "model_key": "perplexity-decider-27b-v1.3",
+      "display_name": "Perplexity Decider 27B v1.3",
+      "setting": {
+        "setup_label": "Perplexity Decider 27B v1.3",
+        "reasoning": "decision/default",
+        "repo": "perplexity-ai/pplx-decider-v1.3",
+        "commit": "9c2ebb2",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 86.97440585009142,
+          "reason": null,
+          "components": {
+            "reading_english": 86.97440585009142
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 54.52966558791802,
+          "reason": null,
+          "components": {
+            "logic": 43.44444444444444,
+            "math": 65.61488673139159
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 16.036458333333332,
+          "reason": null,
+          "components": {
+            "normal": 19.166666666666664,
+            "broken_discrimination": 0.0,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 88.66109183180279,
+          "reason": null,
+          "components": {
+            "answer_check": 86.22522957950699,
+            "tool_choice": 85.92,
+            "finance_a": 94.90000000000002,
+            "finance_b": 94.40000000000002,
+            "finance_c_robustness_zero_weight": 91.7
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "clef",
+      "model_key": "clef",
+      "display_name": "Clef",
+      "setting": {
+        "setup_label": "Clef",
+        "reasoning": "decision/default",
+        "repo": "Cloudflare/clef",
+        "commit": "2f3de3d",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 83.3180987202925,
+          "reason": null,
+          "components": {
+            "reading_english": 83.3180987202925
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 32.429033749422096,
+          "reason": null,
+          "components": {
+            "logic": 25.999999999999996,
+            "math": 38.85806749884419
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 18.525110815602833,
+          "reason": null,
+          "components": {
+            "normal": 22.08333333333333,
+            "broken_discrimination": 1.0354609929077885,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 79.79815659739003,
+          "reason": null,
+          "components": {
+            "answer_check": 76.5103914934751,
+            "tool_choice": 80.13,
+            "finance_a": 91.2,
+            "finance_b": 76.5,
+            "finance_c_robustness_zero_weight": 59.70000000000001
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "elephant-1",
+      "model_key": "elephant-1",
+      "display_name": "Elephant-1",
+      "setting": {
+        "setup_label": "Elephant-1",
+        "reasoning": "decision/default",
+        "repo": "baselabs/elephant-1",
+        "commit": "b3f8a93",
+        "quantization": "BF16"
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 81.7184643510055,
+          "reason": null,
+          "components": {
+            "reading_english": 81.7184643510055
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 42.34373555247342,
+          "reason": null,
+          "components": {
+            "logic": 33.0,
+            "math": 51.68747110494684
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 30.78385416666667,
+          "reason": null,
+          "components": {
+            "normal": 38.333333333333336,
+            "broken_discrimination": 0.0,
+            "high_school_math": 2.3437499999999987
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 85.15115418076367,
+          "reason": null,
+          "components": {
+            "answer_check": 76.87288545190913,
+            "tool_choice": 88.04,
+            "finance_a": 93.40000000000002,
+            "finance_b": 93.2,
+            "finance_c_robustness_zero_weight": 85.40000000000002
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 4,
+        "required": 6,
+        "label": "4/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "drex-max-1.1",
+      "model_key": "drex-max-1.1",
+      "display_name": "Drex Max v1.1",
+      "setting": {
+        "setup_label": "Drex Max v1.1",
+        "reasoning": "decision/default",
+        "repo": "nace-ai/drex-max-v1.1",
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 85.6032906764168,
+          "reason": null,
+          "components": {
+            "reading_english": 85.6032906764168
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 53.027122823239324,
+          "reason": null,
+          "components": {
+            "logic": 43.44444444444444,
+            "math": 62.60980120203421
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": null,
+          "reason": "Science not available",
+          "components": {
+            "normal": null,
+            "broken_discrimination": null,
+            "high_school_math": null
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_choice": 88.54,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 6,
+        "label": "2/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "science-domain-reasoning: Science not available",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, finance_a, finance_b",
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "drex-max-v1.2",
+      "model_key": "drex-max-v1.2",
+      "display_name": "Drex Max v1.2",
+      "setting": {
+        "setup_label": "Drex Max v1.2",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 86.97440585009142,
+          "reason": null,
+          "components": {
+            "reading_english": 86.97440585009142
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 53.38280166435506,
+          "reason": null,
+          "components": {
+            "logic": 43.0,
+            "math": 63.76560332871012
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 28.267863475177307,
+          "reason": null,
+          "components": {
+            "normal": 33.333333333333336,
+            "broken_discrimination": 3.3829787234042508,
+            "high_school_math": 21.875
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 88.13910633156114,
+          "reason": null,
+          "components": {
+            "answer_check": 84.05026582890285,
+            "tool_choice": 88.58,
+            "finance_a": 93.40000000000002,
+            "finance_b": 92.90000000000002,
+            "finance_c_robustness_zero_weight": 87.5
+          }
+        },
+        "languages": {
+          "score_0_100": 90.30847570550966,
+          "reason": null,
+          "components": {
+            "english": 96.8335343787696,
+            "french": 96.19898639637236,
+            "german": 97.64750762970496,
+            "pooled_broken_discrimination": 52.99422882757592
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 82.00221265396897,
+          "reason": null,
+          "components": {
+            "mc-sample": 94.46307591888181,
+            "mc-hard": 69.54134938905614
+          }
+        }
+      },
+      "overall_score_0_100": 71.51247761344392,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": [],
+      "public_caveats": [
+        "The Chart reading batch was requested on 2 Dec through Nace's retired drex-max-v1.1 alias. Nace's documented forwarding rule attributes requests after 25 Nov to v1.2; the replies did not include a per-reply model version."
+      ]
+    },
+    {
+      "row_key": "celeris-1.1-decision",
+      "model_key": "celeris-1.1-decision",
+      "display_name": "Celeris-1.1 Decision",
+      "setting": {
+        "setup_label": "Celeris-1.1 Decision",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 79.6617915904936,
+          "reason": null,
+          "components": {
+            "reading_english": 79.6617915904936
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 48.215980890738166,
+          "reason": null,
+          "components": {
+            "logic": 34.11111111111111,
+            "math": 62.320850670365225
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 17.371564716312054,
+          "reason": null,
+          "components": {
+            "normal": 20.416666666666664,
+            "broken_discrimination": 2.2340425531914843,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 80.54419284678589,
+          "reason": null,
+          "components": {
+            "answer_check": 71.07298211696472,
+            "tool_choice": 85.05,
+            "finance_a": 83.23333333333333,
+            "finance_b": 94.10000000000001,
+            "finance_c_robustness_zero_weight": 88.2
+          }
+        },
+        "languages": {
+          "score_0_100": 85.2508703506792,
+          "reason": null,
+          "components": {
+            "english": 93.51628468033776,
+            "french": 93.36489730594823,
+            "german": 94.8499491353001,
+            "pooled_broken_discrimination": 36.180332441532
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 72.66504599457573,
+          "reason": null,
+          "components": {
+            "mc-sample": 89.60138648180242,
+            "mc-hard": 55.728705507349034
+          }
+        }
+      },
+      "overall_score_0_100": 63.95157439826411,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "inception-mercury-decide",
+      "model_key": "inception-mercury-decide",
+      "display_name": "Mercury Decide",
+      "setting": {
+        "setup_label": "Mercury Decide",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 82.17550274223035,
+          "reason": null,
+          "components": {
+            "reading_english": 82.17550274223035
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 36.598243180767454,
+          "reason": null,
+          "components": {
+            "logic": 31.33333333333333,
+            "math": 41.86315302820157
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": null,
+          "reason": "Science not available",
+          "components": {
+            "normal": null,
+            "broken_discrimination": null,
+            "high_school_math": null
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": null,
+          "reason": "missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b",
+          "components": {
+            "answer_check": null,
+            "tool_choice": null,
+            "finance_a": null,
+            "finance_b": null,
+            "finance_c_robustness_zero_weight": null
+          }
+        },
+        "languages": {
+          "score_0_100": null,
+          "reason": "Languages not available",
+          "components": {
+            "english": null,
+            "french": null,
+            "german": null,
+            "pooled_broken_discrimination": null
+          }
+        },
+        "chart-reading": {
+          "score_0_100": null,
+          "reason": "Chart reading not available",
+          "components": {
+            "mc-sample": null,
+            "mc-hard": null
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 2,
+        "required": 6,
+        "label": "2/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "science-domain-reasoning: Science not available",
+        "decision-reliability-tools: missing or incomplete Decisions & tools components: answer_check, tool_choice, finance_a, finance_b",
+        "Setting identity is not verified across all required families.",
+        "Languages not available",
+        "Chart reading not available"
+      ]
+    },
+    {
+      "row_key": "gpt-6-luna-decision",
+      "model_key": "gpt-6-luna",
+      "display_name": "GPT-6 Luna",
+      "setting": {
+        "setup_label": "GPT-6 Luna (Decisions API)",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 80.11882998171845,
+          "reason": null,
+          "components": {
+            "reading_english": 80.11882998171845
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": null,
+          "reason": "missing Logic & Math components: math",
+          "components": {
+            "logic": 21.111111111111107,
+            "math": null
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 11.376950354609928,
+          "reason": null,
+          "components": {
+            "normal": 14.166666666666666,
+            "broken_discrimination": 0.2907801418439604,
+            "high_school_math": 0.0
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 76.19117786370228,
+          "reason": null,
+          "components": {
+            "answer_check": 73.32044465925567,
+            "tool_choice": 68.06,
+            "finance_a": 90.40000000000002,
+            "finance_b": 85.90000000000002,
+            "finance_c_robustness_zero_weight": 70.8
+          }
+        },
+        "languages": {
+          "score_0_100": 88.67832956390455,
+          "reason": null,
+          "components": {
+            "english": 93.62937273823884,
+            "french": 94.16511069618566,
+            "german": 96.05798575788401,
+            "pooled_broken_discrimination": 55.02308861833654
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 73.79376919808658,
+          "reason": null,
+          "components": {
+            "mc-sample": 86.90044790564721,
+            "mc-hard": 60.68709049052593
+          }
+        }
+      },
+      "overall_score_0_100": null,
+      "coverage": {
+        "complete": 5,
+        "required": 6,
+        "label": "5/6"
+      },
+      "eligible": false,
+      "ineligible_reasons": [
+        "formal-logic-math: missing Logic & Math components: math",
+        "Setting identity is not verified across all required families."
+      ]
+    },
+    {
+      "row_key": "liquid-d1.2",
+      "model_key": "liquid-d1.2",
+      "display_name": "Liquid d1.2",
+      "setting": {
+        "setup_label": "Liquid d1.2",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 86.28884826325411,
+          "reason": null,
+          "components": {
+            "reading_english": 86.28884826325411
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 46.66651255971644,
+          "reason": null,
+          "components": {
+            "logic": 36.44444444444444,
+            "math": 56.88858067498844
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 25.19575576241135,
+          "reason": null,
+          "components": {
+            "normal": 30.83333333333333,
+            "broken_discrimination": 0.14184397163121698,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 84.43412324794586,
+          "reason": null,
+          "components": {
+            "answer_check": 81.51280811986467,
+            "tool_choice": 78.48,
+            "finance_a": 93.26666666666667,
+            "finance_b": 95.3,
+            "finance_c_robustness_zero_weight": 82.16666666666667
+          }
+        },
+        "languages": {
+          "score_0_100": 88.4751434565812,
+          "reason": null,
+          "components": {
+            "english": 94.68486127864897,
+            "french": 94.43184849293146,
+            "german": 95.0406917599186,
+            "pooled_broken_discrimination": 53.09253126215425
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 76.73931641661629,
+          "reason": null,
+          "components": {
+            "mc-sample": 92.43737198676541,
+            "mc-hard": 61.04126084646716
+          }
+        }
+      },
+      "overall_score_0_100": 67.96661661775421,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "liquid-d1.2-ultra",
+      "model_key": "liquid-d1.2-ultra",
+      "display_name": "Liquid d1.2-ultra",
+      "setting": {
+        "setup_label": "Liquid d1.2-ultra",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 87.88848263254113,
+          "reason": null,
+          "components": {
+            "reading_english": 87.88848263254113
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 50.88264755740483,
+          "reason": null,
+          "components": {
+            "logic": 39.444444444444436,
+            "math": 62.320850670365225
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 24.115613918439717,
+          "reason": null,
+          "components": {
+            "normal": 29.166666666666664,
+            "broken_discrimination": 1.829787234042568,
+            "high_school_math": 10.156249999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 89.26609038182696,
+          "reason": null,
+          "components": {
+            "answer_check": 86.44272595456741,
+            "tool_choice": 84.33,
+            "finance_a": 97.7,
+            "finance_b": 98.23333333333333,
+            "finance_c_robustness_zero_weight": 92.40000000000002
+          }
+        },
+        "languages": {
+          "score_0_100": 91.91347616547121,
+          "reason": null,
+          "components": {
+            "english": 97.39897466827502,
+            "french": 96.53240864230462,
+            "german": 97.52034587995931,
+            "pooled_broken_discrimination": 62.23657485434568
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 78.32546216574914,
+          "reason": null,
+          "components": {
+            "mc-sample": 94.19298206126629,
+            "mc-hard": 62.45794227023199
+          }
+        }
+      },
+      "overall_score_0_100": 70.39862880357217,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "subq-snap-1.2",
+      "model_key": "subq-snap-1.2",
+      "display_name": "SubQ Snap 1.2",
+      "setting": {
+        "setup_label": "SubQ Snap 1.2",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 85.14625228519196,
+          "reason": null,
+          "components": {
+            "reading_english": 85.14625228519196
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 51.993604561565725,
+          "reason": null,
+          "components": {
+            "logic": 43.11111111111111,
+            "math": 60.87609801202034
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 15.784485815602835,
+          "reason": null,
+          "components": {
+            "normal": 18.333333333333332,
+            "broken_discrimination": 5.368794326241133,
+            "high_school_math": 6.249999999999998
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 88.8051005316578,
+          "reason": null,
+          "components": {
+            "answer_check": 84.92025132914449,
+            "tool_choice": 85.44,
+            "finance_a": 96.5,
+            "finance_b": 98.2,
+            "finance_c_robustness_zero_weight": 93.09999999999998
+          }
+        },
+        "languages": {
+          "score_0_100": 88.85298506759126,
+          "reason": null,
+          "components": {
+            "english": 96.53196622436671,
+            "french": 95.86556415044011,
+            "german": 96.53484231943033,
+            "pooled_broken_discrimination": 46.592085361493815
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 78.84016466573914,
+          "reason": null,
+          "components": {
+            "mc-sample": 94.86821670530509,
+            "mc-hard": 62.81211262617318
+          }
+        }
+      },
+      "overall_score_0_100": 68.23709882122479,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "microsoft-decision-1.1",
+      "model_key": "microsoft-decision-1.1",
+      "display_name": "Microsoft-Decision-1.1",
+      "setting": {
+        "setup_label": "Microsoft-Decision-1.1",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 81.94698354661791,
+          "reason": null,
+          "components": {
+            "reading_english": 81.94698354661791
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 49.83587609801202,
+          "reason": null,
+          "components": {
+            "logic": 38.333333333333336,
+            "math": 61.3384188626907
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 25.589572251773046,
+          "reason": null,
+          "components": {
+            "normal": 30.83333333333333,
+            "broken_discrimination": 0.1631205673758851,
+            "high_school_math": 17.968749999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 83.44009714838086,
+          "reason": null,
+          "components": {
+            "answer_check": 85.42774287095214,
+            "tool_choice": 75.43,
+            "finance_a": 86.90000000000002,
+            "finance_b": 90.7,
+            "finance_c_robustness_zero_weight": 86.09999999999998
+          }
+        },
+        "languages": {
+          "score_0_100": 89.14356301953198,
+          "reason": null,
+          "components": {
+            "english": 95.96652593486127,
+            "french": 95.69885302747399,
+            "german": 96.43947100712106,
+            "pooled_broken_discrimination": 50.092370187906866
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 73.11222503016185,
+          "reason": null,
+          "components": {
+            "mc-sample": 90.14157419703346,
+            "mc-hard": 56.08287586329025
+          }
+        }
+      },
+      "overall_score_0_100": 67.1780528490796,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "jev-1.14.0",
+      "model_key": "jev-1.14.0",
+      "display_name": "Jev 1.14",
+      "setting": {
+        "setup_label": "Jev 1.14.0",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 82.63254113345519,
+          "reason": null,
+          "components": {
+            "reading_english": 82.63254113345519
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 45.82424102327015,
+          "reason": null,
+          "components": {
+            "logic": 35.22222222222222,
+            "math": 56.42625982431807
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 22.505961879432625,
+          "reason": null,
+          "components": {
+            "normal": 27.083333333333332,
+            "broken_discrimination": 0.9078014184397132,
+            "high_school_math": 14.062499999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 81.83710923151281,
+          "reason": null,
+          "components": {
+            "answer_check": 83.61527307878202,
+            "tool_choice": 73.92,
+            "finance_a": 86.86666666666667,
+            "finance_b": 87.90000000000002,
+            "finance_c_robustness_zero_weight": 78.26666666666667
+          }
+        },
+        "languages": {
+          "score_0_100": 88.74921694108272,
+          "reason": null,
+          "components": {
+            "english": 94.68486127864897,
+            "french": 94.29847959455856,
+            "german": 95.42217700915565,
+            "pooled_broken_discrimination": 54.45102360719885
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 78.59424469464798,
+          "reason": null,
+          "components": {
+            "mc-sample": 91.89718427153434,
+            "mc-hard": 65.29130511776164
+          }
+        }
+      },
+      "overall_score_0_100": 66.69055248390025,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "row_key": "gemini-decision-1",
+      "model_key": "gemini-decision-1",
+      "display_name": "Gemini Decision 1",
+      "setting": {
+        "setup_label": "Gemini Decision 1",
+        "reasoning": "decision/default",
+        "repo": null,
+        "commit": null,
+        "quantization": null
+      },
+      "cohort": "decision",
+      "families": {
+        "english-comprehension-evidence": {
+          "score_0_100": 88.80255941499084,
+          "reason": null,
+          "components": {
+            "reading_english": 88.80255941499084
+          }
+        },
+        "formal-logic-math": {
+          "score_0_100": 50.86284481430113,
+          "reason": null,
+          "components": {
+            "logic": 37.55555555555555,
+            "math": 64.1701340730467
+          }
+        },
+        "science-domain-reasoning": {
+          "score_0_100": 27.089217641843966,
+          "reason": null,
+          "components": {
+            "normal": 31.66666666666666,
+            "broken_discrimination": 5.716312056737594,
+            "high_school_math": 17.968749999999996
+          }
+        },
+        "decision-reliability-tools": {
+          "score_0_100": 81.4741532141131,
+          "reason": null,
+          "components": {
+            "answer_check": 77.01788303528274,
+            "tool_choice": 75.74,
+            "finance_a": 93.90000000000002,
+            "finance_b": 92.40000000000002,
+            "finance_c_robustness_zero_weight": 87.5
+          }
+        },
+        "languages": {
+          "score_0_100": 95.35227468102522,
+          "reason": null,
+          "components": {
+            "english": 97.36127864897466,
+            "french": 97.16591090957587,
+            "german": 98.028992878942,
+            "pooled_broken_discrimination": 83.07570882490445
+          }
+        },
+        "chart-reading": {
+          "score_0_100": 83.33481757940811,
+          "reason": null,
+          "components": {
+            "mc-sample": 95.00326363411286,
+            "mc-hard": 71.66637152470338
+          }
+        }
+      },
+      "overall_score_0_100": 71.15264455761373,
+      "coverage": {
+        "complete": 6,
+        "required": 6,
+        "label": "6/6"
+      },
+      "eligible": true,
+      "ineligible_reasons": []
+    }
+  ]
+}
