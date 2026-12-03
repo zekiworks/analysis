@@ -66,6 +66,13 @@ DIRECT = {"anthropic/claude-opus-5-5": "Claude Opus 5.5", "openai-codex/gpt-6.2-
           "openai-codex/gpt-6.2-astra": "GPT-6.2 Astra", "alibaba-token-plan/qwen4-max": "Qwen4 Max",
           "kimi-code/k3.1-pro": "Kimi K3.1 Pro"}
 DIRECT_PORTS = (":18996/", ":18997/", ":19007/")
+# Decision models on our GPU, one load at a time on logic's queue (logic #22753), each through its maker's own server;
+# by model id as the runner asks it: display name. Cost: GPU time at $2.49 per GPU-hour.
+LOCAL_DECISION = {"glide-v1.2": "GLiDE v1.2", "baselabs/bison-1": "Bison 31B",
+                  "pplx-decider-v1.3": "Perplexity Decider 27B v1.3", "baselabs/elephant-1": "Elephant 9B",
+                  "drex-v2.0": "Drex 2.0", "clef": "Clef", "Chinese-Decision-Pointer-4B": "Chinese Decision Pointer 4B",
+                  "pplx-decider-flash-v1.3": "Perplexity Decider Flash v1.3", "clef-omni": "Clef-Omni",
+                  "Verdin-4B-v1.1": "Verdin-4B-v1.1"}
 
 
 def setup_of(model: str, provider: str, url: str | None) -> tuple[str, str, str, str | None] | None:
@@ -78,6 +85,8 @@ def setup_of(model: str, provider: str, url: str | None) -> tuple[str, str, str,
     if model in MODELS:
         name, route = MODELS[model]
         return name, route, "chat", None
+    if model in LOCAL_DECISION and provider not in ("vllm", "vllm-plain", "copilot"):
+        return LOCAL_DECISION[model], "our GPU (logic's load, RTX PRO 6000), the maker's own server", "decision", "our GPU · decision"
     return None
 
 
