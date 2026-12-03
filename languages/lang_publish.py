@@ -48,6 +48,37 @@ MODELS = {"claude-opus-5-5": ("Claude Opus 5.5", "the Claude subscription (claud
 # Held: Kimi K3.1 Pro, Qwen4 Max and Grok 4.7 ran through the omp relay, which added omp's own harness context to every
 # request (compactor #22276, logic #22280); their runs stay in results.sqlite, unpublished until rerun on a clean route.
 NO_SWITCH = {"lfm2.5-24b-a2b", "lfm2.5-24b-a2b-tools"}  # always thinks, no off switch
+# All models (Ümit #22646). Hosted decision models through their makers' APIs, one question per request, priced at
+# list price; by (model, provider): display name, route.
+DECISION_APIS = {("d1.3-ultra", "liquid"): ("Liquid d1.3-ultra", "Liquid's Decisions API"),
+                 ("d1.2-ultra", "liquid"): ("Liquid d1.2-ultra", "Liquid's Decisions API"),
+                 ("d1.2", "liquid"): ("Liquid d1.2", "Liquid's Decisions API"),
+                 ("subq-snap-1.2", "subq"): ("SubQ Snap 1.2", "SubQ's API"),
+                 ("microsoft/microsoft-decision-1.1", "openrouter"): ("Microsoft-Decision-1.1", "OpenRouter (Azure)"),
+                 ("jev-1.14.0", "jev"): ("Jev 1.14", "TypeSafe's API"),
+                 ("gemini-decision-1", "gemini-decisions"): ("Gemini Decision 1", "Google's Decisions API"),
+                 ("celeris-1.1-decision", "celeris"): ("Celeris-1.1 Decision", "Celeris's API"),
+                 ("gpt-6-luna", "openai-decisions"): ("GPT-6 Luna", "OpenAI's Decisions API"),
+                 ("drex-max-v1.2", "nace"): ("Drex Max v1.2", "Nace.AI's API (every reply names drex-max-v1.2)")}
+# The frontier chat models through toolbench's direct subscription adapter (our prompt only, no CLI or agent context;
+# logic #22294), runner provider 'copilot' at that adapter's address; reasoning high; nothing billed.
+DIRECT = {"anthropic/claude-opus-5-5": "Claude Opus 5.5", "openai-codex/gpt-6.2-sol": "GPT-6.2 Sol",
+          "openai-codex/gpt-6.2-astra": "GPT-6.2 Astra", "alibaba-token-plan/qwen4-max": "Qwen4 Max",
+          "kimi-code/k3.1-pro": "Kimi K3.1 Pro"}
+DIRECT_PORTS = (":18996/", ":18997/", ":19007/")
+
+
+def setup_of(model: str, provider: str, url: str | None) -> tuple[str, str, str, str | None] | None:
+    """(display name, route, kind, fixed tag or None) of a run's setup, or None for a run this file does not publish."""
+    if (model, provider) in DECISION_APIS:
+        name, route = DECISION_APIS[(model, provider)]
+        return name, route, "decision", "API · decision"
+    if provider == "copilot" and model in DIRECT and any(port in (url or "") for port in DIRECT_PORTS):
+        return DIRECT[model], "the subscription through toolbench's direct adapter (our prompt only)", "chat", "high · chat · direct"
+    if model in MODELS:
+        name, route = MODELS[model]
+        return name, route, "chat", None
+    return None
 
 
 def setting(model: str, provider: str, params: dict, batch: int) -> str:
@@ -76,17 +107,17 @@ def main() -> int:
             if source is None:
                 continue
             ids = bank_ids(source)
-            for run_id, model, provider, params, batch, created in db.execute(
-                    "SELECT id, model, provider, request_params, batch_size, created_at FROM runs WHERE dataset = ? ORDER BY id",
+            for run_id, model, provider, params, batch, created, url in db.execute(
+                    "SELECT id, model, provider, request_params, batch_size, created_at, ollama_url FROM runs WHERE dataset = ? ORDER BY id",
                     (str(H / f"{source}.sqlite"),)):
-                if model not in MODELS:
+                if setup_of(model, provider, url) is None:
                     continue
                 answers = [(e, p, c) for q, e, p, c in db.execute(
                     "SELECT question_id, expected_answer, predicted_answer, correct FROM answers WHERE run_id = ?", (run_id,))
                     if ids.get(q) in keep]
                 if len(answers) != sizes[bank]:
                     continue  # a smoke test, a run still going, or one that missed questions of the checked set
-                add(setups, key, run_id, model, provider, params, batch, created, answers, db)
+                add(setups, key, run_id, model, provider, params, batch, created, answers, db, url)
     feed = {"about": ABOUT,
             "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "sets": {key: {"title": title, "options": options, "questions": sizes[bank]}
@@ -99,11 +130,11 @@ def main() -> int:
 
 
 def add(setups: dict, key: str, run_id: int, model: str, provider: str, params: str | None, batch: int | None,
-        created: str, answers: list[tuple], db: sqlite3.Connection) -> None:
+        created: str, answers: list[tuple], db: sqlite3.Connection, url: str | None = None) -> None:
     """One complete run as its setup's entry for the set (the latest complete run of the setup wins)."""
-    name, route = MODELS[model]
-    tag = setting(model, provider, json.loads(params or "{}"), batch or 1)
-    setup = setups.setdefault((name, tag), {"name": name, "tag": tag, "kind": "chat", "model": model,
+    name, route, kind, fixed = setup_of(model, provider, url)
+    tag = fixed or setting(model, provider, json.loads(params or "{}"), batch or 1)
+    setup = setups.setdefault((name, tag), {"name": name, "tag": tag, "kind": kind, "model": model,
                                             "route": f"{route}; {batch or 1} question{'s' if (batch or 1) > 1 else ''} per request",
                                             "sets": {}})
     item = {"run": run_id, "date": created[:10], "questions": len(answers),
