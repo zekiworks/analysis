@@ -445,6 +445,9 @@ function priceBasis(basis){
  return basis.length<=65?basis:'Published cost basis';
 }
 function usage(r){
+ // Overall Intelligence's decision rows: the lowest–highest of their parts' own bench figures, each part in the details;
+ // not an average of unlike benches (Ümit #23214)
+ if(r.usageRange)return {cost:{value:r.usageRange.cost,unit:r.usageRange.costUnit,basis:r.usageRange.costBasis,summary:r.usageRange.costBasis,scope:null},time:{value:r.usageRange.latency,basis:r.usageRange.latBasis,total:null,scope:null}};
  const ref=r.setupReference;
  const rate=r.unitCost||ref?.unitCost;
  const amount=rate?.value??r.cost;
