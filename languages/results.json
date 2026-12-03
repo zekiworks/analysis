@@ -1,6 +1,6 @@
 {
  "about": "ÖSYM foreign-language exam questions (KPSS-YDS, YDS, LYS-5, ÖSS: the official English, French and German booklets), five options and ÖSYM's own answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. The questions are ÖSYM's; this file holds aggregates only.",
- "updated": "2026-12-03T15:39:31+00:00",
+ "updated": "2026-12-03T16:00:24+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -1052,6 +1052,30 @@
       "input_tokens_per_problem": 480,
       "output_tokens_per_problem": 41,
       "cost_per_1000_usd": 1.3711,
+      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+     }
+    },
+    "german_broken": {
+     "run": 1859,
+     "date": "2026-12-03",
+     "questions": 3673,
+     "right": 3356,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2067,
+     "broken": 1600,
+     "broken_caught": 1289,
+     "flawed_on_intact": 1,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 1.76,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 431,
+      "output_tokens_per_problem": 39,
+      "cost_per_1000_usd": 1.2526,
       "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
     }
