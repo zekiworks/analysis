@@ -4,12 +4,12 @@
   "logic": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-logic.json",
    "published": true,
-   "seen": "2026-12-02",
+   "seen": "2026-12-03",
    "file": {
     "bench": "logic",
     "title": "Logic",
     "url": "https://zekiworks.github.io/analysis/logic/logic/",
-    "updated": "2026-12-02T21:57:10Z",
+    "updated": "2026-12-03T00:12:49Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 1,125 Logic questions right (accuracy 100%)"
@@ -84,29 +84,28 @@
       "model_key": "gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
       "display_name": "GPT-6.2 Astra",
-      "tag": "chat",
+      "tag": "high · chat · direct SDK",
       "class_label": "",
       "base_model": null,
-      "setup_label": "GPT-6.2 Astra (max)",
+      "setup_label": "GPT-6.2 Astra (direct SDK)",
       "maker": "OpenAI",
       "kind": "chat",
       "params_total": null,
       "params_active": null,
       "quantization": null,
-      "score_0_100": 96.22222222222221,
+      "score_0_100": 96.0,
       "raw": {
        "metric": "accuracy",
-       "value": 0.9697777777777777,
+       "value": 0.968,
        "questions": 1125,
        "options": 5
       },
       "calibration_error": null,
       "improvement_points": null,
       "runs": [
-       "logic:gpt-6.2-astra-max-sub_en",
-       "logic:gpt-6.2-astra-max-sub_en_dontknow"
+       "logic:gpt-6.2-astra-sdk-high_en"
       ],
-      "notes": "hosted API (the maker's service)",
+      "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: GPT-6.2 Astra (chat); no complete 'I don't know' run",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -203,38 +202,6 @@
        "logic:gpt-6.1-sol-sub_en_dontknow"
       ],
       "notes": "hosted API (the maker's service)",
-      "gpu_hours": null,
-      "gpu_cost_usd": null
-     },
-     {
-      "repo": null,
-      "commit": null,
-      "model_key": "qwen4-max",
-      "name": "Qwen4-Max",
-      "display_name": "Qwen4-Max",
-      "tag": "high · chat",
-      "class_label": "Closed · Undisclosed",
-      "base_model": null,
-      "setup_label": "Qwen4-Max",
-      "maker": "Alibaba",
-      "kind": "chat",
-      "params_total": null,
-      "params_active": null,
-      "quantization": null,
-      "score_0_100": 95.33333333333333,
-      "raw": {
-       "metric": "accuracy",
-       "value": 0.9626666666666667,
-       "questions": 1125,
-       "options": 5
-      },
-      "calibration_error": null,
-      "improvement_points": null,
-      "runs": [
-       "logic:qwen4-max_en",
-       "logic:qwen4-max_en_dontknow"
-      ],
-      "notes": "hosted API via OpenRouter; other setups of this model under its row, not in this entry: Qwen4-Max (high · chat · direct SDK)",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -362,6 +329,37 @@
        "logic:inkling-2-small_en_dontknow"
       ],
       "notes": "hosted API via OpenRouter",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "qwen4-max",
+      "name": "Qwen4-Max",
+      "display_name": "Qwen4-Max",
+      "tag": "high · chat · direct SDK",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "Qwen4-Max (direct SDK)",
+      "maker": "Alibaba",
+      "kind": "chat",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 94.55555555555556,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9564444444444444,
+       "questions": 1125,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "logic:qwen4-max-sdk-high_en"
+      ],
+      "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: Qwen4-Max (high · chat); no complete 'I don't know' run",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -3823,17 +3821,17 @@
      }
     ]
    },
-   "sha256": "16a65644c280a6b72da5e1fbbcc61c03e876b76428d7d25c38a547cccfcf602f"
+   "sha256": "8b669c34d077e94b5046ce09d7bab09cb8d42e3389ad9e8f1f934fd7cf9870ea"
   },
   "math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-math.json",
    "published": true,
-   "seen": "2026-12-02",
+   "seen": "2026-12-03",
    "file": {
     "bench": "math",
     "title": "Math",
     "url": "https://zekiworks.github.io/analysis/logic/math/",
-    "updated": "2026-12-02T21:57:10Z",
+    "updated": "2026-12-03T00:12:49Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 2,163 Math questions right (accuracy 100%)"
@@ -3845,10 +3843,10 @@
       "model_key": "qwen4-max",
       "name": "Qwen4-Max",
       "display_name": "Qwen4-Max",
-      "tag": "high · chat",
+      "tag": "high · chat · direct SDK",
       "class_label": "Closed · Undisclosed",
       "base_model": null,
-      "setup_label": "Qwen4-Max",
+      "setup_label": "Qwen4-Max (direct SDK)",
       "maker": "Alibaba",
       "kind": "chat",
       "params_total": null,
@@ -3864,10 +3862,9 @@
       "calibration_error": null,
       "improvement_points": null,
       "runs": [
-       "math:qwen4-max_en",
-       "math:qwen4-max_en_dontknow"
+       "math:qwen4-max-sdk-high_en"
       ],
-      "notes": "hosted API via OpenRouter",
+      "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: Qwen4-Max (high · chat); no complete 'I don't know' run",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -3931,38 +3928,6 @@
        "math:claude-opus-5.5-sdk-high_en"
       ],
       "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: Claude Opus 5.5 (chat); no complete 'I don't know' run",
-      "gpu_hours": null,
-      "gpu_cost_usd": null
-     },
-     {
-      "repo": null,
-      "commit": null,
-      "model_key": "gpt-6.2-astra",
-      "name": "GPT-6.2 Astra",
-      "display_name": "GPT-6.2 Astra",
-      "tag": "chat",
-      "class_label": "",
-      "base_model": null,
-      "setup_label": "GPT-6.2 Astra (max)",
-      "maker": "OpenAI",
-      "kind": "chat",
-      "params_total": null,
-      "params_active": null,
-      "quantization": null,
-      "score_0_100": 99.65325936199723,
-      "raw": {
-       "metric": "accuracy",
-       "value": 0.9972260748959778,
-       "questions": 2163,
-       "options": 5
-      },
-      "calibration_error": null,
-      "improvement_points": null,
-      "runs": [
-       "math:gpt-6.2-astra-max-sub_en",
-       "math:gpt-6.2-astra-max-sub_en_dontknow"
-      ],
-      "notes": "hosted API (the maker's service)",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -4186,6 +4151,37 @@
        "math:inkling-small-64k_en_dontknow"
       ],
       "notes": "hosted API via OpenRouter",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "display_name": "GPT-6.2 Astra",
+      "tag": "high · chat · direct SDK",
+      "class_label": "",
+      "base_model": null,
+      "setup_label": "GPT-6.2 Astra (direct SDK)",
+      "maker": "OpenAI",
+      "kind": "chat",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 99.47988904299584,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9958391123439667,
+       "questions": 2163,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "math:gpt-6.2-astra-sdk-high_en"
+      ],
+      "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: GPT-6.2 Astra (chat); no complete 'I don't know' run",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -7614,17 +7610,17 @@
      }
     ]
    },
-   "sha256": "3a4b414a304f6a25ea525d4f349c797b3b0666266984af4f48158cd552bcd57a"
+   "sha256": "0bda8ab01ed28fa2d855d6645896c94b0f76454d3559094eb213aa4cf1def97c"
   },
   "logic-math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores.json",
    "published": true,
-   "seen": "2026-12-02",
+   "seen": "2026-12-03",
    "file": {
     "bench": "logic-math",
     "title": "Logic & Math",
     "url": "https://zekiworks.github.io/analysis/logic/",
-    "updated": "2026-12-02T21:57:10Z",
+    "updated": "2026-12-03T00:12:49Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
@@ -7659,40 +7655,6 @@
        "math:gemini-4-neon-sub_en",
        "logic:gemini-4-neon-sub_en_dontknow",
        "math:gemini-4-neon-sub_en_dontknow"
-      ],
-      "notes": "hosted API (the maker's service)",
-      "gpu_hours": null,
-      "gpu_cost_usd": null
-     },
-     {
-      "repo": null,
-      "commit": null,
-      "model_key": "gpt-6.2-astra",
-      "name": "GPT-6.2 Astra",
-      "display_name": "GPT-6.2 Astra",
-      "tag": "chat",
-      "class_label": "",
-      "base_model": null,
-      "setup_label": "GPT-6.2 Astra (max)",
-      "maker": "OpenAI",
-      "kind": "chat",
-      "params_total": null,
-      "params_active": null,
-      "quantization": null,
-      "score_0_100": 98.47931873479318,
-      "raw": {
-       "metric": "accuracy",
-       "value": 0.9878345498783455,
-       "questions": 3288,
-       "options": 5
-      },
-      "calibration_error": null,
-      "improvement_points": null,
-      "runs": [
-       "logic:gpt-6.2-astra-max-sub_en",
-       "math:gpt-6.2-astra-max-sub_en",
-       "logic:gpt-6.2-astra-max-sub_en_dontknow",
-       "math:gpt-6.2-astra-max-sub_en_dontknow"
       ],
       "notes": "hosted API (the maker's service)",
       "gpu_hours": null,
@@ -7767,6 +7729,38 @@
      {
       "repo": null,
       "commit": null,
+      "model_key": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "display_name": "GPT-6.2 Astra",
+      "tag": "high · chat · direct SDK",
+      "class_label": "",
+      "base_model": null,
+      "setup_label": "GPT-6.2 Astra (direct SDK)",
+      "maker": "OpenAI",
+      "kind": "chat",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 98.28923357664232,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9863138686131386,
+       "questions": 3288,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "logic:gpt-6.2-astra-sdk-high_en",
+       "math:gpt-6.2-astra-sdk-high_en"
+      ],
+      "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: GPT-6.2 Astra (chat); no complete 'I don't know' run",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "repo": null,
+      "commit": null,
       "model_key": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
       "display_name": "Gemini 4 Carbon",
@@ -7829,40 +7823,6 @@
        "math:gpt-6.1-sol-sub_en_dontknow"
       ],
       "notes": "hosted API (the maker's service)",
-      "gpu_hours": null,
-      "gpu_cost_usd": null
-     },
-     {
-      "repo": null,
-      "commit": null,
-      "model_key": "qwen4-max",
-      "name": "Qwen4-Max",
-      "display_name": "Qwen4-Max",
-      "tag": "high · chat",
-      "class_label": "Closed · Undisclosed",
-      "base_model": null,
-      "setup_label": "Qwen4-Max",
-      "maker": "Alibaba",
-      "kind": "chat",
-      "params_total": null,
-      "params_active": null,
-      "quantization": null,
-      "score_0_100": 98.213199513382,
-      "raw": {
-       "metric": "accuracy",
-       "value": 0.985705596107056,
-       "questions": 3288,
-       "options": 5
-      },
-      "calibration_error": null,
-      "improvement_points": null,
-      "runs": [
-       "logic:qwen4-max_en",
-       "math:qwen4-max_en",
-       "logic:qwen4-max_en_dontknow",
-       "math:qwen4-max_en_dontknow"
-      ],
-      "notes": "hosted API via OpenRouter",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -7963,6 +7923,38 @@
        "math:gemini-4-hydrogen-sub_en_dontknow"
       ],
       "notes": "hosted API (the maker's service)",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "qwen4-max",
+      "name": "Qwen4-Max",
+      "display_name": "Qwen4-Max",
+      "tag": "high · chat · direct SDK",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "Qwen4-Max (direct SDK)",
+      "maker": "Alibaba",
+      "kind": "chat",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 97.9470802919708,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9835766423357665,
+       "questions": 3288,
+       "options": 5
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "logic:qwen4-max-sdk-high_en",
+       "math:qwen4-max-sdk-high_en"
+      ],
+      "notes": "hosted API (the maker's service); other setups of this model under its row, not in this entry: Qwen4-Max (high · chat); no complete 'I don't know' run",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -11570,7 +11562,7 @@
      }
     ]
    },
-   "sha256": "0463d2a37bd1b235cd672e344846a50d7dca54474a5e96dabe1a9085cfb5e038"
+   "sha256": "31aba10671962e9ad7ff11fc60eff7dfbbcd9d69b1411b5dc6129db09af7a039"
   },
   "backgammon": {
    "url": "https://zekiworks.github.io/analysis/backgammon/bench-scores.json",
@@ -13068,12 +13060,12 @@
   "grading": {
    "url": "https://zekiworks.github.io/analysis/grading/bench-scores.json",
    "published": true,
-   "seen": "2026-12-02",
+   "seen": "2026-12-03",
    "file": {
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-02T17:13:22Z",
+    "updated": "2026-12-03T08:21:13Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -13469,6 +13461,34 @@
       ],
       "notes": "OpenRouter thinkingmachines/inkling-2-small (paid per token; providers with no data retention and no training on inputs), reasoning at the route's default; billed per token at OpenRouter's list price; one question per request, 1 request at a time (latency not comparable across different concurrency); list prices $0.30 per 1M input and $1.00 per 1M output tokens (OpenRouter, 16 Nov); answered by OpenRouter's providers Together 1,104, Cloudflare 317, PrimeIntellect 242, Nebius 201, DeepInfra 179, Modal 26; OpenRouter's reported charges for the 2,069 billed requests of this model: $2.8921 (actual billing, distinct from the list-price figure); thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
       "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "Qwen3.8-27B",
+      "display_name": "Qwen3.8-27B",
+      "tag": "thinking on, effort low · chat",
+      "model_key": "qwen3.8-27b",
+      "maker": "Alibaba",
+      "kind": "chat",
+      "repo": "Qwen/Qwen3.8-27B",
+      "commit": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "params_total": 27.0,
+      "params_active": 27.0,
+      "quantization": "BF16",
+      "score_0_100": 86.1527307878202,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9076848719188013,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-qwen3.8-27b-v1"
+      ],
+      "notes": "Qwen/Qwen3.8-27B@1d4bf0f2, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Science, ÖSYM sets) during the run, so its latency and GPU time are shared-load figures; thinking on, effort low; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+      "gpu_hours": 0.44086682159045204,
       "gpu_cost_usd": null
      },
      {
@@ -15210,6 +15230,34 @@
        }
       ],
       "invalid_rate_mean": 0.000644433703882713
+     },
+     {
+      "name": "LFM2.5-24B-A2B",
+      "display_name": "LFM2.5-24B-A2B",
+      "tag": "thinking on (no off mode) · chat",
+      "model_key": "lfm2.5-24b-a2b",
+      "maker": "Liquid AI",
+      "kind": "chat",
+      "repo": "LiquidAI/LFM2.5-24B-A2B",
+      "commit": "1769516ac588c4c558089c94f27d96b0dc67b183",
+      "params_total": 24.0,
+      "params_active": 2.45,
+      "quantization": "BF16",
+      "score_0_100": 75.42290961817301,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8361527307878202,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-lfm2.5-24b-a2b-v1"
+      ],
+      "notes": "LiquidAI/LFM2.5-24B-A2B@1769516a, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Science, ÖSYM sets) during the run, so its latency and GPU time are shared-load figures; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+      "gpu_hours": 1.545998633406083,
+      "gpu_cost_usd": null
      },
      {
       "name": "Verdin-4B-v1.1",
@@ -18017,18 +18065,18 @@
      }
     ]
    },
-   "sha256": "e53681664dfe4d3e8106c6d2021ee813963981e334afc1fc66e16e20fa71c4b2"
+   "sha256": "f849a3fe3758143c013b772830bea26303afee3440196d66638d5fabb21736b2"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
    "published": true,
-   "seen": "2026-12-02",
+   "seen": "2026-12-03",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-02T17:13:40Z",
+    "updated": "2026-12-03T08:21:34Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "e53681664dfe4d3e8106c6d2021ee813963981e334afc1fc66e16e20fa71c4b2"
+     "sha256": "f849a3fe3758143c013b772830bea26303afee3440196d66638d5fabb21736b2"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -18376,6 +18424,29 @@
       "recall_none": 0.9035,
       "wrong_answer_recall": 0.7356,
       "false_alarm_rate": 0.0241,
+      "invalid": 0,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
+     },
+     {
+      "run": "grading:chat-qwen3.8-27b-v1",
+      "model_key": "qwen3.8-27b",
+      "latency_s_median": 20.591,
+      "latency_s_p90": 33.906,
+      "requests_in_flight": 30,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 767.1,
+      "recall_reference": 0.9459,
+      "recall_other": 0.9149,
+      "recall_none": 0.8596,
+      "wrong_answer_recall": 0.9149,
+      "false_alarm_rate": 0.0506,
       "invalid": 0,
       "probabilities": false,
       "decision_score": null,
@@ -19682,6 +19753,29 @@
        1,
        1
       ],
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
+     },
+     {
+      "run": "grading:chat-lfm2.5-24b-a2b-v1",
+      "model_key": "lfm2.5-24b-a2b",
+      "latency_s_median": 70.545,
+      "latency_s_p90": 124.162,
+      "requests_in_flight": 30,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 2690.0,
+      "recall_reference": 0.9183,
+      "recall_other": 0.7508,
+      "recall_none": 0.7744,
+      "wrong_answer_recall": 0.7508,
+      "false_alarm_rate": 0.0684,
+      "invalid": 0,
       "probabilities": false,
       "decision_score": null,
       "chosen_answer_brier": null
@@ -21520,16 +21614,16 @@
      }
     ]
    },
-   "sha256": "de5da62ae6b5e38820fb112b2e50680d71313e5f64e18551a5df7ddf3a1ad69a"
+   "sha256": "5d9802c0cdd05ea15e80adeedcde7dd35bdd2a9a18aaebca717b021abc4b476d"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
    "published": true,
-   "seen": "2026-12-02",
+   "seen": "2026-12-03",
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "e53681664dfe4d3e8106c6d2021ee813963981e334afc1fc66e16e20fa71c4b2",
+    "feed_sha256": "f849a3fe3758143c013b772830bea26303afee3440196d66638d5fabb21736b2",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -21561,7 +21655,9 @@
       "liquid-d1-omni-600m": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
       "gpt-6.2-astra": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
       "claude-opus-5.5": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
-      "gpt-6.2-sol": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked"
+      "gpt-6.2-sol": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
+      "qwen3.8-27b": "not run: its five consistency forms have not been asked",
+      "lfm2.5-24b-a2b": "not run: its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -22223,7 +22319,7 @@
      }
     ]
    },
-   "sha256": "e3775bb74582f1465bef3eb2a0fc8f1756fdc6f8eaf5b0670ece421ae58ea8d3"
+   "sha256": "bdc85ef64567548e93d72961889bacd191d86e94b176ba2e99f4cb6cc5d4aa6d"
   }
  }
 }
