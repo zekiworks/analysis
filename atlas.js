@@ -513,8 +513,10 @@ function ordered(rows){
  const main=r=>{const [label,v]=metric(r);return v===null?null:(label==='Error rate'||r.lowMetric?-v:v)};
  const byMain=(a,b)=>{const x=main(a),y=main(b);return x===null&&y===null?0:x===null?1:y===null?-1:y-x};
  const key=s.sort==='cost'?costValue:s.sort==='latency'?latencyValue:null;
- // Overall Intelligence: decision models, then chat models, never one ranking across them (codex #21239)
- const cohort=r=>r.section==='Overall Intelligence'?(r.modelType==='decision'?0:1):0;
+ // Overall Intelligence: decision models, then chat models, never one ranking across them (codex #21239); a group with
+ // no scored row in this view goes after one that has some, so scored rows lead (codex #23427)
+ const scoredGroups=new Set(rows.filter(r=>r.section==='Overall Intelligence'&&main(r)!==null).map(r=>r.modelType));
+ const cohort=r=>r.section==='Overall Intelligence'?(scoredGroups.has(r.modelType)?0:2)+(r.modelType==='decision'?0:1):0;
  return rows.map((r,i)=>[r,i]).sort(([a,i],[b,j])=>{
   if(cohort(a)!==cohort(b))return cohort(a)-cohort(b);
   if(key){const x=key(a),y=key(b);if(x!==null||y!==null){if(x===null)return 1;if(y===null)return -1;if(x!==y)return x-y}}
@@ -602,7 +604,11 @@ function resultSurface(f){
  }
  const heading=s.section==='Toolbench'?(roster?'Candidate setups':'Results'):s.panel==='Learning'?'Learning results':s.panel==='Learning pilot'?'Learning pilot results':'Experiment results';
  const lower=one&&(measure==='Error rate'||one.lowMetric);
- const sortNote=n&&!roster?'<span class="sortNote"><span>Sorted by</span>: <strong>'+safe(s.sort==='cost'?'Cost':s.sort==='latency'?'Latency':measure)+'</strong> · <span>'+(s.sort==='cost'?'lowest first':s.sort==='latency'?'fastest first':lower?'lowest first':'highest first')+'</span></span>':'';
+ // Overall Intelligence where no shown row has every part (e.g. the Tiny filter's decision models): say so above the
+ // table instead of 'highest first' over rows without a score (codex #23427)
+ const noneScored=s.section==='Overall Intelligence'&&n&&!f.rows.some(r=>metric(r)[1]!==null);
+ const sortNote=noneScored?'<span class="sortNote"><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('No row here has every part yet, so none has a score; each shows which parts it has.'))+'</span></span>'
+  :n&&!roster?'<span class="sortNote"><span>Sorted by</span>: <strong>'+safe(s.sort==='cost'?'Cost':s.sort==='latency'?'Latency':measure)+'</strong> · <span>'+(s.sort==='cost'?'lowest first':s.sort==='latency'?'fastest first':lower?'lowest first':'highest first')+'</span></span>':'';
  return '<div class="topline"><h2 id="resultsHeading" tabindex="-1">'+heading+' <span class="count">'+fmtNum(n,0)+'</span></h2>'+headingActions()+'</div><div class="panel"><div class="panelTools"><div class="toggleGroup">'+radio('table','Table','table')+radio('resources','Cost & latency','clock')+(s.section==='Toolbench'?'':radio('chart','Chart','chart')+radio('metrics','Metrics','filters'))+'</div>'+(pick||'')+'</div>'+(pick?'':trackTabs)+'<div class="contextStrip"><span class="dot"></span>'+labels.map(safe).join('<span class="divider">/</span>')+sortNote+'</div>'+content+(n?'<div class="pager"><span>'+((s.page-1)*pageSize+1)+'–'+Math.min(s.page*pageSize,n)+' / '+fmtNum(n,0)+' records</span><div class="actions"><button class="square" data-page="-1" aria-label="Previous page" '+(s.page===1?'disabled':'')+'>'+ic('left')+'</button><span>'+s.page+' / '+last+'</span><button class="square" data-page="1" aria-label="Next page" '+(s.page===last?'disabled':'')+'>'+ic('right')+'</button></div></div>':'')+'</div><p class="smallnote">'+(roster?'Select a candidate to inspect its eligibility and source.':'¹ Published rank or statistical tier, as the source gives it, ties included; it does not follow the sort. A dash means the source reports no value. Select a model to inspect its method and units.')+'</p>'
 }
 function selected(){return s.ids.map(id=>records.get(id)).filter(Boolean)}

@@ -34,3 +34,5 @@ Object.assign(window.hildeTurkish, {"Provider-reported charge": "Sağlayıcını
 Object.assign(window.hildeTurkish, {"Overall Intelligence": "Genel Zekâ"});
 // Language exams (Ümit #21225/#21236)
 Object.assign(window.hildeTurkish, {"Language exams": "Dil sınavları", "English": "İngilizce", "French": "Fransızca", "German": "Almanca", "English: spot the broken questions": "İngilizce: hatalı soruları bul", "French: spot the broken questions": "Fransızca: hatalı soruları bul", "German: spot the broken questions": "Almanca: hatalı soruları bul"});
+// Overall Intelligence: a view where no row has every part (codex #23427)
+Object.assign(window.hildeTurkish, {"No row here has every part yet, so none has a score; each shows which parts it has.": "Buradaki hiçbir satırda henüz bütün bölümler yok, bu yüzden hiçbirinin puanı yok; her satır hangi bölümleri olduğunu gösteriyor."});
