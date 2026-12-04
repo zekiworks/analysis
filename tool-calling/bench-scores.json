@@ -1202,7 +1202,7 @@
       "maker": "Alibaba",
       "model_key": "toolbench-2da2702c37d3a9f7",
       "name": "Qwen4-35B-A3B",
-      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU (load record sha256 9a52b560688e5482e6c51832da972a1f77a0a6706afbdc1ad263ae92ae20fe44); Served on one RTX PRO 6000 from the BF16 weights (Qwen/Qwen4-35B-A3B at c06f0c19) with vLLM's own recipe for this card: NVFP4 KV cache and MTP speculative decoding (3 draft tokens), context 69,632 tokens, server capacity 16 sequences. Thinking on (enable_thinking true; no reasoning_effort sent, so the chat template's default, high). Requests set temperature 1.0, top_p 0.95, top_k 20 (the checkpoint's own sampling), seed 0 and an output limit of 32,768 tokens; the client kept 16 requests in flight. Scored from a later complete rerun of the same task inventory (4 Dec); the first run is kept privately, with the outcomes of 30 attempts unavailable after an interruption, so neither run's outputs are claimed as first outputs. GPU time is the rerun journal's elapsed time from first to last write while three other benches shared the server; it is not exclusive GPU use, no server downtime falls inside it, and its dollar figure is a rental equivalent at $2.49/GPU hour, not a charge.",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 from the BF16 weights (Qwen/Qwen4-35B-A3B at c06f0c19) with vLLM's own recipe for this card: NVFP4 KV cache and MTP speculative decoding (3 draft tokens), context 69,632 tokens, server capacity 16 sequences. Thinking on (enable_thinking true; no reasoning_effort sent, so the chat template's default, high). Requests set temperature 1.0, top_p 0.95, top_k 20 (the checkpoint's own sampling), seed 0 and an output limit of 32,768 tokens; the client kept 16 requests in flight. Scored from a later complete rerun of the same task inventory (4 Dec); the first run is kept privately, with the outcomes of 30 attempts unavailable after an interruption, so neither run's outputs are claimed as first outputs. GPU time is the rerun journal's elapsed time from first to last write while three other benches shared the server; it is not exclusive GPU use, no server downtime falls inside it, and its dollar figure is a rental equivalent at $2.49/GPU hour, not a charge.",
       "params_active": 3.0,
       "params_total": 35.0,
       "quantization": null,
@@ -1219,6 +1219,39 @@
         "report:2da2702c37d3a9f70aacabbedb86b3af96d9c92df875a76b4dbbaaf93e70db8e"
       ],
       "score_0_100": 92.06349206349206,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 15B, 2.5B active",
+      "commit": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+      "display_name": "MiniCPM5-15B-A2.5B",
+      "gpu_cost_usd": 1.439289166666667,
+      "gpu_hours": 0.5780277777777778,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "OpenBMB",
+      "model_key": "toolbench-8c5732f6806d2766",
+      "name": "MiniCPM5-15B-A2.5B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on a shared NVIDIA DGX Spark; Served from a shared load of openbmb/MiniCPM5-15B-A2.5B@7fb38b9e (BF16) on one NVIDIA DGX Spark (GB10, 128 GB unified), vLLM nightly 0.35.0rc1.dev208, max-model-len 65536, server capacity 32 sequences, minicpm5 tool parser, qwen3 reasoning parser. Requests: thinking on (enable_thinking true), temperature 1.0, top_p 0.95 (the checkpoint's own sampling), seed 0, 1 and 2 for the three repetitions, output limit 32,768 tokens; the client kept 16 requests in flight. The server was shared with two other benches, so times are not comparable with the RTX PRO 6000 rows. Cost: the shared elapsed time (journal, first to last write) valued at the standardized $2.49 per GPU hour comparison rate; not a Spark rental quote, exclusive GPU use or a charge.",
+      "params_active": 2.5,
+      "params_total": 15.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.8928571428571429
+      },
+      "repo": "openbmb/MiniCPM5-15B-A2.5B",
+      "runs": [
+        "report:8c5732f6806d2766ba1ec4adec4fb991193af6a80c36cc00da1ad6d594561a94"
+      ],
+      "score_0_100": 89.28571428571429,
       "setup_label": "on",
       "tag": "chat"
     }
