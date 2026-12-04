@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-04T01:33:04+00:00",
+ "updated": "2026-12-04T01:39:11+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -2817,6 +2817,63 @@
       "output_tokens_per_problem": 1,
       "cost_per_1000_usd": 0.0139,
       "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
+     }
+    }
+   }
+  },
+  {
+   "name": "Perplexity Decider Flash v1.3",
+   "tag": "our GPU · decision",
+   "kind": "decision",
+   "model": "pplx-decider-flash-v1.3",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1910,
+     "date": "2026-12-04",
+     "questions": 3316,
+     "right": 3041,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.3,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 126,
+      "cost_per_1000_usd": 0.0263,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french": {
+     "run": 1911,
+     "date": "2026-12-04",
+     "questions": 3749,
+     "right": 3422,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.32,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 149,
+      "cost_per_1000_usd": 0.0275,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german": {
+     "run": 1912,
+     "date": "2026-12-04",
+     "questions": 3932,
+     "right": 3665,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 145,
+      "cost_per_1000_usd": 0.0255,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
    }
