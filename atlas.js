@@ -478,7 +478,8 @@ function usageColumns(r,extended=false){
  return usageCell(r,m.cost,extended)+usageCell(r,m.time,extended);
 }
 function usageTable(rows){
- const table=rows.map(r=>'<tr><td>'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+(r.status!=='Published'?statusTag(r):'')+'</td>'+usageColumns(r,true)+'</tr>').join('');
+ // no status or coverage text inside a results table; it is in the row's details (Ümit #23451)
+ const table=rows.map(r=>'<tr><td>'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td>'+usageColumns(r,true)+'</tr>').join('');
  return '<div class="tableScroll resourceTable"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th><th class="modelCol">Model and setup</th><th>Cost</th><th>Latency</th></tr></thead><tbody>'+table+'</tbody></table></div>';
 }
 function checkbox(r){return '<input type="checkbox" aria-label="'+safe(r.name)+' select for comparison" data-pick="'+safe(r.id)+'" '+(s.ids.includes(r.id)?'checked':'')+'>'}
@@ -595,7 +596,8 @@ function resultSurface(f){
     if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
     let main='<td class="checkCol">'+checkbox(r)+'</td>';
     if(!md)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(r.rank):missing(r,true,true))+'</td>';
-    main+='<td class="modelCol">'+recButton(r)+(r.status!=='Published'?'<span class="pill mutedPill">'+safe(r.coverageNote||r.status)+'</span>':'')+'</td>';
+    // no status or coverage text ('3/5 · missing …') inside the table: tap the model for it (Ümit #23451)
+    main+='<td class="modelCol">'+recButton(r)+'</td>';
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
     const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+val(r.norm,1)+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
     if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
