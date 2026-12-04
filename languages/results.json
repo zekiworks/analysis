@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-04T01:39:11+00:00",
+ "updated": "2026-12-04T01:45:00+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -2873,6 +2873,52 @@
       "in_flight": 1,
       "gpu_seconds": 145,
       "cost_per_1000_usd": 0.0255,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "english_broken": {
+     "run": 1913,
+     "date": "2026-12-04",
+     "questions": 3084,
+     "right": 2171,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1675,
+     "broken": 1180,
+     "broken_caught": 496,
+     "flawed_on_intact": 97,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 118,
+      "cost_per_1000_usd": 0.0265,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french_broken": {
+     "run": 1914,
+     "date": "2026-12-04",
+     "questions": 3471,
+     "right": 2431,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1765,
+     "broken": 1498,
+     "broken_caught": 666,
+     "flawed_on_intact": 53,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.33,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 144,
+      "cost_per_1000_usd": 0.0287,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
