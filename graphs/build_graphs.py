@@ -53,6 +53,16 @@ NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), 
          "mimo-v2.6-distill-qwen-9b-think": ("MiMo-V2.6-Distill-Qwen-9B", "thinking on", "our GPU, vLLM"),
          "nemotron-3.5-bolt-e4b-think": ("Nemotron 3.5 Bolt E4B (Q4_K_M)", "thinking on", "our GPU, llama.cpp (4-bit)"),
          "nemotron-3.5-bolt-e4b": ("Nemotron 3.5 Bolt E4B (Q4_K_M)", "default", "our GPU, llama.cpp (4-bit)")}
+# paid chat runs through OpenRouter at high reasoning, provider as OpenRouter routed it, recorded per reply
+# (Ümit #23490/#23495, compactor #23500)
+NAMES.update({"kimi-k3-high": ("Kimi K3", "high", "OpenRouter (provider as routed), no tools"),
+              "muse-glimmer-30b-high": ("Muse Glimmer 30B", "high", "OpenRouter (provider as routed), no tools"),
+              "ling-3.2-air-high": ("Ling-3.2-air", "high", "OpenRouter (provider as routed), no tools"),
+              "inkling-2-small-high": ("Inkling 2 Small", "high", "OpenRouter (provider as routed), no tools"),
+              "minimax-m4-high": ("MiniMax-M4", "high", "OpenRouter (provider as routed), no tools"),
+              "hy4-high": ("Hy4", "high", "OpenRouter (provider as routed), no tools"),
+              "mimo-v2.6-pro-high": ("MiMo-V2.6-Pro", "high", "OpenRouter (provider as routed), no tools"),
+              "mistral-large-4-high": ("Mistral Large 4", "high", "OpenRouter (provider as routed), no tools")})
 # a '<model>-nothink' run is its '<model>-think' model with thinking off, at the maker's non-thinking settings
 # (Ümit #20072/#20074, compactor #20076)
 NAMES.update({stem.removesuffix("-think") + "-nothink": (name, "thinking off", route)
@@ -150,6 +160,16 @@ def run_row(set_name: str, stem: str, answers: list[dict], total: int, folder: P
              ("Subscription: no tokens recorded for this run, so not priced yet" if stem in LIST_PRICES else
               "Subscription: no list price on record, so not priced") if route.startswith("subscription") else
              "Our GPU: the run's end time was not kept (its answer file was rewritten later), so its GPU time is unknown")
+    # a paid run through OpenRouter: the charge OpenRouter reported on each reply (usage.cost), averaged per question
+    # answered; the provider OpenRouter routed to is recorded per reply (Ümit #23490/#23495, compactor #23500)
+    if route.startswith("OpenRouter") and cost is None:
+        replies = folder / f"{stem}.jsonl"
+        charges = [((json.loads(line).get("usage") or {}).get("cost")) for line in replies.read_text().splitlines()
+                   if line.strip()] if replies.exists() else []
+        if charges and None not in charges:
+            cost, basis = sum(charges) / len(charges), "Billed: OpenRouter's reported charge per reply, averaged per question"
+        else:
+            basis = "OpenRouter: the run kept no charge per reply, so not priced"
     if cost is None and windowed is not None:
         cost = windowed
     if set_name == "notshown" and score.get("overall"):

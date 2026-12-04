@@ -1297,6 +1297,41 @@
   },
   {
    "set": "sample",
+   "run": "kimi-k3-high",
+   "model": "Kimi K3",
+   "setting": "high",
+   "route": "OpenRouter (provider as routed), no tools",
+   "right": 900,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.9,
+   "cut_off": 0,
+   "latency_median_s": 1.42,
+   "answer_type": {
+    "label": "92.0% of 312",
+    "number": "87.5% of 360",
+    "short_text": "86.3% of 175",
+    "yes_no": "96.1% of 153"
+   },
+   "note": "moonshotai/kimi-k3 on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23490/#23495)",
+   "params": {
+    "reasoning": {
+     "effort": "high"
+    },
+    "max_tokens": 32768,
+    "usage": {
+     "include": true
+    }
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.005614087780000001,
+   "cost_basis": "Billed: OpenRouter's reported charge per reply, averaged per question",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
    "run": "kimi-k3.1-pro",
    "model": "Kimi K3.1 Pro",
    "setting": "high",
@@ -1320,6 +1355,41 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0087902,
    "cost_basis": "Estimated: subscription run, nothing billed; the mean tokens of 50 hard-set questions re-asked with usage on the same route × OpenRouter's price for Moonshot AI's endpoint ($2 / $10 per 1M tokens, read 28 Oct 2026), all input at the full input price (no cache discount)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "muse-glimmer-30b-high",
+   "model": "Muse Glimmer 30B",
+   "setting": "high",
+   "route": "OpenRouter (provider as routed), no tools",
+   "right": 869,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.869,
+   "cut_off": 0,
+   "latency_median_s": 3.78,
+   "answer_type": {
+    "label": "92.0% of 312",
+    "number": "83.6% of 360",
+    "short_text": "81.7% of 175",
+    "yes_no": "90.2% of 153"
+   },
+   "note": "meta/muse-glimmer-30b on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23489/#23490)",
+   "params": {
+    "reasoning": {
+     "effort": "high"
+    },
+    "max_tokens": 32768,
+    "usage": {
+     "include": true
+    }
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0010237786074999999,
+   "cost_basis": "Billed: OpenRouter's reported charge per reply, averaged per question",
    "hallucination": null,
    "calibration": null,
    "caveat": null
@@ -2166,6 +2236,41 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.00040630320890635234,
    "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "muse-glimmer-30b-high",
+   "model": "Muse Glimmer 30B",
+   "setting": "high",
+   "route": "OpenRouter (provider as routed), no tools",
+   "right": 202,
+   "answered": 515,
+   "total": 515,
+   "share": 0.39223300970873787,
+   "cut_off": 0,
+   "latency_median_s": 6.59,
+   "answer_type": {
+    "label": "18.4% of 38",
+    "number": "16.0% of 81",
+    "short_text": "46.4% of 390",
+    "yes_no": "16.7% of 6"
+   },
+   "note": "meta/muse-glimmer-30b on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23489/#23490)",
+   "params": {
+    "reasoning": {
+     "effort": "high"
+    },
+    "max_tokens": 32768,
+    "usage": {
+     "include": true
+    }
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0016170985728155341,
+   "cost_basis": "Billed: OpenRouter's reported charge per reply, averaged per question",
    "hallucination": null,
    "calibration": null,
    "caveat": null
