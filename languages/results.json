@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-04T02:12:55+00:00",
+ "updated": "2026-12-04T02:18:34+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -3590,6 +3590,91 @@
       "in_flight": 1,
       "gpu_seconds": 104,
       "cost_per_1000_usd": 0.0192,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german": {
+     "run": 1932,
+     "date": "2026-12-04",
+     "questions": 3932,
+     "right": 3534,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.17,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 89,
+      "cost_per_1000_usd": 0.0157,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "english_broken": {
+     "run": 1933,
+     "date": "2026-12-04",
+     "questions": 3084,
+     "right": 1877,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1576,
+     "broken": 1180,
+     "broken_caught": 301,
+     "flawed_on_intact": 53,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.2,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 80,
+      "cost_per_1000_usd": 0.0179,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french_broken": {
+     "run": 1934,
+     "date": "2026-12-04",
+     "questions": 3471,
+     "right": 2124,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1652,
+     "broken": 1498,
+     "broken_caught": 472,
+     "flawed_on_intact": 55,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 102,
+      "cost_per_1000_usd": 0.0203,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german_broken": {
+     "run": 1935,
+     "date": "2026-12-04",
+     "questions": 3673,
+     "right": 2344,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 1816,
+     "broken": 1600,
+     "broken_caught": 528,
+     "flawed_on_intact": 52,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 96,
+      "cost_per_1000_usd": 0.0181,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
