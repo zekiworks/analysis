@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-03T08:21:13Z",
+ "updated": "2026-12-04T01:23:44Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -424,7 +424,7 @@
    "runs": [
     "grading:chat-qwen3.8-27b-v1"
    ],
-   "notes": "Qwen/Qwen3.8-27B@1d4bf0f2, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Science, ÖSYM sets) during the run, so its latency and GPU time are shared-load figures; thinking on, effort low; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+   "notes": "Qwen/Qwen3.8-27B@1d4bf0f2, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Science, language-exam sets) during the run, so its latency and GPU time are shared-load figures; thinking on, effort low; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
    "gpu_hours": 0.44086682159045204,
    "gpu_cost_usd": null
   },
@@ -2192,7 +2192,7 @@
    "runs": [
     "grading:chat-lfm2.5-24b-a2b-v1"
    ],
-   "notes": "LiquidAI/LFM2.5-24B-A2B@1769516a, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Science, ÖSYM sets) during the run, so its latency and GPU time are shared-load figures; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+   "notes": "LiquidAI/LFM2.5-24B-A2B@1769516a, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Science, language-exam sets) during the run, so its latency and GPU time are shared-load figures; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
    "gpu_hours": 1.545998633406083,
    "gpu_cost_usd": null
   },
@@ -4700,7 +4700,7 @@
    "runs": [
     "grading:chat-smollm3-3b-nothink-card-v1"
    ],
-   "notes": "HuggingFaceTB/SmolLM3-3B@a07cc9a0, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Reading, Science, ÖSYM sets) during the run, so its latency and GPU time are shared-load figures; thinking off; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 1811 of 2069 replies (88%) had no answer marker and count wrong (1 of them cut off at the 32,768-token limit); every reply kept",
+   "notes": "HuggingFaceTB/SmolLM3-3B@a07cc9a0, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); the server also answered another benchmark's requests (Reading, Science, language-exam sets) during the run, so its latency and GPU time are shared-load figures; thinking off; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 1811 of 2069 replies (88%) had no answer marker and count wrong (1 of them cut off at the 32,768-token limit); every reply kept",
    "gpu_hours": 0.22668262779262374,
    "gpu_cost_usd": null
   },
@@ -4878,7 +4878,7 @@
     "grading:chat-smollm3-3b-nothink-seed1-v1",
     "grading:chat-smollm3-3b-nothink-seed2-v1"
    ],
-   "notes": "HuggingFaceTB/SmolLM3-3B@a07cc9a0, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time from the client (latency not comparable across different concurrency); the server also answered another benchmark's requests (Reading, Science, ÖSYM sets) during the run, so its latency and GPU time are shared-load figures; mean of 3 full runs, seeds 0, 1, 2 (min-max across seeds, not a confidence interval); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; replies without an answer marker count wrong: mean rate 94% (per seed in seed_runs; cut off at the token limit per seed: 6, 6, 7); three new runs, seeds 0, 1, 2, every reply kept, with the same model, sampling settings, requests at a time and server, only the seed changed; no earlier run of this setup was published; gpu_hours is the mean of the three runs (GPU seconds per seed: 17982, 15756, 4945, at the same recorded settings; the cause of the difference is not known)",
+   "notes": "HuggingFaceTB/SmolLM3-3B@a07cc9a0, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time from the client (latency not comparable across different concurrency); the server also answered another benchmark's requests (Reading, Science, language-exam sets) during the run, so its latency and GPU time are shared-load figures; mean of 3 full runs, seeds 0, 1, 2 (min-max across seeds, not a confidence interval); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; replies without an answer marker count wrong: mean rate 94% (per seed in seed_runs; cut off at the token limit per seed: 6, 6, 7); three new runs, seeds 0, 1, 2, every reply kept, with the same model, sampling settings, requests at a time and server, only the seed changed; no earlier run of this setup was published; gpu_hours is the mean of the three runs (GPU seconds per seed: 17982, 15756, 4945, at the same recorded settings; the cause of the difference is not known)",
    "gpu_hours": 3.0724319972087253,
    "gpu_cost_usd": null,
    "accuracy_basis": "mean of 3 seeds",
