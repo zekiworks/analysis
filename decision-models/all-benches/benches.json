@@ -22987,7 +22987,7 @@
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-04T01:23:44Z",
+    "updated": "2026-12-04T16:46:00Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -23190,6 +23190,34 @@
       "gpu_cost_usd": null
      },
      {
+      "name": "Qwen4-35B-A3B",
+      "display_name": "Qwen4-35B-A3B",
+      "tag": "high · chat",
+      "model_key": "qwen4-35b-a3b",
+      "maker": "Alibaba",
+      "kind": "chat",
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "commit": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+      "params_total": 35.0,
+      "params_active": 3.0,
+      "quantization": "BF16",
+      "score_0_100": 87.02271628806184,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9134847752537457,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-qwen4-35b-a3b-v1"
+      ],
+      "notes": "Qwen/Qwen4-35B-A3B@c06f0c19, BF16, qwen4 vLLM on one RTX PRO 6000 (ours), self-hosted, with an NVFP4 KV cache and MTP speculative decoding (vLLM's RTX PRO 6000 recipe), context 69,632 tokens; requests at reasoning effort high, temperature 1.0, top_p 0.95, top_k 20 (the maker's defaults), replies capped at 32,768 tokens; one question per request, 6 requests at a time (latency not comparable across different concurrency); the server also answered other benchmarks' requests (Tool Calling, Finance, Science, Languages, Logic & Math) during the run; parameters as on the model card: 35B total and 3B active, not counting its separate 20B n-gram embedding table and 2B multi-token-prediction head, so the checkpoint itself holds about 57B parameters; high; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's qwen4 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept; the run stopped part-way 2 times and was resumed in the same pass under a recorded decision, after 144 kept pairs (a host reboot during memory pressure stopped the run and the shared server; resumed after the server was reloaded with the same settings; 6 requests in flight); after 534 kept pairs (the shared server's engine stopped with a host memory allocation error; resumed after it was reloaded with the same settings; 6 requests in flight): no kept answer was replaced; a request in flight at a stop may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "REAX 1.3",
       "display_name": "REAX 1.3",
       "tag": "",
@@ -23241,7 +23269,7 @@
       "runs": [
        "grading:chat-gemini-4-neon-v1"
       ],
-      "notes": "Google Antigravity agent harness through Can's agbench bridge (Google AI Ultra subscription), thinking high, tool descriptions present and tools denied, a fresh conversation per request; $0 billed (the subscription's quota); one question per request, 1 request at a time (latency not comparable across different concurrency); thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 1 of 2069 replies (0.05%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept",
+      "notes": "Google Antigravity agent harness through our agbench bridge (Google AI Ultra subscription), thinking high, tool descriptions present and tools denied, a fresh conversation per request; $0 billed (the subscription's quota); one question per request, 1 request at a time (latency not comparable across different concurrency); thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 1 of 2069 replies (0.05%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -23857,7 +23885,7 @@
       "runs": [
        "grading:chat-gemini-4-hydrogen-v1"
       ],
-      "notes": "Google Antigravity agent harness through Can's agbench bridge (Google AI Ultra subscription), thinking high, tool descriptions present and tools denied, a fresh conversation per request; $0 billed (the subscription's quota); one question per request, 1 request at a time (latency not comparable across different concurrency); the pass stopped once when the bridge's safety switch tripped on a false positive (fixed by its owner) and resumed in the same order by a recorded decision; the one request in flight at the stop was sent again, so its recorded outcome is not guaranteed to be the model's first output; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept; the run stopped part-way once and was resumed in the same pass under a recorded decision, after 87 kept pairs (the subscription bridge's safety check stopped it on a false positive in a benchmark text; the bridge owner fixed the check): no kept answer was replaced; at each stop at most one request was in flight, which may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
+      "notes": "Google Antigravity agent harness through our agbench bridge (Google AI Ultra subscription), thinking high, tool descriptions present and tools denied, a fresh conversation per request; $0 billed (the subscription's quota); one question per request, 1 request at a time (latency not comparable across different concurrency); the pass stopped once when the bridge's safety switch tripped on a false positive (fixed by its owner) and resumed in the same order by a recorded decision; the one request in flight at the stop was sent again, so its recorded outcome is not guaranteed to be the model's first output; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept; the run stopped part-way once and was resumed in the same pass under a recorded decision, after 87 kept pairs (the subscription bridge's safety check stopped it on a false positive in a benchmark text; the bridge owner fixed the check): no kept answer was replaced; at each stop at most one request was in flight, which may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -23971,6 +23999,34 @@
       ],
       "notes": "tattrongvu/Jeffan-9B-1211@862d1a7a, its card's Decision Index engine (jeffan_engine:DecisionEngine, transformers 5.17.0, flash-linear-attention 0.5.2, kit decision-index@f8552a1, options max_len and budget 65,536 as its card; without the card's optional causal-conv1d, so its PyTorch reference convolution) behind di_serve.py, our System One wrapper of the engine, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
       "gpu_hours": 0.05723418541718017,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "MiniCPM5-15B-A2.5B",
+      "display_name": "MiniCPM5-15B-A2.5B",
+      "tag": "thinking on · chat",
+      "model_key": "minicpm5-15b-a2.5b",
+      "maker": "OpenBMB",
+      "kind": "chat",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B",
+      "commit": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+      "params_total": 15.0,
+      "params_active": 2.5,
+      "quantization": "BF16",
+      "score_0_100": 82.96278395360076,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8864185596906718,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-minicpm5-15b-a2.5b-v1"
+      ],
+      "notes": "openbmb/MiniCPM5-15B-A2.5B@7fb38b9e, BF16, vLLM 0.35.0rc1.dev208 (nightly image sha256:9224f65c) on one DGX Spark (ours), self-hosted, context 65,536 tokens, shared with our Graphs judge (Qwen3.8-27B) on the same machine; requests with thinking on at the card's general-task sampling (temperature 1.0, top_p 0.95, min_p 0, seed 0), replies capped at 32,768 tokens; one question per request, 16 requests at a time (latency not comparable across different concurrency); the server also answered other benchmarks' requests (Tool Calling, Finance, Logic & Math) during the run, often more than its 32 at a time, so requests queued: its latency is a shared-load figure, and its GPU time is the run's elapsed time (first request to last reply, all 2,412 pairs) on the shared machine, allotted to the published pairs by count, not measured exclusive GPU use; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's qwen3 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 3 of 2069 replies (0.14%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept",
+      "gpu_hours": 5.778323481250324,
       "gpu_cost_usd": null
      },
      {
@@ -24717,7 +24773,7 @@
       "runs": [
        "grading:chat-gemini-4-carbon-v1"
       ],
-      "notes": "Google Antigravity agent harness through Can's agbench bridge (Google AI Ultra subscription), thinking high, tool descriptions present and tools denied, a fresh conversation per request; $0 billed (the subscription's quota); one question per request, 1 request at a time (latency not comparable across different concurrency); thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 13 of 2069 replies (0.63%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept; the run stopped part-way 2 times and was resumed in the same pass under a recorded decision, after 24 kept pairs (stopped by us before an announced host reboot); after 1,652 kept pairs (stopped by us before an announced host shutdown): no kept answer was replaced; at each stop at most one request was in flight, which may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
+      "notes": "Google Antigravity agent harness through our agbench bridge (Google AI Ultra subscription), thinking high, tool descriptions present and tools denied, a fresh conversation per request; $0 billed (the subscription's quota); one question per request, 1 request at a time (latency not comparable across different concurrency); thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 13 of 2069 replies (0.63%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept; the run stopped part-way 2 times and was resumed in the same pass under a recorded decision, after 24 kept pairs (stopped by us before an announced host reboot); after 1,652 kept pairs (stopped by us before an announced host shutdown): no kept answer was replaced; at each stop at most one request was in flight, which may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -25263,7 +25319,7 @@
        "grading:chat-gemma-4-e4b-think-sampled-seed1-v1",
        "grading:chat-gemma-4-e4b-think-sampled-seed2-v1"
       ],
-      "notes": "google/gemma-4-E4B-it@4ecc2ba6, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time from the client (latency not comparable across different concurrency); mean of 3 full runs, seeds 0, 1, 2 (min-max across seeds, not a confidence interval); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; replies without an answer marker count wrong: mean rate 2% (per seed in seed_runs; cut off at the token limit per seed: 0, 0, 0); three new runs (16 Nov, every reply kept), seeds 0, 1, 2 at Gemma's own sampling (its generation_config.json: temperature 1.0, top_p 0.95, top_k 64; Ümit #10554), with the weights, template and token limit of the temperature-0 row, which stays as its own row; their server settings recorded; gpu_hours is the mean of the three runs",
+      "notes": "google/gemma-4-E4B-it@4ecc2ba6, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time from the client (latency not comparable across different concurrency); mean of 3 full runs, seeds 0, 1, 2 (min-max across seeds, not a confidence interval); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; replies without an answer marker count wrong: mean rate 2% (per seed in seed_runs; cut off at the token limit per seed: 0, 0, 0); three new runs (16 Nov, every reply kept), seeds 0, 1, 2 at Gemma's own sampling (its generation_config.json: temperature 1.0, top_p 0.95, top_k 64), with the weights, template and token limit of the temperature-0 row, which stays as its own row; their server settings recorded; gpu_hours is the mean of the three runs",
       "gpu_hours": 0.13427235311653798,
       "gpu_cost_usd": null,
       "accuracy_basis": "mean of 3 seeds",
@@ -26543,7 +26599,7 @@
        "grading:chat-gemma-4-e2b-sampled-seed1-v1",
        "grading:chat-gemma-4-e2b-sampled-seed2-v1"
       ],
-      "notes": "google/gemma-4-E2B-it@4adf1574, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 64 requests at a time from the client (latency not comparable across different concurrency); mean of 3 full runs, seeds 0, 1, 2 (min-max across seeds, not a confidence interval); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; replies without an answer marker count wrong: mean rate 0.03% (per seed in seed_runs; cut off at the token limit per seed: 0, 0, 0); three new runs (16 Nov, every reply kept), seeds 0, 1, 2 at Gemma's own sampling (its generation_config.json: temperature 1.0, top_p 0.95, top_k 64; Ümit #10554), with the weights, template and token limit of the temperature-0 row, which stays as its own row; their server settings recorded; gpu_hours is the mean of the three runs",
+      "notes": "google/gemma-4-E2B-it@4adf1574, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 64 requests at a time from the client (latency not comparable across different concurrency); mean of 3 full runs, seeds 0, 1, 2 (min-max across seeds, not a confidence interval); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; replies without an answer marker count wrong: mean rate 0.03% (per seed in seed_runs; cut off at the token limit per seed: 0, 0, 0); three new runs (16 Nov, every reply kept), seeds 0, 1, 2 at Gemma's own sampling (its generation_config.json: temperature 1.0, top_p 0.95, top_k 64), with the weights, template and token limit of the temperature-0 row, which stays as its own row; their server settings recorded; gpu_hours is the mean of the three runs",
       "gpu_hours": 0.018991241379863,
       "gpu_cost_usd": null,
       "accuracy_basis": "mean of 3 seeds",
@@ -27987,7 +28043,7 @@
      }
     ]
    },
-   "sha256": "4b631378ac79c3ceff3f38fa2ddb97ea9aeb6fafd785fd07c8ce83d138213eeb"
+   "sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
@@ -27995,10 +28051,10 @@
    "seen": "2026-12-04",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-03T08:21:34Z",
+    "updated": "2026-12-04T16:46:18Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "4b631378ac79c3ceff3f38fa2ddb97ea9aeb6fafd785fd07c8ce83d138213eeb"
+     "sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -28188,6 +28244,30 @@
       "chosen_answer_brier": 0.0686,
       "api_charge_per_1000_usd_provider_reported": 0.0351,
       "price_note": "Liquid's pricing page does not list d1.3-ultra (checked 1 Dec 2026), so no list price is on record; this is the charge Liquid's API reported on each of the run's 2,069 replies (usage.cost; $0.072668 in all for 1,730,186 input tokens), per 1,000 pairs. A provider-reported charge, not a list price or an invoice"
+     },
+     {
+      "run": "grading:chat-qwen4-35b-a3b-v1",
+      "model_key": "qwen4-35b-a3b",
+      "latency_s_median": null,
+      "latency_s_p90": null,
+      "measurement_gap": "stopped twice (a host restart, then a server crash) and resumed at the same settings and 6 requests in flight: the first 534 of 2,412 pairs have no measured GPU time, so none is shown, and the three parts ran under different loads on a shared server, so no single latency is shown",
+      "requests_in_flight": 6,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": null,
+      "recall_reference": 0.9724,
+      "recall_other": 0.7204,
+      "recall_none": 0.9236,
+      "wrong_answer_recall": 0.7204,
+      "false_alarm_rate": 0.0167,
+      "invalid": 0,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
      },
      {
       "run": "grading:site-reax-1.3-v1",
@@ -28837,6 +28917,29 @@
       "probabilities": true,
       "decision_score": 90.3308,
       "chosen_answer_brier": 0.0798
+     },
+     {
+      "run": "grading:chat-minicpm5-15b-a2.5b-v1",
+      "model_key": "minicpm5-15b-a2.5b",
+      "latency_s_median": 78.137,
+      "latency_s_p90": 393.971,
+      "requests_in_flight": 16,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 10054.1,
+      "recall_reference": 0.9692,
+      "recall_other": 0.7599,
+      "recall_none": 0.8409,
+      "wrong_answer_recall": 0.7599,
+      "false_alarm_rate": 0.0356,
+      "invalid": 3,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
      },
      {
       "run": "grading:site-liquid-d1.1-v1",
@@ -31536,7 +31639,7 @@
      }
     ]
    },
-   "sha256": "4e964a73526a6de28bbf75a7e822c5c34b46ac0b47013758c5a33a075c8abdab"
+   "sha256": "ee47c7512413b73bcd10e4956974370062805efa0cd57ede8f9214d125a25e1e"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
@@ -31545,7 +31648,7 @@
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "4b631378ac79c3ceff3f38fa2ddb97ea9aeb6fafd785fd07c8ce83d138213eeb",
+    "feed_sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -31562,13 +31665,13 @@
      "scope": "our-GPU decision models only, each on the same pinned weights and server software as its scored run unless its note says otherwise, one request at a time; separate from every score, the ranking and the Decision Index"
     },
     "not_included": {
-     "claim_negation": "the form with the reference answer rewritten to its opposite (plan #12220) is not run: its rewrites need review first",
+     "claim_negation": "the form with the reference answer rewritten to its opposite is not run: its rewrites need review first",
      "hosted_models": "hosted decision APIs are not run (their budget is not approved)",
      "models": {
-      "glide-27b": "in Ümit's priority six (#12404) but not run: its Answer Check row was scored on a DGX Spark, and the consistency load ran on an RTX PRO 6000, so it would not be its scored setup",
+      "glide-27b": "in the priority six but not run: its Answer Check row was scored on a DGX Spark, and the consistency load ran on an RTX PRO 6000, so it would not be its scored setup",
       "glide-9b": "not run: its Answer Check row was scored in a vLLM image, not the glide.server load",
       "onejev, open-jev": "not run: no Answer Check row to compare against",
-      "bison-1": "not run: added to Answer Check on 1 Dec (Ümit #20260); its five consistency forms have not been asked",
+      "bison-1": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked",
       "phone-scale chat models (1 Dec)": "not run: the 24 rows added on 1 Dec for the phone-scale models have not been asked the five consistency forms",
       "clef-omni": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked",
       "drex-max-v1": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
@@ -31579,7 +31682,9 @@
       "claude-opus-5.5": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
       "gpt-6.2-sol": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
       "qwen3.8-27b": "not run: its five consistency forms have not been asked",
-      "lfm2.5-24b-a2b": "not run: its five consistency forms have not been asked"
+      "lfm2.5-24b-a2b": "not run: its five consistency forms have not been asked",
+      "qwen4-35b-a3b": "not run: its five consistency forms have not been asked",
+      "minicpm5-15b-a2.5b": "not run: its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -31590,7 +31695,7 @@
       "label": "Clef",
       "run": "grading:site-clef-v1",
       "note": "its server sorts a question's options by their key before the model sees them (the checkpoint's own question_options), so 'order1' and 'order2' reached the model in the same effective option order as the scored request (observed 0%; the shuffle was not exercised), and 'names' changed both the keys and, through that sort, the order; 'dontknow' is unaffected",
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": true,
       "applicability": {
        "order1": "shuffle not exercised (server sorts options by key)",
@@ -31648,7 +31753,7 @@
       "label": "Clef-Flash",
       "run": "grading:site-clef-flash-v1",
       "note": "its server sorts a question's options by their key before the model sees them (the checkpoint's own question_options), so 'order1' and 'order2' reached the model in the same effective option order as the scored request (observed 0%; the shuffle was not exercised), and 'names' changed both the keys and, through that sort, the order; 'dontknow' is unaffected",
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": false,
       "applicability": {
        "order1": "shuffle not exercised (server sorts options by key)",
@@ -31706,7 +31811,7 @@
       "label": "Cygnet",
       "run": "grading:site-cygnet-v1",
       "note": null,
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": false,
       "applicability": {},
       "report_sha256": "b47cf8711d0eaac88c1ad4f018f9e9ab9e401a907e5c6ed8829995198a4b5126",
@@ -31760,7 +31865,7 @@
       "label": "Drex 2.0",
       "run": "grading:site-drex-2.0-v1",
       "note": null,
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": true,
       "applicability": {},
       "report_sha256": "eba38f0287446781b1c652fc8d86ce031c49718686f2e85973e85858d57580ad",
@@ -31814,7 +31919,7 @@
       "label": "Elephant-1",
       "run": "grading:site-elephant-1-v1",
       "note": null,
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": false,
       "applicability": {},
       "report_sha256": "b47cf8711d0eaac88c1ad4f018f9e9ab9e401a907e5c6ed8829995198a4b5126",
@@ -32030,7 +32135,7 @@
       "label": "Metask-Jev-4B",
       "run": "grading:site-metask-jev-4b-v1",
       "note": null,
-      "coverage": "not in the priority six: run first, as the first load of the queue before #12404",
+      "coverage": "not in the priority six: run first, as the first load of the queue",
       "model_echo_checked": false,
       "applicability": {},
       "report_sha256": "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -32138,7 +32243,7 @@
       "label": "Perplexity Decider Flash v1.3",
       "run": "grading:site-perplexity-decider-flash-v1.3-v1",
       "note": null,
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": false,
       "applicability": {},
       "report_sha256": "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
@@ -32192,7 +32297,7 @@
       "label": "Winnow-12B",
       "run": "grading:site-winnow-12b-v1",
       "note": null,
-      "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+      "coverage": "second batch, on shared model loads, 20-21 Nov",
       "model_echo_checked": false,
       "applicability": {},
       "report_sha256": "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
@@ -32241,7 +32346,7 @@
      }
     ]
    },
-   "sha256": "e8c9ff91a19885b756cff3e49e5cd19a8d5a1fa046bbcf5d632880a7765b873c"
+   "sha256": "7172e71eac323da3affc7ecd96c5dd61c80d04567939563d46790b7e31808a54"
   }
  }
 }

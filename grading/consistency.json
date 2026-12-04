@@ -1,7 +1,7 @@
 {
  "bench": "Answer Check",
  "cohort": "no-code",
- "feed_sha256": "4b631378ac79c3ceff3f38fa2ddb97ea9aeb6fafd785fd07c8ce83d138213eeb",
+ "feed_sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140",
  "report_sha256": [
   "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
   "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -18,13 +18,13 @@
   "scope": "our-GPU decision models only, each on the same pinned weights and server software as its scored run unless its note says otherwise, one request at a time; separate from every score, the ranking and the Decision Index"
  },
  "not_included": {
-  "claim_negation": "the form with the reference answer rewritten to its opposite (plan #12220) is not run: its rewrites need review first",
+  "claim_negation": "the form with the reference answer rewritten to its opposite is not run: its rewrites need review first",
   "hosted_models": "hosted decision APIs are not run (their budget is not approved)",
   "models": {
-   "glide-27b": "in Ümit's priority six (#12404) but not run: its Answer Check row was scored on a DGX Spark, and the consistency load ran on an RTX PRO 6000, so it would not be its scored setup",
+   "glide-27b": "in the priority six but not run: its Answer Check row was scored on a DGX Spark, and the consistency load ran on an RTX PRO 6000, so it would not be its scored setup",
    "glide-9b": "not run: its Answer Check row was scored in a vLLM image, not the glide.server load",
    "onejev, open-jev": "not run: no Answer Check row to compare against",
-   "bison-1": "not run: added to Answer Check on 1 Dec (Ümit #20260); its five consistency forms have not been asked",
+   "bison-1": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked",
    "phone-scale chat models (1 Dec)": "not run: the 24 rows added on 1 Dec for the phone-scale models have not been asked the five consistency forms",
    "clef-omni": "not run: added to Answer Check on 1 Dec; its five consistency forms have not been asked",
    "drex-max-v1": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
@@ -35,7 +35,9 @@
    "claude-opus-5.5": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
    "gpt-6.2-sol": "not run: added to Answer Check on 2 Dec; its five consistency forms have not been asked",
    "qwen3.8-27b": "not run: its five consistency forms have not been asked",
-   "lfm2.5-24b-a2b": "not run: its five consistency forms have not been asked"
+   "lfm2.5-24b-a2b": "not run: its five consistency forms have not been asked",
+   "qwen4-35b-a3b": "not run: its five consistency forms have not been asked",
+   "minicpm5-15b-a2.5b": "not run: its five consistency forms have not been asked"
   }
  },
  "models": [
@@ -46,7 +48,7 @@
    "label": "Clef",
    "run": "grading:site-clef-v1",
    "note": "its server sorts a question's options by their key before the model sees them (the checkpoint's own question_options), so 'order1' and 'order2' reached the model in the same effective option order as the scored request (observed 0%; the shuffle was not exercised), and 'names' changed both the keys and, through that sort, the order; 'dontknow' is unaffected",
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": true,
    "applicability": {
     "order1": "shuffle not exercised (server sorts options by key)",
@@ -104,7 +106,7 @@
    "label": "Clef-Flash",
    "run": "grading:site-clef-flash-v1",
    "note": "its server sorts a question's options by their key before the model sees them (the checkpoint's own question_options), so 'order1' and 'order2' reached the model in the same effective option order as the scored request (observed 0%; the shuffle was not exercised), and 'names' changed both the keys and, through that sort, the order; 'dontknow' is unaffected",
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": false,
    "applicability": {
     "order1": "shuffle not exercised (server sorts options by key)",
@@ -162,7 +164,7 @@
    "label": "Cygnet",
    "run": "grading:site-cygnet-v1",
    "note": null,
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": false,
    "applicability": {},
    "report_sha256": "b47cf8711d0eaac88c1ad4f018f9e9ab9e401a907e5c6ed8829995198a4b5126",
@@ -216,7 +218,7 @@
    "label": "Drex 2.0",
    "run": "grading:site-drex-2.0-v1",
    "note": null,
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": true,
    "applicability": {},
    "report_sha256": "eba38f0287446781b1c652fc8d86ce031c49718686f2e85973e85858d57580ad",
@@ -270,7 +272,7 @@
    "label": "Elephant-1",
    "run": "grading:site-elephant-1-v1",
    "note": null,
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": false,
    "applicability": {},
    "report_sha256": "b47cf8711d0eaac88c1ad4f018f9e9ab9e401a907e5c6ed8829995198a4b5126",
@@ -486,7 +488,7 @@
    "label": "Metask-Jev-4B",
    "run": "grading:site-metask-jev-4b-v1",
    "note": null,
-   "coverage": "not in the priority six: run first, as the first load of the queue before #12404",
+   "coverage": "not in the priority six: run first, as the first load of the queue",
    "model_echo_checked": false,
    "applicability": {},
    "report_sha256": "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -594,7 +596,7 @@
    "label": "Perplexity Decider Flash v1.3",
    "run": "grading:site-perplexity-decider-flash-v1.3-v1",
    "note": null,
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": false,
    "applicability": {},
    "report_sha256": "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
@@ -648,7 +650,7 @@
    "label": "Winnow-12B",
    "run": "grading:site-winnow-12b-v1",
    "note": null,
-   "coverage": "second batch (Ümit #13241), on logic's consistency loads, 20-21 Nov",
+   "coverage": "second batch, on shared model loads, 20-21 Nov",
    "model_echo_checked": false,
    "applicability": {},
    "report_sha256": "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
