@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-04T02:07:17+00:00",
+ "updated": "2026-12-04T02:12:55+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -420,6 +420,29 @@
       "in_flight": 1,
       "gpu_seconds": 170,
       "cost_per_1000_usd": 0.0339,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german_broken": {
+     "run": 1929,
+     "date": "2026-12-04",
+     "questions": 3673,
+     "right": 2256,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 1879,
+     "broken": 1600,
+     "broken_caught": 377,
+     "flawed_on_intact": 20,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.35,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 161,
+      "cost_per_1000_usd": 0.0303,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
@@ -3527,6 +3550,47 @@
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0157,
       "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+     }
+    }
+   }
+  },
+  {
+   "name": "Verdin-4B-v1.1",
+   "tag": "our GPU · decision",
+   "kind": "decision",
+   "model": "Verdin-4B-v1.1",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1930,
+     "date": "2026-12-04",
+     "questions": 3316,
+     "right": 2863,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.17,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 74,
+      "cost_per_1000_usd": 0.0154,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french": {
+     "run": 1931,
+     "date": "2026-12-04",
+     "questions": 3749,
+     "right": 3264,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 104,
+      "cost_per_1000_usd": 0.0192,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
    }
