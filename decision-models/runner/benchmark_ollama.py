@@ -682,6 +682,21 @@ PRICES: dict[tuple[str, str], Price] = {
         "OpenRouter's price for Meta's own endpoint", "https://openrouter.ai/meta/muse-ember", "2026-11-10",
         0.10, 0.50, cached_input=0.004,
     ),
+    # Ümit's small-model set (#23489): OpenRouter's price for the endpoint each run pins (its endpoints API, read 4
+    # December 2026). None is served by its maker there; Ling-3.2-air has only Featherless (fp8), the other two
+    # DeepInfra's bf16, the full-precision weights.
+    ("openrouter-chat", "inclusionai/ling-3.2-air"): Price(
+        "OpenRouter's price for Featherless's fp8 endpoint, the only one", "https://openrouter.ai/inclusionai/ling-3.2-air",
+        "2026-12-04", 0.50, 1.00, cached_input=0.05,
+    ),
+    ("openrouter-chat", "nvidia/nemotron-3.5-lightning"): Price(
+        "OpenRouter's price for DeepInfra's bf16 endpoint", "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+        "2026-12-04", 0.06, 0.16, cached_input=0.03,
+    ),
+    ("openrouter-chat", "meta/muse-glimmer-30b"): Price(
+        "OpenRouter's price for DeepInfra's bf16 endpoint", "https://openrouter.ai/meta/muse-glimmer-30b",
+        "2026-12-04", 0.30, 1.20, cached_input=0.04,
+    ),
     # Anthropic's Claude Haiku 5.5 at OpenRouter's price for Anthropic's own endpoint, the same as Anthropic's list price
     # (its endpoints API, read 10 November 2026; project lead bus #4257: a chat model on the reading bench).
     ("openrouter-chat", "anthropic/claude-haiku-5.5"): Price(
