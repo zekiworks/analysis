@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-04T01:21:52+00:00",
+ "updated": "2026-12-04T01:27:55+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -39,7 +39,7 @@
    "tag": "our GPU · decision",
    "kind": "decision",
    "model": "baselabs/bison-1",
-   "route": "our GPU (logic's load, RTX PRO 6000), the maker's own server; 1 question per request",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
    "sets": {
     "english": {
      "run": 1824,
@@ -907,7 +907,7 @@
    "tag": "our GPU · decision",
    "kind": "decision",
    "model": "glide-2b",
-   "route": "our GPU (logic's load, a DGX Spark), the maker's own server; 1 question per request",
+   "route": "our GPU (a DGX Spark), the maker's own server; 1 question per request",
    "sets": {
     "english": {
      "run": 1860,
@@ -932,7 +932,7 @@
    "tag": "our GPU · decision",
    "kind": "decision",
    "model": "glide-v1.2",
-   "route": "our GPU (logic's load, RTX PRO 6000), the maker's own server; 1 question per request",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
    "sets": {
     "english": {
      "run": 1818,
@@ -1768,6 +1768,63 @@
    }
   },
   {
+   "name": "KnowLine 2B Gen1",
+   "tag": "our GPU · decision",
+   "kind": "decision",
+   "model": "PelaAI/KnowLine-2B-Gen1",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1904,
+     "date": "2026-12-04",
+     "questions": 3316,
+     "right": 2360,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 39,
+      "cost_per_1000_usd": 0.0081,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french": {
+     "run": 1905,
+     "date": "2026-12-04",
+     "questions": 3749,
+     "right": 2826,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 53,
+      "cost_per_1000_usd": 0.0098,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german": {
+     "run": 1906,
+     "date": "2026-12-04",
+     "questions": 3932,
+     "right": 3095,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.1,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 48,
+      "cost_per_1000_usd": 0.0084,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    }
+   }
+  },
+  {
    "name": "LFM2.5-24B-A2B",
    "tag": "thinking on (no off mode) · chat",
    "kind": "chat",
@@ -1985,6 +2042,132 @@
       "gpu_seconds": 1006,
       "cost_per_1000_usd": 0.2098,
       "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); card shared with other benches' runs"
+     }
+    }
+   }
+  },
+  {
+   "name": "Liquid d1-2B",
+   "tag": "our GPU · decision",
+   "kind": "decision",
+   "model": "LiquidAI/d1-2B",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
+   "sets": {
+    "english": {
+     "run": 1898,
+     "date": "2026-12-04",
+     "questions": 3316,
+     "right": 2144,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 41,
+      "cost_per_1000_usd": 0.0086,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french": {
+     "run": 1899,
+     "date": "2026-12-04",
+     "questions": 3749,
+     "right": 2505,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.1,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 47,
+      "cost_per_1000_usd": 0.0087,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german": {
+     "run": 1900,
+     "date": "2026-12-04",
+     "questions": 3932,
+     "right": 2784,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.11,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 57,
+      "cost_per_1000_usd": 0.01,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "english_broken": {
+     "run": 1901,
+     "date": "2026-12-04",
+     "questions": 3084,
+     "right": 1350,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1105,
+     "broken": 1180,
+     "broken_caught": 245,
+     "flawed_on_intact": 162,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 39,
+      "cost_per_1000_usd": 0.0087,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french_broken": {
+     "run": 1902,
+     "date": "2026-12-04",
+     "questions": 3471,
+     "right": 1453,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1201,
+     "broken": 1498,
+     "broken_caught": 252,
+     "flawed_on_intact": 154,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.1,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 44,
+      "cost_per_1000_usd": 0.0088,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german_broken": {
+     "run": 1903,
+     "date": "2026-12-04",
+     "questions": 3673,
+     "right": 1680,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 1396,
+     "broken": 1600,
+     "broken_caught": 284,
+     "flawed_on_intact": 145,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.09,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 49,
+      "cost_per_1000_usd": 0.0092,
+      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
    }
