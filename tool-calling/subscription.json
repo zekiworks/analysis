@@ -196,11 +196,11 @@
       },
       "input_tokens": 552752,
       "list_price": {
-        "source": "OpenRouter list price for moonshotai/kimi-k3.1-pro (the maker's API price), read 2026-12-02; input counted at the uncached rate",
-        "usd_per_m_input": 0.253,
-        "usd_per_m_output": 8.8
+        "source": "Moonshot AI's own API price (OpenRouter's moonshotai/mxfp4 endpoint for moonshotai/kimi-k3.1-pro; its highspeed tier is $4/$20), read 4 Dec 2026; input counted at the uncached rate",
+        "usd_per_m_input": 2.0,
+        "usd_per_m_output": 10.0
       },
-      "list_price_equivalent_cost_usd": 0.6514,
+      "list_price_equivalent_cost_usd": 1.6868,
       "made_up": 1,
       "median_s": 9.5,
       "model": "Kimi K3.1 Pro",
@@ -241,6 +241,65 @@
       ],
       "provider": "Alibaba token plan",
       "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_usd": 0,
+      "attempts": 186,
+      "failures": {
+        "extra_call": 3,
+        "made_up_result": 2,
+        "wrong_args": 12,
+        "wrong_tool": 2
+      },
+      "input_tokens": 609008,
+      "list_price": {
+        "source": "Moonshot AI's own API price (OpenRouter's moonshotai endpoint for moonshotai/kimi-k3), read 4 Dec 2026; input counted at the uncached rate",
+        "usd_per_m_input": 3.0,
+        "usd_per_m_output": 15.0
+      },
+      "list_price_equivalent_cost_usd": 2.7631,
+      "made_up": 2,
+      "median_s": 13.3,
+      "model": "Kimi K3",
+      "output_tokens": 62402,
+      "passed": 167,
+      "per_run": [
+        56,
+        55,
+        56
+      ],
+      "provider": "Kimi Code subscription",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_usd": 0,
+      "attempts": 186,
+      "failures": {
+        "bad_format": 5,
+        "extra_call": 16,
+        "made_up_result": 1,
+        "wrong_args": 6,
+        "wrong_tool": 16
+      },
+      "input_tokens": 838363,
+      "list_price": {
+        "source": "OpenRouter list price of qwen/qwen3.8-max-0902, read 4 Dec 2026",
+        "usd_per_m_input": 2.0,
+        "usd_per_m_output": 6.0
+      },
+      "list_price_equivalent_cost_usd": 2.2785,
+      "made_up": 1,
+      "median_s": 12.6,
+      "model": "Qwen3.8 Max",
+      "output_tokens": 100303,
+      "passed": 142,
+      "per_run": [
+        46,
+        48,
+        48
+      ],
+      "provider": "Alibaba token plan",
+      "setting": "reasoning effort xhigh (the plan's top level; 'high' not offered)"
     }
   ],
   "source": "API chat models on our subscriptions (charged $0, except Grok 4.7: xAI login billed per call, actual_charged_cost_usd null; cost = the same tokens at the maker's API list price); standard set, public tasks only (the 22 private tasks are not sent until \u00dcmit decides); three repetitions; aggregates only"
