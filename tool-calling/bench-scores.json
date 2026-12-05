@@ -1419,6 +1419,39 @@
       "score_0_100": 90.87301587301587,
       "setup_label": "on",
       "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 36B, 3B active",
+      "commit": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+      "display_name": "Qwen3.6-35B-A3B",
+      "gpu_cost_usd": 0.17872666666666667,
+      "gpu_hours": 0.07177777777777777,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "Qwen",
+      "model_key": "toolbench-48bdef848dc92aff",
+      "name": "Qwen3.6-35B-A3B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (Qwen/Qwen3.6-35B-A3B@345d467b, BF16) with vLLM v0.30.0, qwen3_coder tool and qwen3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (enable_thinking true, also the template default); temperature 1.0, top_p 0.95, top_k 20, min_p 0, presence penalty 1.5, repetition penalty 1.0 (the model card's general thinking set); seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Logic & Math runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "params_active": 3.0,
+      "params_total": 35.95,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9642857142857143
+      },
+      "repo": "Qwen/Qwen3.6-35B-A3B",
+      "runs": [
+        "report:48bdef848dc92affc9961881ba4c2b46df82f063f631eb13e448039d119e9e57"
+      ],
+      "score_0_100": 96.42857142857143,
+      "setup_label": "on",
+      "tag": "chat"
     }
   ],
   "score": {

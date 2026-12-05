@@ -448,7 +448,8 @@
     "d2aa8527d934ce4ae6e99ebde3bbc5bde24db32e5b303b5ef8cc63000de3dbe6",
     "a2ffb2544626594f79107ceea8bc77f69170492d33319392d67ace85b3d08b8b",
     "34157f1933c30b82c3ca8e042e4d60449cf202df56bb8ca87061444992d0799a",
-    "6e310775fc97222e778a47130733266fa242c24930f9a0a78bb5a7cdbe2b9854"
+    "6e310775fc97222e778a47130733266fa242c24930f9a0a78bb5a7cdbe2b9854",
+    "48bdef848dc92affc9961881ba4c2b46df82f063f631eb13e448039d119e9e57"
   ],
   "reports": [
     {
@@ -55838,6 +55839,147 @@
           "attempted": 186,
           "pass_rate": 0.9032258064516129,
           "passed": 168,
+          "scored": 186,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "args": {
+          "attempted": 42,
+          "pass_rate": 0.9761904761904762,
+          "passed": 41,
+          "scored": 42,
+          "unscored": 0
+        },
+        "multi-step": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "recovery": {
+          "attempted": 42,
+          "pass_rate": 0.8333333333333334,
+          "passed": 35,
+          "scored": 42,
+          "unscored": 0
+        },
+        "restraint": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "selection": {
+          "attempted": 42,
+          "pass_rate": 0.9761904761904762,
+          "passed": 41,
+          "scored": 42,
+          "unscored": 0
+        },
+        "single": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 36B, 3B active",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md",
+        "maker": "Qwen",
+        "params_active": 3.0,
+        "params_total": 35.95,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "gave_up_or_loop": 2,
+        "wrong_args": 2,
+        "wrong_tool": 5
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 258.4,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 14.651574169333236,
+        "median": 12.051,
+        "total": 3692.1966906719754
+      },
+      "note": "Served on one RTX PRO 6000 (Qwen/Qwen3.6-35B-A3B@345d467b, BF16) with vLLM v0.30.0, qwen3_coder tool and qwen3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (enable_thinking true, also the template default); temperature 1.0, top_p 0.95, top_k 20, min_p 0, presence penalty 1.5, repetition penalty 1.0 (the model card's general thinking set); seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Logic & Math runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "overall": {
+        "attempted": 252,
+        "pass_rate": 0.9642857142857143,
+        "passed": 243,
+        "scored": 252,
+        "unscored": 0
+      },
+      "public_attempts": 186,
+      "public_per_run": [
+        60,
+        59,
+        59
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+        "engine_tool_parser": "qwen3_coder",
+        "exact_model_id": "Qwen/Qwen3.6-35B-A3B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
+        "plan_sha256": "b3433f42c8c4e1ba2febc25fef2df6cd8816d085dcf3e2ee3d783ee616c3d658",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Qwen3.6-35B-A3B",
+        "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1128889,
+      "tracks": {
+        "original": {
+          "attempted": 126,
+          "pass_rate": 0.9603174603174603,
+          "passed": 121,
+          "scored": 126,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 126,
+          "pass_rate": 0.9682539682539683,
+          "passed": 122,
+          "scored": 126,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 66,
+          "pass_rate": 0.9848484848484849,
+          "passed": 65,
+          "scored": 66,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 186,
+          "pass_rate": 0.956989247311828,
+          "passed": 178,
           "scored": 186,
           "unscored": 0
         }

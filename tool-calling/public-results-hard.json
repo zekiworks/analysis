@@ -338,7 +338,8 @@
     "71a376317efd45b561c9da08817cd0a042b591e718dc1386c9c65ad380f4de20",
     "421cb97b30d1bf59b07de6f976428a82bddca80588ca5d67942238d86ebf09ba",
     "67f1f6d15106d9c5cc1ac4dba6336fb1938282642b6bdc526c27b0b5c5b72a3e",
-    "de1a0dd404bb139f15d312f322a416d74188de2f209cc55c1e70f366f22abde9"
+    "de1a0dd404bb139f15d312f322a416d74188de2f209cc55c1e70f366f22abde9",
+    "f74e7a0094e3ae59ac8d581767068858f8effe3938624d183ed9aa0c634714b7"
   ],
   "reports": [
     {
@@ -14565,6 +14566,7 @@
         }
       ],
       "rankable": false,
+      "row_label": "1 attempt over the context limit",
       "setup": {
         "chat_template_revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
         "engine_tool_parser": "qwen3_coder",
@@ -34956,6 +34958,144 @@
           "passed": 105,
           "scored": 108,
           "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "branching": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        },
+        "cascading-recovery": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "computed-args": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-chain": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-output": {
+          "attempted": 24,
+          "pass_rate": 0.6521739130434783,
+          "passed": 15,
+          "scored": 23,
+          "unscored": 1
+        },
+        "multi-constraint": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 36B, 3B active",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md",
+        "maker": "Qwen",
+        "params_active": 3.0,
+        "params_total": 35.95,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "bad_format": 5,
+        "wrong_args": 5
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 480.4,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 47.816922098125104,
+        "median": 42.015,
+        "total": 6885.6367821300155
+      },
+      "note": "Served on one RTX PRO 6000 (Qwen/Qwen3.6-35B-A3B@345d467b, BF16) with vLLM v0.30.0, qwen3_coder tool and qwen3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (enable_thinking true, also the template default); temperature 1.0, top_p 0.95, top_k 20, min_p 0, presence penalty 1.5, repetition penalty 1.0 (the model card's general thinking set); seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Logic & Math runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Not tiered: one of its 144 task runs is unscored. On a long-output task the server refused the request because the prompt plus the fixed 32,768-token answer budget exceeded its 69,632-token context (HTTP 400).",
+      "overall": {
+        "attempted": 144,
+        "pass_rate": 0.9300699300699301,
+        "passed": 133,
+        "scored": 143,
+        "unscored": 1
+      },
+      "public_attempts": 108,
+      "public_per_run": [
+        32,
+        33,
+        32
+      ],
+      "rankable": false,
+      "row_label": "1 attempt over the context limit",
+      "setup": {
+        "chat_template_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+        "engine_tool_parser": "qwen3_coder",
+        "exact_model_id": "Qwen/Qwen3.6-35B-A3B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
+        "plan_sha256": "b3433f42c8c4e1ba2febc25fef2df6cd8816d085dcf3e2ee3d783ee616c3d658",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Qwen3.6-35B-A3B",
+        "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+        "thinking_mode": "on"
+      },
+      "total_tokens": null,
+      "tracks": {
+        "original": {
+          "attempted": 72,
+          "pass_rate": 0.9305555555555556,
+          "passed": 67,
+          "scored": 72,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 72,
+          "pass_rate": 0.9295774647887324,
+          "passed": 66,
+          "scored": 71,
+          "unscored": 1
+        }
+      },
+      "unscored_reasons": {
+        "infrastructure": 1
+      },
+      "visibility": {
+        "private": {
+          "attempted": 36,
+          "pass_rate": 1.0,
+          "passed": 36,
+          "scored": 36,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 108,
+          "pass_rate": 0.9065420560747663,
+          "passed": 97,
+          "scored": 107,
+          "unscored": 1
         }
       }
     }

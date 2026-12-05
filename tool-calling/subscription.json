@@ -458,7 +458,6 @@
       "made_up": 0,
       "median_s": 10.3,
       "model": "Muse Spark Open",
-      "note": "no standard-set row: that run stopped at 47 of 186 attempts when two replies came back empty, without the answering-model identity the runner requires; its answers are kept privately and not scored",
       "output_tokens": 142481,
       "passed": 108,
       "per_run": [
@@ -495,6 +494,117 @@
         34
       ],
       "provider": "OpenRouter, pinned to xAI (xai)",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_basis": "subscription: no separate per-use charge",
+      "actual_charged_cost_usd": 0,
+      "attempts": 108,
+      "failures": {
+        "wrong_args": 1
+      },
+      "input_tokens": 1302068,
+      "list_price": {
+        "source": "OpenRouter list price of the moonshotai/mxfp4 endpoint for moonshotai/kimi-k3.1-pro (its highspeed tier is $4/$20), read 4 Dec 2026; input counted at the uncached rate",
+        "usd_per_m_input": 2.0,
+        "usd_per_m_output": 10.0
+      },
+      "list_price_equivalent_cost_usd": 3.3451,
+      "made_up": 0,
+      "median_s": 22.0,
+      "model": "Kimi K3.1 Pro",
+      "note": "complete rerun: the first harder-set run stopped at 11 of 108 attempts when the Kimi Code quota ran out, so those tasks were sent to the model again; the stopped run's answers are kept privately and not scored, and no first-output claim is made",
+      "output_tokens": 74094,
+      "passed": 107,
+      "per_run": [
+        36,
+        35,
+        36
+      ],
+      "provider": "Kimi Code",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_basis": "subscription: no separate per-use charge",
+      "actual_charged_cost_usd": 0,
+      "attempts": 108,
+      "failures": {
+        "bad_format": 4,
+        "wrong_args": 2
+      },
+      "input_tokens": 1283173,
+      "list_price": {
+        "source": "OpenRouter list price of the moonshotai endpoint for moonshotai/kimi-k3, read 4 Dec 2026; input counted at the uncached rate",
+        "usd_per_m_input": 3.0,
+        "usd_per_m_output": 15.0
+      },
+      "list_price_equivalent_cost_usd": 4.9746,
+      "made_up": 0,
+      "median_s": 24.8,
+      "model": "Kimi K3",
+      "note": "complete rerun: the first harder-set run stopped at 11 of 108 attempts when the Kimi Code quota ran out, so those tasks were sent to the model again; the stopped run's answers are kept privately and not scored, and no first-output claim is made",
+      "output_tokens": 75004,
+      "passed": 102,
+      "per_run": [
+        34,
+        33,
+        35
+      ],
+      "provider": "Kimi Code subscription",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_basis": "usage cost reported by OpenRouter for the run's requests; not an invoice",
+      "actual_charged_cost_usd": 8.2989,
+      "attempts": 108,
+      "failures": {
+        "wrong_args": 1
+      },
+      "input_tokens": 1504146,
+      "list_price": {
+        "source": "OpenRouter list price of the pinned Google AI Studio endpoint for google/gemini-4-carbon, read 2026-12-05",
+        "usd_per_m_input": 4.0,
+        "usd_per_m_output": 20.0
+      },
+      "list_price_equivalent_cost_usd": 9.9745,
+      "made_up": 0,
+      "median_s": 29.9,
+      "model": "Gemini 4 Carbon",
+      "note": "through OpenRouter pinned to Google AI Studio, since the GitHub Copilot quota is used up; its standard-set row went through GitHub Copilot",
+      "output_tokens": 197898,
+      "passed": 107,
+      "per_run": [
+        36,
+        35,
+        36
+      ],
+      "provider": "OpenRouter, pinned to Google AI Studio (google-ai-studio)",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_basis": "usage cost reported by OpenRouter for the run's requests; not an invoice",
+      "actual_charged_cost_usd": 4.7614,
+      "attempts": 108,
+      "failures": {},
+      "input_tokens": 1377687,
+      "list_price": {
+        "source": "OpenRouter list price of the pinned Google AI Studio endpoint for google/gemini-4-neon, read 2026-12-05",
+        "usd_per_m_input": 3.0,
+        "usd_per_m_output": 15.0
+      },
+      "list_price_equivalent_cost_usd": 5.8435,
+      "made_up": 0,
+      "median_s": 18.3,
+      "model": "Gemini 4 Neon",
+      "note": "through OpenRouter pinned to Google AI Studio, since the GitHub Copilot quota is used up; its standard-set row went through GitHub Copilot",
+      "output_tokens": 114030,
+      "passed": 108,
+      "per_run": [
+        36,
+        36,
+        36
+      ],
+      "provider": "OpenRouter, pinned to Google AI Studio (google-ai-studio)",
       "setting": "reasoning effort high"
     }
   ],
@@ -1140,6 +1250,36 @@
         38
       ],
       "provider": "OpenRouter, pinned to Minimax (minimax)",
+      "setting": "reasoning effort high"
+    },
+    {
+      "actual_charged_cost_basis": "usage cost reported by OpenRouter for the run's requests; not an invoice",
+      "actual_charged_cost_usd": 0.7488,
+      "attempts": 186,
+      "failures": {
+        "extra_call": 11,
+        "wrong_args": 1,
+        "wrong_tool": 1
+      },
+      "input_tokens": 869018,
+      "list_price": {
+        "source": "OpenRouter list price of the pinned Together endpoint for meta/muse-spark-open, read 2026-12-04; input counted at the uncached rate",
+        "usd_per_m_input": 1.25,
+        "usd_per_m_output": 4.25
+      },
+      "list_price_equivalent_cost_usd": 1.5887,
+      "made_up": 0,
+      "median_s": 4.6,
+      "model": "Muse Spark Open",
+      "note": "complete rerun on the same pinned route: the first run stopped at 47 of 186 attempts when two replies came back empty, without the answering-model identity the runner requires, so those tasks were sent to the model again; the stopped run's answers are kept privately and not scored, and no first-output claim is made",
+      "output_tokens": 118212,
+      "passed": 173,
+      "per_run": [
+        59,
+        58,
+        56
+      ],
+      "provider": "OpenRouter, pinned to Together (together)",
       "setting": "reasoning effort high"
     }
   ],
