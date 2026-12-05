@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-05T04:05:24Z",
+ "updated": "2026-12-05T18:48:20Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -2893,6 +2893,34 @@
    "gpu_cost_usd": null
   },
   {
+   "name": "Nemotron 3.5 Bolt E2B",
+   "display_name": "Nemotron 3.5 Bolt E2B",
+   "tag": "thinking on · chat",
+   "model_key": "nemotron-3.5-bolt-e2b-on",
+   "maker": "NVIDIA",
+   "kind": "chat",
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "commit": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+   "params_total": 5.1,
+   "params_active": null,
+   "quantization": "BF16",
+   "score_0_100": 70.05799903334943,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.8003866602223296,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": null,
+   "improvement_points": null,
+   "runs": [
+    "grading:chat-nemotron-3.5-bolt-e2b-on-v1"
+   ],
+   "notes": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6, BF16, v0.31.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 65,536 tokens; thinking on at the card's sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; size: about 5.1B stored parameters in the full checkpoint (our tensor count, including auxiliary components); the model card advertises 2B effective; active parameters for this text-only evaluation are not established; one question per request, 8 requests at a time (latency not comparable across different concurrency); the card and server also answered other benchmarks' requests (Tool Calling, Finance, Logic & Math) and this model's other thinking mode during the run, so its latency and GPU time are shared-load figures; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's gemma4 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 12 of 2069 replies (0.58%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept",
+   "gpu_hours": 0.336303456794997,
+   "gpu_cost_usd": null
+  },
+  {
    "name": "Ornith-1.5-9B",
    "display_name": "Ornith-1.5-9B",
    "tag": "thinking off · chat",
@@ -3614,6 +3642,34 @@
    ],
    "notes": "LiquidAI/LFM2.5-8B-A1B@dd83f5cb, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; one question per request, 30 requests at a time (latency not comparable across different concurrency); thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept; an earlier attempt of this same run stopped part-way (45 recorded pairs and an unknown number of further requests possibly answered but not recorded) and is kept apart, not merged; this attempt started again from the first pair, so its outcomes are this attempt's recorded outputs, not guaranteed to be the model's first outputs on those pairs",
    "gpu_hours": 0.2022492439606659,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "Nemotron 3.5 Bolt E2B",
+   "display_name": "Nemotron 3.5 Bolt E2B",
+   "tag": "thinking off · chat",
+   "model_key": "nemotron-3.5-bolt-e2b-off",
+   "maker": "NVIDIA",
+   "kind": "chat",
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "commit": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+   "params_total": 5.1,
+   "params_active": null,
+   "quantization": "BF16",
+   "score_0_100": 56.50072498791686,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.7100048332527791,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": null,
+   "improvement_points": null,
+   "runs": [
+    "grading:chat-nemotron-3.5-bolt-e2b-off-v1"
+   ],
+   "notes": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6, BF16, v0.31.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 65,536 tokens; thinking off (the template default) at the card's sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; size: about 5.1B stored parameters in the full checkpoint (our tensor count, including auxiliary components); the model card advertises 2B effective; active parameters for this text-only evaluation are not established; one question per request, 8 requests at a time (latency not comparable across different concurrency); the card and server also answered other benchmarks' requests (Tool Calling, Finance, Logic & Math) and this model's other thinking mode during the run, so its latency and GPU time are shared-load figures; thinking off; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+   "gpu_hours": 0.012237505061599636,
    "gpu_cost_usd": null
   },
   {

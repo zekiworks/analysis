@@ -1,9 +1,9 @@
 {
  "bench": "grading",
- "updated": "2026-12-05T04:05:36Z",
+ "updated": "2026-12-05T18:48:36Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "25986a7e843c5fa9a77695efd51fa9019b1e8cf9fd9d3216d10865f58dd365fa"
+  "sha256": "1162d079dcd6c9aa8d869cd50ac3556e5775f6011e46939ada14d6eb06ff1ca1"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -2185,6 +2185,29 @@
    "chosen_answer_brier": null
   },
   {
+   "run": "grading:chat-nemotron-3.5-bolt-e2b-on-v1",
+   "model_key": "nemotron-3.5-bolt-e2b-on",
+   "latency_s_median": 4.253,
+   "latency_s_p90": 6.454,
+   "requests_in_flight": 8,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": null,
+   "cost_basis": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 585.2,
+   "recall_reference": 0.8195,
+   "recall_other": 0.6322,
+   "recall_none": 0.8471,
+   "wrong_answer_recall": 0.6322,
+   "false_alarm_rate": 0.077,
+   "invalid": 12,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
    "run": "grading:chat-ornith-1.5-9b-nothink-seed0-v1",
    "model_key": "ornith-1.5-9b-nothink",
    "runs": [
@@ -2676,6 +2699,29 @@
    "recall_none": 0.8872,
    "wrong_answer_recall": 0.0881,
    "false_alarm_rate": 0.008,
+   "invalid": 0,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
+  },
+  {
+   "run": "grading:chat-nemotron-3.5-bolt-e2b-off-v1",
+   "model_key": "nemotron-3.5-bolt-e2b-off",
+   "latency_s_median": 0.139,
+   "latency_s_p90": 0.177,
+   "requests_in_flight": 8,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": null,
+   "cost_basis": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 21.3,
+   "recall_reference": 0.9076,
+   "recall_other": 0.0334,
+   "recall_none": 0.7556,
+   "wrong_answer_recall": 0.0334,
+   "false_alarm_rate": 0.0195,
    "invalid": 0,
    "probabilities": false,
    "decision_score": null,
