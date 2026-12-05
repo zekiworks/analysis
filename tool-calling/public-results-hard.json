@@ -333,7 +333,8 @@
     "defd44f24d09ea63e06f253498cbd28d17b08239ba3559c5726663b56682195a",
     "6b722589bc2bed522e1c6695d42160a3005ac50da2ac6d9ee34e3ac718ba828d",
     "85ac6fd56517d83883f0b9c99721012a69b5769fb035b6bd54ea7f50057ef97d",
-    "677f8ded4b13329d0f9102e111ee2e43db6aee51b16d5e1b31f27fe95ef0a8ba"
+    "677f8ded4b13329d0f9102e111ee2e43db6aee51b16d5e1b31f27fe95ef0a8ba",
+    "61178bd2a18f11b1e866f922d1937ef8b8b054009449d49755756675fc242e3a"
   ],
   "reports": [
     {
@@ -13681,7 +13682,7 @@
         "thinking_mode": "off"
       },
       "tiers": {
-        "all": 3,
+        "all": 2,
         "original": 2,
         "renamed": 2
       },
@@ -23490,7 +23491,7 @@
         "thinking_mode": "off"
       },
       "tiers": {
-        "all": 4,
+        "all": 3,
         "original": 3,
         "renamed": 3
       },
@@ -34244,6 +34245,147 @@
           "attempted": 108,
           "pass_rate": 0.6574074074074074,
           "passed": 71,
+          "scored": 108,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "branching": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "cascading-recovery": {
+          "attempted": 24,
+          "pass_rate": 0.7083333333333334,
+          "passed": 17,
+          "scored": 24,
+          "unscored": 0
+        },
+        "computed-args": {
+          "attempted": 24,
+          "pass_rate": 0.7916666666666666,
+          "passed": 19,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-chain": {
+          "attempted": 24,
+          "pass_rate": 0.4166666666666667,
+          "passed": 10,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-output": {
+          "attempted": 24,
+          "pass_rate": 0.5833333333333334,
+          "passed": 14,
+          "scored": 24,
+          "unscored": 0
+        },
+        "multi-constraint": {
+          "attempted": 24,
+          "pass_rate": 0.8333333333333334,
+          "passed": 20,
+          "scored": 24,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "small",
+        "class_label": "Open \u00b7 15B, 2.5B active",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md",
+        "maker": "OpenBMB",
+        "params_active": 2.5,
+        "params_total": 15.0,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "bad_format": 24,
+        "extra_call": 9,
+        "wrong_args": 7
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 145.3,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 15.111405705541427,
+        "median": 13.625,
+        "total": 2176.0424215979656
+      },
+      "note": "Served on one RTX PRO 6000 (BF16, openbmb/MiniCPM5-15B-A2.5B@7fb38b9e), the same vLLM nightly image digest, parsers (minicpm5 tool, qwen3 reasoning) and context (65,536) as the earlier shared DGX Spark run, with server capacity 16 sequences. Requests: thinking on (enable_thinking true), temperature 1.0, top_p 0.95, min_p 0 (the maker's settings), seed 0/1/2 for the three repetitions, output limit 32,768; 16 requests in flight; the card served nothing else. A separate setup from the DGX Spark row, which stays as run. GPU time is the run journal's elapsed time, first to last write.",
+      "overall": {
+        "attempted": 144,
+        "pass_rate": 0.7222222222222222,
+        "passed": 104,
+        "scored": 144,
+        "unscored": 0
+      },
+      "public_attempts": 108,
+      "public_per_run": [
+        24,
+        24,
+        26
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+        "engine_tool_parser": "minicpm5",
+        "exact_model_id": "openbmb/MiniCPM5-15B-A2.5B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser minicpm5",
+        "plan_sha256": "1ab4ef46a5de106716bf5029881b2b2ce0f197569d7bea8ee239a13203b1f73b",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "MiniCPM5-15B-A2.5B (one RTX PRO 6000)",
+        "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 2,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1861797,
+      "tracks": {
+        "original": {
+          "attempted": 72,
+          "pass_rate": 0.7083333333333334,
+          "passed": 51,
+          "scored": 72,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 72,
+          "pass_rate": 0.7361111111111112,
+          "passed": 53,
+          "scored": 72,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 36,
+          "pass_rate": 0.8333333333333334,
+          "passed": 30,
+          "scored": 36,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 108,
+          "pass_rate": 0.6851851851851852,
+          "passed": 74,
           "scored": 108,
           "unscored": 0
         }

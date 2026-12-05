@@ -1254,6 +1254,39 @@
       "score_0_100": 89.28571428571429,
       "setup_label": "on",
       "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 15B, 2.5B active",
+      "commit": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+      "display_name": "MiniCPM5-15B-A2.5B (one RTX PRO 6000)",
+      "gpu_cost_usd": 0.07020416666666666,
+      "gpu_hours": 0.028194444444444446,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "OpenBMB",
+      "model_key": "toolbench-f9bcab429786b9ea",
+      "name": "MiniCPM5-15B-A2.5B (one RTX PRO 6000)",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (BF16, openbmb/MiniCPM5-15B-A2.5B@7fb38b9e), the same vLLM nightly image digest, parsers (minicpm5 tool, qwen3 reasoning) and context (65,536) as the earlier shared DGX Spark run, with server capacity 16 sequences. Requests: thinking on (enable_thinking true), temperature 1.0, top_p 0.95, min_p 0 (the maker's settings), seed 0/1/2 for the three repetitions, output limit 32,768; 16 requests in flight; the card served nothing else. A separate setup from the DGX Spark row, which stays as run. GPU time is the run journal's elapsed time, first to last write.",
+      "params_active": 2.5,
+      "params_total": 15.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9166666666666666
+      },
+      "repo": "openbmb/MiniCPM5-15B-A2.5B",
+      "runs": [
+        "report:f9bcab429786b9ea225ac48778ae5463f2c70a8fe33fb8790f3ae991af106bad"
+      ],
+      "score_0_100": 91.66666666666666,
+      "setup_label": "on",
+      "tag": "chat"
     }
   ],
   "score": {

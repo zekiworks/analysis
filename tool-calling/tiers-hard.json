@@ -806,6 +806,12 @@
             "tier": 1
           },
           {
+            "passed": 104,
+            "report_id": "61178bd2a18f11b1e866f922d1937ef8b8b054009449d49755756675fc242e3a",
+            "setup": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "tier": 2
+          },
+          {
             "passed": 103,
             "report_id": "87114d424d910acc4d84092ad931c0475cb0d5065dd1225e549e670a2d5b032c",
             "setup": "Gemma 4 12B \u00b7 thinking off",
@@ -833,13 +839,13 @@
             "passed": 61,
             "report_id": "79f5324a24db4cc6683f5865e00eb7d8331fe137d891fbdf13dfa98cb58be2d3",
             "setup": "Granite 4.2 8B \u00b7 thinking off",
-            "tier": 3
+            "tier": 2
           },
           {
             "passed": 5,
             "report_id": "00efb41f3269af7faa0c01d89ab3fb4cf2908387ccf47c7e34bba350effe01ed",
             "setup": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
-            "tier": 4
+            "tier": 3
           }
         ],
         "pairs": [
@@ -847,16 +853,25 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 0.015625,
-            "p_holm": 0.15625,
+            "p_holm": 0.21875,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 41,
             "wins": 7
           },
           {
             "first": "Gemma 4 12B \u00b7 thinking on",
+            "losses": 2,
+            "p": 0.00012111663818359375,
+            "p_holm": 0.002422332763671875,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 26,
+            "wins": 20
+          },
+          {
+            "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 6.103515625e-05,
-            "p_holm": 0.0008544921875,
+            "p_holm": 0.00128173828125,
             "second": "Gemma 4 12B \u00b7 thinking off",
             "ties": 33,
             "wins": 15
@@ -865,7 +880,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 1,
             "p": 1.0967254638671875e-05,
-            "p_holm": 0.0001678466796875,
+            "p_holm": 0.00024127960205078125,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 26,
             "wins": 21
@@ -874,7 +889,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 2.9802322387695312e-08,
-            "p_holm": 5.960464477539062e-07,
+            "p_holm": 8.046627044677734e-07,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 22,
             "wins": 26
@@ -883,7 +898,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 1,
             "p": 7.916241884231567e-09,
-            "p_holm": 1.6624107956886292e-07,
+            "p_holm": 2.2165477275848389e-07,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 15,
             "wins": 32
@@ -892,7 +907,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 2.3283064365386963e-10,
-            "p_holm": 5.3551048040390015e-09,
+            "p_holm": 6.984919309616089e-09,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 15,
             "wins": 33
@@ -901,16 +916,25 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 7.105427357601002e-15,
-            "p_holm": 1.9895196601282805e-13,
+            "p_holm": 2.5579538487363607e-13,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 0,
             "wins": 48
           },
           {
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
+            "losses": 5,
+            "p": 0.004077315330505371,
+            "p_holm": 0.061159729957580566,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 23,
+            "wins": 20
+          },
+          {
+            "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 4,
             "p": 0.0308837890625,
-            "p_holm": 0.2779541015625,
+            "p_holm": 0.4014892578125,
             "second": "Gemma 4 12B \u00b7 thinking off",
             "ties": 30,
             "wins": 14
@@ -919,7 +943,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 4,
             "p": 0.001543879508972168,
-            "p_holm": 0.018526554107666016,
+            "p_holm": 0.027789831161499023,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 24,
             "wins": 20
@@ -928,7 +952,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 1.049041748046875e-05,
-            "p_holm": 0.0001678466796875,
+            "p_holm": 0.00024127960205078125,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 22,
             "wins": 24
@@ -937,7 +961,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 4.628673195838928e-07,
-            "p_holm": 7.868744432926178e-06,
+            "p_holm": 1.1108815670013428e-05,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 17,
             "wins": 29
@@ -946,7 +970,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 1.3085082173347473e-07,
-            "p_holm": 2.355314791202545e-06,
+            "p_holm": 3.2712705433368683e-06,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 15,
             "wins": 31
@@ -955,16 +979,70 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 2.842170943040401e-14,
-            "p_holm": 7.673861546209082e-13,
+            "p_holm": 9.947598300641403e-13,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 2,
             "wins": 46
           },
           {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 17,
+            "p": 0.34492845088243484,
+            "p_holm": 1.0,
+            "second": "Gemma 4 12B \u00b7 thinking off",
+            "ties": 20,
+            "wins": 11
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 5,
+            "p": 0.7744140625,
+            "p_holm": 1.0,
+            "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
+            "ties": 36,
+            "wins": 7
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 10,
+            "p": 0.32693958282470703,
+            "p_holm": 1.0,
+            "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
+            "ties": 22,
+            "wins": 16
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 10,
+            "p": 0.050102459732443094,
+            "p_holm": 0.551127057056874,
+            "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
+            "ties": 16,
+            "wins": 22
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 6,
+            "p": 0.0037191659212112427,
+            "p_holm": 0.05950665473937988,
+            "second": "Granite 4.2 8B \u00b7 thinking off",
+            "ties": 20,
+            "wins": 22
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 0,
+            "p": 4.547473508864641e-13,
+            "p_holm": 1.546140993013978e-11,
+            "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
+            "ties": 6,
+            "wins": 42
+          },
+          {
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 12,
             "p": 0.45825831964612007,
-            "p_holm": 0.7947926893830299,
+            "p_holm": 1.0,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 19,
             "wins": 17
@@ -973,7 +1051,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 7,
             "p": 0.06391465663909912,
-            "p_holm": 0.42999842017889023,
+            "p_holm": 0.6142834573984146,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 24,
             "wins": 17
@@ -982,7 +1060,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 9,
             "p": 0.04277394525706768,
-            "p_holm": 0.34219156205654144,
+            "p_holm": 0.5132873430848122,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 18,
             "wins": 21
@@ -991,7 +1069,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 3,
             "p": 0.00048828125,
-            "p_holm": 0.00634765625,
+            "p_holm": 0.00927734375,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 25,
             "wins": 20
@@ -1000,7 +1078,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 1,
             "p": 1.076841726899147e-09,
-            "p_holm": 2.3690517991781235e-08,
+            "p_holm": 3.1228410080075264e-08,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 12,
             "wins": 35
@@ -1009,7 +1087,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 11,
             "p": 0.26493089646101,
-            "p_holm": 0.7947926893830299,
+            "p_holm": 1.0,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 19,
             "wins": 18
@@ -1018,7 +1096,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 11,
             "p": 0.11018416518345475,
-            "p_holm": 0.4936857335269451,
+            "p_holm": 0.7898971736431122,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 16,
             "wins": 21
@@ -1027,7 +1105,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 6,
             "p": 0.002315700054168701,
-            "p_holm": 0.025472700595855713,
+            "p_holm": 0.03936690092086792,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 19,
             "wins": 23
@@ -1036,7 +1114,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 0,
             "p": 4.547473508864641e-13,
-            "p_holm": 1.1823431123048067e-11,
+            "p_holm": 1.546140993013978e-11,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 6,
             "wins": 42
@@ -1045,7 +1123,7 @@
             "first": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 10,
             "p": 0.32693958282470703,
-            "p_holm": 0.7947926893830299,
+            "p_holm": 1.0,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 22,
             "wins": 16
@@ -1054,7 +1132,7 @@
             "first": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 9,
             "p": 0.06142834573984146,
-            "p_holm": 0.42999842017889023,
+            "p_holm": 0.6142834573984146,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 19,
             "wins": 20
@@ -1063,7 +1141,7 @@
             "first": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 1.8189894035458565e-12,
-            "p_holm": 4.3655745685100555e-11,
+            "p_holm": 5.638867150992155e-11,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 8,
             "wins": 40
@@ -1072,7 +1150,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "losses": 10,
             "p": 0.09873714670538902,
-            "p_holm": 0.4936857335269451,
+            "p_holm": 0.7898971736431122,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 18,
             "wins": 20
@@ -1081,7 +1159,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "losses": 0,
             "p": 4.547473508864641e-13,
-            "p_holm": 1.1823431123048067e-11,
+            "p_holm": 1.546140993013978e-11,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 6,
             "wins": 42
@@ -1090,7 +1168,7 @@
             "first": "Granite 4.2 8B \u00b7 thinking off",
             "losses": 1,
             "p": 1.1175870895385742e-07,
-            "p_holm": 2.123415470123291e-06,
+            "p_holm": 2.905726432800293e-06,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 19,
             "wins": 28
@@ -3100,6 +3178,12 @@
             "tier": 1
           },
           {
+            "passed": 51,
+            "report_id": "61178bd2a18f11b1e866f922d1937ef8b8b054009449d49755756675fc242e3a",
+            "setup": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "tier": 1
+          },
+          {
             "passed": 47,
             "report_id": "643e091c37ffd71848e75a7d3b378595cf7634c33fe873d89dd3e5aa5b64ba2d",
             "setup": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
@@ -3138,7 +3222,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 1,
             "p": 0.01171875,
-            "p_holm": 0.17578125,
+            "p_holm": 0.2578125,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 13,
             "wins": 10
@@ -3147,16 +3231,25 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 0.015625,
-            "p_holm": 0.21875,
+            "p_holm": 0.3125,
             "second": "Gemma 4 12B \u00b7 thinking off",
             "ties": 17,
             "wins": 7
           },
           {
             "first": "Gemma 4 12B \u00b7 thinking on",
+            "losses": 1,
+            "p": 0.01171875,
+            "p_holm": 0.2578125,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 13,
+            "wins": 10
+          },
+          {
+            "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 0.000244140625,
-            "p_holm": 0.00439453125,
+            "p_holm": 0.006103515625,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 11,
             "wins": 13
@@ -3165,7 +3258,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 7.62939453125e-06,
-            "p_holm": 0.00017547607421875,
+            "p_holm": 0.0002288818359375,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 6,
             "wins": 18
@@ -3174,7 +3267,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 3.0517578125e-05,
-            "p_holm": 0.000640869140625,
+            "p_holm": 0.0008544921875,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 8,
             "wins": 16
@@ -3183,7 +3276,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 1.1920928955078125e-07,
-            "p_holm": 3.337860107421875e-06,
+            "p_holm": 4.291534423828125e-06,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 0,
             "wins": 24
@@ -3192,7 +3285,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 0.03857421875,
-            "p_holm": 0.42431640625,
+            "p_holm": 0.65576171875,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 12,
             "wins": 10
@@ -3208,9 +3301,18 @@
           },
           {
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
+            "losses": 2,
+            "p": 0.03857421875,
+            "p_holm": 0.65576171875,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 12,
+            "wins": 10
+          },
+          {
+            "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 0.000244140625,
-            "p_holm": 0.00439453125,
+            "p_holm": 0.006103515625,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 11,
             "wins": 13
@@ -3219,7 +3321,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 1.52587890625e-05,
-            "p_holm": 0.000335693359375,
+            "p_holm": 0.0004425048828125,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 7,
             "wins": 17
@@ -3228,7 +3330,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 3.0517578125e-05,
-            "p_holm": 0.000640869140625,
+            "p_holm": 0.0008544921875,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 8,
             "wins": 16
@@ -3237,7 +3339,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 1.1920928955078125e-07,
-            "p_holm": 3.337860107421875e-06,
+            "p_holm": 4.291534423828125e-06,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 0,
             "wins": 24
@@ -3253,6 +3355,15 @@
           },
           {
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
+            "losses": 1,
+            "p": 0.375,
+            "p_holm": 1.0,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 19,
+            "wins": 4
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 5,
             "p": 0.3017578125,
             "p_holm": 1.0,
@@ -3264,7 +3375,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 4,
             "p": 0.049041748046875,
-            "p_holm": 0.49041748046875,
+            "p_holm": 0.735626220703125,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 7,
             "wins": 13
@@ -3273,7 +3384,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 3,
             "p": 0.021270751953125,
-            "p_holm": 0.276519775390625,
+            "p_holm": 0.404144287109375,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 8,
             "wins": 13
@@ -3282,10 +3393,19 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 0,
             "p": 9.5367431640625e-07,
-            "p_holm": 2.47955322265625e-05,
+            "p_holm": 3.24249267578125e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 3,
             "wins": 21
+          },
+          {
+            "first": "Gemma 4 12B \u00b7 thinking off",
+            "losses": 5,
+            "p": 0.5810546875,
+            "p_holm": 1.0,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 11,
+            "wins": 8
           },
           {
             "first": "Gemma 4 12B \u00b7 thinking off",
@@ -3300,7 +3420,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 4,
             "p": 0.076812744140625,
-            "p_holm": 0.691314697265625,
+            "p_holm": 1.0,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 8,
             "wins": 12
@@ -3309,7 +3429,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 1,
             "p": 0.021484375,
-            "p_holm": 0.276519775390625,
+            "p_holm": 0.404144287109375,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 14,
             "wins": 9
@@ -3318,10 +3438,46 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 1,
             "p": 0.00014495849609375,
-            "p_holm": 0.00275421142578125,
+            "p_holm": 0.0037689208984375,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 6,
             "wins": 17
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 5,
+            "p": 0.7744140625,
+            "p_holm": 1.0,
+            "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
+            "ties": 12,
+            "wins": 7
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 4,
+            "p": 0.11846923828125,
+            "p_holm": 1.0,
+            "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
+            "ties": 9,
+            "wins": 11
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 3,
+            "p": 0.09228515625,
+            "p_holm": 1.0,
+            "second": "Granite 4.2 8B \u00b7 thinking off",
+            "ties": 11,
+            "wins": 10
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 0,
+            "p": 1.9073486328125e-06,
+            "p_holm": 6.29425048828125e-05,
+            "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
+            "ties": 4,
+            "wins": 20
           },
           {
             "first": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
@@ -3345,7 +3501,7 @@
             "first": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 1.9073486328125e-06,
-            "p_holm": 4.76837158203125e-05,
+            "p_holm": 6.29425048828125e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 4,
             "wins": 20
@@ -3363,7 +3519,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "losses": 0,
             "p": 1.9073486328125e-06,
-            "p_holm": 4.76837158203125e-05,
+            "p_holm": 6.29425048828125e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 4,
             "wins": 20
@@ -3372,7 +3528,7 @@
             "first": "Granite 4.2 8B \u00b7 thinking off",
             "losses": 1,
             "p": 0.0009765625,
-            "p_holm": 0.015625,
+            "p_holm": 0.0224609375,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 9,
             "wins": 14
@@ -5370,6 +5526,12 @@
             "tier": 1
           },
           {
+            "passed": 53,
+            "report_id": "61178bd2a18f11b1e866f922d1937ef8b8b054009449d49755756675fc242e3a",
+            "setup": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "tier": 1
+          },
+          {
             "passed": 52,
             "report_id": "87114d424d910acc4d84092ad931c0475cb0d5065dd1225e549e670a2d5b032c",
             "setup": "Gemma 4 12B \u00b7 thinking off",
@@ -5418,9 +5580,18 @@
           },
           {
             "first": "Gemma 4 12B \u00b7 thinking on",
+            "losses": 1,
+            "p": 0.01171875,
+            "p_holm": 0.2578125,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 13,
+            "wins": 10
+          },
+          {
+            "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 0.0078125,
-            "p_holm": 0.125,
+            "p_holm": 0.1796875,
             "second": "Gemma 4 12B \u00b7 thinking off",
             "ties": 16,
             "wins": 8
@@ -5429,7 +5600,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 1,
             "p": 0.0009765625,
-            "p_holm": 0.0185546875,
+            "p_holm": 0.025390625,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 9,
             "wins": 14
@@ -5438,7 +5609,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 0.000244140625,
-            "p_holm": 0.0048828125,
+            "p_holm": 0.006591796875,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 11,
             "wins": 13
@@ -5447,7 +5618,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 0.0009765625,
-            "p_holm": 0.0185546875,
+            "p_holm": 0.025390625,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 13,
             "wins": 11
@@ -5456,7 +5627,7 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 1.52587890625e-05,
-            "p_holm": 0.000335693359375,
+            "p_holm": 0.0004425048828125,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 7,
             "wins": 17
@@ -5465,10 +5636,19 @@
             "first": "Gemma 4 12B \u00b7 thinking on",
             "losses": 0,
             "p": 1.1920928955078125e-07,
-            "p_holm": 3.337860107421875e-06,
+            "p_holm": 4.291534423828125e-06,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 0,
             "wins": 24
+          },
+          {
+            "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
+            "losses": 3,
+            "p": 0.09228515625,
+            "p_holm": 1.0,
+            "second": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "ties": 11,
+            "wins": 10
           },
           {
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
@@ -5483,7 +5663,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 0.012939453125,
-            "p_holm": 0.194091796875,
+            "p_holm": 0.271728515625,
             "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 10,
             "wins": 12
@@ -5492,7 +5672,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 0.0224609375,
-            "p_holm": 0.314453125,
+            "p_holm": 0.44921875,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "ties": 11,
             "wins": 11
@@ -5501,7 +5681,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 0.03857421875,
-            "p_holm": 0.462890625,
+            "p_holm": 0.65576171875,
             "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "ties": 12,
             "wins": 10
@@ -5510,7 +5690,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 2,
             "p": 0.002349853515625,
-            "p_holm": 0.039947509765625,
+            "p_holm": 0.056396484375,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 7,
             "wins": 15
@@ -5519,7 +5699,61 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 4.76837158203125e-07,
-            "p_holm": 1.2874603271484375e-05,
+            "p_holm": 1.6689300537109375e-05,
+            "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
+            "ties": 2,
+            "wins": 22
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 9,
+            "p": 0.60723876953125,
+            "p_holm": 1.0,
+            "second": "Gemma 4 12B \u00b7 thinking off",
+            "ties": 9,
+            "wins": 6
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 6,
+            "p": 0.332305908203125,
+            "p_holm": 1.0,
+            "second": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
+            "ties": 7,
+            "wins": 11
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 5,
+            "p": 0.4239501953125,
+            "p_holm": 1.0,
+            "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
+            "ties": 10,
+            "wins": 9
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 1,
+            "p": 0.125,
+            "p_holm": 1.0,
+            "second": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
+            "ties": 17,
+            "wins": 6
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 3,
+            "p": 0.03515625,
+            "p_holm": 0.6328125,
+            "second": "Granite 4.2 8B \u00b7 thinking off",
+            "ties": 9,
+            "wins": 12
+          },
+          {
+            "first": "MiniCPM5-15B-A2.5B (one RTX PRO 6000) \u00b7 thinking on",
+            "losses": 0,
+            "p": 4.76837158203125e-07,
+            "p_holm": 1.6689300537109375e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 2,
             "wins": 22
@@ -5555,7 +5789,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 2,
             "p": 0.0224609375,
-            "p_holm": 0.314453125,
+            "p_holm": 0.44921875,
             "second": "Granite 4.2 8B \u00b7 thinking off",
             "ties": 11,
             "wins": 11
@@ -5564,7 +5798,7 @@
             "first": "Gemma 4 12B \u00b7 thinking off",
             "losses": 0,
             "p": 7.62939453125e-06,
-            "p_holm": 0.00017547607421875,
+            "p_holm": 0.0002288818359375,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 6,
             "wins": 18
@@ -5600,7 +5834,7 @@
             "first": "Elephant-1 (decision model, plain vLLM) \u00b7 thinking off",
             "losses": 0,
             "p": 4.76837158203125e-07,
-            "p_holm": 1.2874603271484375e-05,
+            "p_holm": 1.6689300537109375e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 2,
             "wins": 22
@@ -5627,7 +5861,7 @@
             "first": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking on",
             "losses": 0,
             "p": 1.9073486328125e-06,
-            "p_holm": 4.57763671875e-05,
+            "p_holm": 5.91278076171875e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 4,
             "wins": 20
@@ -5645,7 +5879,7 @@
             "first": "MiniCPM5-15B-A2.5B \u00b7 thinking on",
             "losses": 0,
             "p": 9.5367431640625e-07,
-            "p_holm": 2.384185791015625e-05,
+            "p_holm": 3.0517578125e-05,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 3,
             "wins": 21
@@ -5654,7 +5888,7 @@
             "first": "Granite 4.2 8B \u00b7 thinking off",
             "losses": 0,
             "p": 0.0001220703125,
-            "p_holm": 0.0025634765625,
+            "p_holm": 0.00341796875,
             "second": "KnowLine-9B-Gen2 (decision model, plain vLLM) \u00b7 thinking off",
             "ties": 10,
             "wins": 14
