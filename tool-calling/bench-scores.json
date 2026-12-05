@@ -1287,6 +1287,138 @@
       "score_0_100": 91.66666666666666,
       "setup_label": "on",
       "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 7B",
+      "commit": "4e551ff236eed827690a6804b6d360135347a835",
+      "display_name": "K2-Horizon-7B",
+      "gpu_cost_usd": 0.6966466666666667,
+      "gpu_hours": 0.2797777777777778,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "IFM",
+      "model_key": "toolbench-d2aa8527d934ce4a",
+      "name": "K2-Horizon-7B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on a shared NVIDIA DGX Spark; Served on one NVIDIA DGX Spark (IFM/K2-Horizon-7B@4e551ff2, BF16) with vLLM v0.30.0, k2_horizon tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: reasoning effort high (chat_template_kwargs reasoning_effort, also the template default; the model has no off switch); temperature 1.0, top_p 0.95; seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Science and English Reading runs of another bench used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "params_active": 7.0,
+      "params_total": 7.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9206349206349206
+      },
+      "repo": "IFM/K2-Horizon-7B",
+      "runs": [
+        "report:d2aa8527d934ce4ae6e99ebde3bbc5bde24db32e5b303b5ef8cc63000de3dbe6"
+      ],
+      "score_0_100": 92.06349206349206,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 32B",
+      "commit": "ddf8fe2bf05b403790061f7d458cb31f22d9761f",
+      "display_name": "K2-Horizon-32B",
+      "gpu_cost_usd": 0.2631791666666667,
+      "gpu_hours": 0.10569444444444444,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "IFM",
+      "model_key": "toolbench-a2ffb2544626594f",
+      "name": "K2-Horizon-32B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (IFM/K2-Horizon-32B@ddf8fe2b, BF16) with vLLM v0.30.0, k2_horizon tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: reasoning effort high (chat_template_kwargs reasoning_effort, also the template default; the model has no off switch); temperature 1.0, top_p 0.95; seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "params_active": 32.0,
+      "params_total": 32.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9166666666666666
+      },
+      "repo": "IFM/K2-Horizon-32B",
+      "runs": [
+        "report:a2ffb2544626594f79107ceea8bc77f69170492d33319392d67ace85b3d08b8b"
+      ],
+      "score_0_100": 91.66666666666666,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 36B, 4B active",
+      "commit": "3fb5edfa484350459fb6b7461f80b5701b7dd6b4",
+      "display_name": "K2-Horizon-MoVA-36B-A4B",
+      "gpu_cost_usd": 0.31118083333333335,
+      "gpu_hours": 0.12497222222222222,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "IFM",
+      "model_key": "toolbench-34157f1933c30b82",
+      "name": "K2-Horizon-MoVA-36B-A4B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (IFM/K2-Horizon-MoVA-36B-A4B@3fb5edfa, BF16) with vLLM v0.30.0, k2_horizon tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: reasoning effort high (chat_template_kwargs reasoning_effort, also the template default; the model has no off switch); temperature 1.0, top_p 0.95; seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "params_active": 4.0,
+      "params_total": 36.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9285714285714286
+      },
+      "repo": "IFM/K2-Horizon-MoVA-36B-A4B",
+      "runs": [
+        "report:34157f1933c30b82c3ca8e042e4d60449cf202df56bb8ca87061444992d0799a"
+      ],
+      "score_0_100": 92.85714285714286,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 30B",
+      "commit": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+      "display_name": "Muse Glimmer 30B",
+      "gpu_cost_usd": 0.5565150000000001,
+      "gpu_hours": 0.2235,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "Meta",
+      "model_key": "toolbench-6e310775fc97222e",
+      "name": "Muse Glimmer 30B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (meta-models/Muse-Glimmer-30B@1297fd7d, BF16) with vLLM v0.30.0, muse_glimmer tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: no thinking switch: the chat template's only control, reasoning strength, stayed at its default \"high\"; the requests also carried enable_thinking true, which this template ignores; temperature 1.0, top_p 0.95, top_k 64 (generation_config); seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Graphs runs of another bench used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "params_active": 30.0,
+      "params_total": 30.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9087301587301587
+      },
+      "repo": "meta-models/Muse-Glimmer-30B",
+      "runs": [
+        "report:6e310775fc97222e778a47130733266fa242c24930f9a0a78bb5a7cdbe2b9854"
+      ],
+      "score_0_100": 90.87301587301587,
+      "setup_label": "on",
+      "tag": "chat"
     }
   ],
   "score": {

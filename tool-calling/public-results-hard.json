@@ -334,7 +334,11 @@
     "6b722589bc2bed522e1c6695d42160a3005ac50da2ac6d9ee34e3ac718ba828d",
     "85ac6fd56517d83883f0b9c99721012a69b5769fb035b6bd54ea7f50057ef97d",
     "677f8ded4b13329d0f9102e111ee2e43db6aee51b16d5e1b31f27fe95ef0a8ba",
-    "61178bd2a18f11b1e866f922d1937ef8b8b054009449d49755756675fc242e3a"
+    "61178bd2a18f11b1e866f922d1937ef8b8b054009449d49755756675fc242e3a",
+    "71a376317efd45b561c9da08817cd0a042b591e718dc1386c9c65ad380f4de20",
+    "421cb97b30d1bf59b07de6f976428a82bddca80588ca5d67942238d86ebf09ba",
+    "67f1f6d15106d9c5cc1ac4dba6336fb1938282642b6bdc526c27b0b5c5b72a3e",
+    "de1a0dd404bb139f15d312f322a416d74188de2f209cc55c1e70f366f22abde9"
   ],
   "reports": [
     {
@@ -19920,7 +19924,7 @@
         "thinking_mode": "off"
       },
       "tiers": {
-        "all": 2,
+        "all": 1,
         "original": 1,
         "renamed": 1
       },
@@ -27062,7 +27066,7 @@
         "thinking_mode": "off"
       },
       "tiers": {
-        "all": 2,
+        "all": 1,
         "original": 1,
         "renamed": 1
       },
@@ -28847,7 +28851,7 @@
         "thinking_mode": "off"
       },
       "tiers": {
-        "all": 2,
+        "all": 1,
         "original": 1,
         "renamed": 1
       },
@@ -34386,6 +34390,570 @@
           "attempted": 108,
           "pass_rate": 0.6851851851851852,
           "passed": 74,
+          "scored": 108,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "branching": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        },
+        "cascading-recovery": {
+          "attempted": 24,
+          "pass_rate": 0.8333333333333334,
+          "passed": 20,
+          "scored": 24,
+          "unscored": 0
+        },
+        "computed-args": {
+          "attempted": 24,
+          "pass_rate": 0.7916666666666666,
+          "passed": 19,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-chain": {
+          "attempted": 24,
+          "pass_rate": 0.7916666666666666,
+          "passed": 19,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-output": {
+          "attempted": 24,
+          "pass_rate": 0.6666666666666666,
+          "passed": 16,
+          "scored": 24,
+          "unscored": 0
+        },
+        "multi-constraint": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "small",
+        "class_label": "Open \u00b7 7B",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/IFM/K2-Horizon-7B/blob/4e551ff236eed827690a6804b6d360135347a835/README.md",
+        "maker": "IFM",
+        "params_active": 7.0,
+        "params_total": 7.0,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "bad_format": 8,
+        "extra_call": 9,
+        "wrong_args": 5,
+        "wrong_tool": 1
+      },
+      "gpu": {
+        "card": "DGX Spark (GB10, 128 GB unified)",
+        "gpu_count": 1,
+        "gpu_seconds": 2207.7,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 237.89891337305576,
+        "median": 221.268,
+        "total": 34257.44352572003
+      },
+      "note": "Served on one NVIDIA DGX Spark (IFM/K2-Horizon-7B@4e551ff2, BF16) with vLLM v0.30.0, k2_horizon tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: reasoning effort high (chat_template_kwargs reasoning_effort, also the template default; the model has no off switch); temperature 1.0, top_p 0.95; seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Science and English Reading runs of another bench used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "overall": {
+        "attempted": 144,
+        "pass_rate": 0.8402777777777778,
+        "passed": 121,
+        "scored": 144,
+        "unscored": 0
+      },
+      "public_attempts": 108,
+      "public_per_run": [
+        28,
+        30,
+        29
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "4e551ff236eed827690a6804b6d360135347a835",
+        "engine_tool_parser": "k2_horizon",
+        "exact_model_id": "IFM/K2-Horizon-7B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser k2_horizon",
+        "plan_sha256": "d0392790478ad7db0ed82daa0192c2aac05344d2ad7f0c9985459fd8a4535834",
+        "provider": "local vLLM on a shared NVIDIA DGX Spark",
+        "requested_name": "K2-Horizon-7B",
+        "revision": "4e551ff236eed827690a6804b6d360135347a835",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1472758,
+      "tracks": {
+        "original": {
+          "attempted": 72,
+          "pass_rate": 0.8194444444444444,
+          "passed": 59,
+          "scored": 72,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 72,
+          "pass_rate": 0.8611111111111112,
+          "passed": 62,
+          "scored": 72,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 36,
+          "pass_rate": 0.9444444444444444,
+          "passed": 34,
+          "scored": 36,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 108,
+          "pass_rate": 0.8055555555555556,
+          "passed": 87,
+          "scored": 108,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "branching": {
+          "attempted": 24,
+          "pass_rate": 0.9166666666666666,
+          "passed": 22,
+          "scored": 24,
+          "unscored": 0
+        },
+        "cascading-recovery": {
+          "attempted": 24,
+          "pass_rate": 0.7916666666666666,
+          "passed": 19,
+          "scored": 24,
+          "unscored": 0
+        },
+        "computed-args": {
+          "attempted": 24,
+          "pass_rate": 0.8333333333333334,
+          "passed": 20,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-chain": {
+          "attempted": 24,
+          "pass_rate": 0.8333333333333334,
+          "passed": 20,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-output": {
+          "attempted": 24,
+          "pass_rate": 0.5416666666666666,
+          "passed": 13,
+          "scored": 24,
+          "unscored": 0
+        },
+        "multi-constraint": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 32B",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/IFM/K2-Horizon-32B/blob/ddf8fe2bf05b403790061f7d458cb31f22d9761f/README.md",
+        "maker": "IFM",
+        "params_active": 32.0,
+        "params_total": 32.0,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "bad_format": 13,
+        "extra_call": 4,
+        "wrong_args": 10
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 671.1,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 71.14979693342363,
+        "median": 67.639,
+        "total": 10245.570758413003
+      },
+      "note": "Served on one RTX PRO 6000 (IFM/K2-Horizon-32B@ddf8fe2b, BF16) with vLLM v0.30.0, k2_horizon tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: reasoning effort high (chat_template_kwargs reasoning_effort, also the template default; the model has no off switch); temperature 1.0, top_p 0.95; seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "overall": {
+        "attempted": 144,
+        "pass_rate": 0.8125,
+        "passed": 117,
+        "scored": 144,
+        "unscored": 0
+      },
+      "public_attempts": 108,
+      "public_per_run": [
+        31,
+        28,
+        26
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "ddf8fe2bf05b403790061f7d458cb31f22d9761f",
+        "engine_tool_parser": "k2_horizon",
+        "exact_model_id": "IFM/K2-Horizon-32B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser k2_horizon",
+        "plan_sha256": "f344338c7d33786b747a4ee45602f87a012c184ab944501cdff072ea2ad27155",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "K2-Horizon-32B",
+        "revision": "ddf8fe2bf05b403790061f7d458cb31f22d9761f",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1436249,
+      "tracks": {
+        "original": {
+          "attempted": 72,
+          "pass_rate": 0.8194444444444444,
+          "passed": 59,
+          "scored": 72,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 72,
+          "pass_rate": 0.8055555555555556,
+          "passed": 58,
+          "scored": 72,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 36,
+          "pass_rate": 0.8888888888888888,
+          "passed": 32,
+          "scored": 36,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 108,
+          "pass_rate": 0.7870370370370371,
+          "passed": 85,
+          "scored": 108,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "branching": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "cascading-recovery": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        },
+        "computed-args": {
+          "attempted": 24,
+          "pass_rate": 0.8333333333333334,
+          "passed": 20,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-chain": {
+          "attempted": 24,
+          "pass_rate": 0.7916666666666666,
+          "passed": 19,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-output": {
+          "attempted": 24,
+          "pass_rate": 0.625,
+          "passed": 15,
+          "scored": 24,
+          "unscored": 0
+        },
+        "multi-constraint": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 36B, 4B active",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B/blob/3fb5edfa484350459fb6b7461f80b5701b7dd6b4/README.md",
+        "maker": "IFM",
+        "params_active": 4.0,
+        "params_total": 36.0,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "bad_format": 7,
+        "extra_call": 8,
+        "wrong_args": 4
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 789.8,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 85.20959979985368,
+        "median": 80.366,
+        "total": 12270.18237117893
+      },
+      "note": "Served on one RTX PRO 6000 (IFM/K2-Horizon-MoVA-36B-A4B@3fb5edfa, BF16) with vLLM v0.30.0, k2_horizon tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: reasoning effort high (chat_template_kwargs reasoning_effort, also the template default; the model has no off switch); temperature 1.0, top_p 0.95; seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "overall": {
+        "attempted": 144,
+        "pass_rate": 0.8680555555555556,
+        "passed": 125,
+        "scored": 144,
+        "unscored": 0
+      },
+      "public_attempts": 108,
+      "public_per_run": [
+        29,
+        33,
+        31
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "3fb5edfa484350459fb6b7461f80b5701b7dd6b4",
+        "engine_tool_parser": "k2_horizon",
+        "exact_model_id": "IFM/K2-Horizon-MoVA-36B-A4B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser k2_horizon",
+        "plan_sha256": "f72ff68caa81f50fa8a274722031d0053bd20a268ff2a7789e522bb770bee945",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "K2-Horizon-MoVA-36B-A4B",
+        "revision": "3fb5edfa484350459fb6b7461f80b5701b7dd6b4",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1477324,
+      "tracks": {
+        "original": {
+          "attempted": 72,
+          "pass_rate": 0.9027777777777778,
+          "passed": 65,
+          "scored": 72,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 72,
+          "pass_rate": 0.8333333333333334,
+          "passed": 60,
+          "scored": 72,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 36,
+          "pass_rate": 0.8888888888888888,
+          "passed": 32,
+          "scored": 36,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 108,
+          "pass_rate": 0.8611111111111112,
+          "passed": 93,
+          "scored": 108,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "branching": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "cascading-recovery": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        },
+        "computed-args": {
+          "attempted": 24,
+          "pass_rate": 0.9583333333333334,
+          "passed": 23,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-chain": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "long-output": {
+          "attempted": 24,
+          "pass_rate": 1.0,
+          "passed": 24,
+          "scored": 24,
+          "unscored": 0
+        },
+        "multi-constraint": {
+          "attempted": 24,
+          "pass_rate": 0.9166666666666666,
+          "passed": 22,
+          "scored": 24,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 30B",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/1297fd7dfeac4598948a5d15886968435c81c2b7/README.md",
+        "maker": "Meta",
+        "params_active": 30.0,
+        "params_total": 30.0,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "extra_call": 3,
+        "made_up_result": 1
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 1188.4,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 125.1243992932639,
+        "median": 117.046,
+        "total": 18017.913498230002
+      },
+      "note": "Served on one RTX PRO 6000 (meta-models/Muse-Glimmer-30B@1297fd7d, BF16) with vLLM v0.30.0, muse_glimmer tool and reasoning parsers, context 69,632, server capacity 16 sequences. Requests: no thinking switch: the chat template's only control, reasoning strength, stayed at its default \"high\"; the requests also carried enable_thinking true, which this template ignores; temperature 1.0, top_p 0.95, top_k 64 (generation_config); seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Answer Check and Graphs runs of another bench used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "overall": {
+        "attempted": 144,
+        "pass_rate": 0.9722222222222222,
+        "passed": 140,
+        "scored": 144,
+        "unscored": 0
+      },
+      "public_attempts": 108,
+      "public_per_run": [
+        36,
+        33,
+        36
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+        "engine_tool_parser": "muse_glimmer",
+        "exact_model_id": "meta-models/Muse-Glimmer-30B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser muse_glimmer",
+        "plan_sha256": "f7bcf93eb83297d97869e0d0f8da27048dd579014284d6a284cca027e6e7aafe",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Muse Glimmer 30B",
+        "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 2887189,
+      "tracks": {
+        "original": {
+          "attempted": 72,
+          "pass_rate": 0.9861111111111112,
+          "passed": 71,
+          "scored": 72,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 72,
+          "pass_rate": 0.9583333333333334,
+          "passed": 69,
+          "scored": 72,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 36,
+          "pass_rate": 0.9722222222222222,
+          "passed": 35,
+          "scored": 36,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 108,
+          "pass_rate": 0.9722222222222222,
+          "passed": 105,
           "scored": 108,
           "unscored": 0
         }
