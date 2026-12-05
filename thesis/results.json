@@ -1,0 +1,271 @@
+{
+ "updated": "2026-12-05T15:43:42Z",
+ "sizes": {
+  "coding": {
+   "intact": 120,
+   "harder_step1": 71,
+   "harder_step2": 50
+  },
+  "medicine": {
+   "intact": 113
+  },
+  "law": {
+   "intact": 108
+  },
+  "finance": {
+   "intact": 112
+  }
+ },
+ "published": {
+  "coding": [
+   "harder_step1",
+   "harder_step2"
+  ]
+ },
+ "about": {
+  "harder_step1": "Each question rewritten once to be harder (its answer needs more of the passage), kept only when two frontier models answer it right with the passage and not both without it. Compared with the model's own answers on the same questions in their original wording.",
+  "harder_step2": "The step 1 questions rewritten a second time and checked the same way. Compared with the model's own answers on the same questions in their original wording and at step 1."
+ },
+ "setups": [
+  {
+   "slug": "gemini-decision-1",
+   "name": "Gemini Decision 1",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "Google's Decisions API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 54,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 27,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 38
+     }
+    }
+   }
+  },
+  {
+   "slug": "d1-2-ultra",
+   "name": "d1.2-ultra",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "Liquid's API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 56,
+      "no_letter": 0,
+      "original_right": 70
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 37,
+      "no_letter": 0,
+      "original_right": 49,
+      "step1_right": 40
+     }
+    }
+   }
+  },
+  {
+   "slug": "d1-2",
+   "name": "d1.2",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "Liquid's API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 48,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 26,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 31
+     }
+    }
+   }
+  },
+  {
+   "slug": "d1-3-ultra",
+   "name": "d1.3-ultra",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "Liquid's API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 60,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 38,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 40
+     }
+    }
+   }
+  },
+  {
+   "slug": "subq-snap-1-2",
+   "name": "SubQ Snap 1.2",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "SubQ's Decisions API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 55,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 34,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 36
+     }
+    }
+   }
+  },
+  {
+   "slug": "drex-max-v1-2",
+   "name": "Drex Max v1.2",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "Nace.AI's API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 59,
+      "no_letter": 0,
+      "original_right": 70
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 34,
+      "no_letter": 0,
+      "original_right": 49,
+      "step1_right": 41
+     }
+    }
+   }
+  },
+  {
+   "slug": "jev-1-14",
+   "name": "Jev 1.14",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "TypeSafe's System One API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 47,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 28,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 33
+     }
+    }
+   }
+  },
+  {
+   "slug": "microsoft-decision-1-1",
+   "name": "Microsoft-Decision-1.1",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "OpenRouter's System One route; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 54,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 29,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 37
+     }
+    }
+   }
+  },
+  {
+   "slug": "gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "OpenAI's Decisions API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 37,
+      "no_letter": 0,
+      "original_right": 70
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 21,
+      "no_letter": 0,
+      "original_right": 49,
+      "step1_right": 28
+     }
+    }
+   }
+  },
+  {
+   "slug": "celeris-1-1",
+   "name": "Celeris-1.1 Decision",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "Celeris's API; one question per request",
+   "subjects": {
+    "coding": {
+     "harder_step1": {
+      "questions": 71,
+      "right": 46,
+      "no_letter": 0,
+      "original_right": 71
+     },
+     "harder_step2": {
+      "questions": 50,
+      "right": 27,
+      "no_letter": 0,
+      "original_right": 50,
+      "step1_right": 33
+     }
+    }
+   }
+  }
+ ]
+}
