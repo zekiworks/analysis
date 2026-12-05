@@ -22982,12 +22982,12 @@
   "grading": {
    "url": "https://zekiworks.github.io/analysis/grading/bench-scores.json",
    "published": true,
-   "seen": "2026-12-04",
+   "seen": "2026-12-05",
    "file": {
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-04T16:46:00Z",
+    "updated": "2026-12-05T04:05:24Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -23103,6 +23103,34 @@
       ],
       "notes": "MachinePulseAI/karpo-decision-31B@d69cdd57, its card's karpo-decision package (machinepulse-ai/karpo-decision@ac40d399) System One server, BF16, on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 3 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
       "gpu_hours": 0.13244746838548202,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "Qwen3.8-27B",
+      "display_name": "Qwen3.8-27B",
+      "tag": "thinking on, effort xhigh (default) · chat",
+      "model_key": "qwen3.8-27b-xhigh",
+      "maker": "Alibaba",
+      "kind": "chat",
+      "repo": "Qwen/Qwen3.8-27B",
+      "commit": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "params_total": 27.0,
+      "params_active": 27.0,
+      "quantization": "BF16",
+      "score_0_100": 89.12518124697922,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.9275012083131948,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-qwen3.8-27b-xhigh-v1"
+      ],
+      "notes": "Qwen/Qwen3.8-27B@1d4bf0f2, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 69,632 tokens; thinking on at the template's default reasoning effort (xhigh), the checkpoint's sampling (temperature 1.0, top_p 0.95, top_k 20), seed 0, replies capped at 32,768 tokens; one question per request, 6 requests at a time (latency not comparable across different concurrency); the server also answered other benchmarks' requests (Finance, Logic & Math) during the run; thinking on, effort xhigh (default); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's qwen3 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every completed reply that was retained is kept (outputs of requests in flight at the stop may be missing); the run stopped part-way once and was resumed in the same pass under a recorded decision, after 1,912 kept pairs (stopped by us before an announced host reboot; resumed after the shared server was reloaded with the same settings; up to 6 requests may have been in flight; affected pairs were not identified): no kept answer was replaced; a request in flight at a stop may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
+      "gpu_hours": null,
       "gpu_cost_usd": null
      },
      {
@@ -26341,7 +26369,7 @@
       "runs": [
        "grading:site-liquid-d1-omni-2b-v1"
       ],
-      "notes": "LiquidAI/d1-Omni-2B@81222dae, d1_server (Liquid's model code, d1-2B's server, env and call) on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); the card also ran another model (our compactor's grader) during the run, so its latency and GPU time are shared-load figures",
+      "notes": "LiquidAI/d1-Omni-2B@81222dae, d1_server (Liquid's model code, d1-2B's server, env and call) on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); the card also ran another model (a grading model) during the run, so its latency and GPU time are shared-load figures",
       "gpu_hours": 0.019732678247372355,
       "gpu_cost_usd": null
      },
@@ -26833,7 +26861,7 @@
       "runs": [
        "grading:site-liquid-d1-3b-v1"
       ],
-      "notes": "LiquidAI/d1-3B@05b80faf, d1_server (Liquid's model code, d1-2B's server, env and call) on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); the card also ran another model (our compactor's grader) during the run, so its latency and GPU time are shared-load figures",
+      "notes": "LiquidAI/d1-3B@05b80faf, d1_server (Liquid's model code, d1-2B's server, env and call) on one RTX PRO 6000 (ours), self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); the card also ran another model (a grading model) during the run, so its latency and GPU time are shared-load figures",
       "gpu_hours": 0.023894755808313576,
       "gpu_cost_usd": null
      },
@@ -28043,18 +28071,18 @@
      }
     ]
    },
-   "sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140"
+   "sha256": "25986a7e843c5fa9a77695efd51fa9019b1e8cf9fd9d3216d10865f58dd365fa"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
    "published": true,
-   "seen": "2026-12-04",
+   "seen": "2026-12-05",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-04T16:46:18Z",
+    "updated": "2026-12-05T04:05:36Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140"
+     "sha256": "25986a7e843c5fa9a77695efd51fa9019b1e8cf9fd9d3216d10865f58dd365fa"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -28173,6 +28201,30 @@
       "probabilities": true,
       "decision_score": 94.1096,
       "chosen_answer_brier": 0.0511
+     },
+     {
+      "run": "grading:chat-qwen3.8-27b-xhigh-v1",
+      "model_key": "qwen3.8-27b-xhigh",
+      "latency_s_median": null,
+      "latency_s_p90": null,
+      "measurement_gap": "stopped once before an announced host reboot and resumed at the same settings and 6 requests in flight: the first 1,912 of 2,412 pairs have no measured GPU time, so none is shown, and the two parts ran under different loads on a shared server, so no single latency is shown",
+      "requests_in_flight": 6,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": null,
+      "recall_reference": 0.9883,
+      "recall_other": 0.9058,
+      "recall_none": 0.8647,
+      "wrong_answer_recall": 0.9058,
+      "false_alarm_rate": 0.0356,
+      "invalid": 0,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
      },
      {
       "run": "grading:site-copernicus-31b-v1",
@@ -31639,16 +31691,16 @@
      }
     ]
    },
-   "sha256": "ee47c7512413b73bcd10e4956974370062805efa0cd57ede8f9214d125a25e1e"
+   "sha256": "475f8d06518921d38ac1e02c756de0932c5eea45998b17dec2ca5d2d9934142d"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
    "published": true,
-   "seen": "2026-12-04",
+   "seen": "2026-12-05",
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "6ae2c9f556ddda1e771e78a7d69caae8e38ac53aef72b1ba693a5cbf29876140",
+    "feed_sha256": "25986a7e843c5fa9a77695efd51fa9019b1e8cf9fd9d3216d10865f58dd365fa",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -31684,7 +31736,8 @@
       "qwen3.8-27b": "not run: its five consistency forms have not been asked",
       "lfm2.5-24b-a2b": "not run: its five consistency forms have not been asked",
       "qwen4-35b-a3b": "not run: its five consistency forms have not been asked",
-      "minicpm5-15b-a2.5b": "not run: its five consistency forms have not been asked"
+      "minicpm5-15b-a2.5b": "not run: its five consistency forms have not been asked",
+      "qwen3.8-27b-xhigh": "not run: its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -32346,7 +32399,7 @@
      }
     ]
    },
-   "sha256": "7172e71eac323da3affc7ecd96c5dd61c80d04567939563d46790b7e31808a54"
+   "sha256": "5a89af78cde42b3f04e1eefee45d17f53d702027ea94526701611bf89a231c7c"
   }
  }
 }
