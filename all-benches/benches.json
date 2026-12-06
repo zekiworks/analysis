@@ -22987,7 +22987,7 @@
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-06T11:42:56Z",
+    "updated": "2026-12-06T14:35:56Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -25410,6 +25410,34 @@
       "invalid_rate_mean": 0.015305300467214436
      },
      {
+      "name": "Nemotron 3.5 Bolt E4B",
+      "display_name": "Nemotron 3.5 Bolt E4B",
+      "tag": "thinking off · chat",
+      "model_key": "nemotron-3.5-bolt-e4b-off",
+      "maker": "NVIDIA",
+      "kind": "chat",
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "commit": "45cdd367821cb229f1484dfa665954f738f710dc",
+      "params_total": 8.0,
+      "params_active": null,
+      "quantization": "BF16",
+      "score_0_100": 74.9154180763654,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.832769453842436,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-nemotron-3.5-bolt-e4b-off-v1"
+      ],
+      "notes": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367, BF16, v0.31.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 65,536 tokens; thinking off (the template default) at the card's sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; size: about 8.0B stored parameters in the full checkpoint (our tensor count, including auxiliary components); the model card advertises 4B effective; active parameters for this text-only evaluation are not established; one question per request, 6 requests at a time (latency not comparable across different concurrency); the card and server also answered other benchmarks' requests (Tool Calling, Finance, Logic & Math, Graphs) and this model's other thinking mode during the run, so its latency and GPU time are shared-load figures, not directly comparable with other rows; GPU time is elapsed runner time, from the start recorded before the first request to the final timing write after the last reply, over all 2,412 pairs, allocated to the published cohort by count (2,069 of 2,412), not measured exclusive GPU use; thinking off; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning text is never read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+      "gpu_hours": 0.17361132504027565,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "LFM3-1.7B",
       "display_name": "LFM3-1.7B",
       "tag": "thinking off · chat",
@@ -25468,6 +25496,34 @@
        }
       ],
       "invalid_rate_mean": 0.0008055421298533914
+     },
+     {
+      "name": "Nemotron 3.5 Bolt E4B",
+      "display_name": "Nemotron 3.5 Bolt E4B",
+      "tag": "thinking on · chat",
+      "model_key": "nemotron-3.5-bolt-e4b-on",
+      "maker": "NVIDIA",
+      "kind": "chat",
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "commit": "45cdd367821cb229f1484dfa665954f738f710dc",
+      "params_total": 8.0,
+      "params_active": null,
+      "quantization": "BF16",
+      "score_0_100": 74.84291928467857,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8322861285645239,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-nemotron-3.5-bolt-e4b-on-v1"
+      ],
+      "notes": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367, BF16, v0.31.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 65,536 tokens; thinking on at the card's sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; size: about 8.0B stored parameters in the full checkpoint (our tensor count, including auxiliary components); the model card advertises 4B effective; active parameters for this text-only evaluation are not established; one question per request, 6 requests at a time (latency not comparable across different concurrency); the card and server also answered other benchmarks' requests (Tool Calling, Finance, Logic & Math, Graphs) and this model's other thinking mode during the run, so its latency and GPU time are shared-load figures, not directly comparable with other rows; GPU time is elapsed runner time, from the start recorded before the first request to the final timing write after the last reply, over all 2,412 pairs, allocated to the published cohort by count (2,069 of 2,412), not measured exclusive GPU use; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's gemma4 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 14 of 2069 replies (0.68%) had no answer marker and count wrong (0 of them cut off at the 32,768-token limit); every reply kept",
+      "gpu_hours": 0.6228703890455314,
+      "gpu_cost_usd": null
      },
      {
       "name": "Falcon-H1R-7B",
@@ -28183,7 +28239,7 @@
      }
     ]
    },
-   "sha256": "5eb0f736b4bcb7d655c52bfe1f2012415eeab32af39da529eeb5c00b9f6e2862"
+   "sha256": "a570f27f3021c7b4823597296e6701b89721de82fa1cc3387c376d59047476e8"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
@@ -28191,10 +28247,10 @@
    "seen": "2026-12-06",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-06T11:43:07Z",
+    "updated": "2026-12-06T14:36:07Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "5eb0f736b4bcb7d655c52bfe1f2012415eeab32af39da529eeb5c00b9f6e2862"
+     "sha256": "a570f27f3021c7b4823597296e6701b89721de82fa1cc3387c376d59047476e8"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -30073,6 +30129,29 @@
       "chosen_answer_brier": null
      },
      {
+      "run": "grading:chat-nemotron-3.5-bolt-e4b-off-v1",
+      "model_key": "nemotron-3.5-bolt-e4b-off",
+      "latency_s_median": 1.389,
+      "latency_s_p90": 3.252,
+      "requests_in_flight": 6,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 302.1,
+      "recall_reference": 0.8397,
+      "recall_other": 0.5836,
+      "recall_none": 0.9273,
+      "wrong_answer_recall": 0.5836,
+      "false_alarm_rate": 0.0454,
+      "invalid": 0,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
+     },
+     {
       "run": "grading:chat-lfm3-1.7b-nothink-r2-v1",
       "model_key": "lfm3-1.7b-nothink",
       "runs": [
@@ -30101,6 +30180,29 @@
        2,
        1
       ],
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
+     },
+     {
+      "run": "grading:chat-nemotron-3.5-bolt-e4b-on-v1",
+      "model_key": "nemotron-3.5-bolt-e4b-on",
+      "latency_s_median": 5.957,
+      "latency_s_p90": 9.087,
+      "requests_in_flight": 6,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 1083.8,
+      "recall_reference": 0.8386,
+      "recall_other": 0.6353,
+      "recall_none": 0.906,
+      "wrong_answer_recall": 0.6353,
+      "false_alarm_rate": 0.0511,
+      "invalid": 14,
       "probabilities": false,
       "decision_score": null,
       "chosen_answer_brier": null
@@ -31896,7 +31998,7 @@
      }
     ]
    },
-   "sha256": "a606e754a9eb1156e3410ebc6d576b5323b4c7d374472603cf573a6d5f07d732"
+   "sha256": "bba3f9fabea852384a46371af5cb47a42d1a9f930c10effaac11b750c8f7c226"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
@@ -31905,7 +32007,7 @@
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "5eb0f736b4bcb7d655c52bfe1f2012415eeab32af39da529eeb5c00b9f6e2862",
+    "feed_sha256": "a570f27f3021c7b4823597296e6701b89721de82fa1cc3387c376d59047476e8",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -31946,7 +32048,9 @@
       "nemotron-3.5-bolt-e2b-on": "not run: its five consistency forms have not been asked",
       "nemotron-3.5-bolt-e2b-off": "not run: its five consistency forms have not been asked",
       "north-mini-code-1.0-on": "not run: its five consistency forms have not been asked",
-      "gemma-4-e2b-think-card": "not run: its five consistency forms have not been asked"
+      "gemma-4-e2b-think-card": "not run: its five consistency forms have not been asked",
+      "nemotron-3.5-bolt-e4b-off": "not run: its five consistency forms have not been asked",
+      "nemotron-3.5-bolt-e4b-on": "not run: its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -32608,7 +32712,7 @@
      }
     ]
    },
-   "sha256": "f76deaa7169301fa0a8803e4735be3ac3cbdf4bb8119cf7959faa371b1ba0464"
+   "sha256": "4f325f534dee37f514bfabac1674ef5f1cf947237765c07c5d427c06af7ca36a"
   }
  }
 }
