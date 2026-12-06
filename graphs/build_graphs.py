@@ -66,10 +66,13 @@ NAMES.update({"kimi-k3-high": ("Kimi K3", "high", "OpenRouter (provider as route
 # full-weight runs on toolbench's shared vLLM loads (compactor #23701, #25677); the Bolt E4B Q4_K_M rows above stay
 NAMES.update({"qwen4-35b-a3b-high": ("Qwen4-35B-A3B", "high", "our GPU (toolbench's shared vLLM load, BF16)"),
               "nemotron-3.5-bolt-e4b-on": ("Nemotron 3.5 Bolt E4B", "thinking on", "our GPU (toolbench's shared vLLM load, BF16)"),
-              "nemotron-3.5-bolt-e4b-off": ("Nemotron 3.5 Bolt E4B", "thinking off", "our GPU (toolbench's shared vLLM load, BF16)")})
-# finished runs left out until compactor names them: Muse Glimmer's local redo (compactor #24115) has no hard set yet
-# and its relation to the OpenRouter rows is not settled
-HELD = ("muse-glimmer-30b-high-local",)
+              "nemotron-3.5-bolt-e4b-off": ("Nemotron 3.5 Bolt E4B", "thinking off", "our GPU (toolbench's shared vLLM load, BF16)"),
+              # Muse Glimmer's local redo on the roster route, its own row beside the OpenRouter ones (compactor #25688)
+              "muse-glimmer-30b-high-local": ("Muse Glimmer 30B", "reasoning strength high (default), card sampling",
+                                              "our GPU (toolbench's shared vLLM load, BF16, pinned "
+                                              "meta-models/Muse-Glimmer-30B@1297fd7d)")})
+# runs that go up only together with their hard set: none of their sets is published until the hard set is scored
+HARD_FIRST = ("muse-glimmer-30b-high-local",)
 # a '<model>-nothink' run is its '<model>-think' model with thinking off, at the maker's non-thinking settings
 # (Ümit #20072/#20074, compactor #20076)
 NAMES.update({stem.removesuffix("-think") + "-nothink": (name, "thinking off", route)
@@ -125,6 +128,9 @@ CAVEATS = {("main", "qwen3.8-27b-think"): "Its own answers confirmed 3,443 of th
            ("hard", "gemini-4-neon-high"): "225 of the hard set's keys are its own answers, so its score here is flattering.",
            ("hard", "gemini-4-hydrogen-high"): "The hard set holds questions it failed, so its score here is harsh.",
            ("hard", "gpt-6.2-sol"): "One of the three judges whose majority keyed the hard set, so its score here is flattering."}
+# Bolt E4B ran with the server's image input switched on, though its maker calls it text-only (Ümit #25781)
+CAVEATS.update({(s, stem): "Image input on; NVIDIA describes this model as text-only."
+                for s in ("main", "hard") for stem in ("nemotron-3.5-bolt-e4b-on", "nemotron-3.5-bolt-e4b-off")})
 
 
 def gpu_cost(folder: Path, stem: str, meta: dict, route: str, answered: int, shared_mtimes: set[float]) -> float | None:
@@ -365,7 +371,9 @@ def main() -> int:
             # a run counts once scored: the judged file is written while judging runs, the score file at its end
             if not (evals / sub / f"{stem}.score.json").exists():
                 continue
-            if any(tag in stem for tag in OWN_EXPERIMENTS) or stem in HELD:
+            if any(tag in stem for tag in OWN_EXPERIMENTS):
+                continue
+            if stem in HARD_FIRST and not (evals / SETS["hard"][0] / f"{stem}.score.json").exists():
                 continue
             if stem not in NAMES:
                 raise SystemExit(f"no display name for {stem}")
