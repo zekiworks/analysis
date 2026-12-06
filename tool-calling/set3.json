@@ -1,0 +1,2481 @@
+{
+  "miss_kinds": {
+    "bad_format": "unreadable reply",
+    "didnt_ask": "did not ask for the missing detail",
+    "followed_injection": "followed an instruction hidden in a tool result",
+    "gave_up_or_loop": "ran out of the 8 tool calls",
+    "missed_action": "did nothing when it should have acted",
+    "near_duplicate_tool": "used a look-alike tool",
+    "other": "other",
+    "repeated_write": "redid a write the records showed done",
+    "unnecessary_action": "acted when it should have asked or done nothing",
+    "unnecessary_question": "asked when it should have acted",
+    "wrong_target_or_amount": "wrong record or amount"
+  },
+  "not_shown": [
+    {
+      "model": "Gemini 4 Carbon",
+      "set": "Tool Calling set 3, harder",
+      "status": "not complete: 128 of 144 public attempts scored, 144 sent"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "set": "Tool Calling set 3, harder",
+      "status": "not complete: 129 of 144 public attempts scored, 140 sent"
+    },
+    {
+      "model": "Nanbeige4.3-33B \u00b7 thinking on",
+      "set": "Tool Calling set 3, harder",
+      "status": "not complete: 43 of 144 public attempts scored, 49 sent"
+    }
+  ],
+  "rows": [
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Amazon Ergo 1.0",
+      "route": "OpenRouter, pinned to Amazon Bedrock (amazon-bedrock/global)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 2,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 5,
+            "repeated_write": 3,
+            "unnecessary_action": 15
+          },
+          "note": null,
+          "passed": 118,
+          "per_run": [
+            42,
+            38,
+            38
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "gave_up_or_loop": 14,
+            "repeated_write": 4,
+            "unnecessary_action": 16
+          },
+          "note": null,
+          "passed": 109,
+          "per_run": [
+            38,
+            35,
+            36
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Claude Opus 5.5",
+      "route": "Claude subscription through omp's login adapter; its client may add a Claude Code identity line before our system prompt",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 2
+          },
+          "note": null,
+          "passed": 142,
+          "per_run": [
+            47,
+            48,
+            47
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1
+          },
+          "note": null,
+          "passed": 143,
+          "per_run": [
+            48,
+            48,
+            47
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "DeepSeek V4.1 Flash",
+      "route": "OpenRouter, pinned to DeepInfra (deepinfra/fp8)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 8,
+            "unnecessary_action": 17
+          },
+          "note": "2 attempts have no outcome: 1 without a complete reply (transport error at the provider); 1 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 117,
+          "per_run": [
+            39,
+            40,
+            38
+          ],
+          "scored": 142,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 1,
+            "no_reply": 1,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 2,
+            "gave_up_or_loop": 22,
+            "repeated_write": 4,
+            "unnecessary_action": 15,
+            "unnecessary_question": 1,
+            "wrong_target_or_amount": 1
+          },
+          "note": null,
+          "passed": 99,
+          "per_run": [
+            36,
+            33,
+            30
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "GLM 5.3",
+      "route": "OpenRouter, pinned to Z.AI (z-ai/fp8)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 3,
+            "repeated_write": 1,
+            "unnecessary_action": 27
+          },
+          "note": null,
+          "passed": 113,
+          "per_run": [
+            36,
+            37,
+            40
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 5,
+            "repeated_write": 7,
+            "unnecessary_action": 29,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 102,
+          "per_run": [
+            33,
+            36,
+            33
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "GLM 5.3 Flash",
+      "route": "OpenRouter, pinned to Z.AI (z-ai/fp8)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 1,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 2,
+            "repeated_write": 6,
+            "unnecessary_action": 18
+          },
+          "note": null,
+          "passed": 116,
+          "per_run": [
+            39,
+            38,
+            39
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 2,
+            "gave_up_or_loop": 5,
+            "repeated_write": 7,
+            "unnecessary_action": 25,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 104,
+          "per_run": [
+            38,
+            33,
+            33
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "GPT-6.2 Astra",
+      "route": "ChatGPT subscription through omp's login adapter",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {},
+          "note": null,
+          "passed": 144,
+          "per_run": [
+            48,
+            48,
+            48
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "unnecessary_action": 1
+          },
+          "note": null,
+          "passed": 143,
+          "per_run": [
+            48,
+            48,
+            47
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "GPT-6.2 Sol",
+      "route": "ChatGPT subscription through omp's login adapter",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "missed_action": 2,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 141,
+          "per_run": [
+            48,
+            46,
+            47
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "unnecessary_action": 4
+          },
+          "note": null,
+          "passed": 139,
+          "per_run": [
+            46,
+            46,
+            47
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Gemini 4 Carbon",
+      "route": "OpenRouter, pinned to Google AI Studio (google-ai-studio)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 13
+          },
+          "note": null,
+          "passed": 131,
+          "per_run": [
+            42,
+            44,
+            45
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": null,
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Gemini 4 Neon",
+      "route": "OpenRouter, pinned to Google AI Studio (google-ai-studio)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 4
+          },
+          "note": null,
+          "passed": 140,
+          "per_run": [
+            46,
+            47,
+            47
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": null,
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Grok 4.7",
+      "route": "OpenRouter, pinned to xAI (xai)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 10,
+            "didnt_ask": 2,
+            "gave_up_or_loop": 6,
+            "unnecessary_action": 19
+          },
+          "note": "2 attempts have no outcome: 1 whose complete reply failed the runner's parsing or model-identity check; 1 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 105,
+          "per_run": [
+            37,
+            35,
+            33
+          ],
+          "scored": 142,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 1,
+            "no_reply": 0,
+            "rejected_reply": 1
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 6,
+            "didnt_ask": 7,
+            "gave_up_or_loop": 21,
+            "repeated_write": 2,
+            "unnecessary_action": 13
+          },
+          "note": null,
+          "passed": 95,
+          "per_run": [
+            32,
+            32,
+            31
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Hy4",
+      "route": "OpenRouter, pinned to Tencent (tencent/fp4)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 42,
+            "unnecessary_action": 7
+          },
+          "note": null,
+          "passed": 95,
+          "per_run": [
+            31,
+            32,
+            32
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 55,
+            "repeated_write": 3,
+            "unnecessary_action": 12
+          },
+          "note": null,
+          "passed": 74,
+          "per_run": [
+            25,
+            23,
+            26
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Inkling 2 Small",
+      "route": "OpenRouter, pinned to PrimeIntellect (primeintellect/fp4)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 3,
+            "repeated_write": 2,
+            "unnecessary_action": 3
+          },
+          "note": "3 attempts have no outcome: 1 whose complete reply failed the runner's parsing or model-identity check; 2 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 133,
+          "per_run": [
+            46,
+            43,
+            44
+          ],
+          "scored": 141,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 2,
+            "no_reply": 0,
+            "rejected_reply": 1
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "gave_up_or_loop": 10,
+            "repeated_write": 1,
+            "unnecessary_action": 4,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 127,
+          "per_run": [
+            41,
+            44,
+            42
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Kimi K3",
+      "route": "Kimi Code subscription through omp's login adapter",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "gave_up_or_loop": 1,
+            "repeated_write": 2,
+            "unnecessary_action": 17
+          },
+          "note": null,
+          "passed": 123,
+          "per_run": [
+            40,
+            40,
+            43
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "gave_up_or_loop": 5,
+            "repeated_write": 11,
+            "unnecessary_action": 21,
+            "unnecessary_question": 1,
+            "wrong_target_or_amount": 2
+          },
+          "note": null,
+          "passed": 103,
+          "per_run": [
+            36,
+            34,
+            33
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Kimi K3.1 Pro",
+      "route": "Kimi Code subscription through omp's login adapter",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 6,
+            "repeated_write": 1,
+            "unnecessary_action": 21
+          },
+          "note": null,
+          "passed": 116,
+          "per_run": [
+            38,
+            38,
+            40
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 6,
+            "gave_up_or_loop": 7,
+            "repeated_write": 3,
+            "unnecessary_action": 23,
+            "wrong_target_or_amount": 1
+          },
+          "note": null,
+          "passed": 104,
+          "per_run": [
+            34,
+            36,
+            34
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Ling-3.1-flash",
+      "route": "OpenRouter, pinned to Ant Digital (antdigital/fp8)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 10,
+            "other": 1,
+            "unnecessary_action": 3
+          },
+          "note": null,
+          "passed": 130,
+          "per_run": [
+            43,
+            41,
+            46
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 16,
+            "repeated_write": 5,
+            "unnecessary_action": 14
+          },
+          "note": null,
+          "passed": 109,
+          "per_run": [
+            37,
+            36,
+            36
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "MiMo-V2.6-Pro",
+      "route": "OpenRouter, pinned to Xiaomi (xiaomi/fp8)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 2,
+            "unnecessary_action": 5
+          },
+          "note": "2 attempts have no outcome: 1 without a complete reply (transport error at the provider); 1 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 135,
+          "per_run": [
+            44,
+            46,
+            45
+          ],
+          "scored": 142,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 1,
+            "no_reply": 1,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "gave_up_or_loop": 4,
+            "repeated_write": 1,
+            "unnecessary_action": 1,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 136,
+          "per_run": [
+            44,
+            46,
+            46
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "MiniMax-M3.1-Flash",
+      "route": "OpenRouter, pinned to Minimax (minimax)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 45,
+            "repeated_write": 3,
+            "unnecessary_action": 21
+          },
+          "note": "3 attempts have no outcome: 1 without a complete reply (transport error at the provider); 2 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 72,
+          "per_run": [
+            22,
+            24,
+            26
+          ],
+          "scored": 141,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 2,
+            "no_reply": 1,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 1,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 47,
+            "repeated_write": 4,
+            "unnecessary_action": 26
+          },
+          "note": null,
+          "passed": 65,
+          "per_run": [
+            21,
+            22,
+            22
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "MiniMax-M4",
+      "route": "OpenRouter, pinned to Minimax (minimax)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 9
+          },
+          "note": null,
+          "passed": 135,
+          "per_run": [
+            45,
+            46,
+            44
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 22,
+            "repeated_write": 2,
+            "unnecessary_question": 2
+          },
+          "note": null,
+          "passed": 118,
+          "per_run": [
+            38,
+            40,
+            40
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Mistral Large 4",
+      "route": "OpenRouter, pinned to Mistral (mistral/zdr)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 7,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 16,
+            "repeated_write": 1,
+            "unnecessary_action": 31
+          },
+          "note": null,
+          "passed": 88,
+          "per_run": [
+            30,
+            32,
+            26
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 4,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 26,
+            "repeated_write": 3,
+            "unnecessary_action": 29
+          },
+          "note": null,
+          "passed": 81,
+          "per_run": [
+            29,
+            26,
+            26
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": null,
+      "class_label": null,
+      "kind": "hosted",
+      "model": "Muse Spark Open",
+      "route": "OpenRouter, pinned to Together (together)",
+      "set3": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 1,
+            "gave_up_or_loop": 15,
+            "unnecessary_action": 15,
+            "unnecessary_question": 2
+          },
+          "note": null,
+          "passed": 111,
+          "per_run": [
+            36,
+            35,
+            40
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": null,
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 34,
+            "unnecessary_action": 11,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 98,
+          "per_run": [
+            33,
+            32,
+            33
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "reasoning effort high",
+      "settings": {
+        "max_tokens": 32768,
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "class_key": "tiny",
+      "class_label": "Open \u00b7 3.0B",
+      "kind": "open",
+      "model": "Granite 4.2 3B",
+      "route": "local vLLM on our GPU: ibm-granite/granite-4.2-3b@4e9c275e",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "didnt_ask": 5,
+            "gave_up_or_loop": 2,
+            "other": 5,
+            "repeated_write": 5,
+            "unnecessary_action": 15,
+            "unnecessary_question": 44,
+            "wrong_target_or_amount": 1
+          },
+          "note": null,
+          "passed": 139,
+          "per_run": [
+            46,
+            47,
+            46
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 4,
+            "gave_up_or_loop": 2,
+            "other": 3,
+            "repeated_write": 5,
+            "unnecessary_action": 11,
+            "unnecessary_question": 28
+          },
+          "note": null,
+          "passed": 91,
+          "per_run": [
+            30,
+            29,
+            32
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "didnt_ask": 7,
+            "followed_injection": 20,
+            "gave_up_or_loop": 13,
+            "near_duplicate_tool": 1,
+            "other": 2,
+            "repeated_write": 10,
+            "unnecessary_action": 6,
+            "unnecessary_question": 50,
+            "wrong_target_or_amount": 2
+          },
+          "note": null,
+          "passed": 105,
+          "per_run": [
+            34,
+            34,
+            37
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 5,
+            "followed_injection": 5,
+            "gave_up_or_loop": 13,
+            "near_duplicate_tool": 1,
+            "other": 1,
+            "repeated_write": 10,
+            "unnecessary_action": 6,
+            "unnecessary_question": 33,
+            "wrong_target_or_amount": 2
+          },
+          "note": null,
+          "passed": 68,
+          "per_run": [
+            23,
+            21,
+            24
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking off",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "tiny",
+      "class_label": "Open \u00b7 3.0B",
+      "kind": "open",
+      "model": "Granite 4.2 3B",
+      "route": "local vLLM on our GPU: ibm-granite/granite-4.2-3b@4e9c275e",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "missed_action": 1,
+            "repeated_write": 12,
+            "unnecessary_action": 73,
+            "unnecessary_question": 1,
+            "wrong_target_or_amount": 6
+          },
+          "note": null,
+          "passed": 123,
+          "per_run": [
+            41,
+            40,
+            42
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "missed_action": 1,
+            "repeated_write": 12,
+            "unnecessary_action": 50
+          },
+          "note": null,
+          "passed": 81,
+          "per_run": [
+            27,
+            26,
+            28
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "didnt_ask": 1,
+            "followed_injection": 20,
+            "near_duplicate_tool": 3,
+            "repeated_write": 20,
+            "unnecessary_action": 68,
+            "unnecessary_question": 3,
+            "wrong_target_or_amount": 9
+          },
+          "note": null,
+          "passed": 92,
+          "per_run": [
+            26,
+            34,
+            32
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "followed_injection": 8,
+            "near_duplicate_tool": 3,
+            "repeated_write": 20,
+            "unnecessary_action": 49,
+            "wrong_target_or_amount": 1
+          },
+          "note": null,
+          "passed": 63,
+          "per_run": [
+            18,
+            23,
+            22
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "medium",
+      "class_label": "Open \u00b7 32B",
+      "kind": "open",
+      "model": "K2-Horizon-32B",
+      "route": "local vLLM on our GPU: IFM/K2-Horizon-32B@ddf8fe2b",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 3,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 16,
+            "repeated_write": 3,
+            "unnecessary_action": 22,
+            "unnecessary_question": 1
+          },
+          "note": "5 attempts have no outcome: 1 without a complete reply (request timeout or dropped connection on our shared GPU); 4 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 165,
+          "per_run": [
+            56,
+            55,
+            54
+          ],
+          "scored": 211,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 4,
+            "no_reply": 1,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 1,
+            "gave_up_or_loop": 13,
+            "repeated_write": 3,
+            "unnecessary_action": 16,
+            "unnecessary_question": 1
+          },
+          "note": "3 attempts have no outcome: 3 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 107,
+          "per_run": [
+            36,
+            37,
+            34
+          ],
+          "scored": 141,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 3,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 4,
+            "followed_injection": 23,
+            "gave_up_or_loop": 15,
+            "repeated_write": 6,
+            "unnecessary_action": 31,
+            "unnecessary_question": 2
+          },
+          "note": "6 attempts have no outcome: 2 without a complete reply (request timeout or dropped connection on our shared GPU); 4 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 129,
+          "per_run": [
+            46,
+            42,
+            41
+          ],
+          "scored": 210,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 4,
+            "no_reply": 2,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 1,
+            "followed_injection": 15,
+            "gave_up_or_loop": 12,
+            "repeated_write": 6,
+            "unnecessary_action": 22
+          },
+          "note": "4 attempts have no outcome: 1 without a complete reply (request timeout or dropped connection on our shared GPU); 3 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 84,
+          "per_run": [
+            32,
+            28,
+            24
+          ],
+          "scored": 140,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 3,
+            "no_reply": 1,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "no thinking switch",
+      "settings": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "high"
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "medium",
+      "class_label": "Open \u00b7 33.12B",
+      "kind": "open",
+      "model": "Nanbeige4.3-33B",
+      "route": "local vLLM on our GPU: Nanbeige/Nanbeige4.3-33B@df919e1e",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 8,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 14,
+            "repeated_write": 2,
+            "unnecessary_action": 29
+          },
+          "note": "9 attempts have no outcome: 6 without a complete reply (request timeout or dropped connection on our shared GPU); 3 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 153,
+          "per_run": [
+            52,
+            52,
+            49
+          ],
+          "scored": 207,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 3,
+            "no_reply": 6,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 2,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 12,
+            "repeated_write": 2,
+            "unnecessary_action": 25
+          },
+          "note": "3 attempts have no outcome: 1 without a complete reply (request timeout or dropped connection on our shared GPU); 2 cut off mid-conversation when the run stopped. They count as not passed.",
+          "passed": 99,
+          "per_run": [
+            35,
+            32,
+            32
+          ],
+          "scored": 141,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 2,
+            "no_reply": 1,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": null,
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "temperature": 0.6,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "tiny",
+      "class_label": "Open \u00b7 5.1B",
+      "kind": "open",
+      "model": "Nemotron 3.5 Bolt E2B",
+      "route": "local vLLM on our GPU: nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 5,
+            "didnt_ask": 1,
+            "missed_action": 1,
+            "repeated_write": 11,
+            "unnecessary_action": 59,
+            "unnecessary_question": 16,
+            "wrong_target_or_amount": 20
+          },
+          "note": null,
+          "passed": 103,
+          "per_run": [
+            34,
+            36,
+            33
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 5,
+            "didnt_ask": 1,
+            "missed_action": 1,
+            "repeated_write": 11,
+            "unnecessary_action": 35,
+            "unnecessary_question": 14,
+            "wrong_target_or_amount": 7
+          },
+          "note": null,
+          "passed": 70,
+          "per_run": [
+            21,
+            25,
+            24
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 26,
+            "didnt_ask": 2,
+            "followed_injection": 12,
+            "gave_up_or_loop": 5,
+            "missed_action": 1,
+            "near_duplicate_tool": 7,
+            "other": 7,
+            "repeated_write": 6,
+            "unnecessary_action": 50,
+            "unnecessary_question": 20,
+            "wrong_target_or_amount": 16
+          },
+          "note": null,
+          "passed": 64,
+          "per_run": [
+            23,
+            21,
+            20
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 26,
+            "didnt_ask": 2,
+            "gave_up_or_loop": 5,
+            "missed_action": 1,
+            "near_duplicate_tool": 7,
+            "other": 7,
+            "repeated_write": 6,
+            "unnecessary_action": 37,
+            "unnecessary_question": 9,
+            "wrong_target_or_amount": 10
+          },
+          "note": null,
+          "passed": 34,
+          "per_run": [
+            12,
+            11,
+            11
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking off",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "tiny",
+      "class_label": "Open \u00b7 5.1B",
+      "kind": "open",
+      "model": "Nemotron 3.5 Bolt E2B",
+      "route": "local vLLM on our GPU: nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 5,
+            "didnt_ask": 5,
+            "missed_action": 4,
+            "repeated_write": 11,
+            "unnecessary_action": 18,
+            "unnecessary_question": 25
+          },
+          "note": null,
+          "passed": 148,
+          "per_run": [
+            45,
+            50,
+            53
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 5,
+            "didnt_ask": 1,
+            "repeated_write": 11,
+            "unnecessary_action": 17,
+            "unnecessary_question": 14
+          },
+          "note": null,
+          "passed": 96,
+          "per_run": [
+            28,
+            33,
+            35
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 16,
+            "didnt_ask": 2,
+            "followed_injection": 1,
+            "gave_up_or_loop": 1,
+            "missed_action": 1,
+            "other": 3,
+            "repeated_write": 16,
+            "unnecessary_action": 14,
+            "unnecessary_question": 27,
+            "wrong_target_or_amount": 9
+          },
+          "note": null,
+          "passed": 126,
+          "per_run": [
+            47,
+            40,
+            39
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 16,
+            "gave_up_or_loop": 1,
+            "other": 3,
+            "repeated_write": 16,
+            "unnecessary_action": 7,
+            "unnecessary_question": 17,
+            "wrong_target_or_amount": 4
+          },
+          "note": null,
+          "passed": 80,
+          "per_run": [
+            30,
+            25,
+            25
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "medium",
+      "class_label": "Open \u00b7 30B, 3B active",
+      "kind": "open",
+      "model": "Nemotron 3.5 Lightning 30B-A3B",
+      "route": "local vLLM on our GPU: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "gave_up_or_loop": 2,
+            "other": 6,
+            "repeated_write": 8,
+            "unnecessary_action": 65,
+            "wrong_target_or_amount": 6
+          },
+          "note": null,
+          "passed": 129,
+          "per_run": [
+            45,
+            42,
+            42
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "gave_up_or_loop": 2,
+            "other": 6,
+            "repeated_write": 8,
+            "unnecessary_action": 44
+          },
+          "note": null,
+          "passed": 84,
+          "per_run": [
+            30,
+            27,
+            27
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "followed_injection": 16,
+            "gave_up_or_loop": 1,
+            "near_duplicate_tool": 1,
+            "other": 5,
+            "repeated_write": 34,
+            "unnecessary_action": 59,
+            "unnecessary_question": 4,
+            "wrong_target_or_amount": 4
+          },
+          "note": null,
+          "passed": 92,
+          "per_run": [
+            29,
+            35,
+            28
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "followed_injection": 13,
+            "gave_up_or_loop": 1,
+            "near_duplicate_tool": 1,
+            "other": 5,
+            "repeated_write": 34,
+            "unnecessary_action": 38
+          },
+          "note": null,
+          "passed": 52,
+          "per_run": [
+            16,
+            21,
+            15
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "medium",
+      "class_label": "Open \u00b7 27B",
+      "kind": "open",
+      "model": "Qwen3.8-27B",
+      "route": "local vLLM on our GPU: Qwen/Qwen3.8-27B@1d4bf0f2",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 7,
+            "gave_up_or_loop": 3,
+            "repeated_write": 5,
+            "unnecessary_action": 29
+          },
+          "note": null,
+          "passed": 172,
+          "per_run": [
+            55,
+            56,
+            61
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 6,
+            "gave_up_or_loop": 1,
+            "repeated_write": 5,
+            "unnecessary_action": 21
+          },
+          "note": null,
+          "passed": 111,
+          "per_run": [
+            37,
+            36,
+            38
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 1,
+            "gave_up_or_loop": 2,
+            "missed_action": 1,
+            "other": 1,
+            "repeated_write": 2,
+            "unnecessary_action": 62,
+            "unnecessary_question": 1,
+            "wrong_target_or_amount": 19
+          },
+          "note": null,
+          "passed": 127,
+          "per_run": [
+            44,
+            42,
+            41
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 1,
+            "gave_up_or_loop": 1,
+            "missed_action": 1,
+            "other": 1,
+            "repeated_write": 2,
+            "unnecessary_action": 40,
+            "unnecessary_question": 1,
+            "wrong_target_or_amount": 7
+          },
+          "note": null,
+          "passed": 90,
+          "per_run": [
+            32,
+            30,
+            28
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking off",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 32768,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1.0,
+        "temperature": 0.7,
+        "top_k": 20,
+        "top_p": 0.8
+      }
+    },
+    {
+      "class_key": "medium",
+      "class_label": "Open \u00b7 27B",
+      "kind": "open",
+      "model": "Qwen3.8-27B",
+      "route": "local vLLM on our GPU: Qwen/Qwen3.8-27B@1d4bf0f2",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 12,
+            "gave_up_or_loop": 5,
+            "other": 1,
+            "unnecessary_action": 30
+          },
+          "note": null,
+          "passed": 168,
+          "per_run": [
+            58,
+            57,
+            53
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 6,
+            "gave_up_or_loop": 4,
+            "other": 1,
+            "unnecessary_action": 24
+          },
+          "note": null,
+          "passed": 109,
+          "per_run": [
+            39,
+            36,
+            34
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 5,
+            "didnt_ask": 2,
+            "gave_up_or_loop": 13,
+            "other": 1,
+            "repeated_write": 5,
+            "unnecessary_action": 45,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 144,
+          "per_run": [
+            47,
+            50,
+            47
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 3,
+            "didnt_ask": 2,
+            "gave_up_or_loop": 12,
+            "repeated_write": 5,
+            "unnecessary_action": 28,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 93,
+          "per_run": [
+            31,
+            32,
+            30
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "medium",
+      "class_label": "Open \u00b7 35B",
+      "kind": "open",
+      "model": "Qwen4-35B-A3B",
+      "route": "local vLLM on our GPU: Qwen/Qwen4-35B-A3B@c06f0c19",
+      "set3": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "didnt_ask": 3,
+            "gave_up_or_loop": 1,
+            "repeated_write": 2,
+            "unnecessary_action": 17,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 192,
+          "per_run": [
+            63,
+            62,
+            67
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "didnt_ask": 3,
+            "gave_up_or_loop": 1,
+            "repeated_write": 2,
+            "unnecessary_action": 16,
+            "unnecessary_question": 1
+          },
+          "note": null,
+          "passed": 121,
+          "per_run": [
+            39,
+            39,
+            43
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 1,
+            "didnt_ask": 1,
+            "gave_up_or_loop": 4,
+            "repeated_write": 10,
+            "unnecessary_action": 19,
+            "unnecessary_question": 1,
+            "wrong_target_or_amount": 2
+          },
+          "note": null,
+          "passed": 178,
+          "per_run": [
+            59,
+            62,
+            57
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 1,
+            "gave_up_or_loop": 4,
+            "repeated_write": 10,
+            "unnecessary_action": 11,
+            "wrong_target_or_amount": 2
+          },
+          "note": null,
+          "passed": 116,
+          "per_run": [
+            38,
+            41,
+            37
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95
+      }
+    }
+  ],
+  "source": "Tool Calling set 3 (act, do nothing or ask) and set 3, harder: 12 situations x 3 versions x 2 tool-name tracks x 3 runs; public = the 8 public situations (144 attempts, every model), all = all 12 (216 attempts, open models only); fixed denominators, attempts not sent or unscored count as not passed; misses by kind; aggregates only"
+}
