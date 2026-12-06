@@ -5717,7 +5717,7 @@
       "note": null,
       "params_b": 2.29,
       "route": "gpu",
-      "setting": "thinking off (chat_template_kwargs enable_thinking=false), temperature 0, answer limit 4096 tokens"
+      "setting": "no thinking switch (enable_thinking=false was sent; its chat template has none); no maker sampling published; greedy, as Hugging Face's default (temperature 0); answer limit 4096 tokens"
     },
     {
       "a_brier": 0.0632,
@@ -7119,6 +7119,97 @@
       "params_b": 5.1,
       "route": "gpu",
       "setting": "thinking on (enable_thinking true), the maker's sampling (temperature 1.0, top_p 0.95, top_k 64) sent with every request in harder B; A and B sent none, so the server (generation config auto) took temperature 1.0, top_k 64, top_p 0.95 from the checkpoint's generation_config.json, the same values as the maker's table, and left other sampling at vLLM's defaults; the values in effect were not logged per request, no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1658,
+      "a_cost_usd": 1.5703,
+      "a_ds": [
+        83.77,
+        82.79,
+        84.2
+      ],
+      "a_ece": 0.1671,
+      "a_hall": [
+        9.3,
+        9.0,
+        8.5
+      ],
+      "a_input_tokens": 599924,
+      "a_lenient": [
+        89.4,
+        88.9,
+        90.2
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 5121.7,
+      "a_strict": [
+        84.1,
+        82.8,
+        84.3
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0607,
+      "b_cost_usd": 6.3132,
+      "b_ds": [
+        83.92,
+        82.86,
+        83.48
+      ],
+      "b_ece": 0.0619,
+      "b_hall": [
+        3.1,
+        3.3,
+        3.3
+      ],
+      "b_input_tokens": 1759727,
+      "b_list_cost_usd": null,
+      "b_median_ms": 6069.4,
+      "b_steps": [
+        94.4,
+        93.8,
+        94.2
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        84.1,
+        82.8,
+        83.3
+      ],
+      "class": "small",
+      "hb_brier": 0.0863,
+      "hb_cost_usd": 4.0839,
+      "hb_ds": [
+        66.76,
+        68.66,
+        69.6
+      ],
+      "hb_ece": 0.0881,
+      "hb_hall": [
+        1.6,
+        1.2,
+        1.0
+      ],
+      "hb_input_tokens": 1060753,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 8072.2,
+      "hb_steps": [
+        91.2,
+        92.3,
+        91.7
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        66.7,
+        69.4,
+        68.8
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "note": "Served on one RTX PRO 6000 from nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 65,536-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,188 of 1,188, B 3,544 of 3,546, harder B 1,913 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 3 picks ended without a usable answer and count as wrong. 3 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 8.0,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 1.0, top_p 0.95, top_k 64), no output limit beyond the 65,536-token context"
     }
   ],
   "source": "three-author finance tasks as option choices for decision models, A = which tool first (396 questions), B = step by step (1,182 steps), harder B = 144 harder tasks with 8 options per step (638 steps); three runs per model; calibration from the probability of each pick; aggregates only"

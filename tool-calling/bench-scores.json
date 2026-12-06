@@ -1584,6 +1584,72 @@
       "score_0_100": 88.88888888888889,
       "setup_label": "on",
       "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 8B",
+      "commit": "45cdd367821cb229f1484dfa665954f738f710dc",
+      "display_name": "Nemotron 3.5 Bolt E4B",
+      "gpu_cost_usd": 0.09053916666666667,
+      "gpu_hours": 0.036361111111111115,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "NVIDIA",
+      "model_key": "toolbench-3022a129fb1fcda7",
+      "name": "Nemotron 3.5 Bolt E4B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367, BF16; about 8.0B parameters stored; the card says 8B with 4B effective, and no active count per token is established) with vLLM v0.31.0 as the model card names, gemma4 tool and reasoning parsers, context 65,536, server capacity 64 sequences, image input on (one image per prompt, for another bench's chart questions; these tasks send none). Requests: thinking on (enable_thinking true; the template default is off); temperature 1.0, top_p 0.95, top_k 64 (card and generation_config). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check, Graphs and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Other workloads also shared the card.",
+      "params_active": null,
+      "params_total": 8.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9365079365079365
+      },
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "runs": [
+        "report:3022a129fb1fcda74842e056af3558efaa49a280c25674f4b8d5dee8973e5919"
+      ],
+      "score_0_100": 93.65079365079364,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 8B",
+      "commit": "45cdd367821cb229f1484dfa665954f738f710dc",
+      "display_name": "Nemotron 3.5 Bolt E4B",
+      "gpu_cost_usd": 0.014248333333333337,
+      "gpu_hours": 0.005722222222222222,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "NVIDIA",
+      "model_key": "toolbench-287659128d4e2d9f",
+      "name": "Nemotron 3.5 Bolt E4B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367, BF16; about 8.0B parameters stored; the card says 8B with 4B effective, and no active count per token is established) with vLLM v0.31.0 as the model card names, gemma4 tool and reasoning parsers, context 65,536, server capacity 64 sequences, image input on (one image per prompt, for another bench's chart questions; these tasks send none). Requests: thinking off (enable_thinking false; the template default is off); temperature 1.0, top_p 0.95, top_k 64 (card and generation_config). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check, Graphs and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Other workloads also shared the card.",
+      "params_active": null,
+      "params_total": 8.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9365079365079365
+      },
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "runs": [
+        "report:287659128d4e2d9f7fc557555416236d2dfc6e7f08a2f11ab739b02b46c94589"
+      ],
+      "score_0_100": 93.65079365079364,
+      "setup_label": "off",
+      "tag": "chat"
     }
   ],
   "score": {
