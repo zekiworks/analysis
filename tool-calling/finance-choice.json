@@ -19,7 +19,7 @@
   ],
   "pending": [
     "chat models answering with the option letter, thinking off: LFM2.5-24B-A2B, Granite 4.2 3B",
-    "the same chat models at their maker's settings (thinking on): Gemma 4 E2B, MiniCPM5-15B-A2.5B, K2-Horizon-7B, Gemma 4 12B, Gemma 4 31B, Granite 4.2 8B, LFM2.5-24B-A2B, Inkling 2 Mini",
+    "the same chat models at their maker's settings (thinking on): K2-Horizon-7B, Gemma 4 12B, Gemma 4 31B, Granite 4.2 8B, LFM2.5-24B-A2B, Inkling 2 Mini",
     "Gemma 4 E4B and the phone-scale models"
   ],
   "rows": [
@@ -7028,6 +7028,97 @@
       "params_b": 15.0,
       "route": "dgx-spark",
       "setting": "thinking on (enable_thinking true), no sampling sent: the server (generation config auto) took temperature 1.0, top_p 0.95 from the checkpoint's generation_config.json and left other sampling at vLLM's defaults; the values in effect were not logged per request, no output limit beyond the 65,536-token context"
+    },
+    {
+      "a_brier": 0.1394,
+      "a_cost_usd": 4.2177,
+      "a_ds": [
+        84.55,
+        87.06,
+        84.36
+      ],
+      "a_ece": 0.1406,
+      "a_hall": [
+        6.5,
+        6.2,
+        6.8
+      ],
+      "a_input_tokens": 585607,
+      "a_lenient": [
+        87.4,
+        88.4,
+        87.9
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 14125.5,
+      "a_strict": [
+        83.6,
+        85.9,
+        83.3
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0838,
+      "b_cost_usd": 14.5136,
+      "b_ds": [
+        78.18,
+        79.96,
+        79.69
+      ],
+      "b_ece": 0.0844,
+      "b_hall": [
+        3.4,
+        2.7,
+        2.7
+      ],
+      "b_input_tokens": 1759422,
+      "b_list_cost_usd": null,
+      "b_median_ms": 15916.4,
+      "b_steps": [
+        91.1,
+        92.1,
+        91.8
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        78.0,
+        80.1,
+        79.8
+      ],
+      "class": "tiny",
+      "hb_brier": 0.1142,
+      "hb_cost_usd": 4.4631,
+      "hb_ds": [
+        62.36,
+        61.47,
+        59.29
+      ],
+      "hb_ece": 0.1157,
+      "hb_hall": [
+        3.2,
+        3.2,
+        2.8
+      ],
+      "hb_input_tokens": 1060709,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 9764.1,
+      "hb_steps": [
+        89.2,
+        88.9,
+        88.1
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        61.8,
+        61.1,
+        59.0
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Gemma 4 E2B",
+      "note": "Served on one RTX PRO 6000 from google/gemma-4-E2B-it@4adf1574 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The six A and B runs ran side by side and the three harder B runs later (2026-12-06); by their records each had at most 1 request in flight, and up to 6 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,160 of 1,188, B 3,544 of 3,546, harder B 1,913 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 31 picks ended without a usable answer and count as wrong. 31 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 5.1,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling (temperature 1.0, top_p 0.95, top_k 64) sent with every request in harder B; A and B sent none, so the server (generation config auto) took temperature 1.0, top_k 64, top_p 0.95 from the checkpoint's generation_config.json, the same values as the maker's table, and left other sampling at vLLM's defaults; the values in effect were not logged per request, no output limit beyond the 69,632-token context"
     }
   ],
   "source": "three-author finance tasks as option choices for decision models, A = which tool first (396 questions), B = step by step (1,182 steps), harder B = 144 harder tasks with 8 options per step (638 steps); three runs per model; calibration from the probability of each pick; aggregates only"
