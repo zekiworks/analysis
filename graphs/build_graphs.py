@@ -63,6 +63,13 @@ NAMES.update({"kimi-k3-high": ("Kimi K3", "high", "OpenRouter (provider as route
               "hy4-high": ("Hy4", "high", "OpenRouter (provider as routed), no tools"),
               "mimo-v2.6-pro-high": ("MiMo-V2.6-Pro", "high", "OpenRouter (provider as routed), no tools"),
               "mistral-large-4-high": ("Mistral Large 4", "high", "OpenRouter (provider as routed), no tools")})
+# full-weight runs on toolbench's shared vLLM loads (compactor #23701, #25677); the Bolt E4B Q4_K_M rows above stay
+NAMES.update({"qwen4-35b-a3b-high": ("Qwen4-35B-A3B", "high", "our GPU (toolbench's shared vLLM load, BF16)"),
+              "nemotron-3.5-bolt-e4b-on": ("Nemotron 3.5 Bolt E4B", "thinking on", "our GPU (toolbench's shared vLLM load, BF16)"),
+              "nemotron-3.5-bolt-e4b-off": ("Nemotron 3.5 Bolt E4B", "thinking off", "our GPU (toolbench's shared vLLM load, BF16)")})
+# finished runs left out until compactor names them: Muse Glimmer's local redo (compactor #24115) has no hard set yet
+# and its relation to the OpenRouter rows is not settled
+HELD = ("muse-glimmer-30b-high-local",)
 # a '<model>-nothink' run is its '<model>-think' model with thinking off, at the maker's non-thinking settings
 # (Ümit #20072/#20074, compactor #20076)
 NAMES.update({stem.removesuffix("-think") + "-nothink": (name, "thinking off", route)
@@ -358,7 +365,7 @@ def main() -> int:
             # a run counts once scored: the judged file is written while judging runs, the score file at its end
             if not (evals / sub / f"{stem}.score.json").exists():
                 continue
-            if any(tag in stem for tag in OWN_EXPERIMENTS):
+            if any(tag in stem for tag in OWN_EXPERIMENTS) or stem in HELD:
                 continue
             if stem not in NAMES:
                 raise SystemExit(f"no display name for {stem}")

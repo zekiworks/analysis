@@ -1313,7 +1313,7 @@
     "short_text": "86.3% of 175",
     "yes_no": "96.1% of 153"
    },
-   "note": "moonshotai/kimi-k3 on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23490/#23495)",
+   "note": "moonshotai/kimi-k3 on OpenRouter, reasoning effort high; the provider was OpenRouter's choice per request among its many Kimi K3 hosts (several serve 4-bit quantizations), not pinned and not recorded per reply (Ümit #23489/#23490/#23495)",
    "params": {
     "reasoning": {
      "effort": "high"
@@ -1377,7 +1377,7 @@
     "short_text": "77.1% of 175",
     "yes_no": "89.5% of 153"
    },
-   "note": "inclusionai/ling-3.2-air on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23489/#23490)",
+   "note": "inclusionai/ling-3.2-air on OpenRouter, reasoning effort high; served by Featherless (fp8), its only OpenRouter provider (not pinned, not recorded per reply); 16 requests at a time until Featherless rate limits, the rest 4 at a time (Ümit #23489/#23490/#23495)",
    "params": {
     "reasoning": {
      "effort": "high"
@@ -1412,7 +1412,7 @@
     "short_text": "81.7% of 175",
     "yes_no": "90.2% of 153"
    },
-   "note": "meta/muse-glimmer-30b on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23489/#23490)",
+   "note": "meta/muse-glimmer-30b on OpenRouter, reasoning effort high; the provider was OpenRouter's choice per request (DeepInfra bf16 or Together), not pinned and not recorded per reply (Ümit #23489/#23490/#23495)",
    "params": {
     "reasoning": {
      "effort": "high"
@@ -1425,6 +1425,78 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0010237786074999999,
    "cost_basis": "Billed: OpenRouter's reported charge per reply, averaged per question",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "nemotron-3.5-bolt-e4b-off",
+   "model": "Nemotron 3.5 Bolt E4B",
+   "setting": "thinking off",
+   "route": "our GPU (toolbench's shared vLLM load, BF16)",
+   "right": 628,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.628,
+   "cut_off": 0,
+   "latency_median_s": 0.17,
+   "answer_type": {
+    "label": "62.2% of 312",
+    "number": "65.0% of 360",
+    "short_text": "54.3% of 175",
+    "yes_no": "68.6% of 153"
+   },
+   "note": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367 BF16, vLLM v0.31.0 on one RTX PRO 6000 (ours), toolbench's load shared with Tool Calling, Finance and our Answer Check; thinking off, card sampling (1.0/0.95/64), seed 0, cap 32,768",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 32768,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 3.3891666666666666e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "nemotron-3.5-bolt-e4b-on",
+   "model": "Nemotron 3.5 Bolt E4B",
+   "setting": "thinking on",
+   "route": "our GPU (toolbench's shared vLLM load, BF16)",
+   "right": 696,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.696,
+   "cut_off": 0,
+   "latency_median_s": 5.24,
+   "answer_type": {
+    "label": "71.8% of 312",
+    "number": "66.1% of 360",
+    "short_text": "64.0% of 175",
+    "yes_no": "79.7% of 153"
+   },
+   "note": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367 BF16, vLLM v0.31.0 on one RTX PRO 6000 (ours), toolbench's load shared with Tool Calling, Finance and our Answer Check; thinking on, card sampling (1.0/0.95/64), seed 0, cap 32,768",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 32768,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0009717916666666667,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
    "caveat": null
@@ -1483,6 +1555,39 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.010091622,
    "cost_basis": "Estimated: subscription run, nothing billed; the tokens the route reported × Alibaba Cloud Model Studio's international list price ($2 / $6 per 1M tokens, https://www.alibabacloud.com/help/en/model-studio/model-pricing, read 30 Nov 2026), all input at the full input price (no cache discount)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "sample",
+   "run": "qwen4-35b-a3b-high",
+   "model": "Qwen4-35B-A3B",
+   "setting": "high",
+   "route": "our GPU (toolbench's shared vLLM load, BF16)",
+   "right": 895,
+   "answered": 1000,
+   "total": 1000,
+   "share": 0.895,
+   "cut_off": 0,
+   "latency_median_s": 5.19,
+   "answer_type": {
+    "label": "91.0% of 312",
+    "number": "87.5% of 360",
+    "short_text": "84.0% of 175",
+    "yes_no": "97.4% of 153"
+   },
+   "note": "Qwen/Qwen4-35B-A3B@c06f0c19 BF16 on toolbench's Qwen4-35B-A3B load on bariton GPU 1 (RTX PRO 6000), vllm/vllm-openai:qwen4, qwen4 reasoning parser, NVFP4 KV cache, MTP speculative decoding, max_model_len 69632, max-num-seqs 16; shared with toolbench's Tool Calling/Finance, jack's Science/Languages and logic's Logic & Math; reasoning effort high",
+   "params": {
+    "reasoning_effort": "high",
+    "max_tokens": 32768,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0031920416666666672,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
    "caveat": null
@@ -2227,7 +2332,7 @@
     "short_text": "39.5% of 390",
     "yes_no": "66.7% of 6"
    },
-   "note": "inclusionai/ling-3.2-air on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23489/#23490)",
+   "note": "inclusionai/ling-3.2-air on OpenRouter, reasoning effort high; served by Featherless (fp8), its only OpenRouter provider (not pinned, not recorded per reply); 16 requests at a time until Featherless rate limits, the rest 4 at a time (Ümit #23489/#23490/#23495)",
    "params": {
     "reasoning": {
      "effort": "high"
@@ -2328,7 +2433,7 @@
     "short_text": "46.4% of 390",
     "yes_no": "16.7% of 6"
    },
-   "note": "meta/muse-glimmer-30b on OpenRouter (provider as routed, recorded per reply), reasoning effort high (Ümit #23489/#23490)",
+   "note": "meta/muse-glimmer-30b on OpenRouter, reasoning effort high; the provider was OpenRouter's choice per request (DeepInfra bf16 or Together), not pinned and not recorded per reply (Ümit #23489/#23490/#23495)",
    "params": {
     "reasoning": {
      "effort": "high"
@@ -2341,6 +2446,78 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.0016170985728155341,
    "cost_basis": "Billed: OpenRouter's reported charge per reply, averaged per question",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "nemotron-3.5-bolt-e4b-off",
+   "model": "Nemotron 3.5 Bolt E4B",
+   "setting": "thinking off",
+   "route": "our GPU (toolbench's shared vLLM load, BF16)",
+   "right": 91,
+   "answered": 515,
+   "total": 515,
+   "share": 0.1766990291262136,
+   "cut_off": 0,
+   "latency_median_s": 0.17,
+   "answer_type": {
+    "label": "21.1% of 38",
+    "number": "7.4% of 81",
+    "short_text": "19.5% of 390",
+    "yes_no": "16.7% of 6"
+   },
+   "note": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367 BF16, vLLM v0.31.0 on one RTX PRO 6000 (ours), toolbench's load shared with Tool Calling, Finance and our Answer Check; thinking off, card sampling (1.0/0.95/64), seed 0, cap 32,768",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "max_tokens": 32768,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 3.4919093851132685e-05,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "nemotron-3.5-bolt-e4b-on",
+   "model": "Nemotron 3.5 Bolt E4B",
+   "setting": "thinking on",
+   "route": "our GPU (toolbench's shared vLLM load, BF16)",
+   "right": 99,
+   "answered": 515,
+   "total": 515,
+   "share": 0.19223300970873786,
+   "cut_off": 0,
+   "latency_median_s": 6.14,
+   "answer_type": {
+    "label": "21.1% of 38",
+    "number": "1.2% of 81",
+    "short_text": "22.8% of 390",
+    "yes_no": "16.7% of 6"
+   },
+   "note": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367 BF16, vLLM v0.31.0 on one RTX PRO 6000 (ours), toolbench's load shared with Tool Calling, Finance and our Answer Check; thinking on, card sampling (1.0/0.95/64), seed 0, cap 32,768",
+   "params": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "max_tokens": 32768,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.0011348705501618124,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
    "caveat": null
@@ -2924,6 +3101,39 @@
    "rescored_from_full_run": false,
    "cost_per_question_usd": 0.01734008,
    "cost_basis": "Estimated: subscription run, nothing billed; the mean tokens of 50 hard-set questions re-asked with usage on the same route × Alibaba Cloud Model Studio's international list price ($2 / $6 per 1M tokens, https://www.alibabacloud.com/help/en/model-studio/model-pricing, read 30 Nov 2026), all input at the full input price (no cache discount)",
+   "hallucination": null,
+   "calibration": null,
+   "caveat": null
+  },
+  {
+   "set": "hard",
+   "run": "qwen4-35b-a3b-high",
+   "model": "Qwen4-35B-A3B",
+   "setting": "high",
+   "route": "our GPU (toolbench's shared vLLM load, BF16)",
+   "right": 174,
+   "answered": 515,
+   "total": 515,
+   "share": 0.3378640776699029,
+   "cut_off": 0,
+   "latency_median_s": 7.19,
+   "answer_type": {
+    "label": "15.8% of 38",
+    "number": "12.3% of 81",
+    "short_text": "39.5% of 390",
+    "yes_no": "66.7% of 6"
+   },
+   "note": "Qwen/Qwen4-35B-A3B@c06f0c19 BF16 on toolbench's Qwen4-35B-A3B load on bariton GPU 1 (RTX PRO 6000), vllm/vllm-openai:qwen4, qwen4 reasoning parser, NVFP4 KV cache, MTP speculative decoding, max_model_len 69632, max-num-seqs 16; shared with toolbench's Tool Calling/Finance, jack's Science/Languages and logic's Logic & Math; reasoning effort high",
+   "params": {
+    "reasoning_effort": "high",
+    "max_tokens": 32768,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+   },
+   "rescored_from_full_run": false,
+   "cost_per_question_usd": 0.005703899676375405,
+   "cost_basis": "Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × $2.49 per GPU-hour (rental equivalent, not an invoice)",
    "hallucination": null,
    "calibration": null,
    "caveat": null
