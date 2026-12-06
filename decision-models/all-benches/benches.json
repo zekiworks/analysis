@@ -22987,7 +22987,7 @@
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-06T04:26:34Z",
+    "updated": "2026-12-06T11:42:56Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -25906,6 +25906,34 @@
       "gpu_cost_usd": null
      },
      {
+      "name": "Gemma 4 E2B",
+      "display_name": "Gemma 4 E2B",
+      "tag": "thinking on · card sampling (temperature 1.0) · chat",
+      "model_key": "gemma-4-e2b-think-card",
+      "maker": "Google",
+      "kind": "chat",
+      "repo": "google/gemma-4-E2B-it",
+      "commit": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "params_total": 5.1,
+      "params_active": null,
+      "quantization": "BF16",
+      "score_0_100": 70.20299661672306,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8013533107781537,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-gemma-4-e2b-think-card-v1"
+      ],
+      "notes": "google/gemma-4-E2B-it@4adf1574, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted; requests at Gemma's card sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; size: about 5.1B stored parameters in the full checkpoint (our tensor count, including auxiliary components); the model card advertises 2B effective; active parameters for this text-only evaluation are not established; one question per request, 16 requests at a time (latency not comparable across different concurrency); whether the server also answered other requests during the run was not recorded, so its latency and GPU time may include other load; GPU time is elapsed runner time, from the start recorded before the first request to the final timing write after the last reply, over all 2,412 pairs, allocated to the published cohort by count, not measured exclusive GPU use; thinking on; answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's gemma4 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every reply kept",
+      "gpu_hours": 0.12684583069794036,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "Nemotron 3.5 Bolt E2B",
       "display_name": "Nemotron 3.5 Bolt E2B",
       "tag": "thinking on · chat",
@@ -28155,7 +28183,7 @@
      }
     ]
    },
-   "sha256": "eb3408ea77888da37d60c22400b5863b71d05df718aaca6edc20fa839c87fc63"
+   "sha256": "5eb0f736b4bcb7d655c52bfe1f2012415eeab32af39da529eeb5c00b9f6e2862"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
@@ -28163,10 +28191,10 @@
    "seen": "2026-12-06",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-06T04:26:46Z",
+    "updated": "2026-12-06T11:43:07Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "eb3408ea77888da37d60c22400b5863b71d05df718aaca6edc20fa839c87fc63"
+     "sha256": "5eb0f736b4bcb7d655c52bfe1f2012415eeab32af39da529eeb5c00b9f6e2862"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -30372,6 +30400,29 @@
       "chosen_answer_brier": null
      },
      {
+      "run": "grading:chat-gemma-4-e2b-think-card-v1",
+      "model_key": "gemma-4-e2b-think-card",
+      "latency_s_median": 3.25,
+      "latency_s_p90": 4.753,
+      "requests_in_flight": 16,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": 220.7,
+      "recall_reference": 0.8981,
+      "recall_other": 0.4347,
+      "recall_none": 0.8383,
+      "wrong_answer_recall": 0.4347,
+      "false_alarm_rate": 0.0477,
+      "invalid": 0,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
+     },
+     {
       "run": "grading:chat-nemotron-3.5-bolt-e2b-on-v1",
       "model_key": "nemotron-3.5-bolt-e2b-on",
       "latency_s_median": 4.253,
@@ -31845,7 +31896,7 @@
      }
     ]
    },
-   "sha256": "4ca101124075325fc218c597799ab5b82c955b6c0431a97f72b959ad42a18974"
+   "sha256": "a606e754a9eb1156e3410ebc6d576b5323b4c7d374472603cf573a6d5f07d732"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
@@ -31854,7 +31905,7 @@
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "eb3408ea77888da37d60c22400b5863b71d05df718aaca6edc20fa839c87fc63",
+    "feed_sha256": "5eb0f736b4bcb7d655c52bfe1f2012415eeab32af39da529eeb5c00b9f6e2862",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -31894,7 +31945,8 @@
       "qwen3.8-27b-xhigh": "not run: its five consistency forms have not been asked",
       "nemotron-3.5-bolt-e2b-on": "not run: its five consistency forms have not been asked",
       "nemotron-3.5-bolt-e2b-off": "not run: its five consistency forms have not been asked",
-      "north-mini-code-1.0-on": "not run: its five consistency forms have not been asked"
+      "north-mini-code-1.0-on": "not run: its five consistency forms have not been asked",
+      "gemma-4-e2b-think-card": "not run: its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -32556,7 +32608,7 @@
      }
     ]
    },
-   "sha256": "f076126bb50404e93a86c27029ae7cf09d54da8769066d95c0a8e252c8fd4471"
+   "sha256": "f76deaa7169301fa0a8803e4735be3ac3cbdf4bb8119cf7959faa371b1ba0464"
   }
  }
 }
