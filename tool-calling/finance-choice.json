@@ -18,7 +18,8 @@
     ]
   ],
   "pending": [
-    "chat models answering with the option letter: LFM2.5-24B-A2B, Granite 4.2 3B",
+    "chat models answering with the option letter, thinking off: LFM2.5-24B-A2B, Granite 4.2 3B",
+    "the same chat models at their maker's settings (thinking on): Gemma 4 E2B, MiniCPM5-15B-A2.5B, K2-Horizon-7B, Gemma 4 12B, Gemma 4 31B, Granite 4.2 8B, LFM2.5-24B-A2B, Inkling 2 Mini",
     "Gemma 4 E4B and the phone-scale models"
   ],
   "rows": [
@@ -6192,6 +6193,734 @@
       "params_b": 35.0,
       "route": "gpu",
       "setting": "thinking on (enable_thinking true; reasoning effort left at the template's default, high), the checkpoint's own sampling (temperature 1.0, top_p 0.95, top_k 20, applied by the server), no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1751,
+      "a_cost_usd": 15.8043,
+      "a_ds": [
+        82.58,
+        82.83,
+        82.07
+      ],
+      "a_ece": 0.1751,
+      "a_hall": [
+        10.7,
+        11.0,
+        10.7
+      ],
+      "a_input_tokens": 595386,
+      "a_lenient": [
+        87.1,
+        87.1,
+        87.4
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 34866.0,
+      "a_strict": [
+        82.6,
+        82.8,
+        82.1
+      ],
+      "a_sure99": null,
+      "b_brier": 0.1058,
+      "b_cost_usd": 24.7616,
+      "b_ds": [
+        72.98,
+        72.47,
+        72.22
+      ],
+      "b_ece": 0.1058,
+      "b_hall": [
+        8.0,
+        8.5,
+        8.3
+      ],
+      "b_input_tokens": 1735372,
+      "b_list_cost_usd": null,
+      "b_median_ms": 21045.5,
+      "b_steps": [
+        89.8,
+        88.9,
+        89.6
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        73.0,
+        72.5,
+        72.2
+      ],
+      "class": "tiny",
+      "hb_brier": 0.1557,
+      "hb_cost_usd": 24.1372,
+      "hb_ds": [
+        45.14,
+        45.14,
+        45.83
+      ],
+      "hb_ece": 0.1557,
+      "hb_hall": [
+        7.3,
+        7.1,
+        6.9
+      ],
+      "hb_input_tokens": 1042689,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 31601.6,
+      "hb_steps": [
+        84.6,
+        84.6,
+        84.0
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        45.1,
+        45.1,
+        45.8
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Granite 4.2 3B",
+      "note": "Served on one RTX PRO 6000 from ibm-granite/granite-4.2-3b@4e9c275e with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,188 of 1,188, B 3,546 of 3,546, harder B 1,914 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0.",
+      "params_b": 3.0,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 1.0, top_p 0.95), no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1495,
+      "a_cost_usd": 1.7572,
+      "a_ds": [
+        84.8,
+        85.14,
+        83.47
+      ],
+      "a_ece": 0.1502,
+      "a_hall": [
+        6.5,
+        5.4,
+        6.2
+      ],
+      "a_input_tokens": 582230,
+      "a_lenient": [
+        91.4,
+        92.2,
+        89.9
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 5312.7,
+      "a_strict": [
+        84.3,
+        84.6,
+        82.1
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0913,
+      "b_cost_usd": 5.59,
+      "b_ds": [
+        77.4,
+        72.47,
+        74.62
+      ],
+      "b_ece": 0.0913,
+      "b_hall": [
+        1.8,
+        1.9,
+        1.5
+      ],
+      "b_input_tokens": 1699430,
+      "b_list_cost_usd": null,
+      "b_median_ms": 5194.9,
+      "b_steps": [
+        91.5,
+        89.6,
+        90.1
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        76.8,
+        71.7,
+        73.7
+      ],
+      "class": "tiny",
+      "hb_brier": 0.1287,
+      "hb_cost_usd": 8.4912,
+      "hb_ds": [
+        53.13,
+        48.61,
+        58.33
+      ],
+      "hb_ece": 0.1287,
+      "hb_hall": [
+        1.2,
+        1.6,
+        1.6
+      ],
+      "hb_input_tokens": 1013411,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 15077.6,
+      "hb_steps": [
+        85.9,
+        86.1,
+        86.8
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        50.0,
+        47.9,
+        56.2
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "LFM3-1.7B",
+      "note": "Served on one RTX PRO 6000 from LiquidAI/LFM3-1.7B@0dc4268b with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 6 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,171 of 1,188, B 3,527 of 3,546, harder B 1,895 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 55 picks ended without a usable answer and count as wrong. 55 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 1.73,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling (temperature 0.1, top_k 50, repetition_penalty 1.1) sent with every request in harder B; A and B sent none, so the server (generation config auto) took repetition_penalty 1.1, temperature 0.1, top_k 50 from the checkpoint's generation_config.json, the same values as the maker's table, and left other sampling at vLLM's defaults; the values in effect were not logged per request, no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1642,
+      "a_cost_usd": 3.1358,
+      "a_ds": [
+        82.32,
+        84.34,
+        84.09
+      ],
+      "a_ece": 0.1642,
+      "a_hall": [
+        13.6,
+        11.0,
+        11.6
+      ],
+      "a_input_tokens": 586436,
+      "a_lenient": [
+        86.1,
+        88.4,
+        87.4
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 7701.2,
+      "a_strict": [
+        82.3,
+        84.3,
+        84.1
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0511,
+      "b_cost_usd": 6.7277,
+      "b_ds": [
+        85.48,
+        86.11,
+        87.12
+      ],
+      "b_ece": 0.0511,
+      "b_hall": [
+        4.6,
+        4.3,
+        4.2
+      ],
+      "b_input_tokens": 1706636,
+      "b_list_cost_usd": null,
+      "b_median_ms": 5329.2,
+      "b_steps": [
+        94.4,
+        94.9,
+        95.3
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        85.4,
+        86.1,
+        87.1
+      ],
+      "class": "tiny",
+      "hb_brier": 0.0705,
+      "hb_cost_usd": 5.6332,
+      "hb_ds": [
+        77.08,
+        74.31,
+        72.92
+      ],
+      "hb_ece": 0.0705,
+      "hb_hall": [
+        3.4,
+        4.0,
+        4.5
+      ],
+      "hb_input_tokens": 1021903,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 7679.1,
+      "hb_steps": [
+        93.6,
+        92.8,
+        92.5
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        77.1,
+        74.3,
+        72.9
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "MiniCPM5-2B",
+      "note": "Served on one RTX PRO 6000 from openbmb/MiniCPM5-2B@42433e90 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,188 of 1,188, B 3,545 of 3,546, harder B 1,914 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 1 pick ended without a usable answer and counts as wrong. 1 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 2.52,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 1.0, top_p 0.95, min_p 0.0), no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1918,
+      "a_cost_usd": 1.4321,
+      "a_ds": [
+        78.08,
+        77.09,
+        76.66
+      ],
+      "a_ece": 0.193,
+      "a_hall": [
+        8.2,
+        9.6,
+        9.6
+      ],
+      "a_input_tokens": 531591,
+      "a_lenient": [
+        77.8,
+        75.8,
+        76.5
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 4651.8,
+      "a_strict": [
+        72.7,
+        70.7,
+        71.2
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0873,
+      "b_cost_usd": 5.9492,
+      "b_ds": [
+        79.02,
+        77.45,
+        76.53
+      ],
+      "b_ece": 0.088,
+      "b_hall": [
+        4.8,
+        5.2,
+        6.6
+      ],
+      "b_input_tokens": 1744281,
+      "b_list_cost_usd": null,
+      "b_median_ms": 5160.4,
+      "b_steps": [
+        91.0,
+        90.5,
+        89.9
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        77.8,
+        76.0,
+        75.0
+      ],
+      "class": "tiny",
+      "hb_brier": 0.112,
+      "hb_cost_usd": 4.0029,
+      "hb_ds": [
+        61.55,
+        59.4,
+        63.17
+      ],
+      "hb_ece": 0.1134,
+      "hb_hall": [
+        4.5,
+        2.8,
+        3.2
+      ],
+      "hb_input_tokens": 1048867,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 6862.2,
+      "hb_steps": [
+        86.5,
+        88.9,
+        88.6
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        59.7,
+        58.3,
+        60.4
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Nemotron 3.5 Bolt E2B",
+      "note": "Served on one RTX PRO 6000 from nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 65,536-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,053 of 1,188, B 3,512 of 3,546, harder B 1,893 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 190 picks ended without a usable answer and count as wrong. 190 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 5.1,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 1.0, top_p 0.95, top_k 64), no output limit beyond the 65,536-token context"
+    },
+    {
+      "a_brier": 0.2227,
+      "a_cost_usd": 14.2397,
+      "a_ds": [
+        78.21,
+        76.11,
+        77.1
+      ],
+      "a_ece": 0.2208,
+      "a_hall": [
+        10.7,
+        14.4,
+        9.3
+      ],
+      "a_input_tokens": 586031,
+      "a_lenient": [
+        83.3,
+        80.1,
+        83.3
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 46457.0,
+      "a_strict": [
+        77.3,
+        75.3,
+        76.5
+      ],
+      "a_sure99": null,
+      "b_brier": 0.1562,
+      "b_cost_usd": 34.2519,
+      "b_ds": [
+        66.82,
+        64.97,
+        63.11
+      ],
+      "b_ece": 0.1546,
+      "b_hall": [
+        8.5,
+        8.4,
+        7.8
+      ],
+      "b_input_tokens": 1712403,
+      "b_list_cost_usd": null,
+      "b_median_ms": 38468.7,
+      "b_steps": [
+        84.9,
+        83.2,
+        83.2
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        65.2,
+        63.9,
+        61.4
+      ],
+      "class": "tiny",
+      "hb_brier": 0.2458,
+      "hb_cost_usd": 23.5884,
+      "hb_ds": [
+        36.32,
+        33.02,
+        39.39
+      ],
+      "hb_ece": 0.2442,
+      "hb_hall": [
+        11.3,
+        10.9,
+        11.3
+      ],
+      "hb_input_tokens": 1026336,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 46478.6,
+      "hb_steps": [
+        73.5,
+        73.8,
+        75.4
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        31.9,
+        29.2,
+        33.3
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Qwen3.5-2B",
+      "note": "Served on one RTX PRO 6000 from Qwen/Qwen3.5-2B@15852e8c with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,177 of 1,188, B 3,531 of 3,546, harder B 1,903 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 37 picks ended without a usable answer and count as wrong. 37 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 2.0,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 1.0, top_p 0.95, top_k 20, min_p 0.0, presence_penalty 1.5, repetition_penalty 1.0), no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1918,
+      "a_cost_usd": 15.7387,
+      "a_ds": [
+        80.97,
+        80.42,
+        80.31
+      ],
+      "a_ece": 0.1929,
+      "a_hall": [
+        13.6,
+        16.1,
+        15.0
+      ],
+      "a_input_tokens": 590940,
+      "a_lenient": [
+        84.1,
+        83.3,
+        83.1
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 45427.4,
+      "a_strict": [
+        80.8,
+        80.3,
+        79.8
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0668,
+      "b_cost_usd": 31.3948,
+      "b_ds": [
+        82.28,
+        81.49,
+        81.88
+      ],
+      "b_ece": 0.0664,
+      "b_hall": [
+        4.1,
+        4.7,
+        5.1
+      ],
+      "b_input_tokens": 1719185,
+      "b_list_cost_usd": null,
+      "b_median_ms": 31806.9,
+      "b_steps": [
+        93.4,
+        93.0,
+        92.8
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        81.6,
+        81.1,
+        81.3
+      ],
+      "class": "tiny",
+      "hb_brier": 0.1117,
+      "hb_cost_usd": 22.7787,
+      "hb_ds": [
+        60.55,
+        64.15,
+        60.02
+      ],
+      "hb_ece": 0.1119,
+      "hb_hall": [
+        3.8,
+        4.7,
+        3.4
+      ],
+      "hb_input_tokens": 1028108,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 44483.4,
+      "hb_steps": [
+        88.4,
+        87.9,
+        87.5
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        57.6,
+        61.8,
+        56.9
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Qwen3.5 4B",
+      "note": "Served on one RTX PRO 6000 from Qwen/Qwen3.5-4B@851bf6e8 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,187 of 1,188, B 3,545 of 3,546, harder B 1,906 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 10 picks ended without a usable answer and count as wrong. 10 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 4.66,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 1.0, top_p 0.95, top_k 20, min_p 0.0, presence_penalty 1.5, repetition_penalty 1.0), no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1263,
+      "a_cost_usd": 16.6154,
+      "a_ds": [
+        86.36,
+        86.87,
+        88.89
+      ],
+      "a_ece": 0.1263,
+      "a_hall": [
+        9.6,
+        8.5,
+        8.2
+      ],
+      "a_input_tokens": 608096,
+      "a_lenient": [
+        88.1,
+        88.9,
+        90.2
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 26855.8,
+      "a_strict": [
+        86.4,
+        86.9,
+        88.9
+      ],
+      "a_sure99": null,
+      "b_brier": 0.0581,
+      "b_cost_usd": 25.9546,
+      "b_ds": [
+        82.58,
+        82.58,
+        83.08
+      ],
+      "b_ece": 0.0581,
+      "b_hall": [
+        5.0,
+        4.3,
+        3.8
+      ],
+      "b_input_tokens": 1769272,
+      "b_list_cost_usd": null,
+      "b_median_ms": 15139.5,
+      "b_steps": [
+        94.1,
+        94.2,
+        94.3
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        82.6,
+        82.6,
+        83.1
+      ],
+      "class": "medium",
+      "hb_brier": 0.0564,
+      "hb_cost_usd": 19.3388,
+      "hb_ds": [
+        75.69,
+        72.92,
+        77.08
+      ],
+      "hb_ece": 0.0564,
+      "hb_hall": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hb_input_tokens": 1058938,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 15315.2,
+      "hb_steps": [
+        94.5,
+        93.7,
+        94.8
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        75.7,
+        72.9,
+        77.1
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Qwen3.8-27B",
+      "note": "Served on one RTX PRO 6000 from Qwen/Qwen3.8-27B@1d4bf0f2 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,188 of 1,188, B 3,546 of 3,546, harder B 1,914 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0.",
+      "params_b": 27.0,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), no sampling sent: the server (generation config auto) took temperature 1.0, top_k 20, top_p 0.95 from the checkpoint's generation_config.json and left other sampling at vLLM's defaults; the values in effect were not logged per request, no output limit beyond the 69,632-token context"
+    },
+    {
+      "a_brier": 0.1205,
+      "a_cost_usd": 8.3786,
+      "a_ds": [
+        87.37,
+        88.01,
+        88.38
+      ],
+      "a_ece": 0.1205,
+      "a_hall": [
+        4.0,
+        4.2,
+        4.5
+      ],
+      "a_input_tokens": 559006,
+      "a_lenient": [
+        93.7,
+        93.7,
+        94.2
+      ],
+      "a_list_cost_usd": null,
+      "a_median_ms": 13105.2,
+      "a_strict": [
+        87.4,
+        87.9,
+        88.4
+      ],
+      "a_sure99": null,
+      "b_brier": 0.1224,
+      "b_cost_usd": 41.8592,
+      "b_ds": [
+        67.93,
+        68.18,
+        66.04
+      ],
+      "b_ece": 0.1224,
+      "b_hall": [
+        3.1,
+        2.9,
+        2.8
+      ],
+      "b_input_tokens": 1649617,
+      "b_list_cost_usd": null,
+      "b_median_ms": 15478.5,
+      "b_steps": [
+        88.2,
+        87.9,
+        87.1
+      ],
+      "b_sure99": null,
+      "b_tasks": [
+        67.9,
+        68.2,
+        65.9
+      ],
+      "class": "tiny",
+      "hb_brier": 0.1596,
+      "hb_cost_usd": 42.0956,
+      "hb_ds": [
+        47.92,
+        47.92,
+        46.88
+      ],
+      "hb_ece": 0.1596,
+      "hb_hall": [
+        0.8,
+        1.2,
+        1.2
+      ],
+      "hb_input_tokens": 988836,
+      "hb_list_cost_usd": null,
+      "hb_median_ms": 31464.1,
+      "hb_steps": [
+        84.6,
+        83.5,
+        83.5
+      ],
+      "hb_sure99": null,
+      "hb_tasks": [
+        47.9,
+        47.2,
+        46.5
+      ],
+      "kind": "chat",
+      "list_price": null,
+      "model": "Raon-1 nano",
+      "note": "Served on one RTX PRO 6000 from KRAFTON/Raon-1-nano@fcf2d1d5 with vLLM, on a card shared with other loads and benches; the launch record in effect (the newest before the runs, which loads start from) sets a 69,632-token context; the server's effective configuration was not logged per request. The nine runs (A, B and harder B, three times each) ran side by side; by their records each had at most 1 request in flight, and up to 9 were in flight at once across all nine. Median time is under that shared load and is the median of the three run medians: for A over the questions answered without an error, for B and harder B over the error-free steps of each task up to its first wrong pick (the steps the task score is computed on), not over every step asked. Cost and input tokens cover every kept record of every question and step, including the recorded time of final records that ended in an error. Cost is a standardized request-time comparison estimate: the summed request time of the kept records at $2.49 per hour. With requests overlapping it is not GPU usage, and the time of attempts that failed and were asked again, or of requests that never returned, is not in it. Calibration (ECE, Brier) is computed only over answers that gave a probability for their pick (A 1,187 of 1,188, B 3,545 of 3,546, harder B 1,911 of 1,914 over the three runs); accuracy counts answers without a usable pick as wrong, and Decision Score gives a missing probability 0. 2,723 questions or steps first ended in an error and were asked again (2,723 further attempts); the runner resends only attempts whose recorded outcome was an error, so no recorded successful answer was replaced. An error record does not rule out that the server finished a reply the runner never received, and requests cut off before any record was written are not recorded, so their number is unknown; these are not guaranteed first outputs. 5 picks ended without a usable answer and count as wrong. 5 records carried no input-token count and are left out of the token figure, not counted as zero.",
+      "params_b": 3.1,
+      "route": "gpu",
+      "setting": "thinking on (enable_thinking true), the maker's sampling sent with every request (temperature 0.1, presence_penalty 1.5), no output limit beyond the 69,632-token context"
     }
   ],
   "source": "three-author finance tasks as option choices for decision models, A = which tool first (396 questions), B = step by step (1,182 steps), harder B = 144 harder tasks with 8 options per step (638 steps); three runs per model; calibration from the probability of each pick; aggregates only"
