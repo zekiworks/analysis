@@ -1,9 +1,9 @@
 {
  "bench": "grading",
- "updated": "2026-12-05T18:48:36Z",
+ "updated": "2026-12-06T04:26:46Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "1162d079dcd6c9aa8d869cd50ac3556e5775f6011e46939ada14d6eb06ff1ca1"
+  "sha256": "eb3408ea77888da37d60c22400b5863b71d05df718aaca6edc20fa839c87fc63"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -1401,6 +1401,30 @@
    "probabilities": true,
    "decision_score": 87.7897,
    "chosen_answer_brier": 0.1031
+  },
+  {
+   "run": "grading:chat-north-mini-code-1.0-on-v1",
+   "model_key": "north-mini-code-1.0-on",
+   "latency_s_median": null,
+   "latency_s_p90": null,
+   "measurement_gap": "drained before a scheduled handoff and resumed on a reload of the same pinned model on another shared card, at the same settings and 8 requests in flight: the two parts ran under different loads on different cards, so no single GPU time or latency is shown",
+   "requests_in_flight": 8,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": null,
+   "cost_basis": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": null,
+   "recall_reference": 0.9278,
+   "recall_other": 0.7356,
+   "recall_none": 0.8233,
+   "wrong_answer_recall": 0.7356,
+   "false_alarm_rate": 0.0483,
+   "invalid": 1,
+   "probabilities": false,
+   "decision_score": null,
+   "chosen_answer_brier": null
   },
   {
    "run": "grading:site-chinese-decision-pointer-4b-v1",
