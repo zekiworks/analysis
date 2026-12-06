@@ -1452,6 +1452,138 @@
       "score_0_100": 96.42857142857143,
       "setup_label": "on",
       "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 5.1B",
+      "commit": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+      "display_name": "Nemotron 3.5 Bolt E2B",
+      "gpu_cost_usd": 0.06473999999999999,
+      "gpu_hours": 0.026,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "NVIDIA",
+      "model_key": "toolbench-4b4ec9a6ebed1f6f",
+      "name": "Nemotron 3.5 Bolt E2B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6, BF16; about 5.1B parameters stored; the card says 5B with 2B effective, and no active count per token is established) with vLLM v0.31.0 as the model card names, gemma4 tool and reasoning parsers, context 65,536, server capacity 64 sequences, image input off. Requests: thinking on (enable_thinking true; the template default is off); temperature 1.0, top_p 0.95, top_k 64 (card and generation_config). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Other workloads also shared the card.",
+      "params_active": null,
+      "params_total": 5.1,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9166666666666666
+      },
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "runs": [
+        "report:4b4ec9a6ebed1f6f722868603a9454719aa0e4dfbcc8079da4379dfe02c73d0c"
+      ],
+      "score_0_100": 91.66666666666666,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 5.1B",
+      "commit": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+      "display_name": "Nemotron 3.5 Bolt E2B",
+      "gpu_cost_usd": 0.013833333333333335,
+      "gpu_hours": 0.005555555555555556,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "NVIDIA",
+      "model_key": "toolbench-02e4aa98952bb7c7",
+      "name": "Nemotron 3.5 Bolt E2B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6, BF16; about 5.1B parameters stored; the card says 5B with 2B effective, and no active count per token is established) with vLLM v0.31.0 as the model card names, gemma4 tool and reasoning parsers, context 65,536, server capacity 64 sequences, image input off. Requests: thinking off (enable_thinking false, the template default); temperature 1.0, top_p 0.95, top_k 64 (card and generation_config). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Other workloads also shared the card.",
+      "params_active": null,
+      "params_total": 5.1,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.8611111111111112
+      },
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "runs": [
+        "report:02e4aa98952bb7c7998187547590058e5f6f05d1f36c2b1dcba7183f730a94ac"
+      ],
+      "score_0_100": 86.11111111111111,
+      "setup_label": "off",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 30B, 3B active",
+      "commit": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "display_name": "Nemotron 3.5 Lightning 30B-A3B",
+      "gpu_cost_usd": 0.15624750000000004,
+      "gpu_hours": 0.06275,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "NVIDIA",
+      "model_key": "toolbench-6e84d3239d97c956",
+      "name": "Nemotron 3.5 Lightning 30B-A3B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24, BF16; 30B total, 3B active, per the card) with vLLM v0.27.1 and the serving flags the model card gives, qwen3_coder tool and nemotron_v3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (the template default); temperature 1.0, top_p 0.95 (card). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. The first standard-set run on this load was stopped by a harness error: the admission plan file was edited while it ran, so the runner refused 15 complete replies it had received and one further request timed out. The stopped journal was not resumed. A separate complete rerun sent the full task inventory to the model again on the same pinned load. All retained outputs of the stopped run, including the completed and harness-rejected replies, remain private and were excluded from the published score; the rerun was selected before the stopped outputs were graded. These are not guaranteed first outputs.",
+      "params_active": 3.0,
+      "params_total": 30.0,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.9166666666666666
+      },
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "runs": [
+        "report:6e84d3239d97c956705968405e50667f240fa988a9f2875a9bfab29c8a0e666d"
+      ],
+      "score_0_100": 91.66666666666666,
+      "setup_label": "on",
+      "tag": "chat"
+    },
+    {
+      "base_model": null,
+      "calibration_error": null,
+      "class_label": "Open \u00b7 33.12B",
+      "commit": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+      "display_name": "Nanbeige4.3-33B",
+      "gpu_cost_usd": 0.4082908333333333,
+      "gpu_hours": 0.1639722222222222,
+      "improvement_points": null,
+      "kind": "chat",
+      "maker": "Nanbeige",
+      "model_key": "toolbench-0c795dbba378f261",
+      "name": "Nanbeige4.3-33B",
+      "notes": "original/renamed paired, no chance correction; provider local vLLM on our GPU; Served on one RTX PRO 6000 (Nanbeige/Nanbeige4.3-33B@df919e1e, BF16, dense, 33.1B parameters in its weight files) with vLLM v0.30.0, qwen3_coder tool and qwen3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (enable_thinking true, the template default); temperature 0.6, top_p 0.95 (the card's set for reasoning and chat). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "params_active": 33.12,
+      "params_total": 33.12,
+      "quantization": null,
+      "raw": {
+        "attempts": 252,
+        "metric": "task_pass_rate",
+        "repetitions": 3,
+        "tasks_per_track": 42,
+        "tracks": 2,
+        "value": 0.8888888888888888
+      },
+      "repo": "Nanbeige/Nanbeige4.3-33B",
+      "runs": [
+        "report:0c795dbba378f26195f0f7ee3ed7eb24540cd0ac1597fcd293095ee12edea7fc"
+      ],
+      "score_0_100": 88.88888888888889,
+      "setup_label": "on",
+      "tag": "chat"
     }
   ],
   "score": {

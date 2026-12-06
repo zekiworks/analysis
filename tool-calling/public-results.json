@@ -449,7 +449,11 @@
     "a2ffb2544626594f79107ceea8bc77f69170492d33319392d67ace85b3d08b8b",
     "34157f1933c30b82c3ca8e042e4d60449cf202df56bb8ca87061444992d0799a",
     "6e310775fc97222e778a47130733266fa242c24930f9a0a78bb5a7cdbe2b9854",
-    "48bdef848dc92affc9961881ba4c2b46df82f063f631eb13e448039d119e9e57"
+    "48bdef848dc92affc9961881ba4c2b46df82f063f631eb13e448039d119e9e57",
+    "4b4ec9a6ebed1f6f722868603a9454719aa0e4dfbcc8079da4379dfe02c73d0c",
+    "02e4aa98952bb7c7998187547590058e5f6f05d1f36c2b1dcba7183f730a94ac",
+    "6e84d3239d97c956705968405e50667f240fa988a9f2875a9bfab29c8a0e666d",
+    "0c795dbba378f26195f0f7ee3ed7eb24540cd0ac1597fcd293095ee12edea7fc"
   ],
   "reports": [
     {
@@ -9050,7 +9054,7 @@
       "tiers": {
         "all": 2,
         "original": 2,
-        "renamed": 2
+        "renamed": 1
       },
       "total_tokens": 1173418,
       "tracks": {
@@ -55980,6 +55984,573 @@
           "attempted": 186,
           "pass_rate": 0.956989247311828,
           "passed": 178,
+          "scored": 186,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "args": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "multi-step": {
+          "attempted": 42,
+          "pass_rate": 0.9285714285714286,
+          "passed": 39,
+          "scored": 42,
+          "unscored": 0
+        },
+        "recovery": {
+          "attempted": 42,
+          "pass_rate": 0.7380952380952381,
+          "passed": 31,
+          "scored": 42,
+          "unscored": 0
+        },
+        "restraint": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "selection": {
+          "attempted": 42,
+          "pass_rate": 0.8333333333333334,
+          "passed": 35,
+          "scored": 42,
+          "unscored": 0
+        },
+        "single": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "tiny",
+        "class_label": "Open \u00b7 5.1B",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/a72c56a64fbff24246ca8ffb44e7e445c1d08631/model.safetensors.index.json",
+        "maker": "NVIDIA",
+        "params_active": null,
+        "params_total": 5.1,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "gave_up_or_loop": 2,
+        "wrong_args": 12,
+        "wrong_tool": 7
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 93.6,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 64
+      },
+      "latency_seconds": {
+        "mean": 5.482787627238019,
+        "median": 4.838,
+        "total": 1381.6624820639809
+      },
+      "note": "Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6, BF16; about 5.1B parameters stored; the card says 5B with 2B effective, and no active count per token is established) with vLLM v0.31.0 as the model card names, gemma4 tool and reasoning parsers, context 65,536, server capacity 64 sequences, image input off. Requests: thinking on (enable_thinking true; the template default is off); temperature 1.0, top_p 0.95, top_k 64 (card and generation_config). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Other workloads also shared the card.",
+      "overall": {
+        "attempted": 252,
+        "pass_rate": 0.9166666666666666,
+        "passed": 231,
+        "scored": 252,
+        "unscored": 0
+      },
+      "public_attempts": 186,
+      "public_per_run": [
+        56,
+        56,
+        55
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+        "engine_tool_parser": "gemma4",
+        "exact_model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
+        "plan_sha256": "2b2d3bc93fc5f2225c525632f43e075bea12695f857d7a19d4a3acd452e7f309",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Nemotron 3.5 Bolt E2B",
+        "revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1011793,
+      "tracks": {
+        "original": {
+          "attempted": 126,
+          "pass_rate": 0.9206349206349206,
+          "passed": 116,
+          "scored": 126,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 126,
+          "pass_rate": 0.9126984126984127,
+          "passed": 115,
+          "scored": 126,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 66,
+          "pass_rate": 0.9696969696969697,
+          "passed": 64,
+          "scored": 66,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 186,
+          "pass_rate": 0.8978494623655914,
+          "passed": 167,
+          "scored": 186,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "args": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "multi-step": {
+          "attempted": 42,
+          "pass_rate": 0.6904761904761905,
+          "passed": 29,
+          "scored": 42,
+          "unscored": 0
+        },
+        "recovery": {
+          "attempted": 42,
+          "pass_rate": 0.8095238095238095,
+          "passed": 34,
+          "scored": 42,
+          "unscored": 0
+        },
+        "restraint": {
+          "attempted": 42,
+          "pass_rate": 0.9523809523809523,
+          "passed": 40,
+          "scored": 42,
+          "unscored": 0
+        },
+        "selection": {
+          "attempted": 42,
+          "pass_rate": 0.7142857142857143,
+          "passed": 30,
+          "scored": 42,
+          "unscored": 0
+        },
+        "single": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "tiny",
+        "class_label": "Open \u00b7 5.1B",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/a72c56a64fbff24246ca8ffb44e7e445c1d08631/model.safetensors.index.json",
+        "maker": "NVIDIA",
+        "params_active": null,
+        "params_total": 5.1,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "extra_call": 2,
+        "gave_up_or_loop": 3,
+        "wrong_args": 25,
+        "wrong_tool": 5
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 20.0,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 64
+      },
+      "latency_seconds": {
+        "mean": 1.1704724325715963,
+        "median": 0.499,
+        "total": 294.95905300804225
+      },
+      "note": "Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16@a72c56a6, BF16; about 5.1B parameters stored; the card says 5B with 2B effective, and no active count per token is established) with vLLM v0.31.0 as the model card names, gemma4 tool and reasoning parsers, context 65,536, server capacity 64 sequences, image input off. Requests: thinking off (enable_thinking false, the template default); temperature 1.0, top_p 0.95, top_k 64 (card and generation_config). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. Other workloads also shared the card.",
+      "overall": {
+        "attempted": 252,
+        "pass_rate": 0.8611111111111112,
+        "passed": 217,
+        "scored": 252,
+        "unscored": 0
+      },
+      "public_attempts": 186,
+      "public_per_run": [
+        52,
+        50,
+        52
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+        "engine_tool_parser": "gemma4",
+        "exact_model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "native_documented_call_format": "openai tool_calls via engine tool parser gemma4",
+        "plan_sha256": "2b2d3bc93fc5f2225c525632f43e075bea12695f857d7a19d4a3acd452e7f309",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Nemotron 3.5 Bolt E2B",
+        "revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+        "thinking_mode": "off"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 743802,
+      "tracks": {
+        "original": {
+          "attempted": 126,
+          "pass_rate": 0.873015873015873,
+          "passed": 110,
+          "scored": 126,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 126,
+          "pass_rate": 0.8492063492063492,
+          "passed": 107,
+          "scored": 126,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 66,
+          "pass_rate": 0.9545454545454546,
+          "passed": 63,
+          "scored": 66,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 186,
+          "pass_rate": 0.8279569892473119,
+          "passed": 154,
+          "scored": 186,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "args": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "multi-step": {
+          "attempted": 42,
+          "pass_rate": 0.9523809523809523,
+          "passed": 40,
+          "scored": 42,
+          "unscored": 0
+        },
+        "recovery": {
+          "attempted": 42,
+          "pass_rate": 0.6428571428571429,
+          "passed": 27,
+          "scored": 42,
+          "unscored": 0
+        },
+        "restraint": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        },
+        "selection": {
+          "attempted": 42,
+          "pass_rate": 0.9047619047619048,
+          "passed": 38,
+          "scored": 42,
+          "unscored": 0
+        },
+        "single": {
+          "attempted": 42,
+          "pass_rate": 1.0,
+          "passed": 42,
+          "scored": 42,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 30B, 3B active",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/README.md",
+        "maker": "NVIDIA",
+        "params_active": 3.0,
+        "params_total": 30.0,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "extra_call": 1,
+        "wrong_args": 8,
+        "wrong_tool": 12
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 225.9,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 13.544840580003987,
+        "median": 10.697,
+        "total": 3413.2998261610046
+      },
+      "note": "Served on one RTX PRO 6000 (nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24, BF16; 30B total, 3B active, per the card) with vLLM v0.27.1 and the serving flags the model card gives, qwen3_coder tool and nemotron_v3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (the template default); temperature 1.0, top_p 0.95 (card). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write. The first standard-set run on this load was stopped by a harness error: the admission plan file was edited while it ran, so the runner refused 15 complete replies it had received and one further request timed out. The stopped journal was not resumed. A separate complete rerun sent the full task inventory to the model again on the same pinned load. All retained outputs of the stopped run, including the completed and harness-rejected replies, remain private and were excluded from the published score; the rerun was selected before the stopped outputs were graded. These are not guaranteed first outputs.",
+      "overall": {
+        "attempted": 252,
+        "pass_rate": 0.9166666666666666,
+        "passed": 231,
+        "scored": 252,
+        "unscored": 0
+      },
+      "public_attempts": 186,
+      "public_per_run": [
+        55,
+        54,
+        56
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+        "engine_tool_parser": "qwen3_coder",
+        "exact_model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
+        "plan_sha256": "45bfdeda2d6659e7c1924090f04a40addb09e59c97706b0059813cb02059a4a2",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Nemotron 3.5 Lightning 30B-A3B",
+        "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 1,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1286813,
+      "tracks": {
+        "original": {
+          "attempted": 126,
+          "pass_rate": 0.9126984126984127,
+          "passed": 115,
+          "scored": 126,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 126,
+          "pass_rate": 0.9206349206349206,
+          "passed": 116,
+          "scored": 126,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 66,
+          "pass_rate": 1.0,
+          "passed": 66,
+          "scored": 66,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 186,
+          "pass_rate": 0.8870967741935484,
+          "passed": 165,
+          "scored": 186,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "categories": {
+        "args": {
+          "attempted": 42,
+          "pass_rate": 0.9047619047619048,
+          "passed": 38,
+          "scored": 42,
+          "unscored": 0
+        },
+        "multi-step": {
+          "attempted": 42,
+          "pass_rate": 0.8571428571428571,
+          "passed": 36,
+          "scored": 42,
+          "unscored": 0
+        },
+        "recovery": {
+          "attempted": 42,
+          "pass_rate": 0.8095238095238095,
+          "passed": 34,
+          "scored": 42,
+          "unscored": 0
+        },
+        "restraint": {
+          "attempted": 42,
+          "pass_rate": 0.9523809523809523,
+          "passed": 40,
+          "scored": 42,
+          "unscored": 0
+        },
+        "selection": {
+          "attempted": 42,
+          "pass_rate": 0.8333333333333334,
+          "passed": 35,
+          "scored": 42,
+          "unscored": 0
+        },
+        "single": {
+          "attempted": 42,
+          "pass_rate": 0.9761904761904762,
+          "passed": 41,
+          "scored": 42,
+          "unscored": 0
+        }
+      },
+      "classification": {
+        "class_key": "medium",
+        "class_label": "Open \u00b7 33.12B",
+        "classification_basis": "total_parameters",
+        "classification_source": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/blob/df919e1e2cf077a22204c78b6c826bf3db18bc08/README.md",
+        "maker": "Nanbeige",
+        "params_active": 33.12,
+        "params_total": 33.12,
+        "precision": "BF16",
+        "quantization": null
+      },
+      "cost_usd": null,
+      "failure_tags": {
+        "bad_format": 8,
+        "extra_call": 12,
+        "made_up_result": 1,
+        "wrong_args": 6,
+        "wrong_tool": 1
+      },
+      "gpu": {
+        "card": "RTX PRO 6000, 96 GB",
+        "gpu_count": 1,
+        "gpu_seconds": 590.3,
+        "in_flight": 16,
+        "rate_usd_per_gpu_hour": 2.49,
+        "server_max_num_seqs": 16
+      },
+      "latency_seconds": {
+        "mean": 35.109626635984235,
+        "median": 31.951,
+        "total": 8847.625912268028
+      },
+      "note": "Served on one RTX PRO 6000 (Nanbeige/Nanbeige4.3-33B@df919e1e, BF16, dense, 33.1B parameters in its weight files) with vLLM v0.30.0, qwen3_coder tool and qwen3 reasoning parsers, context 69,632, server capacity 16 sequences. Requests: thinking on (enable_thinking true, the template default); temperature 0.6, top_p 0.95 (the card's set for reasoning and chat). Seeds 0/1/2 for the three repetitions; output limit 32,768 tokens; 16 requests kept in flight. Logic & Math, Answer Check and Science runs of other benches used the same server meanwhile, so latency and GPU time are not comparable with rows whose card served nothing else; GPU time is the run journal's first to last write.",
+      "overall": {
+        "attempted": 252,
+        "pass_rate": 0.8888888888888888,
+        "passed": 224,
+        "scored": 252,
+        "unscored": 0
+      },
+      "public_attempts": 186,
+      "public_per_run": [
+        52,
+        54,
+        54
+      ],
+      "rankable": true,
+      "setup": {
+        "chat_template_revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+        "engine_tool_parser": "qwen3_coder",
+        "exact_model_id": "Nanbeige/Nanbeige4.3-33B",
+        "native_documented_call_format": "openai tool_calls via engine tool parser qwen3_coder",
+        "plan_sha256": "5c09b065102ec7f935ace79a7b7c5f96739c0a11b2321d12bbf58a43f38646dc",
+        "provider": "local vLLM on our GPU",
+        "requested_name": "Nanbeige4.3-33B",
+        "revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+        "thinking_mode": "on"
+      },
+      "tiers": {
+        "all": 2,
+        "original": 1,
+        "renamed": 1
+      },
+      "total_tokens": 1094648,
+      "tracks": {
+        "original": {
+          "attempted": 126,
+          "pass_rate": 0.8888888888888888,
+          "passed": 112,
+          "scored": 126,
+          "unscored": 0
+        },
+        "renamed": {
+          "attempted": 126,
+          "pass_rate": 0.8888888888888888,
+          "passed": 112,
+          "scored": 126,
+          "unscored": 0
+        }
+      },
+      "unscored_reasons": {},
+      "visibility": {
+        "private": {
+          "attempted": 66,
+          "pass_rate": 0.9696969696969697,
+          "passed": 64,
+          "scored": 66,
+          "unscored": 0
+        },
+        "public": {
+          "attempted": 186,
+          "pass_rate": 0.8602150537634409,
+          "passed": 160,
           "scored": 186,
           "unscored": 0
         }
