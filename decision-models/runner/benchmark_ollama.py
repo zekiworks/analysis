@@ -218,7 +218,8 @@ SYSTEM_ONE = {
     # decisions-api), which takes the same request at the default path and returns the same answers; images as a
     # top-level list of {mediaType, base64} objects (at most 4, each at most 4 MiB decoded).
     "subq": SystemOneService(
-        "SubQ", "https://api.subq.ai", key_vars=("SUBQ_API_KEY",), key_required=True, images="media-type"
+        "SubQ", "https://api.subq.ai", key_vars=("SUBQ_API_KEY",), key_required=True,
+        request_id_header="x-request-id", images="media-type",
     ),
     # meraGPT's Decider 1 (decider-1) through its System One endpoint (meragpt.com/docs/decider), which takes the same
     # request at the default path and returns the same answers. A request, state and questions together, holds at most
@@ -449,6 +450,9 @@ PRICES: dict[tuple[str, str], Price] = {
     # SubQ Snap 1.2, which SubQ's API has served since 11 November 2026 (for the old names too; its release notes); its list
     # price as logic read it on docs.subq.ai/using-the-api/models on 18 November 2026 (logic #11849): input only, output free.
     ("subq", "subq-snap-1.2"): Price("SubQ's list price", "https://docs.subq.ai/using-the-api/models/", "2026-11-18", 0.04),
+    ("subq", "subq-snap-1.3"): Price(
+        "SubQ's text Decisions API list price", "https://docs.subq.ai/using-the-api/release-notes/", "2026-12-04", 0.04
+    ),
     # Nothing is generated, so output is never billed (meragpt.com/docs/models).
     ("meragpt", "decider-1"): Price("meraGPT's Decider 1 price", "https://meragpt.com/docs/models", "2026-10-19", 0.04),
     # Nace.AI's Drex Max (nace.ai/drex, read 30 October 2026): $0.06 per 1M input tokens list, and $0.03 during the launch
@@ -1491,6 +1495,14 @@ SUBQ_CHAT_MAX_TOKENS = 32768
 # charged and the ledger is halted, so nothing more is sent from that share (a corrected price needs a new ledger whose
 # cap is what is left of the share). Stored answers are never asked again, so a resumed run or the retained answers of
 # a first (calibration) run count once, in the ledger.
+# Native text decisions without usage.cost report billed input totals under these maker-specific fields.
+DECISION_INPUT_USAGE = {
+    "gemini-decisions": "total_input_tokens",
+    "jev": "input_tokens",
+    "liquid": "input_tokens",
+    "nace": "input_tokens",
+    "subq": "input_tokens",
+}
 SPEND_INPUT_MARGIN = 1024
 
 
@@ -1516,7 +1528,7 @@ class SpendGuard:
     file lock (processes) and a mutex (threads), each line flushed to disk before the request is sent. Every line read
     back is checked: a cut line (a crash while writing) is left behind on its own line and never joined to the next."""
 
-    def __init__(self, ledger: Path, cap_usd: float, price: Price) -> None:
+    def __init__(self, ledger: Path, cap_usd: float, price: Price, *, decision_input: str | None = None) -> None:
         if money(cap_usd) is None or cap_usd <= 0:
             raise ValueError(f"a spending cap must be a finite amount above 0, not {cap_usd!r}")
         for name, rate in price.rates().items():
@@ -1525,6 +1537,9 @@ class SpendGuard:
         if money(price.per_request) is None:
             raise ValueError(f"the price's per-request charge must be a finite amount of at least 0")
         self.ledger, self.cap, self.price = ledger, float(cap_usd), price
+        if decision_input is not None and (price.output or price.applies_to != "billed"):
+            raise ValueError("billed decision input accounting requires an input-only billed price")
+        self.decision_input = decision_input
         self._mutex = threading.Lock()
         self._tag = threading.local()
         with self._locked() as lines:
@@ -1537,7 +1552,8 @@ class SpendGuard:
 
     def bound(self, request_bytes: int, max_tokens: int) -> float:
         """A request's worst-case cost in USD (see SPEND_INPUT_MARGIN)."""
-        bound = ((request_bytes + SPEND_INPUT_MARGIN) * self.price.input + max_tokens * self.price.output) / 1_000_000 \
+        input_bound = request_bytes + SPEND_INPUT_MARGIN + self.price.extra_input_per_request
+        bound = (input_bound * self.price.input + max_tokens * self.price.output) / 1_000_000 \
             + self.price.per_request
         if money(bound) is None:
             raise ValueError(f"a request's worst case must be a finite amount of at least 0, not {bound!r}")
@@ -1593,20 +1609,26 @@ class SpendGuard:
         return ticket, bound
 
     def settle(self, ticket: tuple[str, float], result: Any) -> None:
-        """Settle a reservation at the reply's reported usage.cost when it is a finite amount of at least 0, else (no
-        reply, no or invalid cost) at its whole worst case. A cost above the worst case is kept, and that settlement halts
-        the ledger (halted)."""
+        """Settle at the provider's cost, or at its billed input count for supported text-only Decisions APIs.
+        Missing or invalid usage keeps the full reservation. A charge above the reservation halts the ledger."""
         ticket_id, bound = ticket
         usage = result.get("usage") if isinstance(result, dict) else None
         raw = usage.get("cost") if isinstance(usage, dict) else None
         reported = money(raw)
-        charged = bound if reported is None else reported
+        tokens = usage.get(self.decision_input) if self.decision_input and isinstance(usage, dict) and raw is None else None
+        billed_input = tokens if type(tokens) is int and tokens > 0 else None
+        charged = reported
+        if charged is None and billed_input is not None:
+            charged = self.price.cost({"input_tokens": billed_input}, requests=1)
+        if charged is None:
+            charged = bound
         with self._locked():
             self._append({"t": "settle", "id": ticket_id, "charged": charged,
                           "reported": reported if reported is not None else (None if raw is None else repr(raw)),
+                          "billed_input_tokens": billed_input,
                           "at": time.time()})
-        if reported is not None and reported > bound:
-            print(f"error: a request cost ${reported:.6f}, above its worst case ${bound:.6f}: the price is wrong; "
+        if charged > bound:
+            print(f"error: a request cost ${charged:.6f}, above its worst case ${bound:.6f}: the price is wrong; "
                   "this ledger sends nothing more", file=sys.stderr)
 
     def empty_state(self, key: str) -> tuple[Any | None, bool, Any | None]:
@@ -1877,6 +1899,10 @@ def parse_args() -> argparse.Namespace:
             f"{provider} {service.url} ({service.key_help()})"
             for provider, service in SYSTEM_ONE.items()
         ),
+    )
+    parser.add_argument(
+        "--decision-language-neutral", action="store_true",
+        help="For System One banks with questions already in the target language: do not name a language in the choice instruction.",
     )
     parser.add_argument(
         "--perplexity-mode",
@@ -2200,6 +2226,8 @@ def parse_args() -> argparse.Namespace:
         parser.error(f"--provider {args.provider} sends one question per request; use --batch-size 1")
     if args.dont_know and args.provider == "vllm-yes-no":
         parser.error("--dont-know is not supported by --provider vllm-yes-no")
+    if args.decision_language_neutral and (args.provider not in SYSTEM_ONE or args.english or args.dont_know):
+        parser.error("--decision-language-neutral requires a System One provider without --english or --dont-know")
     if args.request_params is not None:
         if args.provider != "vllm-plain":
             parser.error("--request-params is only supported by --provider vllm-plain")
@@ -3114,6 +3142,7 @@ def start_run(
     rerun: str | None = None,
     perplexity_mode: str | None = None,
     request_params: str | None = None,
+    decision_language_neutral: bool = False,
 ) -> RunIdentity:
     """Create or resume the run of these settings. `seed` is None only for a vllm-plain run that sends none;
     `request_params` is a vllm-plain run's --request-params as sorted compact JSON (plain_params_text)."""
@@ -3158,6 +3187,8 @@ def start_run(
     if perplexity_mode is not None:
         # A grounded run never resumes one answered from the state alone, nor the other way round.
         identity_config["perplexity_mode"] = perplexity_mode
+    if decision_language_neutral:
+        identity_config["decision_language_neutral"] = True
     if request_params is not None:
         # vllm-plain: other request settings are another run.
         identity_config["request_params"] = request_params
@@ -3168,7 +3199,8 @@ def start_run(
     )
     run_key = hashlib.sha256(identity.encode()).hexdigest()
     now = utc_now()
-    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word)
+    prompt_version = ("decision-language-neutral-v1" if decision_language_neutral else
+                      run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word))
     existing = connection.execute("SELECT prompt_version FROM runs WHERE run_key=?", (run_key,)).fetchone()
     if existing is not None and not restart and existing["prompt_version"] not in (None, prompt_version):
         raise ValueError(
@@ -4972,10 +5004,14 @@ def ask_jev(
     images: tuple[Path, ...] = (),
     instructions: str = JEV_INSTRUCTIONS,
     mode: str | None = None,
+    *,
+    guard: SpendGuard | None = None,
 ) -> tuple[str | None, str]:
     """Ask one System One `choice` question; requests carry no key when `api_key` is None. `images` go with the
     question's text (see add_images); without them the request is text only. `mode` is the request's `mode` field
     (Perplexity's "web_grounding"); without it the request has none."""
+    if guard is not None and (images or guard.price.output):
+        raise ValueError("capped decisions require text-only choice requests with unbilled output")
     labels = [option.label for option in question.options]
     # Open-Jev and Laya serve one checkpoint and take no model field, so their model argument is only
     # the report label.
@@ -5014,7 +5050,7 @@ def ask_jev(
     if images:
         add_images(service, payload, headers, images)
     result, response_headers = post_json(
-        base_url.rstrip("/") + service.path, payload, headers, timeout, verbose_log, service.name
+        base_url.rstrip("/") + service.path, payload, headers, timeout, verbose_log, service.name, guard
     )
     if service.request_id_header:
         request_id = response_headers.get(service.request_id_header)
@@ -5845,6 +5881,8 @@ def rescue_runs(
 
 def decision_instructions(args: argparse.Namespace) -> str:
     """The instructions the decision-model requests carry (System One `choice` and Open-Jev's yes/no prompt)."""
+    if getattr(args, "decision_language_neutral", False):
+        return "Which option is the correct answer to this multiple-choice question?"
     if args.english is not None:
         if args.dont_know and getattr(args, "dont_know_word", None) == "reworded":
             return ENGLISH_DONT_KNOW_REWORDED_INSTRUCTIONS
@@ -5869,6 +5907,7 @@ def ask_batch(
         prediction, raw_response = ask_jev(
             SYSTEM_ONE[args.provider], args.jev_url, args.jev_api_key, args.model, questions[0], args.timeout, verbose_log,
             instructions=decision_instructions(args), mode=args.perplexity_mode,
+            guard=SPEND_GUARD if getattr(args, "spend_cap_usd", None) is not None else None,
         )
         return [prediction], raw_response
     if args.provider == "vllm-yes-no":
@@ -8168,11 +8207,15 @@ def main() -> int:
     global SPEND_GUARD
     args = parse_args()
     if args.spend_cap_usd is not None:
+        if args.provider not in (*SYSTEM_ONE_PROVIDERS, "openrouter-chat", "subq-chat"):
+            print(f"error: --spend-cap-usd is not supported by {args.provider}", file=sys.stderr)
+            return 2
         price = PRICES.get((args.provider, args.model))
         if price is None:
             print(f"error: no list price for {args.provider} {args.model}: a capped run needs one in PRICES", file=sys.stderr)
             return 2
-        SPEND_GUARD = SpendGuard(args.spend_ledger.resolve(), args.spend_cap_usd, price)
+        SPEND_GUARD = SpendGuard(args.spend_ledger.resolve(), args.spend_cap_usd, price,
+                                 decision_input=DECISION_INPUT_USAGE.get(args.provider))
     result_connection: sqlite3.Connection | None = None
     identity: RunIdentity | None = None
     verbose_log: TextIO | None = None
@@ -8335,6 +8378,7 @@ def main() -> int:
             rerun=args.rerun,
             perplexity_mode=args.perplexity_mode,
             request_params=plain_params_text(args.request_params) if args.provider == "vllm-plain" else None,
+            decision_language_neutral=args.decision_language_neutral,
         )
         if args.log_verbose:
             verbose_log, log_path = open_verbose_log(args.model)
