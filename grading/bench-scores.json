@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-06T14:35:56Z",
+ "updated": "2026-12-07T18:24:03Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -537,6 +537,34 @@
     "grading:site-microsoft-decision-1.1-v1"
    ],
    "notes": "OpenRouter decisions API (openrouter.ai/api, model microsoft/microsoft-decision-1.1); one question per request, 8 requests at a time (latency not comparable across different concurrency)",
+   "gpu_hours": null,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "Gemma 4 31B",
+   "display_name": "Gemma 4 31B",
+   "tag": "thinking on · card sampling (temperature 1.0) · chat",
+   "model_key": "gemma-4-31b-think-card",
+   "maker": "Google",
+   "kind": "chat",
+   "repo": "google/gemma-4-31B-it",
+   "commit": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+   "params_total": 31.3,
+   "params_active": null,
+   "quantization": "BF16",
+   "score_0_100": 85.42774287095214,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.902851619139681,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": null,
+   "improvement_points": null,
+   "runs": [
+    "grading:chat-gemma-4-31b-think-card-v1"
+   ],
+   "notes": "google/gemma-4-31B-it@842da379, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 69,632 tokens; thinking on at the card's sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; about 31.3B stored parameters in the full checkpoint (our tensor count, including auxiliary components); active parameters for this text-only evaluation are not established; one question per request, 6 requests at a time (latency not comparable across different concurrency); the shared server also answered other benchmarks (Finance, Logic & Math, Graphs and thesis reading); the two segments ran under changing loads, and the first 1,407 of 2,412 recorded pairs have no complete elapsed-run timer, so neither whole-run GPU time nor single-condition latency is published; thinking on · card sampling (temperature 1.0); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's gemma4 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every retained completed reply kept; the run stopped part-way once and was resumed in the same pass under a recorded decision, after 1,407 kept pairs (an unscheduled host restart stopped the client and shared server; resumed on the same pinned model and request settings; up to 6 requests may have been in flight; affected pairs were not identified): no kept answer was replaced; a request in flight at a stop may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
    "gpu_hours": null,
    "gpu_cost_usd": null
   },
