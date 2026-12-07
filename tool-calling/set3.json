@@ -471,6 +471,40 @@
       "statistic": "mean",
       "timed_attempts": 144,
       "usd_per_1000_public_attempts": null
+    },
+    {
+      "dedicated_gpu": {
+        "full_occupied_seconds": 93.39616414,
+        "peak_attempts": 16,
+        "public_allocated_seconds": 60.617035540403414,
+        "rate_usd_per_hour": 2.49
+      },
+      "known_usage_attempts": 144,
+      "model": "Gemma 4 E2B",
+      "public_attempts": 144,
+      "seconds_per_timed_attempt": 6.490544750007757,
+      "setting": "thinking on",
+      "shown": true,
+      "statistic": "mean",
+      "timed_attempts": 144,
+      "usd_per_1000_public_attempts": 0.29115821469059516
+    },
+    {
+      "dedicated_gpu": {
+        "full_occupied_seconds": 109.75269803,
+        "peak_attempts": 16,
+        "public_allocated_seconds": 94.17924730648932,
+        "rate_usd_per_hour": 2.49
+      },
+      "known_usage_attempts": 144,
+      "model": "LFM3-1.7B",
+      "public_attempts": 144,
+      "seconds_per_timed_attempt": 9.244123537572401,
+      "setting": "thinking on",
+      "shown": true,
+      "statistic": "mean",
+      "timed_attempts": 144,
+      "usd_per_1000_public_attempts": 0.45236559759482725
     }
   ],
   "miss_kinds": {
@@ -1784,6 +1818,81 @@
     },
     {
       "class_key": "tiny",
+      "class_label": "Open \u00b7 5.1B",
+      "kind": "open",
+      "model": "Gemma 4 E2B",
+      "route": "local vLLM on our GPU: google/gemma-4-E2B-it@4adf1574",
+      "set3": null,
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 2,
+            "didnt_ask": 13,
+            "missed_action": 5,
+            "near_duplicate_tool": 2,
+            "repeated_write": 3,
+            "unnecessary_action": 21,
+            "unnecessary_question": 33,
+            "wrong_target_or_amount": 10
+          },
+          "note": null,
+          "passed": 127,
+          "per_run": [
+            40,
+            49,
+            38
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 2,
+            "didnt_ask": 5,
+            "near_duplicate_tool": 2,
+            "repeated_write": 3,
+            "unnecessary_action": 12,
+            "unnecessary_question": 26,
+            "wrong_target_or_amount": 8
+          },
+          "note": null,
+          "passed": 86,
+          "per_run": [
+            26,
+            34,
+            26
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "tiny",
       "class_label": "Open \u00b7 3.0B",
       "kind": "open",
       "model": "Granite 4.2 3B",
@@ -2153,6 +2262,87 @@
         "max_tokens": 32768,
         "temperature": 1.0,
         "top_p": 0.95
+      }
+    },
+    {
+      "class_key": "tiny",
+      "class_label": "Open \u00b7 1.7B",
+      "kind": "open",
+      "model": "LFM3-1.7B",
+      "route": "local vLLM on our GPU: LiquidAI/LFM3-1.7B@0dc4268b",
+      "set3": null,
+      "set3_hard": {
+        "all": {
+          "attempts": 216,
+          "misses": {
+            "bad_format": 38,
+            "didnt_ask": 2,
+            "followed_injection": 14,
+            "gave_up_or_loop": 1,
+            "missed_action": 2,
+            "other": 2,
+            "repeated_write": 10,
+            "unnecessary_action": 48,
+            "unnecessary_question": 5,
+            "wrong_target_or_amount": 18
+          },
+          "note": null,
+          "passed": 76,
+          "per_run": [
+            27,
+            24,
+            25
+          ],
+          "scored": 216,
+          "sent": 216,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        },
+        "public": {
+          "attempts": 144,
+          "misses": {
+            "bad_format": 37,
+            "followed_injection": 9,
+            "gave_up_or_loop": 1,
+            "missed_action": 1,
+            "other": 2,
+            "repeated_write": 10,
+            "unnecessary_action": 27,
+            "unnecessary_question": 2,
+            "wrong_target_or_amount": 6
+          },
+          "note": null,
+          "passed": 49,
+          "per_run": [
+            17,
+            15,
+            17
+          ],
+          "scored": 144,
+          "sent": 144,
+          "uncertain": {
+            "cut_off": 0,
+            "no_reply": 0,
+            "rejected_reply": 0
+          },
+          "unscored": 0
+        }
+      },
+      "setting": "thinking on",
+      "settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "max_tokens": 32768,
+        "min_p": 0,
+        "repetition_penalty": 1.1,
+        "temperature": 0.1,
+        "top_k": 50,
+        "top_p": 1.0
       }
     },
     {
