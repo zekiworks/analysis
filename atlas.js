@@ -5,10 +5,34 @@ const dates=[]; // data/index.json's snapshots, its default first (init)
 // Toolbench (Ümit #19126, logic #19128): Coding (data domain 'programming'), Medicine, Law, Finance.
 // Overall Intelligence first, in place of All benches: one score per model, no experiment menu (Ümit #21204/#21206)
 // Language exams after Science: the national exams' English, French and German questions (Ümit #21225/#21236)
-const sections=['Overall Intelligence','Reading & Grammar','Logic & Math','Graphs','Backgammon','Answer Check','Toolbench','Coding','Medicine','Law','Finance','Science','Language exams'];
+const sections=['Overall Intelligence','Reading & Grammar','Logic & Math','Graphs','Backgammon','Answer Check','Toolbench','Coding','Medicine','Law','Finance','Science','Language exams','Logic','Maths','Geometry',"Humanity's First Exam"];
 const thesisSections=['Coding','Medicine','Law','Finance'];
-const pages=['','decision-models/','logic/','','backgammon/','grading/','tool-calling/','','','','','science/results.json','languages/results.json'];
-const initialTracks=['Overall Intelligence','English Reading','Logic','Main set','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Maths','English'];
+const pages=['','decision-models/','logic/','','backgammon/','grading/','tool-calling/','','','','','science/results.json','languages/results.json','logic/logic/','logic/math/','science/results.json','science/results.json'];
+const initialTracks=['Overall Intelligence','English Reading','Logic','Main set','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Physics','English','Logic','Math','Geometry',"Humanity's First Exam (text)"];
+const subjectTabs=['Logic','Maths','Geometry',"Humanity's First Exam"];
+const hasSubjectSplit=()=>data.get(s.snapshot)?.some(r=>r.indexDefinition==='reading-thesis-finance-c');
+function visibleBenches(){
+ const names=hasSubjectSplit()?sections.slice(0,-4).flatMap(x=>x==='Logic & Math'?subjectTabs.slice(0,3):x==='Science'?[x,subjectTabs[3]]:x):sections.slice(0,-4);
+ return names.map(name=>[name,sections.indexOf(name)]);
+}
+function scienceSubject(track){
+ if(/^Humanity's First Exam/.test(track))return subjectTabs[3];
+ if(/^(Maths\b|Advanced maths|Earlier set: maths)/i.test(track))return 'Maths';
+ if(/^Geometry\b/.test(track))return 'Geometry';
+ return /^Logic\b/.test(track)?'Logic':'Science';
+}
+function alignSubject(){
+ if(hasSubjectSplit()){
+  if(s.section==='Science'){
+   s.section=scienceSubject(s.track);
+   if(s.track==='Logic')s.track='Logic (50 problems)';
+  }
+  else if(s.section==='Logic & Math')s.section=/^Math$|^Vision · Math ·/.test(s.track)?'Maths':'Logic';
+ }else if(subjectTabs.includes(s.section)){
+  s.section=['Logic','Maths'].includes(s.section)&&['Logic','Math'].includes(s.track)?'Logic & Math':'Science';
+  if(s.track==='Logic (50 problems)')s.track='Logic';
+ }
+}
 // sections opened before their scores (no rows yet): one short line, the rest behind 'What this measures →' as on
 // Tool Calling (Ümit #19253: no long text)
 const thesisNote='Multiple-choice questions answered from passages of graduate theses (82 doctoral and 18 master\u2019s theses across the four domains; 98 passages translated from Turkish to English and checked, 2 written in English). This domain has 25 thesis passages and 150 candidate questions (three author banks of 50).';
@@ -121,8 +145,9 @@ function renderNav(){
  $('#atlasHome').setAttribute('href','?v=2&ui='+s.ui);
  $('#entryLinks').innerHTML=entryLinks();
  // a phone shows four bench tabs at a time: a labelled menu of all twelve above them (audit 30 Nov)
- $('#benchPick').innerHTML='<label><span>Choose benchmark</span><select data-bench>'+sections.map((name,index)=>'<option value="'+index+'"'+(name===s.section?' selected':'')+'>'+safe(name)+'</option>').join('')+'</select></label>';
- $('#sectionTabs').innerHTML=sections.map((name,index)=>{
+ const benches=visibleBenches();
+ $('#benchPick').innerHTML='<label><span>Choose benchmark</span><select data-bench>'+benches.map(([name,index])=>'<option value="'+index+'"'+(name===s.section?' selected':'')+'>'+safe(name)+'</option>').join('')+'</select></label>';
+ $('#sectionTabs').innerHTML=benches.map(([name,index])=>{
   const selected=name===s.section;
   return '<button type="button" class="sectionTab" data-section="'+index+'" aria-pressed="'+selected+'">'+safe(name)+'</button>';
  }).join('');
@@ -319,6 +344,19 @@ const graphsMethod=[
  ['Not shown in the chart, multiple choice','Hallucination: 94 questions the chart does not answer (the judges found it unanswerable from the chart; key \u2018Not shown in the chart\u2019) mixed with the 929 checked main-sample questions, which get \u2018Not shown in the chart\u2019 as an extra wrong option. The Hallucination column is the share of the 94 where the model chose an answer anyway; the details give how often it said \u2018not shown\u2019 on a question the chart answers (of the 929) and its accuracy on those 929. Calibration as above.'],
  ['Not shown in the chart','Hallucination for models that write their answer: 102 questions the chart does not answer mixed with the 1,000-question main sample. The prompt allows the answer \u2018not shown\u2019 and asks for a CONFIDENCE line (0\u2013100). The Hallucination column is the share of the 102 where the model answered anyway; the details give how often it said \u2018not shown\u2019 on a question the chart answers (of the 1,000), its accuracy on those 1,000, and calibration (calibration error, Brier, AUROC) over the answers that stated a confidence, with how many did. The row\u2019s score counts a right \u2018not shown\u2019 as right.'],
  ['Coming next','More small and medium open models, and the \u2018not shown\u2019 test for every model on the main set.']];
+const subjectMethod={
+ Logic:'Core Logic and 50 additional logic problems, including the available broken and exact-answer variants.',
+ Maths:'Core Maths, 50 additional maths problems (including the earlier 25 textbook problems), and 32 TÜBİTAK 2026 maths problems. The earlier 25 are also shown separately, without counting them twice.',
+ Geometry:'50 geometry problems, including the available broken and exact-answer variants.',
+ Science:'Chemistry, biology and physics: 50 problems per subject, with available broken and exact-answer variants in English and Turkish. The earlier 25 physics textbook problems are also shown separately and are not counted twice.',
+ "Humanity's First Exam":'Public text and picture questions, shown as a separate check outside Overall Intelligence.'};
+const subjectMethodRows=()=>[['What this measures',subjectMethod[s.section]],...Object.entries(sciAbout).filter(([key])=>scienceSubject(key)===s.section)];
+const weightedIndexMethod=[
+ ['What this measures','One weighted score per model and setting. Chat and decision models use separate rankings. A setup without all its required evidence has no score.'],
+ ['Decision model weights','Logic 13.17%, Maths 14.17%, Geometry 3.17%, Science 9.50%, Decisions & tools 20%, Language exams 10%, Reading 10%, Graphs hard 20%. Reading is half English Reading and half 666 shuffled harder thesis questions, pooled across steps 1–4 and four subjects, corrected for guessing. Graphs uses only the 356 checked hard multiple-choice questions; the main sample does not count.'],
+ ['Chat model weights','Logic 16.46%, Maths 17.71%, Geometry 3.96%, Science 11.88%, English Reading 25%, Decisions & tools 25%. Chat does not use the thesis set. Percentages are rounded.'],
+ ['Decisions & tools','Answer Check 40%; Tool choice for decision models or the existing Tool Calling Results for chat models 30%; Finance C 30%, the mean full-task pass rate across three runs of the same 144 harder tasks. Finance A and B no longer count.'],
+ ['Scope','The earlier 25 Maths and 25 Physics problems are part of the larger sets, not extra index evidence. New shuffled flawed sets do not count. The historical Snap (1.2 ID) has no index score pending checkpoint confirmation.']];
 const scienceMethod=()=>[['What this measures','University-level problems in maths, physics, chemistry, biology, geometry and logic, 50 per subject in English and in Turkish, each with five options and every number changed from its source so the answer had to be computed again; the same problems without options (the model writes the number); the same problems with broken copies (spot the broken questions, with and without a stated confidence); and Google DeepMind\u2019s Humanity\u2019s First Exam. One row per model setup; the score is the share right. A Turkish experiment is the same as its English one in Turkish.'],...Object.entries(sciAbout)];
 // the thesis domains with published scores (originals and harder steps 1-3); one text, each domain's own numbers
 const thesisMethod=o=>[
@@ -341,7 +379,7 @@ const thesisMethods={
  Finance:thesisMethod({name:'Finance',docs:'finance documents',n:112,writers:'Opus 50, Neon 35, Astra 27',steps:[62,39,29,15],removed:[23,15],opusBoth:7,models:'ten',
   kept:['62 of 112 rewrites (Sol 19, Opus 18, Neon 13, Astra 12)','39 of 62 (Astra 12, Opus 11, Sol 10, Neon 6)','29 of 39 (Sol 9, Astra 9, Opus 8, Neon 3)','15 of 29 (Sol 6, Opus 3, Astra 3, Neon 3)'],
   orig:'112 of 112',drop1:'5 to 14 (8 to 23 percentage points)',drop2:'4 to 9',drop3:'8 to 15',drop4:'3 to 8'})};
-const ownMethods={'Overall Intelligence':()=>[['What this measures',trackAbout['Overall Intelligence']]],'Language exams':()=>[['What this measures',trackAbout['Language exams']]],Graphs:()=>graphsMethod,Science:scienceMethod,...Object.fromEntries(thesisSections.map(t=>[t,()=>thesisMethods[t]||[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
+const ownMethods={'Overall Intelligence':()=>hasSubjectSplit()?weightedIndexMethod:[['What this measures',trackAbout['Overall Intelligence']]],'Language exams':()=>[['What this measures',trackAbout['Language exams']]],Graphs:()=>graphsMethod,Science:()=>hasSubjectSplit()?subjectMethodRows():scienceMethod(),...Object.fromEntries(subjectTabs.map(t=>[t,subjectMethodRows])),...Object.fromEntries(thesisSections.map(t=>[t,()=>thesisMethods[t]||[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
 const methodExtras={
  // grading #19933 and the audit of 30 Nov: what Grading's score is
  'Answer Check':[['Grading','Each model labels 2,069 triples (a machine-written English summary, a question and the reference answer) with one of three labels: the summary states the reference answer, gives a conflicting answer, or gives no answer. It is classification accuracy, not the model answering the question. The score is signed: 100 = every label right, 0 = chance, below 0 = worse than chance; Accuracy is the plain share of right labels. Invalid replies (no readable label) are counted apart from the \u2018no answer\u2019 label. Consistency is a separate experiment: the same pairs asked again in 5 request forms.']],
@@ -357,7 +395,7 @@ function ownMethodArticle(){
 function resultNote(f){
  // Toolbench's two first tabs: the link to its own page's method (Ümit #12107, #12121); every other tab: the link to
  // its bench's Method tab, opened at the chosen experiment (Ümit #19853, #19865)
- const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m, sciKey=s.section==='Science'?(f?.chosen||'').replace(/ \(Turkish\)$/,''):'';
+ const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m, sciKey=['Science',...subjectTabs].includes(s.section)?(f?.chosen||'').replace(/ \(Turkish\)$/,'').replace(/^Logic \(50 problems\)$/,'Logic'):'';
  const methodPanel=['Method','Methodology'].find(p=>panelNames().includes(p));
  const what=s.section==='Toolbench'&&['Results','Tool choice (decision models)'].includes(f?.chosen)?'<p class="whatLink"><a href="/analysis/tool-calling/#method">'+safe(tr('What this measures →'))+'</a></p>'
   :methodPanel?'<p class="whatLink"><button data-panel="'+methodPanel+'" data-anchor="'+safe(sciKey||f?.chosen||'')+'">'+safe(tr('What this measures →'))+'</button></p>':'';
@@ -1355,6 +1393,7 @@ function decVersionText(){
 }
 function render(){
  if(dates.length&&!data.has(s.snapshot)){loadSnapshot(s.snapshot).then(()=>render());return} // chosen before it arrived
+ alignSubject();
  renderNav();
  if(!panelNames().includes(s.panel))s.panel='Results';
  const f=filtered();

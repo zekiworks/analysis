@@ -1,0 +1,378 @@
+{
+  "schema": "hilde-overall-intelligence-subject-index-v1",
+  "approved_preview_sha256": "de65185204b4e3b13c577f8bed33a323f6f7e6c42a49e2e34f0fba0a13918bba",
+  "baseline": "2026-12-07T0952Z",
+  "definition": {
+    "decision_weights_exact": {
+      "Logic": "79/600",
+      "Maths": "17/120",
+      "Geometry": "19/600",
+      "Science": "19/200",
+      "decision-reliability-tools": "1/5",
+      "chart-reading": "1/5",
+      "language-exams": "1/10",
+      "reading": "1/10"
+    },
+    "reading_within_part": {
+      "english_reading": 0.5,
+      "thesis_harder": 0.5
+    },
+    "chart_reading": {
+      "graphs_hard": 1,
+      "sample": 0,
+      "n": 356
+    },
+    "decision_tools": {
+      "answer_check": 0.4,
+      "tool_choice": 0.3,
+      "finance_c": 0.3
+    },
+    "chat_tools": "existing Tool Calling Results; Finance C at 30% within Decisions & tools",
+    "thesis_n": 666,
+    "thesis_chance": 0.2,
+    "science_flawed_publication": "held"
+  },
+  "cohorts": {
+    "decision": {
+      "source": "overall-intelligence/decision-five-part.json",
+      "source_sha256": "ddbfac3ed7dba83f52f819b33824d3db7d4d33b2e22dbf9a34a46b6b435711d9",
+      "weights": {
+        "Logic": 0.13166666666666665,
+        "Maths": 0.14166666666666666,
+        "Geometry": 0.03166666666666667,
+        "Science": 0.095,
+        "decision-reliability-tools": 0.2,
+        "chart-reading": 0.2,
+        "language-exams": 0.1,
+        "reading": 0.1
+      },
+      "rows": {
+        "liquid-d1.3-ultra": {
+          "before": 70.83442715325387,
+          "index": 66.81287486840948,
+          "parts": {
+            "Logic": 40.268709749056185,
+            "Maths": 65.99827955454025,
+            "Geometry": 16.881578947368418,
+            "Science": 36.0501253132832,
+            "decision-reliability-tools": 87.78908216529724,
+            "chart-reading": 69.89551974499734,
+            "reading": 73.80041147180086,
+            "language-exams": 92.84765047222965
+          },
+          "details": {
+            "English Reading (0–100)": 87.20292504570384,
+            "Shuffled harder thesis (correct out of 666)": 455,
+            "Shuffled harder thesis (0–100, chance-corrected)": 60.397897897897884,
+            "Finance C, harder (0–100)": 90.3,
+            "Finance C whole-task pass rate, each run (%)": "90.3 / 90.3 / 90.3"
+          },
+          "finance_source": "finance-choice:Liquid d1.3-ultra|api"
+        },
+        "fastino-glide-v1.2": {
+          "before": 68.30309510134937,
+          "index": 64.23548412177371,
+          "parts": {
+            "Logic": 34.65023317788141,
+            "Maths": 54.129949212694775,
+            "Geometry": 21.05263157894737,
+            "Science": 37.192982456140356,
+            "decision-reliability-tools": 87.27510053165778,
+            "chart-reading": 69.54134938905614,
+            "reading": 73.58012720215645,
+            "language-exams": 90.8349124386246
+          },
+          "details": {
+            "English Reading (0–100)": 87.88848263254113,
+            "Shuffled harder thesis (correct out of 666)": 449,
+            "Shuffled harder thesis (0–100, chance-corrected)": 59.27177177177176,
+            "Finance C, harder (0–100)": 89.59999999999998,
+            "Finance C whole-task pass rate, each run (%)": "89.6 / 89.6 / 89.6"
+          },
+          "finance_source": "finance-choice:GLiDE v1.2|gpu"
+        },
+        "drex-max-v1.2": {
+          "before": 68.0866849805726,
+          "index": 63.90632852065918,
+          "parts": {
+            "Logic": 35.18987341772153,
+            "Maths": 54.73664436648446,
+            "Geometry": 19.644736842105264,
+            "Science": 34.73684210526314,
+            "decision-reliability-tools": 86.44410633156113,
+            "chart-reading": 69.54134938905614,
+            "reading": 73.68615187399465,
+            "language-exams": 90.30847570550966
+          },
+          "details": {
+            "English Reading (0–100)": 86.97440585009142,
+            "Shuffled harder thesis (correct out of 666)": 455,
+            "Shuffled harder thesis (0–100, chance-corrected)": 60.397897897897884,
+            "Finance C, harder (0–100)": 87.5,
+            "Finance C whole-task pass rate, each run (%)": "87.5 / 87.5 / 87.5"
+          },
+          "finance_source": "finance-choice:Drex Max v1.2|api"
+        },
+        "bison-1": {
+          "before": 67.86155263402934,
+          "index": 63.07846748525545,
+          "parts": {
+            "Logic": 32.12658227848101,
+            "Maths": 56.42831137309294,
+            "Geometry": 37.973684210526315,
+            "Science": 31.032581453634084,
+            "decision-reliability-tools": 85.3431179313678,
+            "chart-reading": 67.06215689746767,
+            "reading": 69.26725628736597,
+            "language-exams": 92.96080874801697
+          },
+          "details": {
+            "English Reading (0–100)": 85.83180987202923,
+            "Shuffled harder thesis (correct out of 666)": 414,
+            "Shuffled harder thesis (0–100, chance-corrected)": 52.7027027027027,
+            "Finance C, harder (0–100)": 86.8,
+            "Finance C whole-task pass rate, each run (%)": "86.8 / 86.8 / 86.8"
+          },
+          "finance_source": "finance-choice:Bison 31B|gpu"
+        },
+        "gemini-decision-1": {
+          "before": 66.96769005953487,
+          "index": 62.551593511852246,
+          "parts": {
+            "Logic": 31.054852320675106,
+            "Maths": 56.269149261646405,
+            "Geometry": 20.763157894736842,
+            "Science": 30.786967418546364,
+            "decision-reliability-tools": 79.7791532141131,
+            "chart-reading": 71.66637152470338,
+            "reading": 70.8464749026906,
+            "language-exams": 95.35227468102522
+          },
+          "details": {
+            "English Reading (0–100)": 88.80255941499084,
+            "Shuffled harder thesis (correct out of 666)": 415,
+            "Shuffled harder thesis (0–100, chance-corrected)": 52.89039039039038,
+            "Finance C, harder (0–100)": 87.5,
+            "Finance C whole-task pass rate, each run (%)": "87.5 / 87.5 / 87.5"
+          },
+          "finance_source": "finance-choice:Gemini Decision 1|api"
+        },
+        "liquid-d1.2-ultra": {
+          "before": 66.49815868448536,
+          "index": 61.50141067707048,
+          "parts": {
+            "Logic": 30.923828558738617,
+            "Maths": 53.440873582442684,
+            "Geometry": 12.631578947368421,
+            "Science": 31.69924812030075,
+            "decision-reliability-tools": 87.59609038182697,
+            "chart-reading": 62.45794227023199,
+            "reading": 72.45400107603032,
+            "language-exams": 91.9134761654712
+          },
+          "details": {
+            "English Reading (0–100)": 87.88848263254113,
+            "Shuffled harder thesis (correct out of 666)": 437,
+            "Shuffled harder thesis (0–100, chance-corrected)": 57.01951951951952,
+            "Finance C, harder (0–100)": 92.40000000000002,
+            "Finance C whole-task pass rate, each run (%)": "92.4 / 92.4 / 92.4"
+          },
+          "finance_source": "finance-choice:Liquid d1.2-ultra|api"
+        },
+        "microsoft-decision-1.1": {
+          "before": 63.50460876228054,
+          "index": 58.40242124011074,
+          "parts": {
+            "Logic": 31.989340439706872,
+            "Maths": 56.37113180223545,
+            "Geometry": 23.157894736842103,
+            "Science": 23.197994987468668,
+            "decision-reliability-tools": 82.63009714838086,
+            "chart-reading": 56.08287586329025,
+            "reading": 66.10487315469034,
+            "language-exams": 89.14356301953198
+          },
+          "details": {
+            "English Reading (0–100)": 81.94698354661791,
+            "Shuffled harder thesis (correct out of 666)": 401,
+            "Shuffled harder thesis (0–100, chance-corrected)": 50.26276276276276,
+            "Finance C, harder (0–100)": 86.09999999999998,
+            "Finance C whole-task pass rate, each run (%)": "86.1 / 86.1 / 86.1"
+          },
+          "finance_source": "finance-choice:Microsoft-Decision-1.1|api"
+        },
+        "liquid-d1.2": {
+          "before": 64.08354076932152,
+          "index": 58.324077053825185,
+          "parts": {
+            "Logic": 28.691983122362874,
+            "Maths": 51.96263257730277,
+            "Geometry": 29.47368421052631,
+            "Science": 24.82706766917293,
+            "decision-reliability-tools": 80.79912324794587,
+            "chart-reading": 61.04126084646716,
+            "reading": 66.77430401150693,
+            "language-exams": 88.4751434565812
+          },
+          "details": {
+            "English Reading (0–100)": 86.28884826325411,
+            "Shuffled harder thesis (correct out of 666)": 385,
+            "Shuffled harder thesis (0–100, chance-corrected)": 47.25975975975975,
+            "Finance C, harder (0–100)": 82.16666666666667,
+            "Finance C whole-task pass rate, each run (%)": "79.9 / 81.9 / 84.7"
+          },
+          "finance_source": "finance-choice:Liquid d1.2|api"
+        },
+        "jev-1.14.0": {
+          "before": 62.890487173226504,
+          "index": 57.98725645210474,
+          "parts": {
+            "Logic": 29.160115478569846,
+            "Maths": 52.63135147262789,
+            "Geometry": 17.0,
+            "Science": 20.350877192982452,
+            "decision-reliability-tools": 79.10210923151281,
+            "chart-reading": 65.29130511776164,
+            "reading": 64.66461891507593,
+            "language-exams": 88.74921694108272
+          },
+          "details": {
+            "English Reading (0–100)": 82.63254113345519,
+            "Shuffled harder thesis (correct out of 666)": 382,
+            "Shuffled harder thesis (0–100, chance-corrected)": 46.696696696696684,
+            "Finance C, harder (0–100)": 78.26666666666667,
+            "Finance C whole-task pass rate, each run (%)": "78.5 / 79.2 / 77.1"
+          },
+          "finance_source": "finance-choice:Jev 1.14|api"
+        },
+        "celeris-1.1-decision": {
+          "before": 60.25062308379965,
+          "index": 55.09723455110589,
+          "parts": {
+            "Logic": 27.339551410170994,
+            "Maths": 51.777113078241,
+            "Geometry": 23.486842105263154,
+            "Science": 15.583959899749374,
+            "decision-reliability-tools": 80.40419284678589,
+            "chart-reading": 55.728705507349034,
+            "reading": 61.86543032978133,
+            "language-exams": 85.25087035067921
+          },
+          "details": {
+            "English Reading (0–100)": 79.6617915904936,
+            "Shuffled harder thesis (correct out of 666)": 368,
+            "Shuffled harder thesis (0–100, chance-corrected)": 44.069069069069066,
+            "Finance C, harder (0–100)": 88.2,
+            "Finance C whole-task pass rate, each run (%)": "88.2 / 88.2 / 88.2"
+          },
+          "finance_source": "finance-choice:Celeris 1.1|api"
+        }
+      }
+    },
+    "chat": {
+      "source": "overall-intelligence/chat.json",
+      "source_sha256": "d3dd3439e2a48066a4100e03133a8fa5c4dee393ea6648a991fe0bc69cfbe33b",
+      "weights": {
+        "Logic": 0.16458333333333333,
+        "Maths": 0.17708333333333334,
+        "Geometry": 0.03958333333333333,
+        "Science": 0.11875,
+        "english-comprehension-evidence": 0.25,
+        "decision-reliability-tools": 0.25
+      },
+      "rows": {
+        "qwen3.5-2b--off": {
+          "before": 57.883074597578585,
+          "index": 55.968910163887976,
+          "parts": {
+            "Logic": 48.7195203197868,
+            "Maths": 80.11275801582768,
+            "Geometry": 67.92105263157896,
+            "Science": 48.6015037593985,
+            "english-comprehension-evidence": 59.095063985374765,
+            "decision-reliability-tools": 42.120474579391924
+          },
+          "details": {
+            "Finance C, harder (0–100)": 0.0,
+            "Finance C whole-task pass rate, each run (%)": "0.0 / 0.0 / 0.0"
+          },
+          "finance_source": "finance-choice:Qwen3.5-2B|gpu"
+        },
+        "raon-1-nano--off": {
+          "before": 52.0253990839245,
+          "index": 49.34369326241149,
+          "parts": {
+            "Logic": 46.329113924050624,
+            "Maths": 76.68007805063772,
+            "Geometry": 69.46052631578948,
+            "Science": 33.38847117794486,
+            "english-comprehension-evidence": 42.18464351005484,
+            "decision-reliability-tools": 43.51763377753228
+          },
+          "details": {
+            "Finance C, harder (0–100)": 11.1,
+            "Finance C whole-task pass rate, each run (%)": "11.1 / 11.1 / 11.1"
+          },
+          "finance_source": "finance-choice:Raon-1 nano|gpu"
+        }
+      }
+    }
+  },
+  "held": [
+    {
+      "key": "subq-snap-1.2",
+      "name": "SubQ Snap (1.2 ID)",
+      "reason": "serving checkpoint unconfirmed"
+    }
+  ],
+  "leading_gaps": {
+    "models": [
+      "liquid-d1.3-ultra",
+      "fastino-glide-v1.2",
+      "drex-max-v1.2"
+    ],
+    "replicates": 20000,
+    "cluster_sources": {
+      "answer_check": {
+        "items": 2069,
+        "clusters": 1387
+      },
+      "mc-hard": {
+        "items": 356,
+        "clusters": 306
+      }
+    },
+    "tests": [
+      {
+        "variant": "B_hard_clustered",
+        "opponent": "fastino-glide-v1.2",
+        "gap": 2.5773907466357735,
+        "ci95": [
+          0.5465511491019771,
+          4.530189497384464
+        ],
+        "p": 0.010299485025748713,
+        "simultaneous_ci95_bonferroni": [
+          0.2972542834287145,
+          4.795264342234967
+        ],
+        "holm_p": 0.010299485025748713
+      },
+      {
+        "variant": "B_hard_clustered",
+        "opponent": "drex-max-v1.2",
+        "gap": 2.906546347750291,
+        "ci95": [
+          0.9528325439211345,
+          4.8921082364307376
+        ],
+        "p": 0.0034498275086245686,
+        "simultaneous_ci95_bonferroni": [
+          0.6888891317709268,
+          5.152339645713845
+        ],
+        "holm_p": 0.006899655017249137
+      }
+    ]
+  }
+}
