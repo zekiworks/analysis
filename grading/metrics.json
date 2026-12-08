@@ -1,9 +1,9 @@
 {
  "bench": "grading",
- "updated": "2026-12-07T18:20:57Z",
+ "updated": "2026-12-08T16:38:45Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "a795bcf479e6671a90510dcfde4ffdd813ccb87f891b71069d398bdff1244e96"
+  "sha256": "3a52386aae0a9c2dcdee0d3c97cb749bcb91ce4f62dd7802243a95e32504856a"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -14,8 +14,8 @@
  "false_alarm_pairs": 1740,
  "definitions": {
   "latency": "client-side wall time per request, request sent to answer parsed; compare only rows with the same requests_in_flight",
-  "api_cost_per_1000_usd_list_price": "per 1,000 questions, at list price (price_source, price_date), not an invoice; cost_basis says which: a billed route's input tokens at its list price (for a chat model billed per token through OpenRouter, input and output tokens, reasoning included), or a subscription run's ESTIMATE: the input (cache reads at the cached rate) and output tokens its route REPORTS, at the maker's API list rate in force on the run's days (price_note), $0 billed, not a reconstructed invoice; null on own GPU, on a subscription run whose usage is incomplete or invalid or whose days cross a rate change, and with its rate, source and date where no public price page backs that exact model's rate (checked 13 Nov): unverified, not zero",
-  "cost_basis": "'billed route at API list price', 'estimated: subscription at API list price' (the tokens a subscription run's route reports, harness context included where it counts it, priced as if sent to the maker's API), 'subscription: not estimated', or null (own GPU, or no backed price)",
+  "api_cost_per_1000_usd_list_price": "per 1,000 questions, at list price (price_source, price_date), not an invoice; cost_basis says which: a billed route's input tokens at its list price (for a chat model billed per token through OpenRouter, input and output tokens, reasoning included), or a subscription run's ESTIMATE: the input (cache reads at the cached rate) and output tokens its route REPORTS, at the maker's API list rate in force on the run's days (price_note), $0 billed, not a reconstructed invoice; for a run on a day its provider listed the model as free, its input tokens at the standard rate the provider published, $0 billed (a list-price equivalent); null on own GPU, on a subscription run whose usage is incomplete or invalid or whose days cross a rate change, and with its rate, source and date where no public price page backs that exact model's rate (checked 13 Nov): unverified, not zero",
+  "cost_basis": "'billed route at API list price', 'list-price equivalent: not billed' (a run on a day its provider listed the model as free, at the standard rate it published), 'estimated: subscription at API list price' (the tokens a subscription run's route reports, harness context included where it counts it, priced as if sent to the maker's API), 'subscription: not estimated', or null (own GPU, or no backed price)",
   "price_note": "for a subscription estimate: the rate period used, its input, output and cached input rates, and how the route counts its usage, with any known under-count",
   "gpu_seconds_per_1000": "measured wall time of the whole run on one GPU (model load excluded) over all pairs it answered, per 1,000 questions: a rate, not a cohort share; own GPU only, not comparable with API dollars",
   "recall": "of all gold pairs with that label, the share labelled so; an invalid reply counts as missed",
@@ -659,6 +659,30 @@
    "probabilities": true,
    "decision_score": 91.4321,
    "chosen_answer_brier": 0.0708
+  },
+  {
+   "run": "grading:site-subq-snap-1.3-v1",
+   "model_key": "subq-snap-1.3",
+   "latency_s_median": 0.22,
+   "latency_s_p90": 0.247,
+   "requests_in_flight": 1,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": 0.0364,
+   "cost_basis": "list-price equivalent: not billed",
+   "price_note": "nothing was billed: SubQ listed Snap 1.3 as free on the run day (8 Dec 2026); the figure is the input tokens each reply reported at SubQ's standard text input rate ($0.04 per 1M; output free), so it compares with the other rows",
+   "price_usd_per_million_input": 0.04,
+   "price_source": "https://docs.subq.ai/using-the-api/release-notes/",
+   "price_date": "2026-12-08",
+   "gpu_seconds_per_1000": null,
+   "recall_reference": 0.9395,
+   "recall_other": 0.7112,
+   "recall_none": 0.9273,
+   "wrong_answer_recall": 0.7112,
+   "false_alarm_rate": 0.027,
+   "invalid": 0,
+   "probabilities": true,
+   "decision_score": 91.7094,
+   "chosen_answer_brier": 0.0643
   },
   {
    "run": "grading:d1-ultra-v1",

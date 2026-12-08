@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "44644134",
-  "updated": "2026-12-02T23:24:14Z",
+  "results_version": "153b4043",
+  "updated": "2026-12-08T17:16:43Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -477733,6 +477733,57 @@
         }
       },
       {
+        "name": "Qwen3.8-27B",
+        "model": "qwen3.8-27b-tools",
+        "provider": "vllm-plain",
+        "reasoning": "on",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1678,
+        "runs": [
+          1678
+        ],
+        "dates": [
+          "2026-12-05"
+        ],
+        "parameters": 27781427952,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": "language model with its LM head + 0.42B multi-token prediction layer + 0.46B vision encoder",
+        "parameters_source": [
+          "counted from the checkpoint's safetensors, Qwen/Qwen3.8-27B@1d4bf0f",
+          "https://huggingface.co/Qwen/Qwen3.8-27B"
+        ],
+        "parameters_read": "2026-11-09",
+        "group": "chat",
+        "access": "our GPU (logic's server, vLLM v0.30.0 BF16, revision Qwen/Qwen3.8-27B@1d4bf0f), one question per request, plain answer line ANSWER: X (no answer schema); sampling min_p 0.0, presence_penalty 0.0, repetition_penalty 1.0, seed 0, temperature 1.0, top_k 20, top_p 0.95, thinking on; output cap 60,000",
+        "billing": "local",
+        "hardware": "1 × RTX PRO 6000 Blackwell (96 GB); BF16",
+        "english_where": "RTX PRO 6000",
+        "note": null,
+        "cost": {
+          "english": null
+        },
+        "cost_note": {
+          "english": "Not available: run 1678 on our GPUs has no list price for the same model or weights and no GPU-time estimate in its record"
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 29.77947583599962,
+            "p90_request_seconds": 239.72905866599905,
+            "concurrency": 8,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 503,
+          "wrong": 44,
+          "invalid": 0,
+          "accuracy": 0.9195612431444241
+        }
+      },
+      {
         "name": "Sieve 31B v3",
         "model": "sthanika-ai/Sieve-31B-v3-rtx",
         "provider": "sieve",
@@ -478073,6 +478124,94 @@
           "brier": 0.06864667827740019,
           "n": 547,
           "run": 1673
+        }
+      },
+      {
+        "name": "SubQ Snap 1.3",
+        "model": "subq-snap-1.3",
+        "provider": "subq",
+        "reasoning": null,
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1707,
+        "runs": [
+          1707
+        ],
+        "dates": [
+          "2026-12-08"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://docs.subq.ai/using-the-api/models/"
+        ],
+        "parameters_read": "2026-12-08",
+        "group": "decision",
+        "access": "SubQ Decisions API (public preview)",
+        "billing": "api",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": "SubQ's subq-snap-1.3 through its Decisions API, which also takes images. Its option probabilities sum to 1 only within about 2 × 10^-7, which looks like numerical rounding; SubQ states no precision. For this model only, the check before and after its English runs accepted a sum within 10^-6 of 1, instead of 7 decimal places, with every other check unchanged (a probability for exactly the offered options, each finite and from 0 to 1, a valid choice). Under the strict check 178 of the 547 standard answers and 207 of the 547 “I don't know” answers would have failed; under ours none did. The largest miss was 2.02 × 10^-7. The values are stored as SubQ returned them, never rounded or renormalized.",
+        "cost": {
+          "english": {
+            "usd": 0.008526,
+            "per_1000": 0.015586837294332724,
+            "basis": "api",
+            "billing": "api",
+            "tokens": {
+              "input_tokens": 213150,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 0
+            },
+            "requests": 547,
+            "price": {
+              "basis": "SubQ's text Decisions API list price",
+              "source": "https://docs.subq.ai/using-the-api/release-notes/",
+              "date": "2026-12-04",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 0.04,
+                "cached_input_tokens": 0.04,
+                "cache_write_input_tokens": 0.04,
+                "cache_write_1h_input_tokens": 0.04,
+                "output_tokens": 0.0
+              },
+              "text": "$0.04 input, output free per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 0.22133130300790071,
+            "p90_request_seconds": 0.28948768399714025,
+            "concurrency": 1,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 481,
+          "wrong": 66,
+          "invalid": 0,
+          "accuracy": 0.8793418647166362
+        },
+        "decision_score": {
+          "score": 90.01399125493035,
+          "accuracy": 0.8793418647166362,
+          "brier": 0.07906203961802913,
+          "n": 547,
+          "run": 1707
         }
       },
       {
@@ -497051,6 +497190,70 @@
           }
         },
         {
+          "name": "SubQ Snap 1.3",
+          "model": "subq-snap-1.3",
+          "provider": "subq",
+          "group": "decision",
+          "text_run": null,
+          "reading_run": 1707,
+          "reason": "no Turkish run: an English-only setup",
+          "running": false,
+          "english": {
+            "run": 1709,
+            "runs": [
+              1709
+            ],
+            "invalid_replies": null,
+            "cost": {
+              "usd": 0.0091824,
+              "per_1000": 0.016786837294332724,
+              "basis": "api",
+              "billing": "api",
+              "tokens": {
+                "input_tokens": 229560,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "cache_write_1h_input_tokens": 0,
+                "output_tokens": 0
+              },
+              "requests": 547,
+              "price": {
+                "basis": "SubQ's text Decisions API list price",
+                "source": "https://docs.subq.ai/using-the-api/release-notes/",
+                "date": "2026-12-04",
+                "change": null,
+                "applies_to": "billed",
+                "extra_input_per_request": 0,
+                "per_request": 0.0,
+                "rates": {
+                  "input_tokens": 0.04,
+                  "cached_input_tokens": 0.04,
+                  "cache_write_input_tokens": 0.04,
+                  "cache_write_1h_input_tokens": 0.04,
+                  "output_tokens": 0.0
+                },
+                "text": "$0.04 input, output free per 1M tokens"
+              },
+              "upper_bound": false
+            },
+            "cost_note": null,
+            "latency": {
+              "median_request_seconds": 0.21685359299590345,
+              "p90_request_seconds": 0.2692874687927542,
+              "concurrency": 1,
+              "questions_per_request": 1
+            },
+            "right": 419,
+            "wrong": 24,
+            "dont_know": 104,
+            "invalid": 0,
+            "accuracy": 0.7659963436928702,
+            "attempt_rate": 0.8098720292504571,
+            "non_hallucination": 0.8125,
+            "mean_dont_know_probability": 0.2544257216039752
+          }
+        },
+        {
           "name": "Celeris-1.1 Decision",
           "model": "celeris-1.1-decision",
           "provider": "celeris",
@@ -498315,6 +498518,48 @@
             "accuracy": 0.8482632541133455,
             "attempt_rate": 0.9250457038391224,
             "non_hallucination": 0.06666666666666667,
+            "mean_dont_know_probability": null
+          }
+        },
+        {
+          "name": "Qwen3.8-27B",
+          "model": "qwen3.8-27b-tools",
+          "provider": "vllm-plain",
+          "group": "chat",
+          "text_run": null,
+          "reading_run": 1678,
+          "reason": "no Turkish run: an English-only setup",
+          "running": false,
+          "english": {
+            "run": 1680,
+            "runs": [
+              1680
+            ],
+            "invalid_replies": {
+              "invalid_without_rule": 0,
+              "read_from_broken_replies": 0,
+              "read_without_confidence": 0,
+              "empty_replies_asked_again": 0,
+              "asked_again_with_answers": 0,
+              "answers_after_asking_again": 0,
+              "error_replies_asked_again": 0,
+              "invalid_by_kind": {}
+            },
+            "cost": null,
+            "cost_note": "Not available: run 1680 on our GPUs has no list price for the same model or weights and no GPU-time estimate in its record",
+            "latency": {
+              "median_request_seconds": 28.611113414997817,
+              "p90_request_seconds": 226.82688465699903,
+              "concurrency": 8,
+              "questions_per_request": 1
+            },
+            "right": 501,
+            "wrong": 43,
+            "dont_know": 3,
+            "invalid": 0,
+            "accuracy": 0.9159049360146252,
+            "attempt_rate": 0.9945155393053017,
+            "non_hallucination": 0.06521739130434782,
             "mean_dont_know_probability": null
           }
         },

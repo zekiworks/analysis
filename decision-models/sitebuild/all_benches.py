@@ -441,6 +441,12 @@ def provider_charged(metrics: dict[str, Any]) -> bool:
             and metrics.get("api_charge_per_1000_usd_provider_reported") is not None)
 
 
+def free_day(metrics: dict[str, Any]) -> bool:
+    """A hosted run on a day its provider listed the model as free: its cost is the standard rate's equivalent,
+    $0 billed (metrics.json cost_basis 'list-price equivalent: not billed'; Ümit #27593)."""
+    return (metrics.get("cost_basis") or "").startswith("list-price equivalent")
+
+
 def price_per_1000(metrics: dict[str, Any]) -> float | None:
     """A row's cost per 1,000 pairs: the list price, else the provider-reported charge, else none."""
     listed = metrics.get("api_cost_per_1000_usd_list_price")
@@ -1202,10 +1208,11 @@ GRADING_MEASURES = (
      "percentile under it, and how many requests ran at once. Runs at different concurrency are not speeds under the "
      "same load, and neither are runs on different hardware (our RTX PRO 6000, a DGX Spark or the maker's API, named in "
      "the model's box), even at the same concurrency."),
-    ("price", "List price", "$ per 1,000 pairs", False, "Input tokens billed × the maker's list price, per 1,000 pairs "
-     "(the price, its source and date in the model's box); a list price, not an invoice. A subscription run (no per-use "
-     "charge) shows its tokens at the list price, marked 'estimated: subscription'. Not verified: no list price "
-     "of that model at that date could be checked; never a zero."),
+    ("price", "List price", "$ per 1,000 pairs", False, "Input tokens × the maker's list price, per 1,000 pairs (the "
+     "price, its source and date in the model's box); a list price, not an invoice. A subscription run "
+     "(no per-use charge) shows its tokens at the list price, marked 'estimated: subscription'; a run on a day the "
+     "maker listed the model as free shows its tokens at the maker's standard rate, marked 'equivalent, not billed'. "
+     "Not verified: no list price of that model at that date could be checked; never a zero."),
     ("gpu", "GPU time", "s per 1,000 pairs", False, "Measured wall time of the whole run on the row's own GPU, named "
      "under the value (our RTX PRO 6000 or a DGX Spark), model load excluded, over all the pairs it answered, per 1,000 "
      "pairs: a rate, not API dollars. Seconds on different hardware are not like for like, even at the same requests "
@@ -1348,6 +1355,7 @@ class GradingBench(ui.Bench):
             # A subscription run's figure is its tokens at the list price: an estimate, said under it (Ümit #11866).
             "price": lambda: (f"${value:.3f}" if value < 1 else f"${value:.2f}",
                               ("estimated:\u00a0subscription",) if "subscription" in (metrics.get("cost_basis") or "") else
+                              ("equivalent,\u00a0not\u00a0billed",) if free_day(metrics) else
                               ("provider-reported\u00a0charge",) if provider_charged(metrics) else ()),
             "gpu": lambda: (f"{value:,.0f} s" if value >= 10 else f"{value:.1f} s", self.on_hardware(model) + mean),
         }[key]()
@@ -1432,6 +1440,12 @@ class GradingBench(ui.Bench):
             lines.append(f"Estimated cost, not billed: {esc(metrics['cost_basis'])}; "
                          f'<a href="{esc(metrics["price_source"])}">price source</a> ({esc(metrics["price_date"])})'
                          + (f"; {esc(metrics['price_note'])}" if metrics.get("price_note") else ""))
+        elif price is not None and free_day(metrics):
+            # a run on a day its provider listed the model as free: the standard rate's equivalent, never a bill (Ümit
+            # #27593, grading #27444)
+            lines.append(f"List-price equivalent, not billed: ${metrics['price_usd_per_million_input']} per 1M input "
+                         f'tokens, <a href="{esc(metrics["price_source"])}">its source</a> ({esc(metrics["price_date"])})'
+                         + (f"; {esc(metrics['price_note'])}" if metrics.get("price_note") else ""))
         elif price is not None:
             lines.append(f"List price ${metrics['price_usd_per_million_input']} per 1M input tokens, "
                          f'<a href="{esc(metrics["price_source"])}">its source</a> ({esc(metrics["price_date"])})')
@@ -1473,6 +1487,7 @@ class GradingBench(ui.Bench):
             on = " ".join(f"on {short}" for short in self.on_hardware(model)).replace("\u00a0", " ")
             estimate = "subscription" in (self.metrics[model["scores"][GRADING]["runs"][0]].get("cost_basis") or "")
             label = ("Estimated (subscription) at list price" if estimate else
+                     "List-price equivalent (not billed)" if free_day(self.metrics[row["runs"][0]]) else
                      "Provider-reported charge" if provider_charged(self.metrics[row["runs"][0]]) else "List price")
             cost = (f"{label} {text('price')}/1,000"
                     if self.value(model, "price") is not None else

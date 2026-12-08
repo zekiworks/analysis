@@ -2,7 +2,7 @@
  "bench": "logic-math",
  "title": "Logic & Math",
  "url": "https://zekiworks.github.io/analysis/logic/",
- "updated": "2026-12-03T11:39:09Z",
+ "updated": "2026-12-08T17:15:56Z",
  "score": {
   "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
   "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
@@ -640,7 +640,7 @@
     "logic:qwen3.8-27b-bf16_en_low_dontknow",
     "math:qwen3.8-27b-bf16_en_low_dontknow"
    ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: Qwen3.8-27B (on · chat)",
    "gpu_hours": 2.6669444444444443,
    "gpu_cost_usd": 6.640691666666667
   },
@@ -1666,8 +1666,8 @@
    "repo": "baselabs/bison-1",
    "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
    "model_key": "bison-1",
-   "name": "bison-1",
-   "display_name": "bison-1",
+   "name": "Bison 31B",
+   "display_name": "Bison 31B",
    "tag": "",
    "class_label": "Open · 31B",
    "base_model": "Gemma 4 31B IT",
@@ -2033,6 +2033,40 @@
     "math:gemini-decision-1_en_dontknow"
    ],
    "notes": "hosted API via OpenRouter",
+   "gpu_hours": null,
+   "gpu_cost_usd": null
+  },
+  {
+   "repo": null,
+   "commit": null,
+   "model_key": "subq-snap-1.3",
+   "name": "SubQ Snap 1.3",
+   "display_name": "SubQ Snap 1.3",
+   "tag": "",
+   "class_label": "Closed · Undisclosed",
+   "base_model": null,
+   "setup_label": "SubQ Snap 1.3",
+   "maker": "Subquadratic",
+   "kind": "decision",
+   "params_total": null,
+   "params_active": null,
+   "quantization": null,
+   "score_0_100": 55.02585158150851,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.6402068126520681,
+    "questions": 3288,
+    "options": 5
+   },
+   "calibration_error": 0.021572876096206894,
+   "improvement_points": null,
+   "runs": [
+    "logic:subq-1.3_en",
+    "math:subq-1.3_en",
+    "logic:subq-1.3_en_dontknow",
+    "math:subq-1.3_en_dontknow"
+   ],
+   "notes": "hosted API (the maker's service)",
    "gpu_hours": null,
    "gpu_cost_usd": null
   },

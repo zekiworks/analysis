@@ -9,6 +9,7 @@ compactor's score files do. A run without a judged file is left out.
 
 Usage: build_graphs.py EVALS_DIR OUT.json"""
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime
@@ -18,6 +19,54 @@ SETS = {"main": ("", 6408), "sample": ("release-v1-s1000/", 1000), "hard": ("rel
         # 102 questions the chart doesn't answer + the 1,000 sample; 'not shown' allowed, a CONFIDENCE line asked for
         # (Ümit #19983, compactor #19860/#20041)
         "notshown": ("release-notshown-v1/", 1102)}
+# public prose (zeki #27489): run notes and cost texts written for us named messages, hosts and agents; the feed says
+# what ran and where in public terms. Ordered: the narrow phrases first. Scores, ordering and outcomes never change.
+PUBLIC_PROSE = [
+    (r"\s*\((?:Ümit|Umit)['’]s OK, #\d+(?:/#\d+)*\)", ""),
+    (r"\s*\((?:Ümit|Umit) #\d+(?:/#\d+)*\)", ""),
+    (r";\s*compactor #\d+\)", ")"),
+    (r"bariton GPU \d \(RTX PRO 6000\)", "one RTX PRO 6000 (ours)"),
+    (r"bariton GPU \d", "one RTX PRO 6000 (ours)"),
+    (r"\(logic's flags, MTP\)", "(the Logic & Math benchmark's flags, MTP)"),
+    (r"\(logic's flags\)", "(the Logic & Math benchmark's flags)"),
+    (r"logic's image", "the Logic & Math benchmark's image"),
+    (r"message-bus's CUDA build", "our CUDA build"),
+    (r"on toolbench's Qwen4-35B-A3B load on", "on a shared Qwen4-35B-A3B load on"),
+    (r"shared with toolbench's Tool Calling/Finance, jack's Science/Languages and logic's Logic & Math",
+     "shared with our Tool Calling, Finance, Science, Languages and Logic & Math benchmarks"),
+    (r"toolbench's load shared with", "a shared load, also used by"),
+    (r"\(toolbench's shared vLLM load", "(a shared vLLM load"),
+    (r"\bCan['’]s agbench bridge", "the agbench bridge"),  # zeki #27509
+    # generic fallbacks, after the specific phrases above
+    (r"\blogic's\b", "the Logic & Math benchmark's"),
+    (r"\b(?:toolbench|jack|message-bus|compactor)'s\b", "our"),
+]
+INTERNAL = re.compile(r"#\d{3,6}|/home/|cbasaran|127\.0\.0\.1|192\.168\.|bariton|\bspark\d?\b|"
+                      r"\b(?:logic|toolbench|jack|compactor|message-bus|zeki|codex|grading)['’]s\b|Ümit|Umit|"
+                      r"\bCan['’]s\b", re.I)
+PROSE_FIELDS = ("note", "cost_basis", "caveat", "route", "setting")
+
+
+def public_prose(text: str) -> str:
+    for pattern, repl in PUBLIC_PROSE:
+        text = re.sub(pattern, repl, text)
+    if INTERNAL.search(text):
+        raise SystemExit(f"internal reference left in public text: {text!r}")
+    return text
+
+
+# regression cases: (text written for us, public text); checked on every build
+for raw, public in [("Can's agbench bridge (Antigravity agent harness)", "the agbench bridge (Antigravity agent harness)"),
+                    ("vLLM, bariton GPU 2 alone", "vLLM, one RTX PRO 6000 (ours) alone"),
+                    ("d1.2 on Liquid's API (Ümit's OK, #21318/#21325)", "d1.2 on Liquid's API")]:
+    assert public_prose(raw) == public, (raw, public_prose(raw))
+for raw in ("written for Can's account", "see zeki's #27509"):
+    try:
+        public_prose(raw)
+    except SystemExit:
+        continue
+    raise AssertionError(f"internal reference passed the sanitizer: {raw!r}")
+
 # display name and setting per run file stem (compactor's meta notes)
 NAMES = {"claude-opus-5.5": ("Claude Opus 5.5", "high", "subscription (Claude), no tools"),
          "gpt-6.2-astra": ("GPT-6.2 Astra", "high", "subscription (ChatGPT), no tools"),
@@ -255,12 +304,25 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "knowline-9b-gen1": "KnowLine 9B Gen1", "perplexity-decider-flash-v1.3": "Perplexity Decider Flash v1.3",
             "perplexity-decider-27b-v1.3": "Perplexity Decider 27B v1.3",
             # Ümit #21852/#21853: the AA list; KnowLine 31B Gen2/Gen1.5 are off the site (Ümit #21881), so not named here
-            "gpt-6-luna": "GPT-6 Luna", "celeris-1.1-decision": "Celeris-1.1 Decision"}
+            "gpt-6-luna": "GPT-6 Luna", "celeris-1.1-decision": "Celeris-1.1 Decision",
+            # Ümit #27193/#27336 (8 Dec): SubQ's native API, the exact id required on every reply (compactor #27212)
+            "subq-snap-1.3": "SubQ Snap 1.3"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
 MC_CAVEATS = {"drex-max-v1.1": ("Requested on 2 Dec through drex-max-v1.1, an alias Nace retired on 25 Nov and forwards "
                                 "to v1.2, so v1.2 answered; the replies do not name the model."),
               **{stem: "The served model version was not recorded for this API run."
-                 for stem in ("liquid-d1.2", "liquid-d1.2-ultra", "subq-snap-1.2")}}
+                 for stem in ("liquid-d1.2", "liquid-d1.2-ultra", "subq-snap-1.2")},
+              # one set only, keyed (set, stem): the hard run continued one at a time after a provider error
+              ("mc-hard", "subq-snap-1.3"): ("The first 218 of 356 replies were recorded with two requests at a time; "
+                                             "one request then returned HTTP 503 with no answer and was sent again "
+                                             "when the run resumed one request at a time for the other 138. No "
+                                             "recorded answer was replaced; whether the provider finished work on the "
+                                             "failed request is unknown. Latency is not shown because it mixes two "
+                                             "concurrency conditions.")}
+# rows whose latency is withheld (their caveat says why)
+MC_NO_LATENCY = {("mc-hard", "subq-snap-1.3")}
+# rows added after Ümit #21852 whose per-question outcomes stay private (grading #27444): the public row has none
+MC_PRIVATE_OUTCOMES = {"subq-snap-1.3"}
 # decision models run through their maker's API: priced at the list price on the input tokens each request reported
 # (output is free on these decision APIs) (compactor #20092, #21333): price per 1M input, its source, the maker's API
 MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
@@ -281,7 +343,16 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                  "gpt-6-luna": (0.10, "OpenAI's Decisions API list price ($0.10 per 1M uncached input tokens, output free; "
                                 "cache pricing not applied)", "OpenAI's Decisions API"),
                  "celeris-1.1-decision": (0.004, "Celeris's list price ($0.004 per 1M input tokens, docs.celeris.ai/pricing; "
-                                          "compactor #21891)", "Celeris's API")}
+                                          "compactor #21891)", "Celeris's API"),
+                 # Ümit #27593: a list-price equivalent, not billed (free on the run day); at SubQ's text rate on the one
+                 # input-token total its replies give, so a lower bound when part of it is image input (MC_COST_SUFFIX)
+                 "subq-snap-1.3": (0.04, "List-price equivalent, not billed (SubQ listed Snap 1.3 as free on the run "
+                                   "day, 8 Dec 2026): SubQ's text input rate ($0.04 per 1M, output free)", "SubQ's API")}
+# what a figure is beyond its rate, appended to its cost basis
+MC_COST_SUFFIX = {"subq-snap-1.3": "; assuming the reported total includes all text and image input tokens at these rates, "
+                                   "a lower bound: SubQ lists image input at $0.08 per 1M and the replies give one "
+                                   "input-token total, so the image part could make it up to twice this; not a bound on "
+                                   "actual charges"}
 
 
 def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
@@ -318,7 +389,8 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                         "setting": "question and options only, no chart" if meta.get("no_image") else "chart, question and options",
                         "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers) - refused,
                         "total": len(keys), "share": right / len(keys), "cut_off": None,
-                        "latency_median_s": score.get("latency_median_s"), "answer_type": None, "note": meta.get("note"),
+                        "latency_median_s": None if (set_name, base) in MC_NO_LATENCY else score.get("latency_median_s"),
+                        "answer_type": None, "note": meta.get("note"),
                         "params": None, "rescored_from_full_run": False, "calibration": score.get("calibration"),
                         "hallucination": ({"event": score["hallucination_rate"]["event"],
                                            **share_of(score["hallucination_rate"]["value"]),
@@ -327,21 +399,24 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                                            "answerable_accuracy": share_of(score.get("answerable_accuracy"))}
                                           if score.get("hallucination_rate") else None),
                         "cost_per_question_usd": cost,
-                        "cost_basis": (f"{api[1]}, on the input tokens the API reported" if api and cost is not None else
+                        "cost_basis": (f"{api[1]}, on the input tokens the API reported{MC_COST_SUFFIX.get(base, '')}"
+                                       if api and cost is not None else
                                        api[1] if api and api[0] is None else
                                        "API: the run kept no token counts" if api else
                                        f"Estimated GPU cost: one RTX PRO 6000 from the run's start to its last answer × "
                                        f"${GPU_HOUR_USD} per GPU-hour, the card shared with other runs (rental equivalent, "
                                        "not an invoice)" if cost is not None else
                                        "Our GPU: the run's time could not be dated, so its GPU time is unknown"),
-                        "caveat": " ".join(c for c in (MC_CAVEATS.get(base), f"The provider refused {refused} of the "
+                        "caveat": " ".join(c for c in (MC_CAVEATS.get((set_name, base), MC_CAVEATS.get(base)),
+                                                       f"The provider refused {refused} of the "
                                                        f"{len(keys)} questions (the chart image too large for its API); "
                                                        "they count as unanswered and wrong." if refused else None) if c) or None,
                         # per-question outcomes for paired tests (Ümit #21852): one character per question, in the
                         # set's fixed order (its private ids sorted), the same in every row: 1 right, 0 wrong, - none
-                        "outcomes": "".join("-" if answers.get(qid, {}).get("choice") is None else
-                                            "1" if answers[qid]["choice"] == key else "0"
-                                            for qid, key in sorted(keys.items()))})
+                        "outcomes": None if base in MC_PRIVATE_OUTCOMES else
+                        "".join("-" if answers.get(qid, {}).get("choice") is None else
+                                "1" if answers[qid]["choice"] == key else "0"
+                                for qid, key in sorted(keys.items()))})
     # one row per model (Ümit #20074: no double rows): the run without the chart goes into its chart row's details
     floors = {(r["set"], r["model"]): r for r in out if r["no_image"]}
     rows = [r for r in out if not r["no_image"]]
@@ -390,13 +465,18 @@ def main() -> int:
                    if a["id"] in sample_ids]
         rows.append(run_row("sample", stem, answers, 1000, evals, True, shared))
     rows += mc_rows(evals, shared)
-    feed = {"bench": "Graphs", "source": str(evals), "sets": {k: v[1] for k, v in SETS.items()},
-            "sample_margin": "95% sampling margin about ±1.7 points at 90% right, up to ±2.9 at 50% (codex #19815); "
-                             "answer-key uncertainty is separate",
+    for r in rows:  # public prose only: counts, scores, order and outcomes untouched
+        r.update({f: public_prose(r[f]) for f in PROSE_FIELDS if isinstance(r.get(f), str)})
+    # public root text (zeki #27470): no local path or message references; outcomes exist only where released
+    feed = {"bench": "Graphs", "source": "the Graphs benchmark's chart bank and stored run files (kept private)",
+            "sets": {k: v[1] for k, v in SETS.items()},
+            "sample_margin": "95% sampling margin about ±1.7 points at 90% right, up to ±2.9 at 50%; answer-key "
+                             "uncertainty is separate",
             "keys_checked_by_a_person": False,
-            "outcomes": "Decision-model rows (sets mc-*) carry 'outcomes': one character per question of the set, in one "
-                        "fixed order shared by every row of that set, 1 right, 0 wrong, - unanswered; for paired tests "
-                        "between models (McNemar). The questions themselves stay private.",
+            "outcomes": "Some decision-model rows (sets mc-*) carry 'outcomes': one character per question of the set, in "
+                        "one fixed order shared by every row of that set, 1 right, 0 wrong, - unanswered; for paired "
+                        "tests between models (McNemar). A row whose 'outcomes' is null has no per-question vector "
+                        "released: treat it as unavailable, not as wrong or zero. The questions themselves stay private.",
             "rows": rows}
     out_path.write_text(json.dumps(feed, indent=1, ensure_ascii=False) + "\n")
     for r in rows:

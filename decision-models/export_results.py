@@ -838,6 +838,18 @@ MODELS: dict[str, dict[str, Any]] = {
         "32-bit epsilon (2^-23) per option when every value is an exact 32-bit float, as for SubQ Snap 1.1. The values are "
         "stored as SubQ returned them.",
     },
+    # SubQ's subq-snap-1.3 through the same Decisions API (Ümit #27193; free until 13 December 2026). Its sums missed 1
+    # by up to 2.02e-07, beyond the strict check; Zeki #27268 set this route's tolerance (check_snap13_27268.py).
+    "subq-snap-1.3": {
+        "name": "SubQ Snap 1.3",
+        "note": "SubQ's subq-snap-1.3 through its Decisions API, which also takes images. Its option probabilities sum to 1 "
+        "only within about 2 × 10^-7, which looks like numerical rounding; SubQ states no precision. For this model only, "
+        "the check before and after its English runs accepted a sum within 10^-6 of 1, instead of 7 decimal places, with "
+        "every other check unchanged (a probability for exactly the offered options, each finite and from 0 to 1, a valid "
+        "choice). Under the strict check 178 of the 547 standard answers and 207 of the 547 \u201cI don't know\u201d answers would "
+        "have failed; under ours none did. The largest miss was 2.02 × 10^-7. The values are stored as SubQ returned them, "
+        "never rounded or renormalized.",
+    },
     "decider-1": {"name": "meraGPT Decider 1", "note": "Hosted decision model; meraGPT serves its current version under this name"},
     "d1:free": {"name": "Liquid d1", "billing": "free"},
     "d1-ultra": {"name": "Liquid d1-ultra"},
@@ -955,6 +967,9 @@ MODELS: dict[str, dict[str, Any]] = {
            ("gemma-4-e4b-it", "Gemma 4 E4B", "vLLM v0.30.0", "google/gemma-4-E4B-it@4ecc2ba"),
            ("ministral-3-8b-reasoning", "Ministral 3 8B Reasoning", "vLLM v0.30.0",
             "mistralai/Ministral-3-8B-Reasoning-2512@81eaece"),
+           # Qwen3.8-27B at its maker setting, thinking on with the template's default effort (xhigh), as on the other
+           # tabs (Ümit #27456/#27495): Toolbench's pinned load (logic's launch receipt, vLLM v0.30.0 image 8a69ffad)
+           ("qwen3.8-27b-tools", "Qwen3.8-27B", "vLLM v0.30.0", "Qwen/Qwen3.8-27B@1d4bf0f"),
            ("qwen3.5-4b", "Qwen3.5-4B", "vLLM v0.30.0", "Qwen/Qwen3.5-4B@851bf6e"),
            ("qwen3.5-2b", "Qwen3.5-2B", "vLLM v0.30.0", "Qwen/Qwen3.5-2B@15852e8"),
            # LFM3-1.7B's Reading runs (logic #5682) are on a vLLM nightly, as no released vLLM has Lfm3ForCausalLM
@@ -1131,6 +1146,7 @@ SIZES: dict[str, dict[str, Any]] = {
     "subq-snap-preview": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": READ},
     "subq-snap-1.1": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": READ},
     "subq-snap-1.2": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": "2026-11-18"},
+    "subq-snap-1.3": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": "2026-12-08"},
     # "it is a small model", with no number; the ID now serves Decider 1.1, whose weights meraGPT does not publish.
     "decider-1": {"total": None, "sources": ["https://meragpt.com/models/decider-1",
                                              "https://meragpt.com/blog/introducing-decider-1"], "read": READ},
@@ -1451,6 +1467,12 @@ SIZES: dict[str, dict[str, Any]] = {
                         "repo": "Qwen/Qwen3.8-27B", "commit": "1d4bf0f",
                         "sources": ["counted from the checkpoint's safetensors, Qwen/Qwen3.8-27B@1d4bf0f",
                                     "https://huggingface.co/Qwen/Qwen3.8-27B"], "read": READ},
+    # the same checkpoint served under Toolbench's load name (thinking on, template default xhigh)
+    "qwen3.8-27b-tools": {"total": 27_781_427_952, "scope": "language model with its LM head + 0.42B multi-token "
+                                                            "prediction layer + 0.46B vision encoder",
+                          "repo": "Qwen/Qwen3.8-27B", "commit": "1d4bf0f",
+                          "sources": ["counted from the checkpoint's safetensors, Qwen/Qwen3.8-27B@1d4bf0f",
+                                      "https://huggingface.co/Qwen/Qwen3.8-27B"], "read": READ},
     "qwen3-14b": {"total": 14_768_307_200, "scope": "language model with its LM head (text only)",
                   "repo": "Qwen/Qwen3-14B", "commit": "40c0698",
                   "sources": ["counted from the checkpoint's safetensors, Qwen/Qwen3-14B@40c0698",

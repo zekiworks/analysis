@@ -6303,6 +6303,388 @@
    }
   },
   {
+   "model": "subq-snap-1.3",
+   "name": "SubQ Snap 1.3",
+   "tag": "API · decision",
+   "kind": "decision",
+   "route": "SubQ's Decisions API; one question per request",
+   "sets": {
+    "textbook_en": {
+     "run": 3579,
+     "date": "2026-12-08",
+     "questions": 50,
+     "right": 19,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.26,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 297,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0119,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "tubitak_en": {
+     "run": 3580,
+     "date": "2026-12-08",
+     "questions": 32,
+     "right": 10,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.28,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 246,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0098,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "broken_en": {
+     "run": 3581,
+     "date": "2026-12-08",
+     "questions": 92,
+     "right": 23,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 328,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0131,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     },
+     "intact": 50,
+     "intact_right": 12,
+     "broken": 42,
+     "broken_caught": 11,
+     "flawed_on_intact": 10
+    },
+    "textbook_maths_en": {
+     "run": 3579,
+     "date": "2026-12-08",
+     "timing": {
+      "median_s_per_problem": 0.26,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 297,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0119,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     },
+     "questions": 25,
+     "right": 11,
+     "no_letter": 0
+    },
+    "textbook_physics_en": {
+     "run": 3579,
+     "date": "2026-12-08",
+     "timing": {
+      "median_s_per_problem": 0.26,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 297,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0119,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     },
+     "questions": 25,
+     "right": 8,
+     "no_letter": 0
+    },
+    "broken_maths_en": {
+     "run": 3581,
+     "date": "2026-12-08",
+     "timing": {
+      "median_s_per_problem": 0.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 328,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0131,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     },
+     "questions": 46,
+     "right": 16,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 6,
+     "broken": 21,
+     "broken_caught": 10,
+     "flawed_on_intact": 9
+    },
+    "broken_physics_en": {
+     "run": 3581,
+     "date": "2026-12-08",
+     "timing": {
+      "median_s_per_problem": 0.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 328,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0131,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     },
+     "questions": 46,
+     "right": 7,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 6,
+     "broken": 21,
+     "broken_caught": 1,
+     "flawed_on_intact": 1
+    },
+    "math_en": {
+     "run": 3567,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-08",
+     "right": 26,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 309,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0124,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "math_broken_en": {
+     "run": 3568,
+     "fix_runs": [],
+     "questions": 92,
+     "date": "2026-12-08",
+     "right": 38,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 17,
+     "broken": 42,
+     "broken_caught": 21,
+     "flawed_on_intact": 16,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.22,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 338,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0135,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "physics_en": {
+     "run": 3569,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-08",
+     "right": 20,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 306,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0122,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "physics_broken_en": {
+     "run": 3570,
+     "fix_runs": [],
+     "questions": 93,
+     "date": "2026-12-08",
+     "right": 19,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 16,
+     "broken": 43,
+     "broken_caught": 3,
+     "flawed_on_intact": 6,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 338,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0135,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "chemistry_en": {
+     "run": 3571,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-08",
+     "right": 25,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.3,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 314,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0126,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "chemistry_broken_en": {
+     "run": 3572,
+     "fix_runs": [],
+     "questions": 95,
+     "date": "2026-12-08",
+     "right": 28,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 22,
+     "broken": 45,
+     "broken_caught": 6,
+     "flawed_on_intact": 5,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.25,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 345,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0138,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "biology_en": {
+     "run": 3573,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-08",
+     "right": 22,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.24,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 286,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0114,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "biology_broken_en": {
+     "run": 3574,
+     "fix_runs": [],
+     "questions": 88,
+     "date": "2026-12-08",
+     "right": 25,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 20,
+     "broken": 38,
+     "broken_caught": 5,
+     "flawed_on_intact": 6,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.25,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 318,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0127,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "geometry_en": {
+     "run": 3575,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-08",
+     "right": 13,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.25,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 267,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0107,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "geometry_broken_en": {
+     "run": 3576,
+     "fix_runs": [],
+     "questions": 98,
+     "date": "2026-12-08",
+     "right": 17,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 9,
+     "broken": 48,
+     "broken_caught": 8,
+     "flawed_on_intact": 9,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.27,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 300,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.012,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "logic_en": {
+     "run": 3577,
+     "fix_runs": [],
+     "questions": 50,
+     "date": "2026-12-08",
+     "right": 8,
+     "no_letter": 0,
+     "timing": {
+      "median_s_per_problem": 0.24,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 276,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0111,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "logic_broken_en": {
+     "run": 3578,
+     "fix_runs": [],
+     "questions": 69,
+     "date": "2026-12-08",
+     "right": 14,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 8,
+     "broken": 19,
+     "broken_caught": 6,
+     "flawed_on_intact": 12,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.3,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 306,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0122,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    }
+   }
+  },
+  {
    "model": "d1.2",
    "name": "d1.2",
    "tag": "API · decision",

@@ -4,12 +4,12 @@
   "logic": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-logic.json",
    "published": true,
-   "seen": "2026-12-04",
+   "seen": "2026-12-08",
    "file": {
     "bench": "logic",
     "title": "Logic",
     "url": "https://zekiworks.github.io/analysis/logic/logic/",
-    "updated": "2026-12-03T11:23:44Z",
+    "updated": "2026-12-08T17:15:56Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 1,125 Logic questions right (accuracy 100%)"
@@ -1415,7 +1415,7 @@
        "logic:qwen3.8-27b-bf16_en_low",
        "logic:qwen3.8-27b-bf16_en_low_dontknow"
       ],
-      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: Qwen3.8-27B (on · chat)",
       "gpu_hours": 2.2066666666666666,
       "gpu_cost_usd": 5.4946,
       "settings": [
@@ -1450,6 +1450,38 @@
         "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
         "gpu_hours": 2.2066666666666666,
         "gpu_cost_usd": 5.4946
+       },
+       {
+        "repo": null,
+        "commit": null,
+        "model_key": "qwen3.8-27b",
+        "name": "Qwen3.8-27B",
+        "display_name": "Qwen3.8-27B",
+        "tag": "on · chat",
+        "class_label": "Open · 27B",
+        "base_model": null,
+        "setup_label": "Qwen3.8-27B (chat, thinking on, shared vLLM)",
+        "maker": "Alibaba",
+        "kind": "chat",
+        "params_total": 27.0,
+        "params_active": 27.0,
+        "quantization": "BF16",
+        "score_0_100": 92.88888888888887,
+        "raw": {
+         "metric": "accuracy",
+         "value": 0.9431111111111111,
+         "questions": 1125,
+         "options": 5
+        },
+        "calibration_error": null,
+        "improvement_points": null,
+        "runs": [
+         "logic:qwen3.8-27b-bf16-think_en",
+         "logic:qwen3.8-27b-bf16-think_en_dontknow"
+        ],
+        "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+        "gpu_hours": 18.573333333333334,
+        "gpu_cost_usd": 46.247600000000006
        }
       ]
      },
@@ -4539,6 +4571,72 @@
      {
       "repo": null,
       "commit": null,
+      "model_key": "subq-snap-1.3",
+      "name": "SubQ Snap 1.3",
+      "display_name": "SubQ Snap 1.3",
+      "tag": "",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "SubQ Snap 1.3",
+      "maker": "Subquadratic",
+      "kind": "decision",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 42.44444444444444,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.5395555555555556,
+       "questions": 1125,
+       "options": 5
+      },
+      "calibration_error": 0.021749296440018544,
+      "improvement_points": null,
+      "runs": [
+       "logic:subq-1.3_en",
+       "logic:subq-1.3_en_dontknow"
+      ],
+      "notes": "hosted API (the maker's service)",
+      "gpu_hours": null,
+      "gpu_cost_usd": null,
+      "settings": [
+       {
+        "repo": null,
+        "commit": null,
+        "model_key": "subq-snap-1.3",
+        "name": "SubQ Snap 1.3",
+        "display_name": "SubQ Snap 1.3",
+        "tag": "",
+        "class_label": "Closed · Undisclosed",
+        "base_model": null,
+        "setup_label": "SubQ Snap 1.3",
+        "maker": "Subquadratic",
+        "kind": "decision",
+        "params_total": null,
+        "params_active": null,
+        "quantization": null,
+        "score_0_100": 42.44444444444444,
+        "raw": {
+         "metric": "accuracy",
+         "value": 0.5395555555555556,
+         "questions": 1125,
+         "options": 5
+        },
+        "calibration_error": 0.021749296440018544,
+        "improvement_points": null,
+        "runs": [
+         "logic:subq-1.3_en",
+         "logic:subq-1.3_en_dontknow"
+        ],
+        "notes": "hosted API (the maker's service)",
+        "gpu_hours": null,
+        "gpu_cost_usd": null
+       }
+      ]
+     },
+     {
+      "repo": null,
+      "commit": null,
       "model_key": "perplexity-decider-27b-v1.2",
       "name": "Perplexity Decider 27B v1.2",
       "display_name": "Perplexity Decider 27B v1.2",
@@ -4701,6 +4799,72 @@
       ]
      },
      {
+      "repo": "baselabs/bison-1",
+      "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
+      "model_key": "bison-1",
+      "name": "Bison 31B",
+      "display_name": "Bison 31B",
+      "tag": "",
+      "class_label": "Open · 31B",
+      "base_model": "Gemma 4 31B IT",
+      "setup_label": "Bison-1",
+      "maker": null,
+      "kind": "decision",
+      "params_total": 31.0,
+      "params_active": 31.0,
+      "quantization": "BF16",
+      "score_0_100": 40.666666666666664,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.5253333333333333,
+       "questions": 1125,
+       "options": 5
+      },
+      "calibration_error": 0.05957840355555557,
+      "improvement_points": null,
+      "runs": [
+       "logic:bison-1_en",
+       "logic:bison-1_en_dontknow"
+      ],
+      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+      "gpu_hours": 0.07666666666666666,
+      "gpu_cost_usd": 0.19090000000000001,
+      "settings": [
+       {
+        "repo": "baselabs/bison-1",
+        "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
+        "model_key": "bison-1",
+        "name": "Bison 31B",
+        "display_name": "Bison 31B",
+        "tag": "",
+        "class_label": "Open · 31B",
+        "base_model": "Gemma 4 31B IT",
+        "setup_label": "Bison-1",
+        "maker": null,
+        "kind": "decision",
+        "params_total": 31.0,
+        "params_active": 31.0,
+        "quantization": "BF16",
+        "score_0_100": 40.666666666666664,
+        "raw": {
+         "metric": "accuracy",
+         "value": 0.5253333333333333,
+         "questions": 1125,
+         "options": 5
+        },
+        "calibration_error": 0.05957840355555557,
+        "improvement_points": null,
+        "runs": [
+         "logic:bison-1_en",
+         "logic:bison-1_en_dontknow"
+        ],
+        "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+        "gpu_hours": 0.07666666666666666,
+        "gpu_cost_usd": 0.19090000000000001
+       }
+      ]
+     },
+     {
       "repo": null,
       "commit": null,
       "model_key": "perplexity-decider-27b-v1.2-with-web",
@@ -4763,72 +4927,6 @@
         "notes": "hosted API (the maker's service)",
         "gpu_hours": null,
         "gpu_cost_usd": null
-       }
-      ]
-     },
-     {
-      "repo": "baselabs/bison-1",
-      "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
-      "model_key": "bison-1",
-      "name": "bison-1",
-      "display_name": "bison-1",
-      "tag": "",
-      "class_label": "Open · 31B",
-      "base_model": "Gemma 4 31B IT",
-      "setup_label": "Bison-1",
-      "maker": null,
-      "kind": "decision",
-      "params_total": 31.0,
-      "params_active": 31.0,
-      "quantization": "BF16",
-      "score_0_100": 40.666666666666664,
-      "raw": {
-       "metric": "accuracy",
-       "value": 0.5253333333333333,
-       "questions": 1125,
-       "options": 5
-      },
-      "calibration_error": 0.05957840355555557,
-      "improvement_points": null,
-      "runs": [
-       "logic:bison-1_en",
-       "logic:bison-1_en_dontknow"
-      ],
-      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
-      "gpu_hours": 0.07666666666666666,
-      "gpu_cost_usd": 0.19090000000000001,
-      "settings": [
-       {
-        "repo": "baselabs/bison-1",
-        "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
-        "model_key": "bison-1",
-        "name": "bison-1",
-        "display_name": "bison-1",
-        "tag": "",
-        "class_label": "Open · 31B",
-        "base_model": "Gemma 4 31B IT",
-        "setup_label": "Bison-1",
-        "maker": null,
-        "kind": "decision",
-        "params_total": 31.0,
-        "params_active": 31.0,
-        "quantization": "BF16",
-        "score_0_100": 40.666666666666664,
-        "raw": {
-         "metric": "accuracy",
-         "value": 0.5253333333333333,
-         "questions": 1125,
-         "options": 5
-        },
-        "calibration_error": 0.05957840355555557,
-        "improvement_points": null,
-        "runs": [
-         "logic:bison-1_en",
-         "logic:bison-1_en_dontknow"
-        ],
-        "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
-        "gpu_hours": 0.07666666666666666,
-        "gpu_cost_usd": 0.19090000000000001
        }
       ]
      },
@@ -8784,17 +8882,17 @@
      }
     ]
    },
-   "sha256": "638494e3c7df87e5e8aac9eb2f9c3225d4f786f2e19178f2fdb64f44be4f60db"
+   "sha256": "8b91b5a06c8e0c8f6f678d86db6ef0ac3c5a6f9bd4e0aa2fd5c20d6a71bc31e7"
   },
   "math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-math.json",
    "published": true,
-   "seen": "2026-12-04",
+   "seen": "2026-12-08",
    "file": {
     "bench": "math",
     "title": "Math",
     "url": "https://zekiworks.github.io/analysis/logic/math/",
-    "updated": "2026-12-03T11:23:44Z",
+    "updated": "2026-12-08T17:15:56Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 2,163 Math questions right (accuracy 100%)"
@@ -10690,7 +10788,7 @@
        "math:qwen3.8-27b-bf16_en_low",
        "math:qwen3.8-27b-bf16_en_low_dontknow"
       ],
-      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: Qwen3.8-27B (on · chat)",
       "gpu_hours": 0.4602777777777778,
       "gpu_cost_usd": 1.1460916666666667,
       "settings": [
@@ -10725,6 +10823,38 @@
         "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
         "gpu_hours": 0.4602777777777778,
         "gpu_cost_usd": 1.1460916666666667
+       },
+       {
+        "repo": null,
+        "commit": null,
+        "model_key": "qwen3.8-27b",
+        "name": "Qwen3.8-27B",
+        "display_name": "Qwen3.8-27B",
+        "tag": "on · chat",
+        "class_label": "Open · 27B",
+        "base_model": null,
+        "setup_label": "Qwen3.8-27B (chat, thinking on, shared vLLM)",
+        "maker": "Alibaba",
+        "kind": "chat",
+        "params_total": 27.0,
+        "params_active": 27.0,
+        "quantization": "BF16",
+        "score_0_100": 99.19093851132685,
+        "raw": {
+         "metric": "accuracy",
+         "value": 0.9935275080906149,
+         "questions": 2163,
+         "options": 5
+        },
+        "calibration_error": null,
+        "improvement_points": null,
+        "runs": [
+         "math:qwen3.8-27b-bf16-think_en",
+         "math:qwen3.8-27b-bf16-think_en_dontknow"
+        ],
+        "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+        "gpu_hours": 9.571111111111112,
+        "gpu_cost_usd": 23.832066666666666
        }
       ]
      },
@@ -12728,8 +12858,8 @@
       "repo": "baselabs/bison-1",
       "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
       "model_key": "bison-1",
-      "name": "bison-1",
-      "display_name": "bison-1",
+      "name": "Bison 31B",
+      "display_name": "Bison 31B",
       "tag": "",
       "class_label": "Open · 31B",
       "base_model": "Gemma 4 31B IT",
@@ -12760,8 +12890,8 @@
         "repo": "baselabs/bison-1",
         "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
         "model_key": "bison-1",
-        "name": "bison-1",
-        "display_name": "bison-1",
+        "name": "Bison 31B",
+        "display_name": "Bison 31B",
         "tag": "",
         "class_label": "Open · 31B",
         "base_model": "Gemma 4 31B IT",
@@ -13805,6 +13935,72 @@
         "runs": [
          "math:decider-v1.2-web_en",
          "math:decider-v1.2-web_en_dontknow"
+        ],
+        "notes": "hosted API (the maker's service)",
+        "gpu_hours": null,
+        "gpu_cost_usd": null
+       }
+      ]
+     },
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "subq-snap-1.3",
+      "name": "SubQ Snap 1.3",
+      "display_name": "SubQ Snap 1.3",
+      "tag": "",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "SubQ Snap 1.3",
+      "maker": "Subquadratic",
+      "kind": "decision",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 61.56957928802589,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.6925566343042071,
+       "questions": 2163,
+       "options": 5
+      },
+      "calibration_error": 0.03180063363996522,
+      "improvement_points": null,
+      "runs": [
+       "math:subq-1.3_en",
+       "math:subq-1.3_en_dontknow"
+      ],
+      "notes": "hosted API (the maker's service)",
+      "gpu_hours": null,
+      "gpu_cost_usd": null,
+      "settings": [
+       {
+        "repo": null,
+        "commit": null,
+        "model_key": "subq-snap-1.3",
+        "name": "SubQ Snap 1.3",
+        "display_name": "SubQ Snap 1.3",
+        "tag": "",
+        "class_label": "Closed · Undisclosed",
+        "base_model": null,
+        "setup_label": "SubQ Snap 1.3",
+        "maker": "Subquadratic",
+        "kind": "decision",
+        "params_total": null,
+        "params_active": null,
+        "quantization": null,
+        "score_0_100": 61.56957928802589,
+        "raw": {
+         "metric": "accuracy",
+         "value": 0.6925566343042071,
+         "questions": 2163,
+         "options": 5
+        },
+        "calibration_error": 0.03180063363996522,
+        "improvement_points": null,
+        "runs": [
+         "math:subq-1.3_en",
+         "math:subq-1.3_en_dontknow"
         ],
         "notes": "hosted API (the maker's service)",
         "gpu_hours": null,
@@ -17500,17 +17696,17 @@
      }
     ]
    },
-   "sha256": "6db8313e1229f5a0a5ba9ea84756d0d389766b9a3e3576f88cc3e229d525c6ac"
+   "sha256": "b53374fd86c449c05eda1f2acc658e75a7188a83c436a77aedd17e9e8e32016e"
   },
   "logic-math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores.json",
    "published": true,
-   "seen": "2026-12-04",
+   "seen": "2026-12-08",
    "file": {
     "bench": "logic-math",
     "title": "Logic & Math",
     "url": "https://zekiworks.github.io/analysis/logic/",
-    "updated": "2026-12-03T11:39:09Z",
+    "updated": "2026-12-08T17:15:56Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
@@ -18148,7 +18344,7 @@
        "logic:qwen3.8-27b-bf16_en_low_dontknow",
        "math:qwen3.8-27b-bf16_en_low_dontknow"
       ],
-      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+      "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: Qwen3.8-27B (on · chat)",
       "gpu_hours": 2.6669444444444443,
       "gpu_cost_usd": 6.640691666666667
      },
@@ -19174,8 +19370,8 @@
       "repo": "baselabs/bison-1",
       "commit": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
       "model_key": "bison-1",
-      "name": "bison-1",
-      "display_name": "bison-1",
+      "name": "Bison 31B",
+      "display_name": "Bison 31B",
       "tag": "",
       "class_label": "Open · 31B",
       "base_model": "Gemma 4 31B IT",
@@ -19541,6 +19737,40 @@
        "math:gemini-decision-1_en_dontknow"
       ],
       "notes": "hosted API via OpenRouter",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "repo": null,
+      "commit": null,
+      "model_key": "subq-snap-1.3",
+      "name": "SubQ Snap 1.3",
+      "display_name": "SubQ Snap 1.3",
+      "tag": "",
+      "class_label": "Closed · Undisclosed",
+      "base_model": null,
+      "setup_label": "SubQ Snap 1.3",
+      "maker": "Subquadratic",
+      "kind": "decision",
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 55.02585158150851,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.6402068126520681,
+       "questions": 3288,
+       "options": 5
+      },
+      "calibration_error": 0.021572876096206894,
+      "improvement_points": null,
+      "runs": [
+       "logic:subq-1.3_en",
+       "math:subq-1.3_en",
+       "logic:subq-1.3_en_dontknow",
+       "math:subq-1.3_en_dontknow"
+      ],
+      "notes": "hosted API (the maker's service)",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -21484,7 +21714,7 @@
      }
     ]
    },
-   "sha256": "23d0d70a4a77cf15953797b33b8b6fde750c76c6e4c46683afbc951254f2cec5"
+   "sha256": "31e16df31478d06e7c7477b0bdb939d0b6532cb43978fdad51bc7ac341aaf8b0"
   },
   "backgammon": {
    "url": "https://zekiworks.github.io/analysis/backgammon/bench-scores.json",
@@ -22982,12 +23212,12 @@
   "grading": {
    "url": "https://zekiworks.github.io/analysis/grading/bench-scores.json",
    "published": true,
-   "seen": "2026-12-06",
+   "seen": "2026-12-08",
    "file": {
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-06T14:35:56Z",
+    "updated": "2026-12-08T16:38:25Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -23526,6 +23756,34 @@
       "gpu_cost_usd": null
      },
      {
+      "name": "Gemma 4 31B",
+      "display_name": "Gemma 4 31B",
+      "tag": "thinking on · card sampling (temperature 1.0) · chat",
+      "model_key": "gemma-4-31b-think-card",
+      "maker": "Google",
+      "kind": "chat",
+      "repo": "google/gemma-4-31B-it",
+      "commit": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "params_total": 31.3,
+      "params_active": null,
+      "quantization": "BF16",
+      "score_0_100": 85.42774287095214,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.902851619139681,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": null,
+      "improvement_points": null,
+      "runs": [
+       "grading:chat-gemma-4-31b-think-card-v1"
+      ],
+      "notes": "google/gemma-4-31B-it@842da379, BF16, v0.30.0 vLLM on one RTX PRO 6000 (ours), self-hosted, context 69,632 tokens; thinking on at the card's sampling (temperature 1.0, top_p 0.95, top_k 64), seed 0, replies capped at 32,768 tokens; about 31.3B stored parameters in the full checkpoint (our tensor count, including auxiliary components); active parameters for this text-only evaluation are not established; one question per request, 6 requests at a time (latency not comparable across different concurrency); the shared server also answered other benchmarks (Finance, Logic & Math, Graphs and thesis reading); the two segments ran under changing loads, and the first 1,407 of 2,412 recorded pairs have no complete elapsed-run timer, so neither whole-run GPU time nor single-condition latency is published; thinking on · card sampling (temperature 1.0); answer rule v2: the label is the last marker 'ANSWER: X' anywhere in the visible reply, where the word ANSWER may be in any letter case and X must be an uppercase A, B or C; the reasoning, which the server's gemma4 parser returns in a separate field, is not read; v2 replaced rule v1 (the word in uppercase only) on 15 Nov after v1 was found to miss replies written 'Answer: X', and applies to every chat row; 0 of 2069 replies (0%) had no answer marker and count wrong; every retained completed reply kept; the run stopped part-way once and was resumed in the same pass under a recorded decision, after 1,407 kept pairs (an unscheduled host restart stopped the client and shared server; resumed on the same pinned model and request settings; up to 6 requests may have been in flight; affected pairs were not identified): no kept answer was replaced; a request in flight at a stop may have been answered without being kept (unknown); its pair was asked again, so that pair's scored reply is the later one, not necessarily the model's first output",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
       "name": "Logits Sigma-1 Duo",
       "display_name": "Logits Sigma-1 Duo",
       "tag": "",
@@ -23719,6 +23977,34 @@
       ],
       "notes": "fastino/GLiDE@a7e4589, GLiDE server (Fastino's release code), BF16, GLIDE_MAX_BATCH=1, on one RTX PRO 6000 (ours) as the backgammon league's pinned server, self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 2 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
       "gpu_hours": 0.14576463736400147,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "SubQ Snap 1.3",
+      "display_name": "SubQ Snap 1.3",
+      "tag": "",
+      "model_key": "subq-snap-1.3",
+      "maker": "Subquadratic",
+      "kind": "decision",
+      "repo": null,
+      "commit": null,
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 84.77525374577091,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8985016916384727,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.008371653722184154,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-subq-snap-1.3-v1"
+      ],
+      "notes": "SubQ decisions API (api.subq.ai, model subq-snap-1.3); every reply named subq-snap-1.3; sent with SubQ's zero data retention switched on; SubQ listed Snap 1.3 as free on the run day (8 Dec 2026), so nothing was billed and its cost is a list-price equivalent; one question per request, 1 request at a time (latency not comparable across different concurrency)",
+      "gpu_hours": null,
       "gpu_cost_usd": null
      },
      {
@@ -28239,18 +28525,18 @@
      }
     ]
    },
-   "sha256": "a570f27f3021c7b4823597296e6701b89721de82fa1cc3387c376d59047476e8"
+   "sha256": "3a52386aae0a9c2dcdee0d3c97cb749bcb91ce4f62dd7802243a95e32504856a"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
    "published": true,
-   "seen": "2026-12-06",
+   "seen": "2026-12-08",
    "file": {
     "bench": "grading",
-    "updated": "2026-12-06T14:36:07Z",
+    "updated": "2026-12-08T16:38:45Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "a570f27f3021c7b4823597296e6701b89721de82fa1cc3387c376d59047476e8"
+     "sha256": "3a52386aae0a9c2dcdee0d3c97cb749bcb91ce4f62dd7802243a95e32504856a"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -28261,8 +28547,8 @@
     "false_alarm_pairs": 1740,
     "definitions": {
      "latency": "client-side wall time per request, request sent to answer parsed; compare only rows with the same requests_in_flight",
-     "api_cost_per_1000_usd_list_price": "per 1,000 questions, at list price (price_source, price_date), not an invoice; cost_basis says which: a billed route's input tokens at its list price (for a chat model billed per token through OpenRouter, input and output tokens, reasoning included), or a subscription run's ESTIMATE: the input (cache reads at the cached rate) and output tokens its route REPORTS, at the maker's API list rate in force on the run's days (price_note), $0 billed, not a reconstructed invoice; null on own GPU, on a subscription run whose usage is incomplete or invalid or whose days cross a rate change, and with its rate, source and date where no public price page backs that exact model's rate (checked 13 Nov): unverified, not zero",
-     "cost_basis": "'billed route at API list price', 'estimated: subscription at API list price' (the tokens a subscription run's route reports, harness context included where it counts it, priced as if sent to the maker's API), 'subscription: not estimated', or null (own GPU, or no backed price)",
+     "api_cost_per_1000_usd_list_price": "per 1,000 questions, at list price (price_source, price_date), not an invoice; cost_basis says which: a billed route's input tokens at its list price (for a chat model billed per token through OpenRouter, input and output tokens, reasoning included), or a subscription run's ESTIMATE: the input (cache reads at the cached rate) and output tokens its route REPORTS, at the maker's API list rate in force on the run's days (price_note), $0 billed, not a reconstructed invoice; for a run on a day its provider listed the model as free, its input tokens at the standard rate the provider published, $0 billed (a list-price equivalent); null on own GPU, on a subscription run whose usage is incomplete or invalid or whose days cross a rate change, and with its rate, source and date where no public price page backs that exact model's rate (checked 13 Nov): unverified, not zero",
+     "cost_basis": "'billed route at API list price', 'list-price equivalent: not billed' (a run on a day its provider listed the model as free, at the standard rate it published), 'estimated: subscription at API list price' (the tokens a subscription run's route reports, harness context included where it counts it, priced as if sent to the maker's API), 'subscription: not estimated', or null (own GPU, or no backed price)",
      "price_note": "for a subscription estimate: the rate period used, its input, output and cached input rates, and how the route counts its usage, with any known under-count",
      "gpu_seconds_per_1000": "measured wall time of the whole run on one GPU (model load excluded) over all pairs it answered, per 1,000 questions: a rate, not a cohort share; own GPU only, not comparable with API dollars",
      "recall": "of all gold pairs with that label, the share labelled so; an invalid reply counts as missed",
@@ -28721,6 +29007,30 @@
       "chosen_answer_brier": 0.0725
      },
      {
+      "run": "grading:chat-gemma-4-31b-think-card-v1",
+      "model_key": "gemma-4-31b-think-card",
+      "latency_s_median": null,
+      "latency_s_p90": null,
+      "measurement_gap": "unscheduled host restart; first 1,407 of 2,412 recorded pairs have no complete elapsed-run timer; both segments used six concurrent requests under changing shared-server loads, so no whole-run GPU time or single-condition latency is shown",
+      "requests_in_flight": 6,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": null,
+      "cost_basis": null,
+      "price_usd_per_million_input": null,
+      "price_source": null,
+      "price_date": null,
+      "gpu_seconds_per_1000": null,
+      "recall_reference": 0.9724,
+      "recall_other": 0.8571,
+      "recall_none": 0.8396,
+      "wrong_answer_recall": 0.8571,
+      "false_alarm_rate": 0.0448,
+      "invalid": 0,
+      "probabilities": false,
+      "decision_score": null,
+      "chosen_answer_brier": null
+     },
+     {
       "run": "grading:site-logits-sigma-1-duo-v1",
       "model_key": "logits-sigma-1-duo",
       "latency_s_median": 0.641,
@@ -28882,6 +29192,30 @@
       "probabilities": true,
       "decision_score": 91.4321,
       "chosen_answer_brier": 0.0708
+     },
+     {
+      "run": "grading:site-subq-snap-1.3-v1",
+      "model_key": "subq-snap-1.3",
+      "latency_s_median": 0.22,
+      "latency_s_p90": 0.247,
+      "requests_in_flight": 1,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": 0.0364,
+      "cost_basis": "list-price equivalent: not billed",
+      "price_note": "nothing was billed: SubQ listed Snap 1.3 as free on the run day (8 Dec 2026); the figure is the input tokens each reply reported at SubQ's standard text input rate ($0.04 per 1M; output free), so it compares with the other rows",
+      "price_usd_per_million_input": 0.04,
+      "price_source": "https://docs.subq.ai/using-the-api/release-notes/",
+      "price_date": "2026-12-08",
+      "gpu_seconds_per_1000": null,
+      "recall_reference": 0.9395,
+      "recall_other": 0.7112,
+      "recall_none": 0.9273,
+      "wrong_answer_recall": 0.7112,
+      "false_alarm_rate": 0.027,
+      "invalid": 0,
+      "probabilities": true,
+      "decision_score": 91.7094,
+      "chosen_answer_brier": 0.0643
      },
      {
       "run": "grading:d1-ultra-v1",
@@ -31998,16 +32332,16 @@
      }
     ]
    },
-   "sha256": "bba3f9fabea852384a46371af5cb47a42d1a9f930c10effaac11b750c8f7c226"
+   "sha256": "82ed515671f9148dae915090b412c4c0eea671bb05428cf12c38121d4bbec3a3"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
    "published": true,
-   "seen": "2026-12-06",
+   "seen": "2026-12-08",
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "a570f27f3021c7b4823597296e6701b89721de82fa1cc3387c376d59047476e8",
+    "feed_sha256": "3a52386aae0a9c2dcdee0d3c97cb749bcb91ce4f62dd7802243a95e32504856a",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -32050,7 +32384,9 @@
       "north-mini-code-1.0-on": "not run: its five consistency forms have not been asked",
       "gemma-4-e2b-think-card": "not run: its five consistency forms have not been asked",
       "nemotron-3.5-bolt-e4b-off": "not run: its five consistency forms have not been asked",
-      "nemotron-3.5-bolt-e4b-on": "not run: its five consistency forms have not been asked"
+      "nemotron-3.5-bolt-e4b-on": "not run: its five consistency forms have not been asked",
+      "gemma-4-31b-think-card": "not run: its five consistency forms have not been asked",
+      "subq-snap-1.3": "not run: its five consistency forms have not been asked"
      }
     },
     "models": [
@@ -32712,7 +33048,7 @@
      }
     ]
    },
-   "sha256": "4f325f534dee37f514bfabac1674ef5f1cf947237765c07c5d427c06af7ca36a"
+   "sha256": "81f969fcc1c8619467f29bf3244f3a108581c0a25cf86dbfc482706311fac072"
   }
  }
 }

@@ -1,11 +1,8 @@
-/* The site's stylesheet: a research console. The hardware feel lives in the controls (raised keys, panel edges, small
-   indicator lamps); data, charts and text stay plain. The data colours are the earlier pages' (v1/style.css), unchanged
-   in both themes. Dark on screen unless the reader chose light (data-theme="light", set before the page renders);
-   printing uses light. No web fonts. */
+
 
 :root {
   color-scheme: light;
-  /* Light: stone-grey background, off-white panels, dark graphite text, light-grey raised keys. */
+  
   --bg: #dcd9d2;
   --panel: #f7f6f2;
   --sunk: #efede8;
@@ -20,7 +17,7 @@
   --lamp-glow: transparent;
   --row-hover: #efede8;
   --row-selected: #e2dfd8;
-  /* How far a chart dims the setups that are not selected: the lowest opacity at which the data colours keep 3:1. */
+  
   --dim: .82;
   --tip-bg: #23221f;
   --tip-text: #f7f6f2;
@@ -28,10 +25,7 @@
   --key-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(40, 36, 30, .28);
   --key-inset: inset 0 2px 3px rgba(40, 36, 30, .32);
   --link: #1d4ed8;
-  /* Data colours: neutral grey (the share sent to the LLM, baseline bars), reading blue, grammar orange; kept and right
-     green, kept but wrong red. Setups take their model family's colour (page_config.json model_families) in the home
-     page's charts and the English pages, a chart of one series the ranking scale (rank_scale); either is drawn with an
-     edge that keeps 3:1 against the panel whatever the colour. */
+  
   --mark-edge: #7c7871;
   --data-grey: #64748b;
   --reading: #2563eb;
@@ -56,7 +50,7 @@
 @media screen {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    /* Dark: matte black and graphite, charcoal panels, off-white text, light-grey secondary text. */
+    
     --bg: #0e0e0d;
     --panel: #1a1a18;
     --sunk: #131312;
@@ -98,11 +92,11 @@
     --error-border: #6b2a26;
   }
 }
-/* Images drawn for one theme only (the Method page's charts exist in both). */
+
 @media screen { :root:not([data-theme="light"]) .theme-light { display: none !important; } }
 :root[data-theme="light"] .theme-dark { display: none !important; }
 @media print { .theme-dark, .theme-switch, .view-bar, .needs-js, .skip { display: none !important; } }
-/* Controls that need the script stay out of the page without it; the plain table shows every setup instead. */
+
 html:not(.js) .needs-js { display: none !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -112,8 +106,7 @@ main, .footer { max-width: 1100px; margin: 0 auto; }
 a { color: var(--link); text-underline-offset: 2px; }
 code { font-family: var(--mono); font-size: .85em; }
 h1, h2, h3 { line-height: 1.2; }
-/* The view bar stays at the top of the window: links to a part of a page, and the page's own scrolling, land below it.
-   site.js keeps --view-bar-h at the bar's height; the value here holds until it runs. */
+
 html { --view-bar-h: 5.3rem; scroll-padding-top: var(--view-bar-h); }
 [id] { scroll-margin-top: 1rem; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -123,9 +116,6 @@ html { --view-bar-h: 5.3rem; scroll-padding-top: var(--view-bar-h); }
   border: 1px solid var(--control-edge); border-radius: 6px; }
 .skip:focus { left: 1rem; }
 
-/* Top bar: the brand and the theme switch on the first line, the pages row under them: keys in the view bar's style
-   after a small PAGES label, the current page filled like a selected key; they wrap where they do not fit (on a phone
-   they keep one line that scrolls sideways). The theme keys read Dark and Light, their full names in their labels. */
 .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand theme" "nav nav";
   align-items: center; gap: .35rem .9rem; max-width: 1100px; margin: 0 auto .6rem; padding: .3rem 0 .45rem;
   border-bottom: 1px solid var(--edge); }
@@ -135,32 +125,24 @@ html { --view-bar-h: 5.3rem; scroll-padding-top: var(--view-bar-h); }
 .nav { grid-area: nav; display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .nav-label { flex: none; }
 .nav ul { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: .35rem; min-width: 0; list-style: none; margin: 0; padding: 0; }
-/* The pages row's keys and the in-page link rows that work as tabs (.face-nav: a page's own parts, the habits steps):
-   bordered keys a little smaller than the view bar's, the current page filled as a selected key. */
+
 .nav a, .face-nav a { display: inline-flex; align-items: center; min-height: 1.85rem; padding: .15rem .6rem;
   color: var(--view-text); background: var(--view-key); border: 2px solid var(--view-key-edge); border-radius: 7px;
   font-size: .86rem; font-weight: 700; line-height: 1.15; text-decoration: none; box-shadow: var(--key-shadow); }
 .nav a:hover, .face-nav a:hover { border-color: var(--view-key-hover); }
-/* In-page tab rows (a page's own parts, the habits steps) are tinted and edged with the link colour, so they stand apart
-   from the page text and from the pages row. Each theme sets its own tab colours (--tab-*) so the text keeps its
-   contrast: a light blue tint with blue text in the light theme, a dark blue with near-white text in the dark one. */
+
 .face-nav a { color: var(--tab-text); background: var(--tab-bg); border-color: var(--tab-edge); }
 .face-nav a:focus-visible { border-color: var(--view-key-hover); }
-/* The tab of the part in the address (just pressed, or opened by a link) is filled. */
+
 .face-nav a[aria-current] { color: var(--tab-current-text); background: var(--tab-current-bg); border-color: var(--tab-current-bg); }
 .nav a[aria-current="page"] { color: var(--view-current-text); background: var(--view-current-bg);
   border-color: var(--view-current-edge); box-shadow: inset 0 -3px 0 var(--view-current-edge); }
 .theme-switch { grid-area: theme; display: inline-flex; gap: .35rem; margin-left: auto; }
 .topbar .theme-switch .key { min-height: 1.75rem; padding: .1rem .45rem; gap: .3rem; }
 .theme-switch[hidden] { display: none; }
-/* With the script, the switch shows from the first paint, so nothing moves when site.js wires it. */
+
 .js .theme-switch[hidden] { display: inline-flex; }
 
-/* The view bar, the first thing on every page: the test (row 1, a page), the models (row 2, ?models=) and the measure
-   (row 3, a part of the page), keys across the whole width, sticky at the top of the window above every other part of
-   the page; on a wide screen rows 1 and 2 share the first line and the measure takes the second, each row's name
-   before its keys. The top bar under it scrolls away. The current choice is filled: in the dark theme white text on
-   blue with a light blue edge, in the light theme white text on near-black navy. */
 :root {
   --view-bg: #f7f6f2;
   --view-edge: #7c7871;
@@ -179,8 +161,7 @@ html { --view-bar-h: 5.3rem; scroll-padding-top: var(--view-bar-h); }
   --tab-current-text: #ffffff;
 }
 @media screen {
-  /* Dark theme: keys lighter than the bar and with a light edge, so each key reads as a key without hovering (the
-     project lead, bus #1819); in-page tabs dark blue with a light blue edge, the marked one filled light blue. */
+  
   :root:not([data-theme="light"]) {
     --view-bg: #1a1a18;
     --view-edge: #4b4945;
@@ -201,8 +182,7 @@ html { --view-bar-h: 5.3rem; scroll-padding-top: var(--view-bar-h); }
 }
 .view-bar { position: sticky; top: 0; z-index: 20; margin: 0 -1rem; padding: .35rem 1rem; background: var(--view-bg);
   border-bottom: 2px solid var(--view-edge); box-shadow: var(--shadow); }
-/* The Home key (marked on the root index, the page it opens) comes first: before row 1 on a wide screen and up to
-   1000 px, beside row 2's three short keys on a phone, so the bar keeps its height. */
+
 .view-rows { display: grid; grid-template-columns: auto minmax(0, 1.8fr) minmax(0, 1fr); gap: .3rem 1.1rem; max-width: 1100px; margin: 0 auto; }
 .view-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .55rem; }
 .view-row.view-measures { grid-column: 2 / -1; }
@@ -210,7 +190,7 @@ a.view-key.view-home { grid-column: 1; grid-row: 1; gap: .3rem; padding: .15rem 
 .home-mark { width: .95rem; height: .95rem; flex: none; fill: currentColor; }
 .view-label { color: var(--view-label); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .view-row ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; list-style: none; margin: 0; padding: 0; }
-/* Row 1's middle key, the longest label, takes more room, so each label keeps one line. */
+
 .view-row.view-tests ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1.2fr); }
 .view-row li { display: flex; }
 a.view-key { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 2.1rem; padding: .15rem .4rem;
@@ -219,11 +199,10 @@ a.view-key { display: flex; flex: 1; align-items: center; justify-content: cente
 a.view-key:hover { border-color: var(--view-key-hover); }
 a.view-key[aria-current] { color: var(--view-current-text); background: var(--view-current-bg); border-color: var(--view-current-edge);
   box-shadow: inset 0 -3px 0 var(--view-current-edge); }
-/* Row 3, the measure: four keys, a little smaller than rows 1 and 2. */
+
 .view-row.view-measures ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .view-measures a.view-key { min-height: 1.95rem; padding: .1rem .5rem; font-size: .9rem; }
-/* Row 2's keys read All, Decision and Chat after the row's name; "models" shows where each row has a line of its own and
-   room for it. Too narrow for rows 1 and 2 side by side: one row each. */
+
 .view-more { display: none; }
 @media (max-width: 1000px) {
   .view-rows { grid-template-columns: auto minmax(0, 1fr); }
@@ -231,23 +210,19 @@ a.view-key[aria-current] { color: var(--view-current-text); background: var(--vi
   .view-row { grid-template-columns: 4.6rem minmax(0, 1fr); }
   .view-more { display: inline; }
 }
-/* One active tab: a filter looks active only away from its default. All, the default group, keeps its aria-current for
-   screen readers but looks like an unpressed key; Decision or Chat, when chosen, is filled. */
+
 a.view-key[data-view-group="all"][aria-current] { color: var(--view-text); background: var(--view-key);
   border-color: var(--view-key-edge); box-shadow: var(--key-shadow); }
 a.view-key[data-view-group="all"][aria-current]:hover { border-color: var(--view-key-hover); }
-/* The cost unit (site.js): each cost carries both units and the chosen one shows; per 1,000 questions without the
-   script. The keys sit in the head of each chart or table with costs. */
+
 .cost-1m { display: none; }
 :root[data-cost-unit="1m"] .cost-1k { display: none; }
 :root[data-cost-unit="1m"] .cost-1m { display: inline; }
 .cost-unit { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
 .cost-unit .key { min-height: 1.75rem; padding: .1rem .5rem; font-size: .8rem; }
-/* Parts of a page for some groups only (data-models): site.js hides the others, whatever their display. */
+
 [data-models][hidden] { display: none !important; }
 
-/* Keys: the only things that look pressable. A pressed key sinks (inset), takes a clear edge and lights its lamp; its size
-   never changes, so nothing around it moves. */
 button.key { display: inline-flex; align-items: center; gap: .45rem; min-height: 2rem; padding: .25rem .7rem; margin: 0;
   font: inherit; font-size: .85rem; line-height: 1.2; color: var(--text); background: var(--key); border: 1px solid var(--control-edge);
   border-radius: 6px; box-shadow: var(--key-shadow); cursor: pointer; }
@@ -264,19 +239,16 @@ select, input[type="search"] { min-height: 2rem; padding: .25rem .45rem; font: i
   background: var(--sunk); border: 1px solid var(--control-edge); border-radius: 6px; }
 input[type="checkbox"] { accent-color: var(--text); width: 1rem; height: 1rem; }
 
-/* Panels: thin edges, soft shadows. */
 .panel, .card { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; box-shadow: var(--shadow); padding: 1rem 1.25rem;
   margin: 0 0 1rem; }
 .card h2 { font-size: 1.15rem; margin: 0 0 .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--edge); }
 main > .card h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
 .eyebrow { margin: 0 0 .25rem; color: var(--text-2); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-/* A result that is not final: a marked line at the top of a model page's Page images section; and a test's limit, in
-   the intro of the English pages. */
+
 .preliminary, .limit { margin: 0 0 .75rem; padding: .4rem .7rem; background: var(--sunk); border-left: 3px solid var(--text); border-radius: 4px; }
 .limit { margin: .5rem 0 0; font-size: .92rem; }
 .subtitle { color: var(--text-2); margin: 0 0 .75rem; }
 
-/* The title, the intro and the language of the questions, under the Accuracy chart. */
 .hero { max-width: 76ch; margin: 0; }
 .hero h1 { font-size: 2.25rem; margin: 0 0 .75rem; letter-spacing: -.01em; text-wrap: balance; }
 .hero .intro { font-size: 1.1rem; margin: 0 0 1rem; }
@@ -288,25 +260,20 @@ main > .card h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
 .readout-value { font-family: var(--mono); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .readout-label { color: var(--text-2); font-size: .85rem; }
 .version { margin: 0; color: var(--text-2); font-size: .78rem; }
-/* The language of the questions, under the counters: body text, not secondary. */
+
 .hero .language { margin: 0 0 .85rem; font-size: 1rem; color: var(--text); }
-/* The summary: a lead line, then one short line per measure; each label opens its tab. */
+
 .summary { margin: 0; font-size: 1rem; }
 .summary-lead { margin: 0 0 .2rem; }
 .summary-list { margin: 0; padding: 0; list-style: none; }
 .summary-list li { margin: .12rem 0; }
 .summary-list a { font-weight: 600; }
-/* The links to the charts and to Info, under the intro of the other pages. */
+
 .face-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; font-size: .95rem; }
 
-/* Phone-only parts (shown by the phone rules below): the swipe label, the versions under the table and the setup count
-   inside the filter panel. */
 .swipe-hint, .version-below { display: none; }
 .filters .panel-only { display: none; }
 
-/* Filters: labelled groups; the bar keeps the count, a summary and Reset in view when the panel is closed. On the home
-   page the bar sits in the Accuracy chart's head, after its title, and the panel opens under the head, in the page's
-   flow, so it never covers the charts or the table. */
 .chart-head .filters { display: contents; }
 .chart-head .filters-bar { order: 1; flex: 0 1 auto; flex-wrap: nowrap; }
 .chart-head .filters-summary { flex: 0 1 auto; }
@@ -318,13 +285,12 @@ main > .card h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
 .group-label { color: var(--text-2); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .setup-count { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
 .filters-summary { flex: 1 1 12rem; margin: 0; color: var(--text-2); font-size: .85rem; }
-/* Share view keeps its width when it reads "Link copied". */
+
 .filters-bar .share { min-width: 6.6rem; white-space: nowrap; }
-/* The part keys above the Accuracy chart (All, Reading, Grammar with their question counts); they change the measure
-   charts as the filters do. */
+
 .part-keys { margin: 0 0 .5rem; }
 .key-count { margin-left: .3rem; font-family: var(--mono); font-size: .8em; color: var(--text-2); }
-/* Beside the name of a setup that searched the web before answering. */
+
 .web-badge { display: inline-block; margin-left: .35rem; padding: 0 .35rem; border: 1px solid var(--control-edge); border-radius: 999px;
   color: var(--text-2); font-size: .72rem; font-weight: 600; line-height: 1.4; white-space: nowrap; vertical-align: .05em; }
 .chevron { display: inline-block; width: .7rem; font-size: .8rem; }
@@ -347,13 +313,12 @@ main > .card h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
 .model-list label[hidden] { display: none; }
 .model-list .detail { color: var(--text-2); font-size: .78rem; }
 .model-list .none { margin: .25rem 0; color: var(--text-2); font-size: .85rem; }
-/* A disabled key says why, on hover and on keyboard focus. */
+
 button.key[data-tip] { position: relative; }
 button.key[data-tip]:hover::after, button.key[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; right: 0;
   top: calc(100% + 6px); z-index: 12; width: max-content; max-width: min(16rem, 80vw); padding: .4rem .6rem; background: var(--tip-bg);
   color: var(--tip-text); border-radius: 4px; font-size: .78rem; line-height: 1.35; text-align: left; white-space: normal; }
 
-/* Tabs: four mode keys; the selected one sinks, lights its lamp and carries a bar under it. */
 .board-panel { padding-top: .8rem; }
 .modebar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 .75rem; padding-bottom: .8rem;
   border-bottom: 1px solid var(--edge); }
@@ -370,10 +335,8 @@ button.mode[aria-selected="true"]::after { content: ""; position: absolute; left
 .definition { margin: 0 0 .75rem; color: var(--text-2); font-size: .9rem; }
 .definition[hidden] { display: none; }
 
-/* Tables: the model's name prominent, its settings smaller below; numbers right-aligned in a fixed-width face, one
-   number of decimals per column, the unit in the header. */
 .table-wrap { overflow-x: auto; }
-/* While columns are hidden to the right, a soft fade on the table's right edge shows there is more to scroll to. */
+
 .table-frame { position: relative; }
 .table-frame::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 2.25rem; pointer-events: none;
   background: linear-gradient(to right, transparent, var(--panel)); opacity: 0; transition: opacity .2s; }
@@ -383,44 +346,40 @@ button.mode[aria-selected="true"]::after { content: ""; position: absolute; left
 table { width: 100%; border-collapse: collapse; font-size: .875rem; }
 caption { text-align: left; color: var(--text-2); font-size: .85rem; margin-bottom: .5rem; }
 th, td { padding: .5rem .65rem; border-bottom: 1px solid var(--edge); text-align: left; vertical-align: top; }
-/* Headers sit on the panel colour, so the reading and grammar header colours keep 4.5:1 in both themes; the stronger rule
-   under them separates them from the rows. */
+
 thead th { background: var(--panel); font-weight: 600; vertical-align: bottom; white-space: nowrap; border-bottom: 1px solid var(--control-edge); }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-/* A tab whose columns would not fit (wrapHeaders in v3.js) wraps its headers on a wide screen too; on a phone every header
-   wraps already. */
+
 @media (min-width: 641px) { table.board.wrap-headers thead th:not(:first-child) { white-space: normal; min-width: 5.5rem; } }
-/* The Hallucination table: seven columns, each number with its counts under it, so its cells wrap too. */
+
 @media (min-width: 641px) { table.board.idk thead th:not(:first-child), table.board.idk td.num { white-space: normal; min-width: 6.5rem; }
   table.board.idk td.num:last-child { min-width: 8.5rem; } }
 table.board td.num { font-family: var(--mono); font-size: .84rem; }
 .small { display: block; color: var(--text-2); font-size: .78rem; }
-/* The settings line: the long form, and on a phone the short form ("1 per request · low reasoning"). */
+
 .small.settings-short { display: none; }
-/* A setup's name: in full, and on a phone the charts' short name where it has one. */
+
 .name-short { display: none; }
 td.num .small { font-family: var(--mono); }
 .small.inline { display: inline; margin-left: .3rem; }
 .muted { color: var(--text-2); }
 .model-name { font-weight: 650; font-size: .95rem; }
 td.model { min-width: 12rem; }
-/* Every body cell, a row's header cell (th scope="row") too, sits on the panel colour, so a sticky first column covers
-   the columns that scroll under it. */
+
 table.board tbody tr > :is(td, th) { background: var(--panel); }
 table.board tbody tr:hover > :is(td, th) { background: var(--row-hover); }
 table.board tbody tr.is-selected > :is(td, th) { background: var(--row-selected); }
 table.board tbody tr.is-selected > td.model { box-shadow: inset 3px 0 0 var(--text); }
 .js table.fallback caption { display: none; }
-/* The leaderboard's table, with its heading. */
+
 .board-group { font-size: 1.05rem; margin: 0 0 .5rem; }
 * + .board-group { margin-top: 1.5rem; }
 table.board th.reading { color: var(--reading-text); }
 table.board th.grammar { color: var(--grammar-text); }
-/* Not measured reads as words; a value a filter leaves out is a dash with its reason; a true zero is a number. */
+
 .nm { color: var(--text-2); font-family: var(--sans); font-size: .78rem; white-space: normal; }
 .mark { margin-left: .15em; }
-/* The Routing tab's share, with its split on a line under it: three parts with their values printed. A 1px gap keeps
-   green and red apart, and the red part is hatched, so colour never carries the meaning alone. */
+
 .share-cell { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .split { display: inline-flex; align-items: center; gap: 6px; }
 .split-bar { display: flex; gap: 1px; width: 96px; height: 10px; }
@@ -428,22 +387,20 @@ table.board th.grammar { color: var(--grammar-text); }
 .split-right { background: var(--accepted); }
 .split-wrong { background: repeating-linear-gradient(135deg, var(--wrong) 0 2px, var(--panel) 2px 3px); }
 .split-rest { background: var(--data-grey); }
-/* The values get a fixed width (monospace; a line such as "37.3 · 10.0 · 52.7" is 18 characters), so the bars line up
-   across rows. */
+
 .split-values { font-family: var(--mono); font-size: .78rem; color: var(--text-2); white-space: nowrap; min-width: 18ch;
   text-align: right; }
 .table-note { color: var(--text-2); font-size: .85rem; margin: .5rem 0 0; max-width: 80ch; }
 .note, .footnote { color: var(--text-2); font-size: .875rem; }
 .footnote { padding-left: 1.25rem; margin: 0; }
-/* Sortable headers carry ⇅; the sorted one ▲ or ▼. */
+
 th button.sort { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: .3rem; padding: 0; margin: 0; font: inherit;
   font-weight: 600; color: inherit; text-align: inherit; background: none; border: 0; cursor: pointer; white-space: inherit; }
 th:not(.num) button.sort { justify-content: flex-start; }
 th button.sort:hover { text-decoration: underline; }
 .sort-mark { color: var(--text-2); font-size: .72rem; }
 th[aria-sort] .sort-mark { color: var(--text); }
-/* A header that says which direction is better (v3.js header, directions): the label with its sort mark, and under the
-   label a muted line in words; on a phone the line sits between the label and the sort mark. */
+
 th button.sort.directed { display: inline-grid; grid-template-columns: auto auto; grid-template-areas: "label mark" "direction .";
   justify-content: end; align-items: baseline; column-gap: .3rem; }
 th button.sort.directed .label { grid-area: label; }
@@ -451,13 +408,13 @@ th button.sort.directed .sort-mark { grid-area: mark; }
 th button.sort.directed .direction { grid-area: direction; justify-self: end; font-weight: 400; }
 th button.sort.directed:hover { text-decoration: none; }
 th button.sort.directed:hover .label { text-decoration: underline; }
-/* A header with a tooltip: dotted underline, the tip on hover and on keyboard focus. */
+
 th button.sort[data-tip] { position: relative; }
 th button.sort[data-tip] .label { text-decoration: underline dotted; text-underline-offset: 3px; }
 th button.sort[data-tip]:hover::after, th button.sort[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; right: 0;
   top: calc(100% + 6px); z-index: 12; width: max-content; max-width: min(18rem, 80vw); padding: .4rem .6rem; background: var(--tip-bg);
   color: var(--tip-text); border-radius: 4px; font-size: .78rem; font-weight: 400; line-height: 1.35; text-align: left; white-space: normal; }
-/* The model cell: the key that highlights its setup in the charts, then the name with its settings under it. */
+
 .who { display: flex; align-items: flex-start; gap: .45rem; }
 .who .names { min-width: 0; }
 button.pick { display: inline-grid; flex: none; place-items: center; width: 1.6rem; height: 1.6rem; margin: 0; padding: 0;
@@ -470,13 +427,11 @@ button.pick[aria-pressed="true"] { background: var(--sunk); border-color: var(--
 .load-error { margin: 0 0 1rem; padding: .7rem 1rem; color: var(--error-text); background: var(--error-bg); border: 1px solid var(--error-border);
   border-radius: 6px; }
 
-/* Tooltips: on hover and on keyboard focus or tap, so they work on phones. */
 .hint { position: relative; cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .hint:hover::after, .hint:focus::after { content: attr(data-tip); position: absolute; right: 0; top: calc(100% + 4px); z-index: 12;
   width: max-content; max-width: min(18rem, 80vw); padding: .4rem .6rem; background: var(--tip-bg); color: var(--tip-text); border-radius: 4px;
   font-family: var(--sans); font-size: .78rem; font-weight: 400; line-height: 1.35; text-align: left; white-space: normal; }
 
-/* Routing: the choices, a small static diagram of the path and the table. */
 .tab-title { font-size: 1.05rem; margin: 0 0 .6rem; }
 .route-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 .75rem; }
 .route-controls label { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; }
@@ -484,7 +439,7 @@ button.pick[aria-pressed="true"] { background: var(--sunk); border-color: var(--
 .scope { color: var(--text-2); font-size: .85rem; margin: 0 0 .5rem; }
 .tab-notes { color: var(--text-2); font-size: .875rem; max-width: 80ch; }
 .tab-notes p { margin: .5rem 0 0; }
-/* The Confidence tab's guide above the table: a short heading, then each term with what it means. */
+
 .tab-guide { max-width: 80ch; margin: 0 0 .9rem; font-size: .875rem; }
 .tab-guide h3 { margin: 0 0 .3rem; font-size: .95rem; }
 .tab-guide ul { margin: 0; padding-left: 1.1rem; }
@@ -498,7 +453,7 @@ button.pick[aria-pressed="true"] { background: var(--sunk); border-color: var(--
 .rm-branch { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; }
 .rm-branch::before { content: ""; position: absolute; left: -1.5rem; top: 1rem; width: 1.5rem; height: 2px; background: var(--text);
   transform-origin: left center; }
-/* The current choices, as flat tags with a lit mark: read-only, so nothing about them looks pressable. */
+
 .rm-choice { display: inline-flex; align-items: center; gap: .4rem; padding: .12rem .55rem; color: var(--text); background: var(--panel);
   border-radius: 999px; font-size: .8rem; }
 .rm-choice::before { content: ""; flex: none; width: .45rem; height: .45rem; border-radius: 50%; background: var(--lamp-on); }
@@ -507,38 +462,33 @@ button.pick[aria-pressed="true"] { background: var(--sunk); border-color: var(--
 @keyframes rm-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes rm-drop { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-/* The charts, the page's face: one card per measure, stacked in one column, each with a title and a line saying which
-   way is better. Room is kept for each before it draws, so the page does not move. */
 .charts { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1rem 0 0; }
 .charts + .board-panel { margin-top: 1rem; }
 .chart-card { margin: 0; min-width: 0; }
-/* A part of a page that row 3 of the view bar links to (#accuracy, #non-hallucination, #cost, #latency): its cards
-   spaced as the charts around it. */
+
 .measure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
 .measure > .note { margin: 0; }
 .chart-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .5rem; }
 .chart-head h2 { margin: 0 auto 0 0; padding: 0; border: 0; font-size: 1.05rem; }
 .chart-sub { flex-basis: 100%; margin: 0; color: var(--text-2); font-size: .85rem; }
-/* The cost of every setup, under the Cost chart in the same card: the leaderboard's table, its first rows until its Show
-   all key opens the rest; it never scrolls up and down inside the card. */
+
 .cost-setups { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--edge); }
 .cost-setups > .chart-sub { margin-bottom: .5rem; }
 .pareto-tag { display: inline-block; margin-left: .35rem; padding: 0 .3rem; border: 1px dashed var(--control-edge); border-radius: 3px;
   color: var(--text-2); font-size: .72rem; vertical-align: .1rem; }
 .cost-box .chart-legend { margin: .4rem 0 0; }
 table.cost-table td.num:nth-child(n+6) { white-space: normal; min-width: 9rem; }
-/* A chart takes the height of the rows it shows (v3.js topRows) and never scrolls inside its box; room for the first
-   rows is kept before it draws, so the page does not move. */
+
 .chart-box { min-height: 26rem; min-width: 0; }
 .chart-box > svg { display: block; }
-/* The key under a list that opens every row in place, and closes them again. */
+
 .key.show-all { margin: .5rem 0 0; }
 .chart-box .row-apart { stroke: var(--control-edge); stroke-width: 1; stroke-dasharray: 2 3; }
 .chart-box svg text { font-family: var(--sans); font-size: 12px; }
 .chart-box .grid { stroke: var(--edge); stroke-width: 1; }
 .chart-box .axis { stroke: var(--control-edge); stroke-width: 1; }
 .chart-box .tick, .chart-box .axis-title { fill: var(--text-2); }
-/* The names of a bar chart's value columns, above its rows, right-aligned over the values. */
+
 .chart-box .column-heads { display: block; }
 .chart-box .column-head { fill: var(--text-2); font-size: 12px; font-weight: 600; }
 .chart-box .label, .chart-box .value { fill: var(--text); }
@@ -551,7 +501,7 @@ table.cost-table td.num:nth-child(n+6) { white-space: normal; min-width: 9rem; }
 .chart-box .whisker-case { fill: none; stroke: var(--panel); stroke-width: 4.5; }
 .chart-box .whisker { fill: none; stroke: var(--text); stroke-width: 1.5; }
 .chart-box .leader { stroke: var(--text-2); stroke-width: 1; }
-/* The trade-off chart's shaded region (better than the median on both) and its Pareto line. */
+
 .chart-box .quadrant { fill: var(--bar); fill-opacity: .6; }
 .chart-box .pareto { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 2 3; }
 .chart-box .mark { cursor: pointer; }
@@ -561,21 +511,19 @@ table.cost-table td.num:nth-child(n+6) { white-space: normal; min-width: 9rem; }
 .chart-box .mark.is-selected :is(.bar-decision, .bar-chat, .bar-reading, .bar-grammar, .dot-decision, .dot-chat) { stroke: var(--text); stroke-width: 2; }
 .chart-box .mark.is-selected rect.ring { fill: var(--row-selected); }
 .chart-box .is-selected .label, .chart-box .label.is-selected { font-weight: 700; }
-/* The selected label may sit over dimmed points; a halo in the panel colour keeps it readable. */
+
 .chart-box text.label.is-selected { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
-/* With a setup selected, the others dim; nothing disappears. Dimmed shapes keep 3:1 against the panel, and dimmed text
-   turns secondary, which keeps 4.5:1. */
+
 .chart-box.has-selection .mark:not(.is-selected) :is(.bar-decision, .bar-chat, .bar-reading, .bar-grammar, .dot-decision, .dot-chat, .whisker, .whisker-case),
 .chart-box.has-selection .leader:not(.is-selected) { opacity: var(--dim); }
 .chart-box.has-selection .mark:not(.is-selected) .value, .chart-box.has-selection .label:not(.is-selected) { fill: var(--text-2); }
 .chart-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .5rem 0 0; color: var(--text-2); font-size: .8rem; }
 i.swatch { display: inline-block; width: .75rem; height: .75rem; margin-right: .35rem; border-radius: 2px; vertical-align: -.05rem; }
-/* The model families under a chart: one compact line of their own that wraps, small swatches and icons. */
+
 .chart-legend .families { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0 .6rem; font-size: .72rem; line-height: 1.4; }
 .families i.swatch { width: .5rem; height: .5rem; margin-right: .2rem; vertical-align: .05rem; }
 .families svg.fam-icon { width: 11px; height: 11px; margin-right: .2rem; vertical-align: -1px; }
-/* A model family's icon left of a setup's name (sitebuild/site.py family_sprite): 14 px on the text's baseline, the
-   maker's mark in the text's colour; the sprite itself takes no room. */
+
 .family-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 svg.fam-icon { display: inline-block; width: 14px; height: 14px; margin-right: .3rem; vertical-align: -2px; fill: currentColor; }
 .chart-box use.fam-icon { fill: var(--text); }
@@ -587,15 +535,13 @@ i.swatch-quadrant { background: var(--bar); opacity: .8; }
 i.swatch-pareto { width: 1.2rem; height: 0; border-top: 2px dotted var(--text); border-radius: 0; vertical-align: .2rem; }
 i.swatch-lead { background: var(--text); }
 i.swatch-base { background: var(--data-grey); }
-/* The Turkish vs English tab's paired bars take their model family's colour; the English one is striped. */
+
 i.swatch-turkish { background: var(--text-2); }
 i.swatch-english { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .55) 0 2px, rgba(0, 0, 0, .12) 2px 4px), var(--text-2); }
-/* With web (web-grounding/, pws-decisions/): the English bar's stripes over the setup's family colour. */
+
 i.swatch-web { background-color: var(--text-2); background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .55) 0 2px, rgba(0, 0, 0, .12) 2px 4px); }
 i.swatch-marker { width: 2px; background: var(--text); border-radius: 0; }
 
-/* Bars in HTML (Site hbars), the face of the tabs without a script: the label, the bars on one axis with a line at each
-   quarter, and the value; on a phone the label takes its own line above the bars. */
 .hbar { display: grid; grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) 7rem; align-items: center; gap: .65rem; }
 .hbars { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .hbar-label { font-size: .85rem; text-align: right; overflow-wrap: anywhere; }
@@ -606,18 +552,17 @@ i.swatch-marker { width: 2px; background: var(--text); border-radius: 0; }
 .hbar-fill.lead { background: var(--text); }
 .hbar-fill.base { background: var(--data-grey); }
 .hbar-fill.english, .hbar-fill.web { background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .55) 0 3px, rgba(0, 0, 0, .12) 3px 6px); }
-/* A set of questions heading its rows (web-grounding/: each pair of setups on the same questions). */
+
 .hbar-group { margin: .35rem 0 -.1rem; color: var(--text-2); font-size: .78rem; font-weight: 650; }
 .hbar-group:first-child { margin-top: 0; }
-/* web-grounding/'s off and with-web comparisons: web off a clear grey, with web one accent (the Perplexity family's
-   colour), the same in every chart and legend of the page and readable in both themes. */
+
 .hbar-fill.web-off, i.swatch-web-off { background: var(--data-grey); }
 .hbar-fill.web-on, i.swatch-web-on { background: #9256b3; }
-/* A chart's second and folded parts (web-grounding/ Accuracy: the full bank by part, the pilot). */
+
 .chart-part { margin: .9rem 0 .35rem; font-size: .9rem; }
 .chart-more { margin-top: .75rem; }
 .chart-more > summary { margin-bottom: .4rem; color: var(--text-2); font-size: .85rem; font-weight: 600; cursor: pointer; }
-/* web-grounding/'s first screen: one card per main comparison (accuracy off → with web, the change, the cost). */
+
 .result-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; margin: .85rem 0 .4rem; }
 .result-card { padding: .7rem .9rem; background: var(--sunk); border: 1px solid var(--edge); border-radius: 8px; }
 .result-card h2 { margin: 0 0 .3rem; font-size: .9rem; color: var(--text-2); }
@@ -625,14 +570,12 @@ i.swatch-marker { width: 2px; background: var(--text); border-radius: 0; }
 .result-main { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .result-gain { color: var(--text-2); font-size: .95rem; font-weight: 600; }
 .result-card .result-cost { margin-top: .3rem; color: var(--text-2); font-size: .85rem; }
-/* A chart whose values need room (pws-decisions/ Accuracy: accuracy | cost | median · p95; the costs with "≤" and "incl.
-   search"; web-grounding/ Accuracy's two-line values and Non-hallucination's long head): a wider value column. */
+
 .chart-wide .hbar { grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) 15rem; }
 .hbar-marker { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); }
-/* A value wraps at its spaces where it is longer than its column (pws-decisions/ Accuracy: accuracy | cost | median ·
-   p95; Latency: median · p95 ms), so no bar ever covers the start of a value. */
+
 .hbar-value { font-family: var(--mono); font-size: .82rem; white-space: normal; }
-/* One value beside each bar of a row (Site hbars texts), each line as tall as a bar and its gap. */
+
 .hbar-value.stack { display: grid; gap: 3px; }
 .hbar-value.stack > span { height: .85rem; line-height: .85rem; font-size: .74rem; white-space: nowrap; }
 .hbar-fill.wrong { background: var(--wrong); }
@@ -642,18 +585,14 @@ i.swatch-wrong { background: var(--wrong); }
 .hbar-tick { position: absolute; transform: translateX(-50%); color: var(--text-2); font-family: var(--mono); font-size: .72rem; }
 .hbar-tick:first-child { transform: none; }
 .hbar-tick:last-child { transform: translateX(-100%); }
-/* The value column's name above it, in full and on a phone in short ("Turkish · English", "TR · EN"): the name and every
-   value of such a chart (.headed) sit on the column's right edge, so the name stands exactly over the numbers. */
+
 .hbar-head { color: var(--text-2); font-size: .72rem; font-weight: 600; white-space: nowrap; }
 .hbar-head .head-short { display: none; }
 .headed .hbar-head, .headed .hbar-value { justify-self: end; text-align: right; }
-/* Several named value columns (.cols, their number in --cols), each of one width so they line up from row to row; a
-   long name wraps in its column. */
+
 .hbar.cols, .hbars.cols > .hbar { grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) repeat(var(--cols), 6.5rem); }
 .cols .hbar-head { white-space: normal; line-height: 1.2; }
 
-/* The result cards above the Accuracy chart (build_site.py result_cards): three cards, each with its setup and scope,
-   under a heading naming their scope, the full test. */
 .results-heading { margin: 0 0 .5rem; font-size: 1.05rem; }
 .result-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .panel.result-card { display: flex; flex-direction: column; gap: .2rem; margin: 0; padding: .7rem .9rem; min-width: 0; }
@@ -662,7 +601,6 @@ i.swatch-wrong { background: var(--wrong); }
 .result-card .card-setup { margin: 0; font-size: .92rem; font-weight: 600; overflow-wrap: anywhere; }
 .result-card .card-scope { margin: 0; color: var(--text-2); font-size: .78rem; line-height: 1.35; }
 
-/* Info: the tables, the summary and the notes, behind the charts; its summary line opens it like a key. */
 .info { margin: 1.25rem 0 0; }
 .info-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; padding: .6rem .85rem; cursor: pointer; list-style: none;
   background: var(--key); border: 1px solid var(--control-edge); border-radius: 8px; box-shadow: var(--key-shadow); }
@@ -675,18 +613,16 @@ i.swatch-wrong { background: var(--wrong); }
 .info-details > .about { margin: 1rem 0; }
 .info-details > .chart-card { margin-top: 1rem; }
 
-/* The other pages: facts, topics, the heat map, Compare, the Method page's boxes, charts and references. */
 dl.facts { display: grid; grid-template-columns: minmax(10rem, max-content) 1fr; gap: .35rem 1rem; margin: 0 0 .75rem; }
 dl.facts dt { color: var(--text-2); }
 dl.facts dd { margin: 0; overflow-wrap: anywhere; }
-/* A model page's summary at the top: accuracy, the answers kept at the threshold, cost and latency, each in a box. */
+
 dl.key-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: .25rem 0 .75rem; }
 dl.key-figures > div { padding: .5rem .7rem; background: var(--sunk); border: 1px solid var(--edge); border-radius: 6px; min-width: 0; }
 dl.key-figures dt { color: var(--text-2); font-size: .8rem; }
 dl.key-figures dd { margin: 0; overflow-wrap: anywhere; }
 .key-figure { display: block; font-family: var(--mono); font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-/* Page images: the four inputs on a sample question (the text with its markup, the picture in a printed page's colours
-   in both themes, both, and an OCR model's text), and the colour scale of the bars coloured by accuracy. */
+
 .inputs { margin: .5rem 0 .75rem; }
 .inputs figcaption { margin: 0 0 .45rem; font-size: .88rem; color: var(--text-2); }
 .input-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
@@ -716,23 +652,22 @@ td.heat .small { color: var(--heat-count); }
 .compare-pickers label, label.control { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; }
 .compare-pickers select, label.control select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
 .compare-table th[scope="row"] { font-weight: 400; color: var(--text-2); }
-/* The paired table: each scope's label row shows only on a phone (below). */
+
 table.paired tr.label-row { display: none; }
-/* Compare's lead: the difference on all questions, its interval and what it means; the cost basis cells wrap. */
+
 .compare-verdict { margin: 0 0 1rem; padding: .75rem 1rem; background: var(--sunk); border: 1px solid var(--edge); border-radius: 6px; }
 .compare-verdict p { margin: 0 0 .35rem; }
 .compare-verdict p:last-child { margin-bottom: 0; }
 .verdict-head { font-size: 1.05rem; }
 .verdict-interval { font-family: var(--mono); font-size: .9rem; }
 .compare-table td.basis { max-width: 22rem; font-size: .82rem; }
-/* Every question: the filters, the count and the keys to the other rows. */
+
 .q-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 .5rem; }
 .q-filters input[type="search"] { width: 6rem; min-width: 0; }
 .q-count, .q-where { margin: .25rem 0; color: var(--text-2); font-family: var(--mono); font-size: .85rem; }
 .q-pager { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
 .q-pager[hidden] { display: none; }
-/* The heat map: its colour scale, the setup choice, and the headers that stay in view while the table scrolls in its
-   box (top: the topics; left: the setups). */
+
 .heat-legend { margin: .5rem 0 .75rem; }
 .heat-legend figcaption { font-size: .85rem; }
 .heat-scale { display: flex; max-width: 36rem; margin: .35rem 0 0; padding: 0; list-style: none; }
@@ -772,7 +707,7 @@ details.setup-record dt { color: var(--text-2); }
 details.setup-record dd { margin: 0; overflow-wrap: anywhere; }
 details.setup-record dl + dl { border-top: 1px solid var(--edge); padding-top: .5rem; }
 table.overview td { overflow-wrap: anywhere; }
-/* A method record that names code (long identifiers with no space to break at) wraps inside its column. */
+
 .method-notes { overflow-wrap: anywhere; }
 table.overview td.num .small { white-space: normal; }
 table.overview th.reading { color: var(--reading-text); }
@@ -796,12 +731,9 @@ ol.references li:target, sup.cite a:target { background: var(--bar); border-radi
 a.backref { text-decoration: none; margin-left: .25rem; }
 ul.price-list { padding-left: 1.25rem; }
 
-/* Footer */
 .footer { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid var(--edge); color: var(--text-2); font-size: .85rem; text-align: center; }
 .footer p { margin: .25rem 0; }
 
-/* Phones: one compact table instead of stacked cards. The first column stays in view while the numbers scroll beside it
-   inside the table's wrapper; at 375 px at least two number columns show next to it. */
 @media (max-width: 640px) {
   .hbar { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: .15rem .5rem; }
   .hbar-label { grid-column: 1 / -1; text-align: left; }
@@ -811,7 +743,7 @@ ul.price-list { padding-left: 1.25rem; }
   .hbar-head .head-short { display: inline; }
   .hbar.cols, .hbars.cols > .hbar { grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 3.2rem); column-gap: .35rem; }
   .hbar-axis.cols .hbar-tick:nth-child(even) { display: none; }
-  /* On a phone the cards stack, each value beside its setup. */
+  
   .result-cards { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   .panel.result-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: .1rem .6rem; padding: .45rem .7rem; }
   .result-card :is(.card-title, .card-scope) { grid-column: 1 / -1; }
@@ -823,17 +755,14 @@ ul.price-list { padding-left: 1.25rem; }
   .chart-wide .hbar-value, .chart-wide .hbar-head { font-size: .72rem; }
   .chart-wide .hbar-axis .hbar-tick:nth-child(even) { display: none; }
   body { padding: 0 .6rem 1.5rem; }
-  /* The first screen reaches the results: the site name and the theme switch share a row, the pages row is one line
-     that scrolls sideways, the title is smaller, the counters take one line and the versions move under the table. */
+  
   .topbar { gap: .3rem .6rem; margin-bottom: .55rem; padding: .35rem 0 .3rem; }
-  /* The view bar on a phone: one row each, the row names for screen readers only. Row 1's labels wrap inside their keys;
-     the middle key, the longest label, takes more room, so every label fits on two lines. Row 2's keys keep one line
-     (All, Decision, Chat: the row's name says "models"). */
+  
   html { --view-bar-h: 8.4rem; }
   .view-bar { margin: 0 -.6rem; padding: .35rem .6rem; }
   .view-rows { gap: .3rem; }
   .view-row { display: block; }
-  /* Row 1 across the width; the Home key and row 2 share the second line; row 3 across the width. */
+  
   .view-row.view-tests, .view-row.view-measures { grid-column: 1 / -1; }
   a.view-key.view-home { grid-column: 1; grid-row: 2; min-height: 2.1rem; padding: .15rem .5rem; }
   .view-row.view-groups { grid-column: 2; grid-row: 2; }
@@ -843,13 +772,13 @@ ul.price-list { padding-left: 1.25rem; }
   a.view-key { min-height: 2.5rem; padding: .15rem .25rem; font-size: .9rem; line-height: 1.12; border-radius: 6px; }
   .view-groups a.view-key { min-height: 2.1rem; }
   .view-more { display: none; }
-  /* Row 3's four keys share one row: Non-hallucination, the longest label, takes more room and wraps at its hyphen. */
+  
   .view-row.view-measures ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, .8fr) minmax(0, 1fr); }
   .view-measures a.view-key { min-height: 2.25rem; padding: .1rem .2rem; font-size: .84rem; }
   .brand { font-size: .66rem; letter-spacing: .04em; }
   .theme-switch { gap: .25rem; }
   .theme-switch .key { min-height: 1.75rem; padding: .15rem .45rem; gap: .3rem; font-size: .78rem; }
-  /* Padding inside the scrolling bar keeps a focused link's outline unclipped; the negative margin keeps the row's size. */
+  
   .nav ul { flex-wrap: nowrap; gap: .35rem; overflow-x: auto; scrollbar-width: none; margin: -.3rem -.35rem; padding: .3rem .35rem;
     scroll-padding-inline: .35rem; }
   .nav ul::-webkit-scrollbar { display: none; }
@@ -867,8 +796,7 @@ ul.price-list { padding-left: 1.25rem; }
   .version-below { display: block; margin-top: .6rem; }
   .summary { font-size: .9rem; line-height: 1.25; }
   .summary-list li { margin: 0; }
-  /* One filter row under the Accuracy title: the Filters key, the summary of the active filters and Reset; the setup
-     count is inside the panel. */
+  
   .chart-head .filters-bar { order: 3; flex: 1 1 100%; }
   .chart-head > .chart-sub { order: 4; }
   .filters-bar { flex-wrap: nowrap; gap: .5rem; }
@@ -876,11 +804,11 @@ ul.price-list { padding-left: 1.25rem; }
   .filters .panel-only { display: flex; }
   .filters-summary { flex: 1 1 auto; min-width: 0; }
   .filters-body { gap: .8rem; }
-  /* The three part keys share one row. */
+  
   .part-keys .keys { flex-wrap: nowrap; }
   .part-keys button.key { gap: .3rem; padding: .25rem .45rem; }
   .key-count { margin-left: .15rem; }
-  /* The leaderboard panel: the question count, then the four tabs on one row. */
+  
   .board-panel { padding-top: .5rem; }
   .modebar { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "count" "tabs";
     gap: .35rem .5rem; margin-bottom: .4rem; padding-bottom: .45rem; }
@@ -896,7 +824,7 @@ ul.price-list { padding-left: 1.25rem; }
   table.board, table.cards, table.overview:not(.setups) { font-size: .82rem; }
   table.board th, table.board td, table.cards th, table.cards td { padding: .45rem .5rem; }
   table.board thead th, table.cards thead th { white-space: normal; min-width: 4.2rem; }
-  /* The unit columns' long labels wrap to two lines instead of six. */
+  
   table.board thead th.unit-long { min-width: 9rem; }
   th button.sort.directed { grid-template-columns: auto; grid-template-areas: "label" "direction" "mark"; justify-items: end; }
   table.board th:first-child, table.board td:first-child, table.cards th:first-child, table.cards td:first-child {
@@ -904,9 +832,7 @@ ul.price-list { padding-left: 1.25rem; }
     box-shadow: 1px 0 0 var(--edge); overflow-wrap: break-word; white-space: normal; }
   table.board thead th:first-child, table.cards thead th:first-child { z-index: 3; background: var(--panel); }
   .compare-pickers label, label.control { display: flex; width: 100%; }
-  /* The paired table: each scope's label on its own line above its numbers, so no sticky label covers a number while
-     the row scrolls; the inline label and its header stay for screen readers only. The numbers row then fits the
-     screen, the interval wrapping after "to". */
+  
   table.paired tr.label-row { display: table-row; }
   table.board.paired tr.label-row th { position: static; width: auto; min-width: 0; max-width: none; padding: .55rem .5rem 0;
     border-bottom: none; box-shadow: none; }
@@ -919,8 +845,7 @@ ul.price-list { padding-left: 1.25rem; }
   td.model { min-width: 0; }
   table.board td.model { padding-left: .4rem; padding-right: .4rem; }
   .model-name { font-size: .86rem; }
-  /* A row at most 72 px: the name in at most two lines (the charts' short name where there is one), then the settings
-     in their short form, at a slightly closer line spacing. */
+  
   table.board td.model .names, table.board td.model .small { line-height: 1.3; }
   .name-long { display: none; }
   .name-short { display: inline; }
@@ -939,10 +864,9 @@ ul.price-list { padding-left: 1.25rem; }
   .heatmap-table td.model, .heatmap-table thead th:first-child { min-width: 7.5rem; max-width: 9rem; }
   .worked-example { padding: .75rem; }
   details.setup-record dl { grid-template-columns: 1fr; }
-  /* Every table keeps its header row on a phone and scrolls sideways inside its frame. */
+  
 }
 
-/* Motion only traces the routing path once, when its choices change; none at all for readers who ask for less. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

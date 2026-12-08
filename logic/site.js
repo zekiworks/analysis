@@ -1,12 +1,5 @@
-/* The logic & math site's script: the model group of the test pages (?models=, after tb-next site.js setupViewBar), the
-   sticky header's height, old #anchors that moved to another page, the leaderboard's keys and details boxes (after the
-   backgammon site's bg.js), the cost unit (tb-next setupCostUnit), the Dark / Light switch (tb-next setupTheme,
-   unchanged) and the question index's filters. Every page works without it (the Decision copy of each test page's parts
-   shows, the leaderboard shows Logic with every row and every details box in its row, costs read per 1,000 questions). */
 
-/* The Vision tab's view (condition, part, models, class, chart or table) is kept for the browser tab (sessionStorage):
-   opened again without it in the address (from the site's tabs), the page takes the view last shown, before the model
-   group is read. Keys the address names win. */
+
 (function restoreVision() {
   if (!document.getElementById('vision-keys')) return;
   let saved;
@@ -17,15 +10,6 @@
   if (changed) history.replaceState(history.state, '', `${window.location.pathname}?${here}${window.location.hash}`);
 })();
 
-/* The model group from ?models= (the type: all, decision, chat; missing or unknown means decision, the default) and
-   ?class= (all, tiny, small, medium, large, efficient, workhorse, flagship; missing means all), PREVIEW Ümit #4217 (the
-   Size keys of #4156/#4198 before it: an old ?size= of tiny, small, medium or large opens that class, undisclosed All,
-   and the address is rewritten). An old link's small, small-chat or small-decision opens that type (chat for the oldest
-   small) with every class. A page with Class keys (data-view-size) holds a copy per type and class ('decision-tiny'; the
-   type alone with class All); a page without them (Vision) a copy per type. Each element whose data-models lists other
-   groups only is hidden; the page's Models and Class keys in view are marked, each keeping the other choice, a class key
-   hidden when the chosen type has no setup of it on the page (data-has); the links that keep the group
-   (data-keep-group) carry both. */
 (function setupModels() {
   const types = ['all', 'decision', 'chat'];
   const sizes = ['all', 'tiny', 'small', 'medium', 'large', 'efficient', 'workhorse', 'flagship', 'undisclosed'];
@@ -51,7 +35,7 @@
   document.querySelectorAll('[data-models]').forEach(element => {
     element.hidden = !element.dataset.models.split(/\s+/).includes(group);
   });
-  // A second tap on the selected Models or Class key clears that filter to All (Ümit #3923, as on backgammon #3925).
+
   document.querySelectorAll('a[data-view-group]').forEach(link => {
     const key = link.dataset.viewGroup;
     const on = key === type;
@@ -71,11 +55,7 @@
     link.setAttribute('href', `${path.split('?')[0]}${query(t, s)}${fragment ? `#${fragment}` : ''}`);
   });
   if (!document.getElementById('leaderboard')) window.keepGroup(type, size);
-  // A test page's selected key (aria-current="page"), second tap:
-  // - Measure (any, Accuracy too): back to the main ranking on the front page (the Text tab's leaderboard), keeping the part
-  //   and the models/class choice (Ümit via zeki #4660: the measure pages need a real way out).
-  // - Part: back to its row's default, Logic, with the same models, class and measure (#4205); on Logic itself nothing.
-  // Set after keepGroup, which would undo it.
+
   const front = document.querySelector('.site-tabs a');
   document.querySelectorAll('.view-keys a[aria-current="page"]').forEach(link => {
     const row = link.closest('.view-keys-row');
@@ -92,11 +72,6 @@
   });
 })();
 
-/* The Vision tab's keys (Ümit #5266, as Reading's Vision page): Condition (b first; a, c, d), Part (logic first; math,
-   both) and Show (chart first; table) switch the panel in view in place (data-vision-panel '<condition>-<part>',
-   data-vision-show); a second tap on the selected key goes back to its row's first key (as the test pages' Part keys).
-   The choice is kept in the address (?condition=, ?part=, ?show=, with ?models= and ?class= always written out) and for
-   the browser tab (restoreVision); the Models and Class keys, which reload with another group, carry it. */
 (function setupVision() {
   const keys = document.getElementById('vision-keys');
   if (!keys) return;
@@ -119,8 +94,7 @@
       panel.hidden = panel.dataset.visionPanel !== `${state.condition}-${state.part}`;
     });
     document.querySelectorAll('[data-vision-show]').forEach(view => { view.hidden = view.dataset.visionShow !== state.show; });
-    // The 'Second runs' link opens the repeat table of the condition × part in view (B and C have one on Logic and on
-    // Math; Both opens the Logic one); A and D have none, so it opens the Repeat checks section.
+
     const repeats = document.querySelector('a[data-vision-repeats]');
     if (repeats) {
       const anchor = 'bc'.includes(state.condition)
@@ -138,7 +112,7 @@
     });
     const here = withState(window.location.href);
     if (keep) history.replaceState(history.state, '', `${window.location.pathname}${here}`);
-    try { sessionStorage.setItem('logicVisionView', new URL(here, window.location.href).search); } catch (e) { /* private mode */ }
+    try { sessionStorage.setItem('logicVisionView', new URL(here, window.location.href).search); } catch (e) {  }
   };
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-vision-key]');
@@ -150,7 +124,7 @@
     apply(true);
     if (!inKeys) keys.scrollIntoView({ block: 'nearest' });
   });
-  // The Info link under the heading opens the closed Info block it points at (also when the address names it).
+
   const info = document.getElementById('info');
   if (info) {
     document.querySelectorAll('a[href="#info"]').forEach(link => link.addEventListener('click', () => { info.open = true; }));
@@ -159,7 +133,6 @@
   apply(false);
 })();
 
-/* --view-bar-h holds the sticky header's height (links to a part of a page land below it). */
 (function setupHeader() {
   const head = document.querySelector('.site-header');
   if (!head) return;
@@ -168,8 +141,6 @@
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(head);
 })();
 
-/* Old #anchors of this page that now live on another page (body data-moved: {id: its new address}): a reader who
-   opens one is sent there. */
 (function setupMoved() {
   const moved = JSON.parse(document.body.dataset.moved || '{}');
   const go = () => {
@@ -180,11 +151,6 @@
   window.addEventListener('hashchange', go);
 })();
 
-/* The leaderboard controls: an Experiment select (Logic, Math, or the pooled set), model type, class and All setups.
-   Rows of another type or class go out of view (class hl-off); a class key with no row of the chosen experiment, type
-   and view is hidden. The Tier column shows each row's tier among rows in view (data-tiers, computed by the build for
-   every type and class), with a line above each later tier; with-web and sample rows show “–”. The choice is kept in
-   the address (?part=, ?models=, ?class=, ?setups=all) and carried by links to the test pages. */
 (function setupLeaderboard() {
   const board = document.getElementById('leaderboard');
   if (!board) return;
@@ -268,7 +234,7 @@
     b.getAttribute('aria-controls').split(' ').forEach(id => { const r = document.getElementById(id); if (r) r.hidden = !open; });
   }));
   apply(false);
-  // On a narrow screen the keys scroll sideways in their row: bring the models key in use into view (?models=small).
+
   const controls = board.querySelector('.lb-controls');
   const pressed = board.querySelector('[data-lb-filter][aria-pressed="true"]');
   if (controls && pressed) {
@@ -277,21 +243,9 @@
   }
 })();
 
-/* A model's details box (as the backgammon site's, bg.js headlineDetails; zeki #5462): a leaderboard row's, a test page's
-   chart bar, chart dot or full-table row's, a Vision chart bar or table row's (every element with data-box; a chart
-   dot's box sits beside its SVG). One set of listeners on the document, so a row that a filter, tab, measure or view key
-   shows later works as one shown at load. With a mouse the box shows while the pointer is on the row; with the keyboard
-   while the focus is in the row (the model's name, then the box's links), and focus beats the pointer. On a touch screen
-   the model's name is the trigger (a dot, which has none, is its own): a tap opens the box as a popover under the name
-   (the name's link is in the box), and a second tap on it, a tap outside or Escape closes it, the focus back on the name.
-   The box is placed under the row (under the name when tapped; above it near the bottom of the window), within the
-   window, capped and scrolling inside where neither side has room, and follows the page as it scrolls. Without
-   JavaScript every box is shown in its row. */
 (function setupDetails() {
   const board = document.getElementById('leaderboard');
-  // keyboard: the last input was a key, not a pointer (as :focus-visible). Not a timer cleared after pointerup: on a
-  // phone the focus and click of a tap come after it, so the tap's own focus counted as keyboard focus and opened the box
-  // that the Details key's click then toggled shut (zeki #5462, about half the taps).
+
   let open = null, pinned = false, pointer = 'mouse', quiet = false, keyboard = false;
   const boxOf = host => document.getElementById(host.dataset.box);
   const hostOf = node => (node instanceof Element ? node.closest('[data-box]') : null);
@@ -307,7 +261,7 @@
   };
   const place = () => {
     if (!open) return;
-    if (!open.getClientRects().length) { hide(); return; }  // its row went out of view (a filter, a tab, a view key)
+    if (!open.getClientRects().length) { hide(); return; }
     const box = boxOf(open);
     const anchor = (pinned ? nameOf(open) : open).getBoundingClientRect();
     const cell = (pinned ? nameOf(open) : open.querySelector('td.model, .hbar-label') || open).getBoundingClientRect();
@@ -331,7 +285,7 @@
       box.style.maxHeight = `${Math.max(bottom - header - 4, 80)}px`;
       top = header + 4;
     }
-    // The name scrolled under the header or off the window: the box stays at that edge, in view.
+
     box.style.top = `${Math.max(header + 4, Math.min(top, bottom - box.offsetHeight))}px`;
   };
   const show = (host, pin) => {
@@ -375,12 +329,11 @@
   document.addEventListener('click', event => {
     const host = hostOf(event.target);
     const tap = pointer !== 'mouse' && event.detail !== 0;
-    // On a touch screen a tap on the name or anywhere else on its row (as Reading's leaderboardDetails, turkce #5470)
-    // toggles the box; a link in the box, the other-settings key or a cost's own tip does its own job.
+
     const control = event.target instanceof Element ? event.target.closest('a, button, summary, input, select, [tabindex]') : null;
     const own = !control || !host?.contains(control) || nameOf(host).contains(control);
     if (tap && host && own && !boxOf(host)?.contains(event.target)) {
-      event.preventDefault();  // instead of the name's link, which is in the box
+      event.preventDefault();
       if (open === host && pinned) hide(); else show(host, true);
       return;
     }
@@ -388,10 +341,9 @@
     const was = open, active = document.activeElement;
     const back = pinned && (!active || active === document.body || within(active));
     hide();
-    if (back) focusName(was);  // a tap outside: the focus back on the name, unless the tap gave it to something else
+    if (back) focusName(was);
   });
-  // Safari on a phone sends no click for a tap on a plain element (a row's bar or number) unless an element below <body>
-  // listens for clicks; the one listener above is on the document, so <main> gets an empty one (WebKit check, Main #5509).
+
   document.querySelectorAll('main').forEach(main => main.addEventListener('click', () => {}));
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !open) return;
@@ -404,7 +356,6 @@
   board?.addEventListener('lb-change', place);
 })();
 
-/* The cost unit, one choice for the whole site (tb-next site.js setupCostUnit): ?cost-unit= or localStorage. */
 (function setupCostUnit() {
   const root = document.documentElement;
   const unit = () => (root.dataset.costUnit === '1m' ? '1m' : '1k');
@@ -415,7 +366,7 @@
     try {
       localStorage.setItem('costUnit', value);
     } catch (error) {
-      /* Storage may be unavailable; the address still carries the choice. */
+
     }
   };
   const asked = new URLSearchParams(window.location.search).get('cost-unit');
@@ -457,15 +408,12 @@
     try {
       localStorage.setItem('theme', choice);
     } catch (error) {
-      /* Storage may be unavailable; the choice then lasts for this page view. */
+
     }
     show();
   });
 })();
 
-/* Every question: filter the rows by ID, topic, English text status and a run's outcome (a run chosen shows only its
-   column); the filters live in the
-   address (?topic=Decimals&run=0&outcome=wrong) so a view can be shared. */
 (function setupQuestionFilters() {
   const form = document.querySelector('[data-q-filters]');
   if (!form) return;
