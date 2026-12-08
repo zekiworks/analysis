@@ -2762,21 +2762,53 @@ def current_bank(dataset: str, search_dir: str) -> tuple[str, dict[int, dict[str
             continue
         bank = sqlite3.connect(f"file:{candidate}?mode=ro", uri=True)
         try:
-            statuses = bank.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='question_status'").fetchone()
-            query = (
-                "SELECT q.id, q.printed_number, q.passage_id, q.answer, s.status FROM questions q "
-                "LEFT JOIN question_status s ON s.question_id = q.id"
-                if statuses
-                else "SELECT id, printed_number, passage_id, answer, NULL FROM questions"
-            )
+            old_layout = bank.execute("SELECT 1 FROM pragma_table_info('questions') WHERE name = 'id'").fetchone()
+            if old_layout:
+                statuses = bank.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='question_status'"
+                ).fetchone()
+                query = (
+                    "SELECT q.id, q.printed_number, q.passage_id, q.answer, s.status FROM questions q "
+                    "LEFT JOIN question_status s ON s.question_id = q.id"
+                    if statuses
+                    else "SELECT id, printed_number, passage_id, answer, NULL FROM questions"
+                )
+                rows = list(bank.execute(query))
+            else:  # a newer bank: the benchmark_questions view, without passage IDs and maybe without statuses
+                status = (
+                    "status"
+                    if bank.execute("SELECT 1 FROM pragma_table_info('benchmark_questions') WHERE name = 'status'").fetchone()
+                    else "NULL"
+                )
+                rows = [
+                    (question, number, bank_passage(number, passage), key, state if state in REVIEW_STATUSES else None)
+                    for question, number, passage, key, state in bank.execute(
+                        f"SELECT question_id, question_number, passage_text, answer, {status} FROM benchmark_questions"
+                    )
+                ]
             questions = {
                 int(question): {"number": number, "passage": passage, "key": key, "status": status}
-                for question, number, passage, key, status in bank.execute(query)
+                for question, number, passage, key, status in rows
             }
         finally:
             bank.close()
         return file_sha256(candidate), questions
     return None
+
+
+# The review statuses the report acts on (regrade, answer_groups); a newer bank's own `status` column otherwise holds
+# its extraction state ('ok'), which is not a review.
+REVIEW_STATUSES = ("excluded", "suspect")
+
+
+def bank_passage(number: str | None, text: str | None) -> str | None:
+    """A newer bank's passage cluster (logic #27874/#27876): a short hash of the passage text when there is one, else
+    the original question a rewrite came from ('lm-aker-test-12-1-step2' -> 'lm-aker-test-12-1'), so that the step
+    versions of one original resample together when banks are pooled; None (the question itself) without either."""
+    if text and text.strip():
+        return "text " + hashlib.sha256(text.encode()).hexdigest()[:12]
+    original = re.sub(r"-step\d+$", "", number or "")
+    return f"original {original}" if number and original != number else None
 
 
 def passage_clusters(dataset: str, search_dir: str) -> dict[int, str]:

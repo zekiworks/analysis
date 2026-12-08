@@ -63,6 +63,7 @@ from benchmark_ollama import (
     ask_batch,
     ask_jev,
     confidence_answers,
+    current_bank,
     derived_abstention,
     dont_know_lines,
     empty_reply,
@@ -79,6 +80,7 @@ from benchmark_ollama import (
     option_probabilities,
     parse_args,
     parse_ollama_content,
+    passage_clusters,
     plain_prompt,
     probability_problems,
     regrade,
@@ -152,6 +154,35 @@ class RegradeTests(unittest.TestCase):
 
     def test_an_unchanged_question_keeps_its_grade(self) -> None:
         self.assertEqual(regrade(self.ANSWER, {"key": "A", "status": None}), self.ANSWER)
+
+
+class NewerBankTests(unittest.TestCase):
+    # logic #27874/#27876: the report read only the old `questions(id, printed_number, passage_id)` layout and failed
+    # after the last answer on every bank that has only the benchmark_questions view
+    def test_a_bank_without_passage_ids_is_read_and_clustered(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "steps-en.sqlite"
+            bank = sqlite3.connect(path)
+            bank.execute("CREATE TABLE questions (question_id INTEGER, question_number TEXT, passage_text TEXT, "
+                         "answer TEXT, status TEXT)")
+            bank.execute("CREATE VIEW benchmark_questions AS SELECT * FROM questions")
+            bank.executemany("INSERT INTO questions VALUES (?, ?, ?, ?, ?)", [
+                (1, "lm-aker-test-12-1-step1", None, "A", "ok"),
+                (2, "lm-aker-test-12-1-step2", "", "B", "ok"),
+                (3, "lm-aker-test-12-3", None, "C", "excluded"),
+                (4, "th-7", "Same passage.", "D", None),
+                (5, "th-8", "Same passage.", "E", None),
+            ])
+            bank.commit()
+            bank.close()
+            clusters = passage_clusters(str(path), folder)
+            questions = current_bank(str(path), folder)[1]
+        self.assertEqual(clusters[1], clusters[2])  # step versions of one original resample together
+        self.assertEqual(clusters[3], "question 3")
+        self.assertEqual(clusters[4], clusters[5])
+        self.assertNotIn(clusters[1], (clusters[3], clusters[4]))
+        self.assertEqual([questions[q]["status"] for q in (1, 3)], [None, "excluded"])  # 'ok' is not a review
+        self.assertEqual(questions[2]["key"], "B")
 
 
 class GlideImagesTests(unittest.TestCase):
