@@ -5072,10 +5072,15 @@ def ask_jev(
     images: tuple[Path, ...] = (),
     instructions: str = JEV_INSTRUCTIONS,
     mode: str | None = None,
+    *,
+    guard: SpendGuard | None = None,
 ) -> tuple[str | None, str]:
     """Ask one System One `choice` question; requests carry no key when `api_key` is None. `images` go with the
     question's text (see add_images); without them the request is text only. `mode` is the request's `mode` field
-    (Perplexity's "web_grounding"); without it the request has none."""
+    (Perplexity's "web_grounding"); without it the request has none. Under a spending cap (`guard`) each request is
+    reserved before it is sent and settled after (post_json); a capped request is text only, with unbilled output."""
+    if guard is not None and (images or guard.price.output):
+        raise ValueError("a capped decision request must be text only, with unbilled output")
     labels = [option.label for option in question.options]
     # Open-Jev and Laya serve one checkpoint and take no model field, so their model argument is only
     # the report label.
@@ -5114,7 +5119,7 @@ def ask_jev(
     if images:
         add_images(service, payload, headers, images)
     result, response_headers = post_json(
-        base_url.rstrip("/") + service.path, payload, headers, timeout, verbose_log, service.name
+        base_url.rstrip("/") + service.path, payload, headers, timeout, verbose_log, service.name, guard
     )
     if service.request_id_header:
         request_id = response_headers.get(service.request_id_header)
@@ -6028,6 +6033,7 @@ def ask_batch(
         prediction, raw_response = ask_jev(
             SYSTEM_ONE[args.provider], args.jev_url, args.jev_api_key, args.model, questions[0], args.timeout, verbose_log,
             instructions=decision_instructions(args), mode=args.perplexity_mode,
+            guard=SPEND_GUARD if getattr(args, "spend_cap_usd", None) is not None else None,
         )
         return [prediction], raw_response
     if args.provider == "vllm-yes-no":
@@ -8327,6 +8333,10 @@ def main() -> int:
     global SPEND_GUARD
     args = parse_args()
     if args.spend_cap_usd is not None:
+        # Only these routes pass their requests through the guard (post_json/post_chat): any other would go out uncapped.
+        if args.provider not in (*SYSTEM_ONE_PROVIDERS, "openrouter-chat", "subq-chat"):
+            print(f"error: --spend-cap-usd is not supported by --provider {args.provider}", file=sys.stderr)
+            return 2
         price = PRICES.get((args.provider, args.model))
         if price is None:
             print(f"error: no list price for {args.provider} {args.model}: a capped run needs one in PRICES", file=sys.stderr)

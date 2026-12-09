@@ -210,6 +210,30 @@ class DecisionInputSettlementTests(unittest.TestCase):
                 b.SpendGuard(Path(folder) / "other.jsonl", 1.0, b.Price("x", "local", "2026-12-09", input=0.1, output=1.0),
                              decision_input="input_tokens")
 
+    def test_a_capped_decision_request_goes_through_the_guard(self) -> None:
+        # #28080: the English reruns' first hosted requests went out without a reservation, because ask_jev never handed
+        # the guard to post_json; a capped request is now reserved and settled, and one with images is refused.
+        import benchmark_ollama as b
+        question = Question(1, "1. Unit", "1", "Unit", "Section", "Test", "1", "1", "Stem",
+                            (Option("A", "one"), Option("B", "two")), "A", 1, False, None)
+        with tempfile.TemporaryDirectory() as folder:
+            guard = b.SpendGuard(Path(folder) / "ledger.jsonl", 1.0, b.Price("synthetic", "local", "2026-12-09", input=0.1),
+                                 decision_input="input_tokens")
+            seen = []
+
+            def post(endpoint, payload, headers, timeout, verbose_log, service, guard=None):
+                seen.append(guard)
+                return {"answers": {"answer": {"type": "choice", "choice": "A", "probabilities": {"A": 1.0, "B": 0.0}}},
+                        "usage": {"input_tokens": 50}}, {}
+
+            with mock.patch("benchmark_ollama.post_json", post):
+                b.ask_jev(b.SYSTEM_ONE["subq"], "http://host", "key", "m", question, 30, None, guard=guard)
+            self.assertEqual(seen, [guard])
+            crop = Path(folder) / "crop.png"
+            crop.write_bytes(b"\x89PNG\r\n\x1a\n")
+            with self.assertRaisesRegex(ValueError, "text only"):
+                b.ask_jev(b.SYSTEM_ONE["subq"], "http://host", "key", "m", question, 30, None, images=(crop,), guard=guard)
+
 
 class NewerBankTests(unittest.TestCase):
     # logic #27874/#27876: the report read only the old `questions(id, printed_number, passage_id)` layout and failed
@@ -301,7 +325,7 @@ class SieveRequestTests(unittest.TestCase):
     def test_a_request_goes_to_decide_without_a_model_field_and_its_answer_is_read(self) -> None:
         sent = []
 
-        def post(endpoint, payload, headers, timeout, verbose_log, service):
+        def post(endpoint, payload, headers, timeout, verbose_log, service, guard=None):
             sent.append((endpoint, payload))
             return copy.deepcopy(self.RESPONSE), {}
 
