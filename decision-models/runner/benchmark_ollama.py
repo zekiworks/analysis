@@ -1384,7 +1384,7 @@ ENGLISH_DONT_KNOW_CHAT_PROMPT_VERSION = hashlib.sha256(
 # the instruction, a blank line and the question as the other runs in its language show it (question.prompt), with no
 # system prompt and no answer schema. The instructions are word for word those of logic's run_eval.py, so a small model
 # sees one instruction on both sites; {letters} lists the question's own letters, the last after the word in
-# "last_letter_word". The reply's last ANSWER or CEVAP line gives the letter (PLAIN_ANSWER). PLAIN_PROMPT_VERSIONS
+# "last_letter_word". The reply's last valid answer marker gives the letter (plain_answer). PLAIN_PROMPT_VERSIONS
 # identify each variant, computed as PROMPT_VERSION is.
 PLAIN_ENGLISH_INSTRUCTION = (
     "Solve the following multiple-choice question. On the last line of your reply write only 'ANSWER: X' (X = {letters})."
@@ -1412,6 +1412,9 @@ PLAIN_PROMPT_VERSIONS = {
     for variant, prompts in PLAIN_PROMPTS.items()
 }
 PLAIN_ANSWER = re.compile(r"(?:ANSWER|CEVAP)\s*[:：]\s*\**\s*\(?([A-F])\b", re.IGNORECASE)
+# A final answer may also be written \boxed{X} (Ümit #27917/#27921; Zeki's Method #27922), e.g. \boxed{B}, \boxed{(B)},
+# \boxed{\text{B}}; only a box holding the letter alone counts, so \boxed{B. 6} is not an answer.
+BOXED_ANSWER = re.compile(r"\\boxed\s*\{\s*(?:\\text(?:bf)?\s*\{\s*)?\(?([A-F])\)?\s*\}", re.IGNORECASE)
 
 
 def plain_variant(english: bool, dont_know: bool) -> str:
@@ -2159,6 +2162,14 @@ def parse_args() -> argparse.Namespace:
         parser.error("--dry-run needs --rescue")
     if args.again and args.rescue is None:
         parser.error("--again needs --rescue")
+    asks = (args.model is not None and not args.refresh_report and args.export_answers is None
+            and args.check_probabilities is None and args.rescue is None)
+    if asks and args.english is None:
+        # Every run asks in English (Ümit, 9 December 2026): without an --english file the runner would send its Turkish
+        # instructions ('Seçenekler:', 'CEVAP: X'), which English-native banks were asked with by mistake until then.
+        # Each English-native bank has a companion --english file and --questions list (logic's english_companions.py).
+        parser.error("every run asks in English: give --english and --questions (for an English-native bank, its English "
+                     "companion files); the Turkish instructions are no longer used")
     for name in ("limit", "sample", "num_ctx"):
         value = getattr(args, name)
         if value is not None and value < 1:
@@ -5275,26 +5286,30 @@ def plain_prompt(question: Question, english: bool, dont_know: bool) -> str:
     return prompts["plain_user_message"].format(instruction=instruction, question=question.prompt)
 
 
-def plain_line_letter(result: Any) -> str | None:
-    """The letter of the last answer line (PLAIN_ANSWER) in a chat completions response's first choice's
-    message.content, upper-cased, or None without one. Reasoning the response carries apart from the content is never
-    searched."""
+def plain_line_letters(result: Any) -> list[str]:
+    """The letters every answer marker names in a chat completions response's first choice's message.content, upper-cased
+    and in the order they appear: ANSWER or CEVAP lines (PLAIN_ANSWER) and \\boxed{X} (BOXED_ANSWER). Reasoning the
+    response carries apart from the content is never searched."""
     try:
         content = result["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
-        return None
-    found = PLAIN_ANSWER.findall(content) if isinstance(content, str) else []
-    return found[-1].upper() if found else None
+        return []
+    if not isinstance(content, str):
+        return []
+    found = [(match.start(), match.group(1).upper()) for pattern in (PLAIN_ANSWER, BOXED_ANSWER)
+             for match in pattern.finditer(content)]
+    return [letter for _, letter in sorted(found)]
 
 
 def plain_answer(result: Any, labels: list[str]) -> str | None:
-    """A vllm-plain reply's answer: the last answer line's letter (plain_line_letter) when it is one of `labels`, the
-    question's options; None when the reply was cut off at the output limit (finish_reason "length"), even with a
-    letter, and when it has no answer line or another letter."""
+    """A vllm-plain reply's answer: the letter of its last valid answer marker, one naming one of `labels`, the question's
+    options (Ümit #27921, Zeki's Method #27922: a model may correct itself); None when the reply was cut off at the output
+    limit (finish_reason "length"), even with a marker, and when no marker names an option. Until 9 December 2026 the
+    last ANSWER or CEVAP line decided, \\boxed{X} was not read, and a last line naming no option left the reply invalid."""
     if finish_reason(result) == CUT_FINISH_REASON:
         return None
-    letter = plain_line_letter(result)
-    return letter if letter in labels else None
+    valid = [letter for letter in plain_line_letters(result) if letter in labels]
+    return valid[-1] if valid else None
 
 
 def ask_vllm_plain(
@@ -5593,11 +5608,16 @@ def rescue_settings(run: sqlite3.Row, timeout: float, re_ask: bool = True) -> tu
     """ask_batch's settings to ask a request of a finished run again, and its thinking, from what the run's row
     records: provider, model, endpoint with its settings, seed, request settings (vllm-plain), reasoning, language and
     "I don't know". A ValueError naming the reason for a run --rescue cannot re-ask: a provider outside
-    RESCUE_PROVIDERS, or, when it would re-ask (`re_ask`), a run whose prompt version is not the one this runner sends."""
+    RESCUE_PROVIDERS, or, when it would re-ask (`re_ask`), a run asked with the Turkish instructions (every run is asked
+    in English since 9 December 2026, Ümit #27917; reading its stored replies still works) or whose prompt version is
+    not the one this runner sends."""
     provider = run["provider"]
     if provider not in RESCUE_PROVIDERS:
         raise ValueError(f"run {run['id']}: --rescue cannot re-ask provider {provider!r} (only {', '.join(RESCUE_PROVIDERS)})")
     english, dont_know = run["english"] is not None, bool(run["dont_know"])
+    if re_ask and not english:
+        raise ValueError(f"run {run['id']}: cannot re-ask its replies: it was asked with the Turkish instructions, and runs "
+                         "are asked only in English now")
     version = run_prompt_version(provider, english, dont_know, run["dont_know_word"])
     if re_ask and run["prompt_version"] != version:
         raise ValueError(f"run {run['id']}: cannot re-ask its empty replies: asked with prompt version "
@@ -5659,9 +5679,9 @@ def invalid_kind(provider: str, shape: str, record: dict[str, Any], number: int,
     if finish_reason(reply) == CUT_FINISH_REASON:
         return "cut off"
     if provider == "vllm-plain":
-        letter = plain_line_letter(reply)
-    else:
-        _, letter, _ = answer_entries(reply_text(reply) or "", number, shape)
+        named = plain_line_letters(reply)
+        return "letter not allowed" if named and not set(named) & set(letters) else "unreadable"
+    _, letter, _ = answer_entries(reply_text(reply) or "", number, shape)
     return "letter not allowed" if letter is not None and letter not in letters else "unreadable"
 
 

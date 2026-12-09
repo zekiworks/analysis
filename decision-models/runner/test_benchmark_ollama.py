@@ -156,6 +156,22 @@ class RegradeTests(unittest.TestCase):
         self.assertEqual(regrade(self.ANSWER, {"key": "A", "status": None}), self.ANSWER)
 
 
+# Every run asks in English (Ümit #27917): a run's arguments carry an --english file and its --questions list.
+ENGLISH = ["--english", "t.jsonl", "--questions", "kept.txt"]
+
+
+class EnglishOnlyTests(unittest.TestCase):
+    def test_a_run_without_english_instructions_is_refused_before_it_starts(self) -> None:
+        for argv in (["benchmark_ollama.py", "m", "--provider", "subq"],
+                     ["benchmark_ollama.py", "m", "--provider", "vllm-plain", "--request-params", "{}"]):
+            with self.subTest(argv=argv), mock.patch("sys.argv", argv), mock.patch("sys.stderr"), \
+                    self.assertRaises(SystemExit):
+                parse_args()
+        # Reading stored runs needs no English file.
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "--refresh-report"]):
+            self.assertTrue(parse_args().refresh_report)
+
+
 class NewerBankTests(unittest.TestCase):
     # logic #27874/#27876: the report read only the old `questions(id, printed_number, passage_id)` layout and failed
     # after the last answer on every bank that has only the benchmark_questions view
@@ -453,7 +469,7 @@ class GeminiDecisionsTests(unittest.TestCase):
                     jev_api_key("gemini-decisions")
                 key_file.write_text("from-file\n", encoding="utf-8")
                 self.assertEqual(jev_api_key("gemini-decisions"), "from-file")
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-decision-1", "--provider", "gemini-decisions"]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-decision-1", "--provider", "gemini-decisions", *ENGLISH]):
             self.assertEqual(parse_args().jev_url, "https://generativelanguage.googleapis.com")
 
     def test_through_openrouter_the_same_answer_costs_openrouters_price_for_google_ai_studio(self) -> None:
@@ -710,12 +726,12 @@ class DontKnowTests(unittest.TestCase):
         self.assertFalse(in_main_tables({**run, "dont_know": True}))
 
     def test_every_provider_but_vllm_yes_no_takes_it(self) -> None:
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm-yes-no", "--dont-know"]), \
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm-yes-no", "--dont-know", *ENGLISH]), \
                 mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             parse_args()
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq", "--dont-know"]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq", "--dont-know", *ENGLISH]):
             self.assertTrue(parse_args().dont_know)
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "llama3", "--provider", "ollama", "--dont-know"]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "llama3", "--provider", "ollama", "--dont-know", *ENGLISH]):
             self.assertTrue(parse_args().dont_know)
 
 
@@ -878,11 +894,11 @@ class ChatDontKnowTests(unittest.TestCase):
         self.assertEqual(found[True, True][1:], (ENGLISH_DONT_KNOW_CHAT_PROMPT_VERSION, 1))
 
     def test_chat_providers_take_it_at_any_request_size_and_not_the_option_word(self) -> None:
-        base = ["benchmark_ollama.py", "m", "--batch-size", "16", "--dont-know"]
+        base = ["benchmark_ollama.py", "m", "--batch-size", "16", "--dont-know", *ENGLISH]
         for provider in ("claude", "openai", "gemini", "xai", "vllm", "vllm-stated"):
             with self.subTest(provider=provider), mock.patch("sys.argv", [*base, "--provider", provider]):
                 self.assertTrue(parse_args().dont_know)
-        with mock.patch("sys.argv", [*base, "--provider", "claude", "--english", "t.jsonl", "--questions", "kept.txt"]):
+        with mock.patch("sys.argv", [*base, "--provider", "claude"]):
             args = parse_args()
         self.assertEqual((args.dont_know, args.english), (True, Path("t.jsonl")))
         with mock.patch("sys.argv", [*base, "--provider", "claude", "--dont-know-word", "english"]), \
@@ -1183,14 +1199,12 @@ class OptionWordTests(unittest.TestCase):
         self.assertNotIn("dont_know_prompts", document)
         self.assertEqual([run["dont_know_word"] for run in document["datasets"][0]["runs"]], [None, "english"])
 
-    def test_it_needs_dont_know_and_refuses_english(self) -> None:
-        base = ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq"]
-        with mock.patch("sys.argv", [*base, "--dont-know", "--dont-know-word", "english"]):
-            self.assertEqual(parse_args().dont_know_word, "english")
+    def test_the_option_word_is_refused_now_every_run_is_in_english(self) -> None:
+        # The option word went with Turkish questions only; every run is in English since 9 December 2026.
+        base = ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq", *ENGLISH]
         with mock.patch("sys.argv", [*base, "--dont-know"]):
             self.assertEqual(parse_args().dont_know_word, "turkish")
-        for extra in (["--dont-know-word", "english"],
-                      ["--dont-know", "--dont-know-word", "english", "--english", "t.jsonl", "--questions", "kept.txt"]):
+        for extra in (["--dont-know-word", "english"], ["--dont-know", "--dont-know-word", "english"]):
             with self.subTest(extra=extra), mock.patch("sys.argv", [*base, *extra]), mock.patch("sys.stderr"), \
                     self.assertRaises(SystemExit):
                 parse_args()
@@ -1247,7 +1261,7 @@ class RerunTests(unittest.TestCase):
         self.assertEqual([run["rerun"] for run in document["datasets"][0]["runs"]], [None, "2026-11"])
 
     def test_rerun_takes_a_tag_and_never_a_repeat(self) -> None:
-        base = ["benchmark_ollama.py", "fastino/GLiDE", "--provider", "fastino"]
+        base = ["benchmark_ollama.py", "fastino/GLiDE", "--provider", "fastino", *ENGLISH]
         with mock.patch("sys.argv", [*base, "--rerun", "2026-11"]):
             self.assertEqual(parse_args().rerun, "2026-11")
         for extra in (["--rerun", " "], ["--rerun", "x", "--repeat", "2"]):
@@ -1333,10 +1347,10 @@ class WebGroundingTests(unittest.TestCase):
         self.assertEqual(PRICES["perplexity", "pplx-decider-v1.2"].per_request, 0.0)
 
     def test_the_mode_needs_the_perplexity_provider(self) -> None:
-        base = ["benchmark_ollama.py", "pplx-decider-v1.2", "--perplexity-mode", "web_grounding"]
+        base = ["benchmark_ollama.py", "pplx-decider-v1.2", "--perplexity-mode", "web_grounding", *ENGLISH]
         with mock.patch("sys.argv", [*base, "--provider", "perplexity"]):
             self.assertEqual(parse_args().perplexity_mode, "web_grounding")
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "perplexity"]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "perplexity", *ENGLISH]):
             self.assertIsNone(parse_args().perplexity_mode)
         for provider in ("pplx-decider", "subq"):
             with self.subTest(provider=provider), mock.patch("sys.argv", [*base, "--provider", provider]), \
@@ -1421,9 +1435,9 @@ class EnglishDontKnowTests(unittest.TestCase):
         with mock.patch("sys.argv", [*base, "--english", "t.jsonl", "--dont-know", "--repeat", "2"]):
             args = parse_args()
         self.assertEqual((args.english, args.dont_know, args.repeat), (Path("t.jsonl"), True, 2))
-        with mock.patch("sys.argv", [*base, "--dont-know"]):
-            args = parse_args()
-        self.assertEqual((args.english, args.dont_know, args.questions), (None, True, Path("kept.txt")))
+        # Without --english a run is refused (every run asks in English).
+        with mock.patch("sys.argv", [*base, "--dont-know"]), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            parse_args()
         for extra in (["--dont-know", "--shuffle-options", "1"], ["--dont-know", "--replace-key-text", "1"]):
             with self.subTest(extra=extra), mock.patch("sys.argv", [*base, *extra]), mock.patch("sys.stderr"), \
                     self.assertRaises(SystemExit):
@@ -1663,7 +1677,7 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
             identity = start_run(connection, selection, "m", path, provider, self.LAYOUT, 0, 1, "high", None, False,
-                                 None, None, False, None, False)
+                                 None, None, False, None, False, english="0" * 64)
         replies = [
             ("B", self.reply('{"answers": {"1": {"answer": "B", "confidence": 0.9}}}'), {"answer": "B", "confidence": 0.9}),
             (None, self.reply('{"answers": {"1": {"answer": "E", "confidence": 0.8}}'), {"answer": None, "confidence": None}),
@@ -1773,7 +1787,7 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
             identity = start_run(connection, selection, "m", path, "openrouter-chat", self.LAYOUT, 0, 3, "high", None, False,
-                                 None, None, False, None, False)
+                                 None, None, False, None, False, english="0" * 64)
         error = self.error_reply()
         raw = json.dumps({"answers": {str(question.question_id): {"answer": None, "confidence": None}
                                       for question in selection.questions}, "response": error})
@@ -1822,6 +1836,12 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         with connection:
             connection.execute("UPDATE runs SET prompt_version='older' WHERE id=?", (good,))
         with self.assertRaisesRegex(ValueError, f"run {good}: cannot re-ask its empty replies: asked with prompt version older"):
+            rescue_runs(connection, [good], 1.0, 1, dry_run=False)
+        self.assertEqual(connection.execute("SELECT * FROM answers ORDER BY run_id, ordinal").fetchall(), before)
+        # A run asked with the Turkish instructions is never asked again (Ümit #27917); nothing is read either.
+        with connection:
+            connection.execute("UPDATE runs SET english=NULL WHERE id=?", (good,))
+        with self.assertRaisesRegex(ValueError, f"run {good}: cannot re-ask its replies: it was asked with the Turkish"):
             rescue_runs(connection, [good], 1.0, 1, dry_run=False)
         self.assertEqual(connection.execute("SELECT * FROM answers ORDER BY run_id, ordinal").fetchall(), before)
 
@@ -1905,7 +1925,7 @@ class AgbenchTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         keys = set()
         for layout in (False, True):
-            with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-4-carbon", "--provider", "agbench"]
+            with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-4-carbon", "--provider", "agbench", *ENGLISH]
                             + (["--agbench-answer-layout"] if layout else [])):
                 args = parse_args()
             self.assertEqual((args.agbench_url, args.agbench_answer_layout), ("http://192.168.1.120:8899/v1/chat/completions", layout))
@@ -1994,6 +2014,12 @@ class PlainAnswerLineTests(unittest.TestCase):
             ("F with I don't know", self.reply("ANSWER: F"), True, "F"),
             ("no answer line", self.reply("I think it is B."), False, None),
             ("letter outside the options", self.reply("ANSWER: G"), False, None),
+            # \boxed{X} is an answer marker too, and the last valid marker counts (Ümit #27921; Zeki's Method #27922).
+            ("boxed", self.reply("So the count is 13.\n\\boxed{B}"), False, "B"),
+            ("boxed text", self.reply("\\boxed{\\text{(C)}}"), False, "C"),
+            ("boxed after an answer line, the box is last", self.reply("ANSWER: A\nCorrection:\n\\boxed{D}"), False, "D"),
+            ("a last marker naming no option leaves the valid one before it", self.reply("ANSWER: C\nANSWER: G"), False, "C"),
+            ("a box holding more than the letter", self.reply("\\boxed{B. 6}"), False, None),
         ]
         for name, reply, dont_know, expected in cases:
             with self.subTest(name):
@@ -2016,7 +2042,7 @@ class PlainAnswerLineTests(unittest.TestCase):
         self.assertEqual(self.ask([self.reply("")], retry_empty=False)[0], None)
 
     def test_parse_args_takes_only_the_allowed_settings_with_vllm_plain(self) -> None:
-        base = ["benchmark_ollama.py", "m", "--provider", "vllm-plain"]
+        base = ["benchmark_ollama.py", "m", "--provider", "vllm-plain", *ENGLISH]
         with mock.patch("sys.argv", [*base, "--request-params", '{"top_k": 20, "seed": 1}']):
             args = parse_args()
         self.assertEqual((args.request_params, args.seed), ({"top_k": 20, "seed": 1}, 0))
@@ -2025,7 +2051,7 @@ class PlainAnswerLineTests(unittest.TestCase):
             with self.subTest(extra), mock.patch("sys.argv", [*base, *extra]), mock.patch("sys.stderr"), \
                     self.assertRaises(SystemExit):
                 parse_args()
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm", "--request-params", "{}"]), \
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm", "--request-params", "{}", *ENGLISH]), \
                 mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             parse_args()
 
@@ -2033,7 +2059,8 @@ class PlainAnswerLineTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
             return selection, start_run(connection, selection, "m", path, "vllm-plain", "http://localhost:8000", None, 1,
-                                        "default", None, False, None, None, False, None, False, request_params=params)
+                                        "default", None, False, None, None, False, None, False, english="0" * 64,
+                                        request_params=params)
 
     def test_the_settings_are_part_of_the_identity_and_an_unfinished_run_keeps_its_own(self) -> None:
         path = self.bank()
@@ -2068,7 +2095,7 @@ class PlainAnswerLineTests(unittest.TestCase):
             text = "\n".join(rescue_runs(connection, [identity.run_id], 1.0, 1, dry_run=False))
         self.assertIn("empty replies re-asked once: 1; came back with answers: 1 (answers given: 1)", text)
         self.assertIn("invalid after: 1 (cut off 1)", text)
-        self.assertEqual(sent, [{"model": "m", "messages": [{"role": "user", "content": plain_prompt(selection.questions[2], False, False)}],
+        self.assertEqual(sent, [{"model": "m", "messages": [{"role": "user", "content": plain_prompt(selection.questions[2], True, False)}],
                                  "max_tokens": 64}])
         after = connection.execute("SELECT predicted_answer,raw_response FROM answers WHERE run_id=? ORDER BY ordinal",
                                    (identity.run_id,)).fetchall()
