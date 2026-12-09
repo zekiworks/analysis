@@ -1557,6 +1557,7 @@ class SpendGuard:
         self.decision_input = decision_input
         self._mutex = threading.Lock()
         self._tag = threading.local()
+        self._reset()
         with self._locked() as lines:
             caps = [line["usd"] for line in lines if line.get("t") == "cap"]
             if caps and not (money(caps[0]) is not None and math.isclose(caps[0], self.cap, rel_tol=0, abs_tol=1e-9)):
@@ -1608,11 +1609,13 @@ class SpendGuard:
     def reserve(self, request_bytes: int, max_tokens: int) -> tuple[str, float]:
         """Reserve a request's worst case, or raise SpendCapReached without sending it."""
         bound = self.bound(request_bytes, max_tokens)
-        with self._locked() as lines:
-            stop = self.halted(lines)
+        with self._locked():
+            stop = self._stop
             if stop is not None:
                 raise SpendCapReached(f"{self.ledger} is halted ({stop}); nothing more is sent from this share")
-            exposure = self.exposure(lines)
+            if self._invalid is not None:
+                raise ValueError(self._invalid)
+            exposure = self._total
             if exposure + bound > self.cap:
                 raise SpendCapReached(f"spending cap ${self.cap:.2f} reached ({self.ledger}): ${exposure:.4f} spent or in "
                                       f"flight, the next request's worst case ${bound:.4f}; nothing more is sent")
@@ -1651,11 +1654,9 @@ class SpendGuard:
         """A request's first, empty reply held for its once-more ask (hold_empty); whether a reservation for that ask is
         on disk (so it may have gone out); and that ask's reply once it came back (empty_done), kept so that a request
         resumed before its answers were stored replays it rather than asking again (Zeki #9996, #10033, #10111 R4)."""
-        with self._locked() as lines:
+        with self._locked():
             held, asked, second = None, False, None
-            for line in lines:
-                if line.get("key") != key and line.get("empty_key") != key:
-                    continue
+            for line in self._by_key.get(key, ()):
                 kind = line.get("t")
                 if kind == "empty_first":
                     held, asked, second = line.get("reply"), False, None
@@ -1735,14 +1736,61 @@ class SpendGuard:
             handle.flush()
             os.fsync(handle.fileno())
 
+    def _reset(self) -> None:
+        """Forget what has been read of the ledger (a new process, or the file replaced): the next read starts over."""
+        self._lines: list[dict[str, Any]] = []
+        self._pos, self._file = 0, None
+        self._bounds: dict[str, float | None] = {}
+        self._reserves: dict[str, int] = {}
+        self._settled: dict[str, float] = {}
+        self._by_key: dict[str, list[dict[str, Any]]] = {}
+        self._total, self._stop, self._invalid = 0.0, None, None
+
+    def _take(self, line: dict[str, Any]) -> None:
+        """Add one ledger line to what has been read: the same exposure and halt as exposure() and halted() over every
+        line, kept as running totals, and each empty-reply key's lines in order (empty_state)."""
+        self._lines.append(line)
+        kind, ticket = line.get("t"), line.get("id")
+        if kind == "reserve":
+            bound = money(line.get("bound"))
+            self._bounds[ticket] = bound
+            self._reserves[ticket] = self._reserves.get(ticket, 0) + 1
+            if bound is None:
+                self._invalid = f"a reservation in the ledger has no valid worst case: {line!r}"
+            else:
+                self._total += self._settled.get(ticket, bound)
+        elif kind == "settle":
+            charged = money(line.get("charged"))
+            if charged is not None:
+                old = self._settled.get(ticket)
+                new = max(old if old is not None else 0.0, float(charged))
+                bound = self._bounds.get(ticket)
+                if ticket in self._reserves and bound is not None:
+                    self._total += self._reserves[ticket] * (new - (old if old is not None else bound))
+                self._settled[ticket] = new
+                if bound is not None and charged > bound and self._stop is None:
+                    self._stop = (f"a request cost ${charged:.6f}, above its worst case ${bound:.6f}: the price is wrong; a "
+                                  "corrected price needs a new ledger with the share's remaining cap")
+        for key in {line.get("key"), line.get("empty_key")} - {None}:
+            self._by_key.setdefault(key, []).append(line)
+
     @contextlib.contextmanager
     def _locked(self):
+        """The ledger's lines under its exclusive lock. Only what other writers appended since the last read is read and
+        parsed (the whole file once per process, or again if the file was replaced), so a request costs the same at the
+        ledger's millionth line as at its first; exposure and halt are kept as running totals (_take)."""
         with self._mutex, open(self.ledger.with_name(self.ledger.name + ".lock"), "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             try:
-                lines = []
                 if self.ledger.exists():
-                    data = self.ledger.read_bytes()
+                    stat = self.ledger.stat()
+                    if self._file != (stat.st_dev, stat.st_ino) or stat.st_size < self._pos:
+                        self._reset()
+                        self._file = (stat.st_dev, stat.st_ino)
+                    with self.ledger.open("rb") as handle:
+                        handle.seek(self._pos)
+                        data = handle.read()
+                    self._pos += len(data)
                     if data and not data.endswith(b"\n"):
                         # a line cut by a crash: end it here, so that it stays unreadable on its own line and the
                         # next record is never joined to it (Zeki #9996 R2)
@@ -1750,6 +1798,7 @@ class SpendGuard:
                             handle.write(b"\n")
                             handle.flush()
                             os.fsync(handle.fileno())
+                        self._pos += 1
                     for raw in data.decode("utf-8", errors="replace").splitlines():
                         try:
                             line = json.loads(raw, parse_constant=lambda name: None)
@@ -1758,8 +1807,8 @@ class SpendGuard:
                             # was never followed by its request (requests are sent only after the line is on disk)
                             continue
                         if isinstance(line, dict):
-                            lines.append(line)
-                yield lines
+                            self._take(line)
+                yield self._lines
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 

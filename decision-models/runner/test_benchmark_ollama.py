@@ -234,6 +234,43 @@ class DecisionInputSettlementTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "text only"):
                 b.ask_jev(b.SYSTEM_ONE["subq"], "http://host", "key", "m", question, 30, None, images=(crop,), guard=guard)
 
+    def test_two_writers_read_incrementally_agree_with_the_whole_file(self) -> None:
+        # #28080: every request re-read and re-parsed the whole shared ledger, so nine lanes slowed as it grew; now each
+        # guard reads only what was appended since its last read. Its running exposure, halt and empty-reply state must
+        # equal those computed from every line of the file.
+        import benchmark_ollama as b
+        import random
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.jsonl"
+            price = b.Price("synthetic", "local", "2026-12-09", input=0.1)
+            one, two = (b.SpendGuard(path, 5.0, price, decision_input="input_tokens") for _ in range(2))
+            rng = random.Random(28080)
+            for step in range(300):
+                guard = rng.choice((one, two))
+                size = rng.randint(100, 5000)
+                ticket = guard.reserve(size, 0)
+                if step % 7 == 0:
+                    guard.hold_empty(f"k{step % 3}", {"step": step})
+                if rng.random() < .8:  # some stay unsettled, as requests in flight or lost; charges within the worst case
+                    guard.settle(ticket, {"usage": {"input_tokens": rng.randint(1, size)}} if rng.random() < .7 else {})
+                if step % 11 == 0:
+                    guard.mark_empty(f"k{step % 3}", "empty_done", {"step": step})
+            with path.open("ab") as handle:
+                handle.write(b'{"t":"settle","id":"cut')  # a crash in the middle of a line
+            lines = [json.loads(line) for line in path.read_text().splitlines() if line.startswith("{") and line.endswith("}")]
+            for guard in (one, two):
+                with guard._locked():
+                    self.assertAlmostEqual(guard._total, b.SpendGuard.exposure(lines))
+                    self.assertEqual(guard._stop, b.SpendGuard.halted(lines))
+                fresh = b.SpendGuard(path, 5.0, price)
+                for key in ("k0", "k1", "k2"):
+                    self.assertEqual(guard.empty_state(key), fresh.empty_state(key))
+            # a settlement above its worst case halts both, whichever wrote it
+            ticket = one.reserve(10, 0)
+            one.settle(ticket, {"usage": {"cost": 9.0}})
+            with self.assertRaises(b.SpendCapReached):
+                two.reserve(10, 0)
+
 
 class NewerBankTests(unittest.TestCase):
     # logic #27874/#27876: the report read only the old `questions(id, printed_number, passage_id)` layout and failed
