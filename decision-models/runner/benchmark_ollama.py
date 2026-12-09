@@ -685,6 +685,13 @@ PRICES: dict[tuple[str, str], Price] = {
         "OpenRouter's price for Meta's own endpoint", "https://openrouter.ai/meta/muse-ember", "2026-11-10",
         0.10, 0.50, cached_input=0.004,
     ),
+    # Muse Ember 1.1's free variant, $0 in and out through Meta's free period, which ends 16 December 2026 08:59 Zurich
+    # (Ümit #28293/#28330; Codex #28301). At this price every request's worst case is $0, so a reply that reports any
+    # cost halts the run's spending ledger before the next request is sent (SpendGuard.settle).
+    ("openrouter-chat", "meta/muse-ember-1.1:free"): Price(
+        "OpenRouter's free variant: $0 input and output", "https://openrouter.ai/meta/muse-ember-1.1:free", "2026-12-09",
+        0.0, 0.0,
+    ),
     # Ümit's small-model set (#23489): OpenRouter's price for the endpoint each run pins (its endpoints API, read 4
     # December 2026). None is served by its maker there; Ling-3.2-air has only Featherless (fp8), the other two
     # DeepInfra's bf16, the full-precision weights.
@@ -1485,7 +1492,10 @@ ANTIGRAVITY_THINKING = ("low", "medium", "high")
 ANTIGRAVITY_MAX_OUTPUT_TOKENS = 65536
 # OpenRouter's chat completions, each run pinned to one provider endpoint (--openrouter-order) without fallbacks.
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
-OPENROUTER_EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
+# "default" sends no reasoning_effort: the model's API default (Ümit #28330: Muse Ember 1.1 at its default effort).
+OPENROUTER_EFFORTS = ("default", "none", "minimal", "low", "medium", "high", "xhigh", "max")
+# OpenRouter's error code word when an account has used its free-model requests for the UTC day.
+FREE_DAILY_LIMIT = "free-models-per-day"
 # The output cap of an OpenRouter chat request (--openrouter-max-tokens), reasoning included: 32,768 unless a run asks
 # for more, as MiMo V2.6 Flash's do (its Turkish smoke batch spent all 32,768 on reasoning, run 835).
 OPENROUTER_MAX_TOKENS = 32768
@@ -1528,6 +1538,11 @@ class UncertainRetry(RuntimeError):
 
 class SpendCapReached(RuntimeError):
     """A request was not sent: its worst case would take spending past the cap, or the ledger is halted."""
+
+
+class FreeDailyLimitReached(SpendCapReached):
+    """OpenRouter refused a :free model's request: the account's free requests for the UTC day are used up. Not retried;
+    the run stops as at its spending cap (in-flight replies stored, resumable) and is resumed after 00:00 UTC."""
 
 
 def money(value: Any) -> float | None:
@@ -4648,7 +4663,7 @@ def ask_openrouter_chat(
         ],
         "temperature": 1.0,
         "max_tokens": max_tokens,
-        "reasoning_effort": effort,
+        **({} if effort == "default" else {"reasoning_effort": effort}),
     }
     if json_object:
         payload["response_format"] = {"type": "json_object"}
@@ -4833,6 +4848,8 @@ def post_json(
                 guard.settle(ticket, None)
             detail = exc.read().decode("utf-8", errors="replace")
             write_verbose(verbose_log, f"RAW RESPONSE HTTP {exc.code}", detail)
+            if exc.code == 429 and FREE_DAILY_LIMIT in detail:
+                raise FreeDailyLimitReached(f"{service}: the free-model daily limit is used up: {detail}") from exc
             if exc.code not in JEV_RETRY_STATUSES or attempt == JEV_MAX_RETRIES:
                 raise RuntimeError(f"{service} returned HTTP {exc.code}: {detail}") from exc
             failure, delay = f"HTTP {exc.code}", jev_retry_delay(exc.headers, attempt)

@@ -188,6 +188,55 @@ class EnglishOnlyTests(unittest.TestCase):
                 parse_args()
 
 
+class FreeRouteTests(unittest.TestCase):
+    # Ümit #28330, logic #28384: Muse Ember 1.1 only on its $0 :free variant at the API's default effort; a reply that
+    # reports any cost, or OpenRouter's free daily limit, stops the run before anything more is sent.
+    def test_a_reported_cost_on_the_free_price_halts_the_ledger(self) -> None:
+        import benchmark_ollama as b
+        price = b.PRICES[("openrouter-chat", "meta/muse-ember-1.1:free")]
+        with tempfile.TemporaryDirectory() as folder:
+            guard = b.SpendGuard(Path(folder) / "ledger.jsonl", 0.01, price)
+            guard.settle(guard.reserve(5000, 32768), {"usage": {"cost": 0.0}})
+            guard.settle(guard.reserve(5000, 32768), {"usage": {"cost": 0.0001}})
+            with mock.patch("sys.stderr"), self.assertRaises(b.SpendCapReached):
+                guard.reserve(5000, 32768)
+
+    def test_the_free_daily_limit_stops_at_once_and_a_minute_limit_is_retried(self) -> None:
+        import benchmark_ollama as b
+        daily = b'{"error":{"message":"Rate limit exceeded: free-models-per-day.","code":429}}'
+        error = HTTPError(b.OPENROUTER_CHAT_URL, 429, "Too Many Requests", {}, io.BytesIO(daily))
+        with mock.patch("benchmark_ollama.JEV_OPENER.open", side_effect=error) as opened, \
+                self.assertRaises(b.FreeDailyLimitReached):
+            b.post_json(b.OPENROUTER_CHAT_URL, {"model": "m"}, {}, 30, None, "OpenRouter")
+        self.assertEqual(opened.call_count, 1)
+        minute = b'{"error":{"message":"Rate limit exceeded: free-models-per-min.","code":429}}'
+        errors = [HTTPError(b.OPENROUTER_CHAT_URL, 429, "Too Many Requests", {}, io.BytesIO(minute))
+                  for _ in range(b.JEV_MAX_RETRIES + 1)]
+        with mock.patch("benchmark_ollama.JEV_OPENER.open", side_effect=errors) as opened, \
+                mock.patch("benchmark_ollama.time.sleep"), mock.patch("sys.stderr"), self.assertRaises(RuntimeError) as caught:
+            b.post_json(b.OPENROUTER_CHAT_URL, {"model": "m"}, {}, 30, None, "OpenRouter")
+        self.assertNotIsInstance(caught.exception, b.FreeDailyLimitReached)
+        self.assertEqual(opened.call_count, b.JEV_MAX_RETRIES + 1)
+
+    def test_default_effort_sends_no_reasoning_effort(self) -> None:
+        import benchmark_ollama as b
+        question = Question(1, "1. Unit", "1", "Unit", "Section", "Test", "1", "1", "Stem",
+                            (Option("A", "one"), Option("B", "two")), "A", 1, False, None)
+        sent = []
+
+        def post(endpoint, payload, *rest):
+            sent.append(payload)
+            return {"choices": [{"message": {"content": "{}"}}]}, None
+        for effort in ("default", "high"):
+            with mock.patch.dict("os.environ", {"OPENROUTER_API_KEY": "k"}), \
+                    mock.patch("benchmark_ollama.SPEND_GUARD", object()), \
+                    mock.patch("benchmark_ollama.post_chat", side_effect=post), mock.patch("sys.stderr"):
+                b.ask_openrouter_chat("meta/muse-ember-1.1:free", [question], 30, effort, "meta", False, False, None,
+                                      answer_layout=True)
+        self.assertNotIn("reasoning_effort", sent[0])
+        self.assertEqual(sent[1]["reasoning_effort"], "high")
+
+
 class DecisionInputSettlementTests(unittest.TestCase):
     # Ümit #28080: a text Decisions API that reports no usage.cost but its billed input count is settled at that count
     # times the price, so a shared cap counts what is billed rather than every request's whole worst case.
