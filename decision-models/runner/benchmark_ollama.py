@@ -2060,6 +2060,15 @@ def parse_args() -> argparse.Namespace:
         "run it cannot re-ask",
     )
     parser.add_argument(
+        "--reread",
+        type=int,
+        nargs="+",
+        metavar="RUN",
+        help="re-read every stored reply of finished vllm-plain runs RUN... in --database under the current answer rule "
+        "(plain_answer: the last valid marker counts, a cut-off reply has no answer); change only the answers it reads "
+        "differently, keep the old ones in the record under \"reread\", print the counts per run and exit; nothing is asked",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="with --rescue: ask and write nothing; print what it would read and re-ask",
@@ -2156,14 +2165,14 @@ def parse_args() -> argparse.Namespace:
     )
     args = parser.parse_args()
     if (args.model is None and not args.refresh_report and args.export_answers is None and args.check_probabilities is None
-            and args.rescue is None):
+            and args.rescue is None and args.reread is None):
         parser.error("the model argument is required")
-    if args.dry_run and args.rescue is None:
-        parser.error("--dry-run needs --rescue")
+    if args.dry_run and args.rescue is None and args.reread is None:
+        parser.error("--dry-run needs --rescue or --reread")
     if args.again and args.rescue is None:
         parser.error("--again needs --rescue")
     asks = (args.model is not None and not args.refresh_report and args.export_answers is None
-            and args.check_probabilities is None and args.rescue is None)
+            and args.check_probabilities is None and args.rescue is None and args.reread is None)
     if asks and args.english is None:
         # Every run asks in English (Ümit, 9 December 2026): without an --english file the runner would send its Turkish
         # instructions ('Seçenekler:', 'CEVAP: X'), which English-native banks were asked with by mistake until then.
@@ -2227,8 +2236,8 @@ def parse_args() -> argparse.Namespace:
         if unknown:
             parser.error(f"--request-params: {', '.join(unknown)} not allowed (allowed: {', '.join(PLAIN_REQUEST_PARAMS)})")
         args.request_params = params
-    elif (args.provider == "vllm-plain" and args.rescue is None and not args.refresh_report and args.export_answers is None
-          and args.check_probabilities is None):
+    elif (args.provider == "vllm-plain" and args.rescue is None and args.reread is None and not args.refresh_report
+          and args.export_answers is None and args.check_probabilities is None):
         parser.error("--provider vllm-plain needs --request-params")
     if args.provider == "vllm-plain" and args.seed is not None:
         parser.error("--provider vllm-plain sends only --request-params: set seed there, not with --seed")
@@ -5898,6 +5907,52 @@ def rescue_runs(
     return [line for run_id in run_ids for line in rescue_run(connection, run_id, timeout, concurrency, dry_run, again=again)]
 
 
+def reread_plain_run(connection: sqlite3.Connection, run_id: int, dry_run: bool) -> list[str]:
+    """--reread: read every stored reply of finished vllm-plain run `run_id` again with plain_answer, the current answer
+    rule (Ümit #27921, Zeki's Method #27922: the last valid ANSWER/CEVAP line or \\boxed{X} counts; a reply cut off at
+    its output limit has no answer), and change the answers it reads differently. Nothing is asked. Each changed
+    answer's record keeps the old one under "reread" (the runner's commit, the time, the answer before); the request's
+    reply itself is never touched. Returns the counts, to print; with `dry_run` nothing is written."""
+    run = connection.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"run {run_id}: not in the database")
+    if run["status"] == "running":
+        raise ValueError(f"run {run_id}: still running")
+    if run["provider"] != "vllm-plain":
+        raise ValueError(f"run {run_id}: --reread reads vllm-plain replies only, not {run['provider']!r}")
+    changed = []
+    for row in connection.execute("SELECT * FROM answers WHERE run_id=? ORDER BY ordinal", (run_id,)).fetchall():
+        record = json.loads(row["raw_response"])
+        question = stored_question(row)
+        letter = plain_answer(record.get("response"), [option.label for option in question.options])
+        if question.original_label(letter) != row["predicted_answer"]:
+            changed.append((row, question, letter, record))
+    counts = {"no answer -> answer": 0, "answer -> other answer": 0, "answer -> no answer": 0}
+    for row, _, letter, _ in changed:
+        counts["no answer -> answer" if row["predicted_answer"] is None
+               else "answer -> no answer" if letter is None else "answer -> other answer"] += 1
+    right = sum(int(letter is not None and letter == question.answer) - (row["correct"] or 0)
+                for row, question, letter, _ in changed)
+    lines = [f"Run {run_id} (vllm-plain, {run['model']}){' [dry run: nothing written]' if dry_run else ''}: "
+             f"{len(changed)} answers read differently ({', '.join(f'{k} {v}' for k, v in counts.items() if v) or 'none'}); "
+             f"right {right:+d}"]
+    if dry_run or not changed:
+        return lines
+    harness, now = harness_commit(), utc_now()
+    with connection:
+        for row, question, letter, record in changed:
+            key = str(question.question_id)
+            entry = record.setdefault("answers", {}).setdefault(key, {})
+            record["reread"] = {"harness_commit": harness, "at": now, "answer_before": entry.get("answer")}
+            entry["answer"] = letter
+            connection.execute(
+                "UPDATE answers SET predicted_answer=?,correct=?,raw_response=? WHERE run_id=? AND ordinal=?",
+                (question.original_label(letter), int(letter is not None and letter == question.answer),
+                 json.dumps(record, ensure_ascii=False, separators=(",", ":")), run_id, row["ordinal"]),
+            )
+    return lines
+
+
 def decision_instructions(args: argparse.Namespace) -> str:
     """The instructions the decision-model requests carry (System One `choice` and Open-Jev's yes/no prompt)."""
     if args.english is not None:
@@ -8252,6 +8307,18 @@ def main() -> int:
                 print(line, flush=True)
             if not args.dry_run:
                 print(f"Updated {args.database}; refresh the report (--refresh-report) to recompute the rescued runs' metrics")
+            return 0
+        if args.reread is not None:
+            result_connection = (sqlite3.connect(f"file:{result_path}?mode=ro", uri=True) if args.dry_run
+                                 else open_result_database(result_path))
+            result_connection.row_factory = sqlite3.Row
+            lines = [reread_plain_run(result_connection, run_id, True) for run_id in args.reread]  # every run checked first
+            if not args.dry_run:
+                lines = [reread_plain_run(result_connection, run_id, False) for run_id in args.reread]
+            for line in (line for run_lines in lines for line in run_lines):
+                print(line, flush=True)
+            if not args.dry_run:
+                print(f"Updated {args.database}; refresh the report (--refresh-report) to recompute the re-read runs' metrics")
             return 0
         if args.export_answers is not None:
             result_connection = open_result_database(result_path)

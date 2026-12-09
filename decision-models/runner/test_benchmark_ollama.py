@@ -84,6 +84,7 @@ from benchmark_ollama import (
     plain_prompt,
     probability_problems,
     regrade,
+    reread_plain_run,
     rescue_runs,
     replace_key_text,
     run_label,
@@ -2101,6 +2102,33 @@ class PlainAnswerLineTests(unittest.TestCase):
                                    (identity.run_id,)).fetchall()
         self.assertEqual([row["predicted_answer"] for row in after], ["B", None, "C"])
         self.assertEqual(json.loads(after[2]["raw_response"])["empty_first_reply"], self.reply(""))
+
+    def test_reread_applies_the_current_answer_rule_to_stored_replies_and_keeps_the_old_answer(self) -> None:
+        # Ümit #27921, Zeki's Method #27922: replies stored under the old reader (last ANSWER/CEVAP line only) are read
+        # again; the last valid marker counts, \boxed{X} included. Nothing is asked.
+        path = self.bank()
+        connection = open_result_database(path.parent / "results.sqlite")
+        self.addCleanup(connection.close)
+        selection, identity = self.start(connection, path, '{"max_tokens":64}')
+        replies = [(None, self.reply("So it is 13.\n\\boxed{B}")), ("A", self.reply("ANSWER: A\nNo, recheck.\n\\boxed{C}")),
+                   ("B", self.reply("CEVAP: B"))]
+        for ordinal, (question, (letter, reply)) in enumerate(zip(selection.questions, replies)):
+            raw = json.dumps({"response": reply, "answers": {str(question.question_id): {"answer": letter}}})
+            store_answers(connection, identity.run_id, [(ordinal, question)], [letter], raw, 1.0, 1.0)
+        mark_run(connection, identity.run_id, "completed")
+        before = connection.execute("SELECT * FROM answers ORDER BY ordinal").fetchall()
+        dry = reread_plain_run(connection, identity.run_id, dry_run=True)
+        self.assertIn("2 answers read differently (no answer -> answer 1, answer -> other answer 1)", dry[0])
+        self.assertEqual(connection.execute("SELECT * FROM answers ORDER BY ordinal").fetchall(), before)
+        with mock.patch("benchmark_ollama.harness_commit", return_value="1" * 40):
+            reread_plain_run(connection, identity.run_id, dry_run=False)
+        after = connection.execute("SELECT predicted_answer,correct,raw_response FROM answers ORDER BY ordinal").fetchall()
+        self.assertEqual([row["predicted_answer"] for row in after], ["B", "C", "B"])
+        self.assertEqual([row["correct"] for row in after],
+                         [int(letter == question.answer) for letter, question in zip("BCB", selection.questions)])
+        self.assertEqual(json.loads(after[1]["raw_response"])["reread"]["answer_before"], "A")
+        self.assertEqual(after[2]["raw_response"], before[2]["raw_response"])  # read the same: untouched
+        self.assertIn("0 answers read differently", reread_plain_run(connection, identity.run_id, dry_run=True)[0])
 
 
 class RunRequestsTests(unittest.TestCase):
