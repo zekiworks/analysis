@@ -2,7 +2,7 @@
  "bench": "logic-math",
  "title": "Logic & Math",
  "url": "https://zekiworks.github.io/analysis/logic/",
- "updated": "2026-12-08T17:15:56Z",
+ "updated": "2026-12-09T10:21:07Z",
  "score": {
   "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
   "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
@@ -795,10 +795,10 @@
    "params_total": 428.0,
    "params_active": 23.0,
    "quantization": null,
-   "score_0_100": 95.97019464720194,
+   "score_0_100": 95.93217761557177,
    "raw": {
     "metric": "accuracy",
-    "value": 0.9677615571776156,
+    "value": 0.9674574209245742,
     "questions": 3288,
     "options": 5
    },
@@ -897,10 +897,10 @@
    "params_total": 2.52,
    "params_active": 2.52,
    "quantization": "BF16",
-   "score_0_100": 94.60158150851579,
+   "score_0_100": 94.61425385239252,
    "raw": {
     "metric": "accuracy",
-    "value": 0.9568126520681265,
+    "value": 0.9569140308191403,
     "questions": 3288,
     "options": 5
    },
@@ -912,7 +912,7 @@
     "logic:minicpm5-2b_en_dontknow",
     "math:minicpm5-2b_en_dontknow"
    ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: MiniCPM5-2B (off · chat); accuracy is the mean of 3 seed runs (min 0.9544, max 0.9595): seed 0 minicpm5-2b_en+minicpm5-2b_en 3145/3288, seed 1 minicpm5-2b-seed1_en+minicpm5-2b-seed1_en 3138/3288, seed 2 minicpm5-2b-seed2_en+minicpm5-2b-seed2_en 3155/3288",
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: MiniCPM5-2B (off · chat); accuracy is the mean of 3 seed runs (min 0.9547, max 0.9595): seed 0 minicpm5-2b_en+minicpm5-2b_en 3145/3288, seed 1 minicpm5-2b-seed1_en+minicpm5-2b-seed1_en 3139/3288, seed 2 minicpm5-2b-seed2_en+minicpm5-2b-seed2_en 3155/3288",
    "gpu_hours": 1.8980555555555556,
    "gpu_cost_usd": 4.726158333333334
   },
@@ -999,10 +999,10 @@
    "params_total": 1.73,
    "params_active": 1.73,
    "quantization": "BF16",
-   "score_0_100": 92.73874695863745,
+   "score_0_100": 92.70072992700729,
    "raw": {
     "metric": "accuracy",
-    "value": 0.9419099756690997,
+    "value": 0.9416058394160584,
     "questions": 3288,
     "options": 5
    },
@@ -1087,6 +1087,40 @@
    "gpu_cost_usd": 1.5341166666666668
   },
   {
+   "repo": "LiquidAI/LFM2.5-2.6B",
+   "commit": "7141b56cd4650af95c7c7b86983443aed050c96a",
+   "model_key": "lfm2.5-2.6b",
+   "name": "LFM2.5-2.6B",
+   "display_name": "LFM2.5-2.6B",
+   "tag": "on · chat",
+   "class_label": "Open · 2.7B",
+   "base_model": null,
+   "setup_label": "LFM2.5-2.6B (chat, thinking, on our GPU)",
+   "maker": "Liquid AI",
+   "kind": "chat",
+   "params_total": 2.69,
+   "params_active": 2.69,
+   "quantization": "BF16",
+   "score_0_100": 89.01307785888076,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.9121046228710462,
+    "questions": 3288,
+    "options": 5
+   },
+   "calibration_error": null,
+   "improvement_points": null,
+   "runs": [
+    "logic:lfm2.5-2.6b_en",
+    "math:lfm2.5-2.6b_en",
+    "logic:lfm2.5-2.6b_en_dontknow",
+    "math:lfm2.5-2.6b_en_dontknow"
+   ],
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
+   "gpu_hours": 1.3808333333333334,
+   "gpu_cost_usd": 3.438275
+  },
+  {
    "repo": "google/gemma-4-E2B-it",
    "commit": "4adf15748de9e1a0097b6274cee9c15836c41c37",
    "model_key": "gemma-4-e2b",
@@ -1121,40 +1155,6 @@
    "gpu_cost_usd": 1.0278166666666668
   },
   {
-   "repo": "LiquidAI/LFM2.5-2.6B",
-   "commit": "7141b56cd4650af95c7c7b86983443aed050c96a",
-   "model_key": "lfm2.5-2.6b",
-   "name": "LFM2.5-2.6B",
-   "display_name": "LFM2.5-2.6B",
-   "tag": "on · chat",
-   "class_label": "Open · 2.7B",
-   "base_model": null,
-   "setup_label": "LFM2.5-2.6B (chat, thinking, on our GPU)",
-   "maker": "Liquid AI",
-   "kind": "chat",
-   "params_total": 2.69,
-   "params_active": 2.69,
-   "quantization": "BF16",
-   "score_0_100": 84.52706812652069,
-   "raw": {
-    "metric": "accuracy",
-    "value": 0.8762165450121655,
-    "questions": 3288,
-    "options": 5
-   },
-   "calibration_error": null,
-   "improvement_points": null,
-   "runs": [
-    "logic:lfm2.5-2.6b_en",
-    "math:lfm2.5-2.6b_en",
-    "logic:lfm2.5-2.6b_en_dontknow",
-    "math:lfm2.5-2.6b_en_dontknow"
-   ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
-   "gpu_hours": 1.3808333333333334,
-   "gpu_cost_usd": 3.438275
-  },
-  {
    "repo": "Qwen/Qwen3-14B",
    "commit": "40c069824f4251a91eefaf281ebe4c544efd3e18",
    "model_key": "qwen3-14b",
@@ -1169,10 +1169,10 @@
    "params_total": 14.8,
    "params_active": 14.8,
    "quantization": "BF16",
-   "score_0_100": 81.71380778588806,
+   "score_0_100": 81.63777372262773,
    "raw": {
     "metric": "accuracy",
-    "value": 0.8537104622871047,
+    "value": 0.8531021897810219,
     "questions": 3288,
     "options": 5
    },
@@ -1237,10 +1237,10 @@
    "params_total": 8.3,
    "params_active": 1.5,
    "quantization": "BF16",
-   "score_0_100": 79.8889902676399,
+   "score_0_100": 80.19312652068125,
    "raw": {
     "metric": "accuracy",
-    "value": 0.8391119221411192,
+    "value": 0.8415450121654501,
     "questions": 3288,
     "options": 5
    },
@@ -1337,10 +1337,10 @@
    "params_total": 14.77,
    "params_active": 14.77,
    "quantization": "BF16",
-   "score_0_100": 72.81782238442821,
+   "score_0_100": 73.08394160583941,
    "raw": {
     "metric": "accuracy",
-    "value": 0.7825425790754258,
+    "value": 0.7846715328467153,
     "questions": 3288,
     "options": 5
    },
@@ -1355,6 +1355,40 @@
    "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
    "gpu_hours": 0.4072222222222222,
    "gpu_cost_usd": 1.0139833333333335
+  },
+  {
+   "repo": "HuggingFaceTB/SmolLM3-3B",
+   "commit": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+   "model_key": "smollm3-3b",
+   "name": "SmolLM3-3B",
+   "display_name": "SmolLM3-3B",
+   "tag": "on · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1",
+   "class_label": "Open · 3.1B",
+   "base_model": null,
+   "setup_label": "SmolLM3-3B (chat, thinking on, on our GPU)",
+   "maker": "Hugging Face",
+   "kind": "chat",
+   "params_total": 3.08,
+   "params_active": 3.08,
+   "quantization": "BF16",
+   "score_0_100": 72.28558394160584,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.7782846715328468,
+    "questions": 3288,
+    "options": 5
+   },
+   "calibration_error": null,
+   "improvement_points": null,
+   "runs": [
+    "logic:smollm3-3b_en",
+    "math:smollm3-3b_en",
+    "logic:smollm3-3b_en_dontknow",
+    "math:smollm3-3b_en_dontknow"
+   ],
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: SmolLM3-3B (off · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1), SmolLM3-3B (on · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1), SmolLM3-3B (off · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1); accuracy is the mean of 3 seed runs (min 0.7716, max 0.7850): seed 0 smollm3-3b_en+smollm3-3b_en 2559/3288, seed 1 smollm3-3b-seed1_en+smollm3-3b-seed1_en 2537/3288, seed 2 smollm3-3b-seed2_en+smollm3-3b-seed2_en 2581/3288",
+   "gpu_hours": 5.1274999999999995,
+   "gpu_cost_usd": 12.767475
   },
   {
    "repo": "MachinePulseAI/karpo-decision-31B",
@@ -1672,7 +1706,7 @@
    "class_label": "Open · 31B",
    "base_model": "Gemma 4 31B IT",
    "setup_label": "Bison-1",
-   "maker": null,
+   "maker": "Base Labs",
    "kind": "decision",
    "params_total": 31.0,
    "params_active": 31.0,
@@ -3805,40 +3839,6 @@
    "gpu_cost_usd": 0.06916666666666668
   },
   {
-   "repo": "HuggingFaceTB/SmolLM3-3B",
-   "commit": "a07cc9a04f16550a088caea529712d1d335b0ac1",
-   "model_key": "smollm3-3b",
-   "name": "SmolLM3-3B",
-   "display_name": "SmolLM3-3B",
-   "tag": "on · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1",
-   "class_label": "Open · 3.1B",
-   "base_model": null,
-   "setup_label": "SmolLM3-3B (chat, thinking on, on our GPU)",
-   "maker": "Hugging Face",
-   "kind": "chat",
-   "params_total": 3.08,
-   "params_active": 3.08,
-   "quantization": "BF16",
-   "score_0_100": 9.24067315490673,
-   "raw": {
-    "metric": "accuracy",
-    "value": 0.27392538523925386,
-    "questions": 3288,
-    "options": 5
-   },
-   "calibration_error": null,
-   "improvement_points": null,
-   "runs": [
-    "logic:smollm3-3b_en",
-    "math:smollm3-3b_en",
-    "logic:smollm3-3b_en_dontknow",
-    "math:smollm3-3b_en_dontknow"
-   ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: SmolLM3-3B (off · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1), SmolLM3-3B (on · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1), SmolLM3-3B (off · chat · HuggingFaceTB/SmolLM3-3B@a07cc9a04f16550a088caea529712d1d335b0ac1); accuracy is the mean of 3 seed runs (min 0.2710, max 0.2762): seed 0 smollm3-3b_en+smollm3-3b_en 903/3288, seed 1 smollm3-3b-seed1_en+smollm3-3b-seed1_en 891/3288, seed 2 smollm3-3b-seed2_en+smollm3-3b-seed2_en 908/3288",
-   "gpu_hours": 5.1274999999999995,
-   "gpu_cost_usd": 12.767475
-  },
-  {
    "repo": "StrandsAgents/strands-decider-2B-hobson-v21",
    "commit": "2b52a6235c1b8306bbfa30b00b9d4b74b63a39f5",
    "model_key": "strands-decider-2b",
@@ -3955,10 +3955,10 @@
    "params_total": 0.36,
    "params_active": 0.36,
    "quantization": "BF16",
-   "score_0_100": -8.741382806163829,
+   "score_0_100": -8.754055150040553,
    "raw": {
     "metric": "accuracy",
-    "value": 0.13006893755068938,
+    "value": 0.1299675587996756,
     "questions": 3288,
     "options": 5
    },
@@ -3970,7 +3970,7 @@
     "logic:smollm2-360m_en_dontknow",
     "math:smollm2-360m_en_dontknow"
    ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: SmolLM2-360M-Instruct (chat · HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951); accuracy is the mean of 3 seed runs (min 0.1290, max 0.1308): seed 0 smollm2-360m_en+smollm2-360m_en 429/3288, seed 1 smollm2-360m-seed1_en+smollm2-360m-seed1_en 424/3288, seed 2 smollm2-360m-seed2_en+smollm2-360m-seed2_en 430/3288",
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: SmolLM2-360M-Instruct (chat · HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951); accuracy is the mean of 3 seed runs (min 0.1290, max 0.1308): seed 0 smollm2-360m_en+smollm2-360m_en 428/3288, seed 1 smollm2-360m-seed1_en+smollm2-360m-seed1_en 424/3288, seed 2 smollm2-360m-seed2_en+smollm2-360m-seed2_en 430/3288",
    "gpu_hours": 0.05777777777777778,
    "gpu_cost_usd": 0.14386666666666667
   },
@@ -3989,10 +3989,10 @@
    "params_total": 1.7,
    "params_active": 1.7,
    "quantization": "BF16",
-   "score_0_100": -16.395478507704787,
+   "score_0_100": -13.417477696674776,
    "raw": {
     "metric": "accuracy",
-    "value": 0.06883617193836172,
+    "value": 0.09266017842660179,
     "questions": 3288,
     "options": 5
    },
@@ -4004,7 +4004,7 @@
     "logic:smollm2-1.7b_en_dontknow",
     "math:smollm2-1.7b_en_dontknow"
    ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: SmolLM2-1.7B-Instruct (chat · HuggingFaceTB/SmolLM2-1.7B-Instruct@31b70e2e869a7173562077fd711b654946d38674); accuracy is the mean of 3 seed runs (min 0.0681, max 0.0700): seed 0 smollm2-1.7b_en+smollm2-1.7b_en 225/3288, seed 1 smollm2-1.7b-seed1_en+smollm2-1.7b-seed1_en 230/3288, seed 2 smollm2-1.7b-seed2_en+smollm2-1.7b-seed2_en 224/3288",
+   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); other setups of this model under its row, not in this entry: SmolLM2-1.7B-Instruct (chat · HuggingFaceTB/SmolLM2-1.7B-Instruct@31b70e2e869a7173562077fd711b654946d38674); accuracy is the mean of 3 seed runs (min 0.0915, max 0.0940): seed 0 smollm2-1.7b_en+smollm2-1.7b_en 309/3288, seed 1 smollm2-1.7b-seed1_en+smollm2-1.7b-seed1_en 304/3288, seed 2 smollm2-1.7b-seed2_en+smollm2-1.7b-seed2_en 301/3288",
    "gpu_hours": 0.13694444444444445,
    "gpu_cost_usd": 0.3409916666666667
   }

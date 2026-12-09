@@ -142,18 +142,23 @@ GRADING_COPY = (
     # Answer rule v2 and the fresh chat runs: grading's reviewed Method text, its four sections as given (Zeki #8088;
     # Ümit #7486), code spans in quotes. A section is (heading, text); 'the history' links the file that still holds
     # the replaced runs (page_config.json all_benches history).
-    ("How a chat model's answer is read (answer rule v2, from 15 Nov).",
-     "A chat model writes its reasoning and then its choice. The label is the last marker 'ANSWER: X' in the visible "
-     "reply. The word ANSWER may be in any letter case; X must be an uppercase A, B or C. The marker does not need to be "
-     "on the final line. The model's separate reasoning text is never read. A reply with no such marker counts wrong. "
-     "Each chat row's notes give how many of its replies had no marker and how many of those were cut off at the token "
-     "limit."),
+    # Answer rule v3 (Ümit #27917/#27921, Zeki #27922, 9 Dec): one rule for every bench; v1 and v2 kept as history
+    ("How a chat model's answer is read (answer rule v3, from 9 Dec).",
+     "A chat model writes its reasoning and then its choice. We read the final visible reply, never the model's separate "
+     "reasoning. The answer is the last valid marker in that reply: 'ANSWER: X' (the word in any letter case) or "
+     "'\\boxed{X}', where X must be an uppercase A, B or C. A model may correct itself; the later marker counts. A reply "
+     "with no valid marker counts wrong. A reply cut off at the output limit also counts wrong, even if it wrote a "
+     "marker before the cut. Each chat row's notes give how many of its replies had no usable answer (no valid marker, "
+     "or cut off) and how many of those were cut off; a cut-off reply may have written a marker before the cut."),
     ("Why the rule changed.",
      "The first rule (v1) accepted the word only in uppercase, 'ANSWER:'. LFM3-1.7B with thinking on writes "
      "'Answer: X', so v1 counted about 40% of its replies wrong although they named an option. That was found by "
-     "rerunning the model and keeping every reply. Rule v2 differs from v1 only in the letter case of the word ANSWER. "
-     "On every kept reply, v2 changed none of the labels v1 had read; it only reads replies v1 missed. A reply with "
-     "'ANSWER: A' followed by a later 'Answer: C' would now read C."),
+     "rerunning the model and keeping every reply. Rule v2 (15 Nov) differed from v1 only in the letter case of the word "
+     "ANSWER. Rule v3 (9 Dec 2026) is one answer rule for every bench on this site: it also accepts '\\boxed{X}', and it "
+     "counts a cut-off reply wrong. The stored replies were read again under it, without asking the models again: on "
+     "this bench it changed 13 replies in 8 rows, all of them replies cut off after writing a marker, which v2 had "
+     "counted; 3 of those had been right. No reply here used '\\boxed{X}' without an 'ANSWER' marker, so that part "
+     "changed nothing."),
     ("Fresh runs, not rescoring.",
      "The earlier chat runs did not keep their replies, so they could not be read again. The 10 existing chat rows were "
      "therefore replaced by fresh runs with the same model, sampling settings and number of requests at a time, keeping "
@@ -287,7 +292,7 @@ def grading_section(data: "Data") -> str:
     seeded = [named(row) for row in rows if len(row["runs"]) > 1]
     # Since answer rule v2 a chat row is the fresh run that replaced its first (Zeki #8088), so only decision rows are
     # first runs.
-    runs = ("Each score is one full run's: a decision model's first run, a chat model's run under answer rule v2 (below)"
+    runs = ("Each score is one full run's: a decision model's first run, a chat model's run read under the answer rule below"
             + ("" if not seeded else
                ", except " + bp.and_list([f"{name}'s" for name in seeded]) + ", the mean of three full runs with seeds "
                "0, 1 and 2, with their lowest and highest beside it (a range, not a confidence interval)"))

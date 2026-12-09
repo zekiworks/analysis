@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overall Intelligence: confidence-weighted scores and tie groups · Hilde Research</title>
+<style>
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f1d1a;background:#faf8f5;max-width:1040px;margin:0 auto;padding:1.2em 1em 3em}
+a{color:#7a3b52}h1{font:600 1.7em/1.25 Georgia,serif;margin:.4em 0 .3em}h2{font:600 1.25em/1.3 Georgia,serif;margin:1.8em 0 .4em}
+.back{font-size:.95em}.lead{color:#4a463f}.note{color:#5b564e;font-size:.92em}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;margin:.6em 0 1em;font-size:.92em;min-width:560px;background:#fff}
+td,th{border:1px solid #ddd6cc;padding:.35em .6em;text-align:left;vertical-align:top}th{background:#f1ece5;font-weight:600}
+td:nth-child(n+2){font-variant-numeric:tabular-nums}
+</style></head><body>
+<p class="back"><a href="/analysis/?section=Overall%20Intelligence">← Model Atlas · Overall Intelligence</a></p>
+<h1>Overall Intelligence: confidence-weighted scores and tie groups</h1>
+<p class="lead">Three views of the decision and chat rankings that use how sure each model was, and which differences
+hold up statistically. Everything here is computed from stored answers; no model was asked again.</p>
+
+<h2>1. Decision models, scored with their confidence</h2>
+<p>Each question scores 50 × (1 + c − (p − c)²), where c is 1 for a right answer and 0 otherwise, and p is the
+probability the model gave the option it chose. A sure right answer scores 100, a guess near 50, a sure wrong answer 0.
+A part's score is the mean over its questions; the parts are combined with the index's own weights.</p>
+<p><b>Seven parts (main table):</b> all parts of the index. 43 answers have no stored option probability (Gemini Decision 1:
+21 in Tool choice; Microsoft-Decision-1.1 and Jev 1.14: 11 each in Graphs hard); they count as wrong at p = 0, which is
+50 points each. <b>Five parts:</b> a part counts only if every model has a confidence on every question in it, so
+Decisions &amp; tools and Graphs hard drop out for every model and the remaining weights are scaled up.</p>
+<p>Liquid d1.3-ultra leads both. The difference to each other model: paired bootstrap over each part's own clusters
+(passages, charts, tasks), 20,000 draws, Holm-corrected over the ten comparisons; every Holm p is at most .002, also
+without Celeris-1.1 Decision.</p>
+<div class="wrap"><table><thead><tr><th>Model</th><th>Seven parts</th><th>Liquid d1.3-ultra ahead by [95%]</th><th>Five parts</th><th>Liquid d1.3-ultra ahead by [95%]</th></tr></thead><tbody><tr><td>Liquid d1.3-ultra</td><td>81.32</td><td>—</td><td>76.60</td><td>—</td></tr><tr><td>GLiDE v1.2</td><td>79.95</td><td>+1.37 [0.51, 2.20]; Holm p 0.002</td><td>74.73</td><td>+1.88 [0.90, 2.83]; Holm p 0.001</td></tr><tr><td>Drex Max v1.2</td><td>79.47</td><td>+1.85 [0.99, 2.69]; Holm p 0.001</td><td>74.31</td><td>+2.29 [1.25, 3.30]; Holm p 0.001</td></tr><tr><td>Bison 31B</td><td>79.33</td><td>+1.99 [1.14, 2.84]; Holm p 0.001</td><td>74.71</td><td>+1.89 [0.88, 2.89]; Holm p 0.001</td></tr><tr><td>Gemini Decision 1</td><td>79.32</td><td>+2.00 [1.11, 2.85]; Holm p 0.001</td><td>73.98</td><td>+2.62 [1.65, 3.56]; Holm p 0.001</td></tr><tr><td>Liquid d1.2-ultra</td><td>79.00</td><td>+2.32 [1.54, 3.08]; Holm p 0.001</td><td>73.98</td><td>+2.62 [1.74, 3.49]; Holm p 0.001</td></tr><tr><td>SubQ Snap 1.3</td><td>78.45</td><td>+2.86 [2.07, 3.66]; Holm p 0.001</td><td>72.80</td><td>+3.80 [2.84, 4.75]; Holm p 0.001</td></tr><tr><td>Jev 1.14</td><td>77.51</td><td>+3.81 [2.94, 4.67]; Holm p 0.001</td><td>71.79</td><td>+4.81 [3.71, 5.91]; Holm p 0.001</td></tr><tr><td>Liquid d1.2</td><td>77.35</td><td>+3.97 [3.19, 4.76]; Holm p 0.001</td><td>72.30</td><td>+4.31 [3.39, 5.23]; Holm p 0.001</td></tr><tr><td>Microsoft-Decision-1.1</td><td>77.34</td><td>+3.98 [3.14, 4.82]; Holm p 0.001</td><td>72.50</td><td>+4.10 [3.21, 5.00]; Holm p 0.001</td></tr><tr><td>Celeris-1.1 Decision</td><td>74.53</td><td>+6.79 [5.78, 7.79]; Holm p 0.001</td><td>69.37</td><td>+7.23 [6.05, 8.37]; Holm p 0.001</td></tr></tbody></table></div>
+<p class="note">Bison 31B's Tool choice uses the last stored answer of each request (Brier .0550; the published Tool choice
+row, from an earlier set of its answers, shows .0547).</p>
+
+<h2>2. Shuffled harder thesis (666 questions): confidence and tie groups</h2>
+<p>The decision models on the 666 harder thesis questions with shuffled options. The confidence-weighted score is the one
+above. Models that share a letter do not differ after Holm correction (55 pairs per measure); SubQ Snap 1.3, for example,
+is behind Drex Max v1.2 (Holm p = .032) but level with Liquid d1.3-ultra (p = .063), so it shares group B with
+d1.3-ultra and not group A with Drex. No model gave a wrong answer at 99% confidence or more; Celeris-1.1 Decision never
+reaches 99%. Brier score: the multi-option squared error of the stated probabilities. Calibration error: the gap between
+stated confidence and accuracy over ten confidence bins, in percentage points.</p>
+<div class="wrap"><table><thead><tr><th>Model</th><th>Group</th><th>Confidence-weighted score</th><th>Right of 666</th><th>Answers at ≥99%</th><th>Wrong at ≥99%</th><th>Brier score ↓</th><th>Calibration error (points) ↓</th></tr></thead><tbody><tr><td>Drex Max v1.2</td><td>A</td><td>77.93</td><td>455</td><td>191</td><td>0</td><td>0.372</td><td>6.1</td></tr><tr><td>Liquid d1.3-ultra</td><td>AB</td><td>77.93</td><td>455</td><td>176</td><td>0</td><td>0.379</td><td>5.2</td></tr><tr><td>GLiDE v1.2</td><td>AB</td><td>77.37</td><td>449</td><td>121</td><td>0</td><td>0.383</td><td>6.6</td></tr><tr><td>Liquid d1.2-ultra</td><td>ABC</td><td>76.67</td><td>437</td><td>192</td><td>0</td><td>0.392</td><td>5.0</td></tr><tr><td>SubQ Snap 1.3</td><td>BCD</td><td>75.48</td><td>423</td><td>157</td><td>0</td><td>0.416</td><td>4.5</td></tr><tr><td>Bison 31B</td><td>CDE</td><td>73.97</td><td>414</td><td>117</td><td>0</td><td>0.445</td><td>5.4</td></tr><tr><td>Gemini Decision 1</td><td>DEF</td><td>73.12</td><td>415</td><td>90</td><td>0</td><td>0.458</td><td>4.6</td></tr><tr><td>Microsoft-Decision-1.1</td><td>EF</td><td>72.68</td><td>401</td><td>53</td><td>0</td><td>0.466</td><td>6.5</td></tr><tr><td>Liquid d1.2</td><td>EF</td><td>71.25</td><td>385</td><td>104</td><td>0</td><td>0.488</td><td>6.1</td></tr><tr><td>Jev 1.14</td><td>F</td><td>70.96</td><td>382</td><td>104</td><td>0</td><td>0.494</td><td>4.6</td></tr><tr><td>Celeris-1.1 Decision</td><td>G</td><td>66.35</td><td>368</td><td>0</td><td>0</td><td>0.602</td><td>16.4</td></tr></tbody></table></div>
+
+<h2>3. Tiny chat models: tie groups</h2>
+<p>The four Tiny chat rows of the Overall Intelligence index, all at their makers' thinking-on settings. Paired
+bootstrap on the stored per-question outcomes: each part resamples its own clusters with the same draws for every
+model, at the index weights; a task and its renamed copy stay together, and the broken-question score is recomputed in
+each draw. All six pairs differ after Holm correction (p ≤ 0.0089), so each model is its own group.</p>
+<div class="wrap"><table><thead><tr><th>Group</th><th>Model (thinking on)</th><th>Overall Intelligence</th><th>Ahead of the next row by [95%]</th></tr></thead><tbody><tr><td>A</td><td>Qwen3.5-4B</td><td>85.50</td><td>+2.09 [0.50, 3.71]</td></tr><tr><td>B</td><td>MiniCPM5-2B</td><td>83.41</td><td>+2.78 [1.00, 4.54]</td></tr><tr><td>C</td><td>Granite 4.2 3B</td><td>80.63</td><td>+2.72 [0.89, 4.58]</td></tr><tr><td>D</td><td>LFM3-1.7B</td><td>77.91</td><td></td></tr></tbody></table></div>
+<p class="note">Source files: the Overall Intelligence, Science, Languages, thesis, Answer Check, Graphs and Tool Calling
+feeds of this site; per-question confidences come from the stored answers behind them.</p>
+</body></html>

@@ -4,7 +4,7 @@
    "bench": "reading-text",
    "title": "Reading · Turkish",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-08T17:16:43Z",
+   "updated": "2026-12-09T10:44:40Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 2,198 Turkish reading and grammar questions right (accuracy 100%)"
@@ -3092,10 +3092,10 @@
      "params_total": 8.47,
      "params_active": 1.69,
      "quantization": "BF16",
-     "score_0_100": 1.2170154686078245,
+     "score_0_100": 2.1838034576888052,
      "raw": {
       "metric": "accuracy",
-      "value": 0.2097361237488626,
+      "value": 0.21747042766151045,
       "questions": 2198,
       "options": 5
      },
@@ -3217,10 +3217,10 @@
      "params_total": 2.52,
      "params_active": 2.52,
      "quantization": "BF16",
-     "score_0_100": -18.005004549590538,
+     "score_0_100": -17.948134667879888,
      "raw": {
       "metric": "accuracy",
-      "value": 0.05595996360327571,
+      "value": 0.056414922656960874,
       "questions": 2198,
       "options": 5
      },
@@ -3237,7 +3237,7 @@
    "bench": "turkish-reading",
    "title": "Turkish Reading",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-08T17:16:43Z",
+   "updated": "2026-12-09T10:44:40Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 656 Turkish reading questions (units 1 to 6) right (accuracy 100%)"
@@ -6265,6 +6265,31 @@
      "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision Qwen/Qwen3.5-2B@15852e8), one question per request, plain answer line CEVAP: X (no answer schema); sampling min_p 0.0, presence_penalty 1.5, repetition_penalty 1.0, seed 0, temperature 1.0, top_k 20, top_p 0.95, thinking off; output cap 32,768"
     },
     {
+     "repo": "LiquidAI/LFM2.5-8B-A1B",
+     "commit": "dd83f5c",
+     "name": "LFM2.5-8B-A1B",
+     "tag": "default reasoning · chat",
+     "model_key": "lfm2.5-8b-a1b",
+     "maker": "Liquid AI",
+     "kind": "chat",
+     "params_total": 8.47,
+     "params_active": 1.69,
+     "quantization": "BF16",
+     "score_0_100": 7.583841463414634,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.2606707317073171,
+      "questions": 656,
+      "options": 5
+     },
+     "calibration_error": null,
+     "improvement_points": null,
+     "runs": [
+      "text:1288"
+     ],
+     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768"
+    },
+    {
      "repo": "knowledgator/gliclass-v4-edge",
      "commit": "885af1af8a07edf4ed34df83ca0d995ed8201283",
      "name": "GLiClass v4 Edge",
@@ -6288,31 +6313,6 @@
       "text:1046"
      ],
      "notes": "GLiClass server (our servers/gliclass_server.py: the card's gliclass pipeline and its System One mapping), self-hosted, BF16"
-    },
-    {
-     "repo": "LiquidAI/LFM2.5-8B-A1B",
-     "commit": "dd83f5c",
-     "name": "LFM2.5-8B-A1B",
-     "tag": "default reasoning · chat",
-     "model_key": "lfm2.5-8b-a1b",
-     "maker": "Liquid AI",
-     "kind": "chat",
-     "params_total": 8.47,
-     "params_active": 1.69,
-     "quantization": "BF16",
-     "score_0_100": 7.012195121951219,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.25609756097560976,
-      "questions": 656,
-      "options": 5
-     },
-     "calibration_error": null,
-     "improvement_points": null,
-     "runs": [
-      "text:1288"
-     ],
-     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768"
     },
     {
      "repo": "fastino/GLiDE-0.4B",
@@ -6450,10 +6450,10 @@
      "params_total": 2.52,
      "params_active": 2.52,
      "quantization": "BF16",
-     "score_0_100": -16.80640243902439,
+     "score_0_100": -16.615853658536587,
      "raw": {
       "metric": "accuracy",
-      "value": 0.06554878048780488,
+      "value": 0.06707317073170732,
       "questions": 656,
       "options": 5
      },
@@ -6470,7 +6470,7 @@
    "bench": "turkish-grammar",
    "title": "Turkish Grammar",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-08T17:16:43Z",
+   "updated": "2026-12-09T10:44:40Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 1,542 Turkish grammar questions (units 7 to 20) right (accuracy 100%)"
@@ -9548,6 +9548,31 @@
      "notes": "GLiDE server (Fastino's release code), self-hosted"
     },
     {
+     "repo": "LiquidAI/LFM2.5-8B-A1B",
+     "commit": "dd83f5c",
+     "name": "LFM2.5-8B-A1B",
+     "tag": "default reasoning · chat",
+     "model_key": "lfm2.5-8b-a1b",
+     "maker": "Liquid AI",
+     "kind": "chat",
+     "params_total": 8.47,
+     "params_active": 1.69,
+     "quantization": "BF16",
+     "score_0_100": -0.1134889753566827,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.19909208819714655,
+      "questions": 1542,
+      "options": 5
+     },
+     "calibration_error": null,
+     "improvement_points": null,
+     "runs": [
+      "text:1288"
+     ],
+     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768"
+    },
+    {
      "repo": "fastino/GLiNER2.5-multi-Decide",
      "commit": "a35a0cd",
      "name": "GLiNER2.5-multi-Decide",
@@ -9571,31 +9596,6 @@
       "text:135"
      ],
      "notes": "GLiNER2 server, self-hosted"
-    },
-    {
-     "repo": "LiquidAI/LFM2.5-8B-A1B",
-     "commit": "dd83f5c",
-     "name": "LFM2.5-8B-A1B",
-     "tag": "default reasoning · chat",
-     "model_key": "lfm2.5-8b-a1b",
-     "maker": "Liquid AI",
-     "kind": "chat",
-     "params_total": 8.47,
-     "params_active": 1.69,
-     "quantization": "BF16",
-     "score_0_100": -1.2483787289234785,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.19001297016861218,
-      "questions": 1542,
-      "options": 5
-     },
-     "calibration_error": null,
-     "improvement_points": null,
-     "runs": [
-      "text:1288"
-     ],
-     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768"
     },
     {
      "repo": "convaiinnovations/laya",
@@ -9703,7 +9703,7 @@
    "bench": "reading-english",
    "title": "Reading · English",
    "url": "https://zekiworks.github.io/analysis/decision-models/english/",
-   "updated": "2026-12-08T17:16:43Z",
+   "updated": "2026-12-09T10:44:40Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 547 kept reading questions, translated into English, right (accuracy 100%)"
@@ -12983,6 +12983,31 @@
      "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768; the kept reading questions in English"
     },
     {
+     "repo": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
+     "commit": "e5aab18",
+     "name": "Nemotron-Labs-Sigma-8B-instruct",
+     "tag": "reasoning off · chat",
+     "model_key": "nemotron-labs-sigma-8b-instruct",
+     "maker": "NVIDIA",
+     "kind": "chat",
+     "params_total": 8.49,
+     "params_active": 8.49,
+     "quantization": "BF16",
+     "score_0_100": 62.75137111517367,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.7020109689213894,
+      "questions": 547,
+      "options": 5
+     },
+     "calibration_error": null,
+     "improvement_points": null,
+     "runs": [
+      "english:1385"
+     ],
+     "notes": "our GPU (logic's server, the maker's Transformers code (generate, DDIM 32 steps per 32-token block) behind logic's sigma_server.py (sha256 32ef0aad; it loads the checkpoint's own schedule endpoints and lets '<|im_end|>' stop a reply) BF16, revision nvidia/Nemotron-Labs-Sigma-8B-instruct@e5aab18), one question per request, plain answer line ANSWER: X (no answer schema); sampling temperature 0.0; output cap 8,192; the kept reading questions in English"
+    },
+    {
      "repo": "fastino/GLiDE-2B",
      "commit": "00f122c",
      "name": "GLiDE 2B",
@@ -13186,6 +13211,31 @@
      "notes": "d1 server (Liquid's model code in Transformers, the model card's call), self-hosted, BF16; the kept reading questions in English"
     },
     {
+     "repo": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
+     "commit": "057a084",
+     "name": "Nemotron-Labs-Sigma-3B-instruct",
+     "tag": "reasoning off · chat",
+     "model_key": "nemotron-labs-sigma-3b-instruct",
+     "maker": "NVIDIA",
+     "kind": "chat",
+     "params_total": 3.83,
+     "params_active": 3.83,
+     "quantization": "BF16",
+     "score_0_100": 51.096892138939666,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.6087751371115173,
+      "questions": 547,
+      "options": 5
+     },
+     "calibration_error": null,
+     "improvement_points": null,
+     "runs": [
+      "english:1383"
+     ],
+     "notes": "our GPU (logic's server, the maker's Transformers code (generate, DDIM 32 steps per 32-token block) behind logic's sigma_server.py (sha256 32ef0aad; it loads the checkpoint's own schedule endpoints and lets '<|im_end|>' stop a reply) BF16, revision nvidia/Nemotron-Labs-Sigma-3B-instruct@057a084), one question per request, plain answer line ANSWER: X (no answer schema); sampling temperature 0.0; output cap 8,192; the kept reading questions in English"
+    },
+    {
      "repo": "fastino/GLiDE-0.8B",
      "commit": "9eacdee",
      "name": "GLiDE 0.8B",
@@ -13363,31 +13413,6 @@
      "notes": "GLiClass server (our servers/gliclass_server.py: the card's gliclass pipeline and its System One mapping), self-hosted, BF16; the kept reading questions in English"
     },
     {
-     "repo": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
-     "commit": "e5aab18",
-     "name": "Nemotron-Labs-Sigma-8B-instruct",
-     "tag": "default reasoning · chat",
-     "model_key": "nemotron-labs-sigma-8b-instruct",
-     "maker": "NVIDIA",
-     "kind": "chat",
-     "params_total": 8.49,
-     "params_active": 8.49,
-     "quantization": "BF16",
-     "score_0_100": 45.84095063985375,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.56672760511883,
-      "questions": 547,
-      "options": 5
-     },
-     "calibration_error": null,
-     "improvement_points": null,
-     "runs": [
-      "english:1385"
-     ],
-     "notes": "our GPU (logic's server, the maker's Transformers code (generate, DDIM 32 steps per 32-token block) behind logic's sigma_server.py (sha256 32ef0aad; it loads the checkpoint's own schedule endpoints and lets '<|im_end|>' stop a reply) BF16, revision nvidia/Nemotron-Labs-Sigma-8B-instruct@e5aab18), one question per request, plain answer line ANSWER: X (no answer schema); sampling temperature 0.0; output cap 8,192; the kept reading questions in English"
-    },
-    {
      "repo": null,
      "commit": null,
      "name": "Decider 1",
@@ -13411,31 +13436,6 @@
       "english:596"
      ],
      "notes": "meraGPT System One API; the kept reading questions in English"
-    },
-    {
-     "repo": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
-     "commit": "057a084",
-     "name": "Nemotron-Labs-Sigma-3B-instruct",
-     "tag": "default reasoning · chat",
-     "model_key": "nemotron-labs-sigma-3b-instruct",
-     "maker": "NVIDIA",
-     "kind": "chat",
-     "params_total": 3.83,
-     "params_active": 3.83,
-     "quantization": "BF16",
-     "score_0_100": 44.698354661791576,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.5575868372943327,
-      "questions": 547,
-      "options": 5
-     },
-     "calibration_error": null,
-     "improvement_points": null,
-     "runs": [
-      "english:1383"
-     ],
-     "notes": "our GPU (logic's server, the maker's Transformers code (generate, DDIM 32 steps per 32-token block) behind logic's sigma_server.py (sha256 32ef0aad; it loads the checkpoint's own schedule endpoints and lets '<|im_end|>' stop a reply) BF16, revision nvidia/Nemotron-Labs-Sigma-3B-instruct@057a084), one question per request, plain answer line ANSWER: X (no answer schema); sampling temperature 0.0; output cap 8,192; the kept reading questions in English"
     },
     {
      "repo": "KRAFTON/Raon-1-nano",

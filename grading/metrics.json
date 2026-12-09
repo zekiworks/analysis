@@ -1,9 +1,9 @@
 {
  "bench": "grading",
- "updated": "2026-12-08T16:38:45Z",
+ "updated": "2026-12-09T01:05:30Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "3a52386aae0a9c2dcdee0d3c97cb749bcb91ce4f62dd7802243a95e32504856a"
+  "sha256": "2e921be329898aadcd8b19c201aae19a12274a9fb1e702656d704f7afa9f68ee"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -21,7 +21,7 @@
   "recall": "of all gold pairs with that label, the share labelled so; an invalid reply counts as missed",
   "wrong_answer_recall": "recall_other: texts stating a conflicting answer that were flagged 'other'",
   "false_alarm_rate": "gold 'reference' or 'none' pairs labelled 'other', over false_alarm_pairs; invalid replies are not counted as correct rejections, so 1 - false_alarm_rate is not an accuracy; read it beside invalid",
-  "invalid": "replies without a usable label; for chat, no last matching ANSWER marker in the visible output under answer rule v2 (keyword in any letter case, option an uppercase A, B or C); counted wrong",
+  "invalid": "replies without a usable label; for chat, no valid answer marker ('ANSWER: X' or '\\boxed{X}', the last one counting) in the visible output under answer rule v3, or a reply cut off at the output limit; counted wrong",
   "measurement_gap": "present only where a run was interrupted and resumed: latency and gpu_seconds_per_1000 are then null, with the reason; scores are unaffected",
   "probabilities": "this run's records hold per-option probabilities for every pair; says nothing about other runs of the model; no confidence is derived for chat models; calibration_error stays in bench-scores.json",
   "decision_score": "Artificial Analysis's Decision Score: the mean over all pairs of 50 x (1 + c - (p - c)^2), p the probability the model gave its chosen label, c 1 if that label is right else 0 (100: sure and right; 0: sure and wrong); equals 50 x (1 + accuracy - chosen_answer_brier). Null for chat models (no probabilities) and for any run where a pair's p is missing or not in [0, 1], never over a subset",
@@ -2114,7 +2114,7 @@
    "invalid_per_seed": [
     10,
     8,
-    8
+    9
    ],
    "probabilities": false,
    "decision_score": null,
@@ -2186,14 +2186,14 @@
    "price_date": null,
    "gpu_seconds_per_1000": 189.1,
    "recall_reference": 0.9356,
-   "recall_other": 0.4944,
-   "recall_none": 0.8108,
-   "wrong_answer_recall": 0.4944,
-   "false_alarm_rate": 0.0364,
+   "recall_other": 0.4934,
+   "recall_none": 0.8104,
+   "wrong_answer_recall": 0.4934,
+   "false_alarm_rate": 0.0362,
    "invalid": null,
    "invalid_per_seed": [
     9,
-    4,
+    7,
     7
    ],
    "probabilities": false,
@@ -2638,13 +2638,13 @@
    "gpu_seconds_per_1000": 148.4,
    "recall_reference": 0.9441,
    "recall_other": 0.612,
-   "recall_none": 0.6145,
+   "recall_none": 0.614,
    "wrong_answer_recall": 0.612,
    "false_alarm_rate": 0.0764,
    "invalid": null,
    "invalid_per_seed": [
     20,
-    25,
+    26,
     15
    ],
    "probabilities": false,
@@ -3058,10 +3058,10 @@
    "recall_other": 0.3445,
    "recall_none": 0.6416,
    "wrong_answer_recall": 0.3445,
-   "false_alarm_rate": 0.0776,
+   "false_alarm_rate": 0.0774,
    "invalid": null,
    "invalid_per_seed": [
-    37,
+    38,
     45,
     43
    ],
@@ -3299,7 +3299,7 @@
    "invalid": null,
    "invalid_per_seed": [
     0,
-    1,
+    2,
     1
    ],
    "probabilities": false,
@@ -3412,7 +3412,7 @@
    "invalid_per_seed": [
     84,
     94,
-    99
+    100
    ],
    "probabilities": false,
    "decision_score": null,
@@ -3614,7 +3614,7 @@
    "recall_none": 0.0326,
    "wrong_answer_recall": 0.003,
    "false_alarm_rate": 0.0011,
-   "invalid": 1811,
+   "invalid": 1812,
    "probabilities": false,
    "decision_score": null,
    "chosen_answer_brier": null
@@ -3733,9 +3733,9 @@
    "false_alarm_rate": 0.0,
    "invalid": null,
    "invalid_per_seed": [
-    1942,
-    1948,
-    1944
+    1943,
+    1950,
+    1945
    ],
    "probabilities": false,
    "decision_score": null,

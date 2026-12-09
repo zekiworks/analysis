@@ -4,11 +4,15 @@ const dates=[]; // data/index.json's snapshots, its default first (init)
 // Backgammon (Ümit #19226/#19227: named 'Graphs', not 'bench'); the thesis reading benchmark's four domains after
 // Toolbench (Ümit #19126, logic #19128): Coding (data domain 'programming'), Medicine, Law, Finance.
 // Overall Intelligence first, in place of All benches: one score per model, no experiment menu (Ümit #21204/#21206)
-// Language exams after Science: the national exams' English, French and German questions (Ümit #21225/#21236)
-const sections=['Overall Intelligence','Reading & Grammar','Logic & Math','Graphs','Backgammon','Answer Check','Toolbench','Coding','Medicine','Law','Finance','Science','Language exams','Logic','Maths','Geometry',"Humanity's First Exam"];
+// One Languages tab (Ümit #27938): the national exams' English, French and German questions (Ümit #21225/#21236) are
+// shown inside Reading & Grammar, menu grouped English, French, German, Turkish. The snapshots keep their own section
+// 'Language exams' (record ids and History unchanged); languageRow moves them on load, and old links follow.
+const examSection='Language exams';
+const languageRow=r=>{if(r.section===examSection){r.examTrack=true;r.section='Reading & Grammar'}return r};
+const sections=['Overall Intelligence','Reading & Grammar','Logic & Math','Graphs','Backgammon','Answer Check','Toolbench','Coding','Medicine','Law','Finance','Science','Logic','Maths','Geometry',"Humanity's First Exam"];
 const thesisSections=['Coding','Medicine','Law','Finance'];
-const pages=['','decision-models/','logic/','','backgammon/','grading/','tool-calling/','','','','','science/results.json','languages/results.json','logic/logic/','logic/math/','science/results.json','science/results.json'];
-const initialTracks=['Overall Intelligence','English Reading','Logic','Main set','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Physics','English','Logic','Math','Geometry',"Humanity's First Exam (text)"];
+const pages=['','decision-models/','logic/','','backgammon/','grading/','tool-calling/','','','','','science/results.json','logic/logic/','logic/math/','science/results.json','science/results.json'];
+const initialTracks=['Overall Intelligence','English Reading','Logic','Main set','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Physics','Logic','Math','Geometry',"Humanity's First Exam (text)"];
 const subjectTabs=['Logic','Maths','Geometry',"Humanity's First Exam"];
 const hasSubjectSplit=()=>data.get(s.snapshot)?.some(r=>r.indexDefinition==='reading-thesis-finance-c');
 function visibleBenches(){
@@ -99,6 +103,7 @@ function fromURL(){
  for(const key of ['track','language','mode','status'])st[key]=legacyLabels[st[key]]||st[key];
  st.ids=uniq(params.getAll('pick').filter(x=>dates.includes(x.split(':')[0])&&/^[a-f\d]{14}$/.test(x.split(':')[1]||'')));
  if(st.ui!=='tr')st.ui='en';
+ if(st.section===examSection)st.section='Reading & Grammar';  // links from before the one Languages tab
  if(!sections.includes(st.section))st.section=sections[0];
  if(!dates.includes(st.snapshot))st.snapshot=dates[0];
  if(!['results','compare','drafts'].includes(st.view))st.view='results';
@@ -379,7 +384,7 @@ const thesisMethods={
  Finance:thesisMethod({name:'Finance',docs:'finance documents',n:112,writers:'Opus 50, Neon 35, Astra 27',steps:[62,39,29,15],removed:[23,15],opusBoth:7,models:'ten',
   kept:['62 of 112 rewrites (Sol 19, Opus 18, Neon 13, Astra 12)','39 of 62 (Astra 12, Opus 11, Sol 10, Neon 6)','29 of 39 (Sol 9, Astra 9, Opus 8, Neon 3)','15 of 29 (Sol 6, Opus 3, Astra 3, Neon 3)'],
   orig:'112 of 112',drop1:'5 to 14 (8 to 23 percentage points)',drop2:'4 to 9',drop3:'8 to 15',drop4:'3 to 8'})};
-const ownMethods={'Overall Intelligence':()=>hasSubjectSplit()?weightedIndexMethod:[['What this measures',trackAbout['Overall Intelligence']]],'Language exams':()=>[['What this measures',trackAbout['Language exams']]],Graphs:()=>graphsMethod,Science:()=>hasSubjectSplit()?subjectMethodRows():scienceMethod(),...Object.fromEntries(subjectTabs.map(t=>[t,subjectMethodRows])),...Object.fromEntries(thesisSections.map(t=>[t,()=>thesisMethods[t]||[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
+const ownMethods={'Overall Intelligence':()=>hasSubjectSplit()?weightedIndexMethod:[['What this measures',trackAbout['Overall Intelligence']]],Graphs:()=>graphsMethod,Science:()=>hasSubjectSplit()?subjectMethodRows():scienceMethod(),...Object.fromEntries(subjectTabs.map(t=>[t,subjectMethodRows])),...Object.fromEntries(thesisSections.map(t=>[t,()=>thesisMethods[t]||[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
 const methodExtras={
  // grading #19933 and the audit of 30 Nov: what Grading's score is
  'Answer Check':[['Grading','Each model labels 2,069 triples (a machine-written English summary, a question and the reference answer) with one of three labels: the summary states the reference answer, gives a conflicting answer, or gives no answer. It is classification accuracy, not the model answering the question. The score is signed: 100 = every label right, 0 = chance, below 0 = worse than chance; Accuracy is the plain share of right labels. Invalid replies (no readable label) are counted apart from the \u2018no answer\u2019 label. Consistency is a separate experiment: the same pairs asked again in 5 request forms.']],
@@ -397,15 +402,20 @@ function resultNote(f){
  // its bench's Method tab, opened at the chosen experiment (Ümit #19853, #19865)
  const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m, sciKey=['Science',...subjectTabs].includes(s.section)?(f?.chosen||'').replace(/ \(Turkish\)$/,'').replace(/^Logic \(50 problems\)$/,'Logic'):'';
  const methodPanel=['Method','Methodology'].find(p=>panelNames().includes(p));
- const what=s.section==='Toolbench'&&['Results','Tool choice (decision models)'].includes(f?.chosen)?'<p class="whatLink"><a href="/analysis/tool-calling/#method">'+safe(tr('What this measures →'))+'</a></p>'
+ // the national exams' language questions sit in the Languages tab, whose Method page is Reading's: their own note here
+ const what=f?.rows?.some(r=>r.examTrack)?'<div class="notice neutral">'+safe(tr(trackAbout['Language exams']))+'</div>'
+  :s.section==='Toolbench'&&['Results','Tool choice (decision models)'].includes(f?.chosen)?'<p class="whatLink"><a href="/analysis/tool-calling/#method">'+safe(tr('What this measures →'))+'</a></p>'
   :methodPanel?'<p class="whatLink"><button data-panel="'+methodPanel+'" data-anchor="'+safe(sciKey||f?.chosen||'')+'">'+safe(tr('What this measures →'))+'</button></p>':'';
+ // the confidence-weighted index, the thesis confidence table and the tie groups, on a page of their own (Ümit #27919);
+ // the index itself is the previous formula until the per-band score on the hard sets is ready (Ümit #28333)
+ const scored=s.section==='Overall Intelligence'?'<div class="notice neutral">'+safe(tr('Previous formula, on our earlier and easier sets'))+'</div><p class="whatLink"><a href="/analysis/overall-intelligence/confidence/">'+safe(tr('Confidence-weighted scores and tie groups →'))+'</a></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Open latest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
  const from=uniq((f?.rows||[]).map(r=>r.carriedFrom).filter(Boolean));
  // a thesis domain without scores has one compact panel (pendingPanel) holding its status and Method link
  if(pendingOnly(f))return old;
- return what+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
+ return what+scored+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
 }
 function pendingOnly(f){return thesisSections.includes(s.section)&&!f?.base.length}
 // Coding, Medicine, Law and Finance before their first scores (audit 30 Nov): no table controls or empty table, one
@@ -559,10 +569,10 @@ function headingActions(){return '<div class="actions">'+(s.section==='Backgammo
 function versionURL(){const p=new URLSearchParams(serialize());p.set('snapshot',s.snapshot);return location.origin+location.pathname+'?'+p}
 // long experiment menus in groups (audit 30 Nov: Languages had 42 entries, Science 57); every track stays its own option
 const trackGroups={
- 'Reading & Grammar':[['Vision & page input',/^Page input/],['Repeat runs',/^(Page repeat|Repeat runs)/],['English reading',/^English/],['Turkish reading & grammar',/^Turkish/],['Other',/./]],
+ 'Reading & Grammar':[['Vision & page input',/^Page input/],['Repeat runs',/^(Page repeat|Repeat runs)/],['English',/^English|· English$/],['French',/^French/],['German',/^German/],['Turkish',/^Turkish|· Turkish$/],['Other',/./]],
  'Logic & Math':[['Vision',/^Vision ·/],['Logic and Math',/^Logic and Math$/],['Logic',/^Logic$/],['Math',/^Math$/],['Other',/./]],
  Science:[["Humanity's First Exam",/^Humanity's First Exam/],['Maths',/^(Earlier set: )?(maths|advanced maths)/i],['Physics',/^(Earlier set: )?physics/i],['Chemistry',/^Chemistry/],['Biology',/^Biology/],['Geometry',/^Geometry/],['Logic',/^Logic/],['Other',/./]]};
-const groupOrder={'Reading & Grammar':['English reading','Turkish reading & grammar','Vision & page input','Repeat runs','Other'],'Logic & Math':['Logic','Math','Logic and Math','Vision','Other'],Science:['Maths','Physics','Chemistry','Biology','Geometry','Logic',"Humanity's First Exam",'Other']};
+const groupOrder={'Reading & Grammar':['English','French','German','Turkish','Vision & page input','Repeat runs','Other'],'Logic & Math':['Logic','Math','Logic and Math','Vision','Other'],Science:['Maths','Physics','Chemistry','Biology','Geometry','Logic',"Humanity's First Exam",'Other']};
 function trackOptions(list,chosen){
  const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
  const option=t=>'<option value="'+safe(t)+'"'+(t===chosen?' selected':'')+'>'+safe(trackLabel(t))+'</option>';
@@ -596,7 +606,7 @@ function resultSurface(f){
  const rows=f.rows.slice((s.page-1)*pageSize,s.page*pageSize);
  const one=rows.find(r=>metric(r)[1]!==null)||rows[0];
  const measure=one?metric(one)[0]:'Outcome';
- const popular={'Overall Intelligence':['Overall Intelligence'],'Language exams':['English','French','German','English: spot the broken questions','French: spot the broken questions','German: spot the broken questions'],'Reading & Grammar':['English Reading','English abstention option','Dated facts · Parallel','Web grounding · English','d1-2B serving engines','Turkish Reading & Grammar','Turkish Reading','Turkish Grammar'], 'Logic & Math':['Logic','Math','Logic and Math'],Graphs:['Main set','Main set, sample of 1,000','Hard set'],Backgammon:['Risk judgement ranking','League 1','League 2','League 3'], Toolbench:['Results','Finance choice A: which tool first','Finance choice B: step by step','Finance choice C: harder step by step','Tool choice (decision models)'], Science:['Maths','Physics','Advanced maths','Chemistry','Biology','Geometry','Logic','Maths: write the number, no options','Physics: write the number, no options','Chemistry: write the number, no options','Biology: write the number, no options','Geometry: write the number, no options','Logic: write the number, no options','Maths: spot the broken questions','Physics: spot the broken questions','Chemistry: spot the broken questions','Biology: spot the broken questions','Geometry: spot the broken questions','Logic: spot the broken questions','Maths (Turkish)','Physics (Turkish)','Advanced maths (Turkish)','Chemistry (Turkish)','Biology (Turkish)','Geometry (Turkish)','Logic (Turkish)','Maths: write the number, no options (Turkish)','Physics: write the number, no options (Turkish)','Chemistry: write the number, no options (Turkish)','Biology: write the number, no options (Turkish)','Geometry: write the number, no options (Turkish)','Logic: write the number, no options (Turkish)','Maths: spot the broken questions (Turkish)','Physics: spot the broken questions (Turkish)','Chemistry: spot the broken questions (Turkish)','Biology: spot the broken questions (Turkish)','Geometry: spot the broken questions (Turkish)','Logic: spot the broken questions (Turkish)']};
+ const popular={'Overall Intelligence':['Overall Intelligence'],'Reading & Grammar':['English Reading','English abstention option','Dated facts · Parallel','Web grounding · English','English','English: spot the broken questions','French','French: spot the broken questions','German','German: spot the broken questions','d1-2B serving engines','Turkish Reading & Grammar','Turkish Reading','Turkish Grammar'], 'Logic & Math':['Logic','Math','Logic and Math'],Graphs:['Main set','Main set, sample of 1,000','Hard set'],Backgammon:['Risk judgement ranking','League 1','League 2','League 3'], Toolbench:['Results','Finance choice A: which tool first','Finance choice B: step by step','Finance choice C: harder step by step','Tool choice (decision models)'], Science:['Maths','Physics','Advanced maths','Chemistry','Biology','Geometry','Logic','Maths: write the number, no options','Physics: write the number, no options','Chemistry: write the number, no options','Biology: write the number, no options','Geometry: write the number, no options','Logic: write the number, no options','Maths: spot the broken questions','Physics: spot the broken questions','Chemistry: spot the broken questions','Biology: spot the broken questions','Geometry: spot the broken questions','Logic: spot the broken questions','Maths (Turkish)','Physics (Turkish)','Advanced maths (Turkish)','Chemistry (Turkish)','Biology (Turkish)','Geometry (Turkish)','Logic (Turkish)','Maths: write the number, no options (Turkish)','Physics: write the number, no options (Turkish)','Chemistry: write the number, no options (Turkish)','Biology: write the number, no options (Turkish)','Geometry: write the number, no options (Turkish)','Logic: write the number, no options (Turkish)','Maths: spot the broken questions (Turkish)','Physics: spot the broken questions (Turkish)','Chemistry: spot the broken questions (Turkish)','Biology: spot the broken questions (Turkish)','Geometry: spot the broken questions (Turkish)','Logic: spot the broken questions (Turkish)']};
  const visibleTracks=(['Learning','Learning pilot','Vision'].includes(s.panel)?f.tracks:popular[s.section]||[]).filter(t=>f.tracks.includes(t));
  // Backgammon as its own page has it (Ümit #11706, #11710): Risk judgement and Learning first, the leagues after;
  // Learning is its own panel, so its tab switches panels and the others come back to Results.
@@ -1486,7 +1496,7 @@ function chooseTheme(theme){
 }
 const loading=new Map();
 function loadSnapshot(day){
- if(!loading.has(day))loading.set(day,(async()=>{const res=await fetch('data/'+day+'.json');if(!res.ok)throw Error(day);const json=await res.json();const views=await fetch('data/views/'+day+'.json');if(views.ok)guides.set(day,await views.json());sourceViews.set(day,json.sourceViews||{});commits.set(day,json.commit);json.rows.forEach(r=>records.set(r.id,r));data.set(day,json.rows)})().catch(e=>{loading.delete(day);throw e})); // a failed load can be tried again
+ if(!loading.has(day))loading.set(day,(async()=>{const res=await fetch('data/'+day+'.json');if(!res.ok)throw Error(day);const json=await res.json();const views=await fetch('data/views/'+day+'.json');if(views.ok)guides.set(day,await views.json());sourceViews.set(day,json.sourceViews||{});commits.set(day,json.commit);json.rows.forEach(r=>records.set(r.id,languageRow(r)));data.set(day,json.rows)})().catch(e=>{loading.delete(day);throw e})); // a failed load can be tried again
  return loading.get(day);
 }
 async function init(){

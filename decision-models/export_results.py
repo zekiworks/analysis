@@ -1787,6 +1787,14 @@ def upper_bound_cost(record: dict[str, Any]) -> bool:
     return record.get("perplexity_mode") == "web_grounding" and bool((record.get("price") or {}).get("per_request"))
 
 
+# The thinking setting a server applies when a request sends none, where the runner recorded 'default': (provider,
+# model) -> setting. Logic's sigma_server.py reads chat_template_kwargs.enable_thinking with false as its default.
+SERVER_DEFAULT_THINKING: dict[tuple[str, str], str] = {
+    ("vllm-plain", "nemotron-labs-sigma-3b"): "off",
+    ("vllm-plain", "nemotron-labs-sigma-8b"): "off",
+}
+
+
 # Finished runs whose publication is held; the export leaves them out, with their answers, until the hold is lifted.
 HELD_RUNS: dict[int, str] = {
     312: "Gemini 4 Argon (high), after the retry of its 9 cut requests: held by Ümit on 28 October 2026 until approval",
@@ -5446,6 +5454,11 @@ def main() -> int:
         text = args.report.read_text(encoding="utf-8")
         analysis = ANALYSIS_PATTERN.search(text)
         records = [json.loads(match.group(1)) for match in RESULT_PATTERN.finditer(text)]
+        # Runs that sent no thinking switch take the server's default, recorded as 'default'. Logic's sigma_server.py
+        # defaults enable_thinking to false, so the Nemotron-Labs-Sigma runs ran with thinking off (Ümit #28227).
+        for record in records:
+            if (record.get("provider"), record["model"]) in SERVER_DEFAULT_THINKING and record["thinking"] == "default":
+                record["thinking"] = SERVER_DEFAULT_THINKING[(record.get("provider"), record["model"])]
         # The runs with the "I don't know" option enter only their own section, `dont_know` (full-bank runs in
         # Turkish), the runs in English only theirs, `english_reading`, and the runs with the option in English and
         # their Turkish counterparts on the kept questions only `english_reading.dont_know`. The option-word check's runs
