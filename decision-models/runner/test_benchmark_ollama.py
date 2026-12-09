@@ -86,6 +86,8 @@ from benchmark_ollama import (
     regrade,
     reread_plain_run,
     rescue_runs,
+    run_prompt_version,
+    decision_instructions,
     replace_key_text,
     run_label,
     run_metrics,
@@ -171,6 +173,19 @@ class EnglishOnlyTests(unittest.TestCase):
         # Reading stored runs needs no English file.
         with mock.patch("sys.argv", ["benchmark_ollama.py", "--refresh-report"]):
             self.assertTrue(parse_args().refresh_report)
+
+    def test_neutral_instructions_name_no_language_and_are_their_own_prompt(self) -> None:
+        # Ümit #28080: the French and German exam questions under English instructions; "this English multiple-choice
+        # question" would be wrong there.
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "subq", *ENGLISH, "--neutral-instructions"]):
+            args = parse_args()
+        self.assertEqual(decision_instructions(args), "Which option is the correct answer to this multiple-choice question?")
+        self.assertNotEqual(run_prompt_version("subq", True, False, None, neutral=True), run_prompt_version("subq", True, False, None))
+        for extra in ([], ["--dont-know"]):  # needs --english, a System One provider and no "I don't know"
+            argv = ["benchmark_ollama.py", "m", "--provider", "subq", "--neutral-instructions", *extra]
+            argv += ENGLISH if extra else []
+            with self.subTest(extra=extra), mock.patch("sys.argv", argv), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+                parse_args()
 
 
 class NewerBankTests(unittest.TestCase):

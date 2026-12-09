@@ -1296,6 +1296,14 @@ ENGLISH_DONT_KNOW_REWORDED_PROMPTS = {
 ENGLISH_DONT_KNOW_REWORDED_PROMPT_VERSION = hashlib.sha256(
     json.dumps(ENGLISH_DONT_KNOW_REWORDED_PROMPTS, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 ).hexdigest()[:12]
+# English instructions that name no question language (--neutral-instructions; Ümit #28080, logic #27970): for questions
+# in another language asked under English instructions (the French and German exam questions), where "this English
+# multiple-choice question" would be wrong. Everything else as the English reading prompts; its own prompt version.
+ENGLISH_NEUTRAL_INSTRUCTIONS = JEV_INSTRUCTIONS.replace("Turkish ", "")
+ENGLISH_NEUTRAL_PROMPTS = {**ENGLISH_PROMPTS, "system_one_instructions": ENGLISH_NEUTRAL_INSTRUCTIONS}
+ENGLISH_NEUTRAL_PROMPT_VERSION = hashlib.sha256(
+    json.dumps(ENGLISH_NEUTRAL_PROMPTS, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+).hexdigest()[:12]
 
 
 @dataclass(frozen=True)
@@ -1434,10 +1442,11 @@ def chat_prompts(english: bool, dont_know: bool) -> ChatPrompts:
     return DONT_KNOW_CHAT if dont_know else TURKISH_CHAT
 
 
-def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_word: str | None) -> str:
+def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_word: str | None,
+                       neutral: bool = False) -> str:
     """The prompt version a run records: of the plain answer line (vllm-plain), the decision models' prompts (System One
     providers and vllm-yes-no) or the chat models', in English (--english) or Turkish, with or without "I don't know"
-    (and its option word)."""
+    (and its option word); a decision run's English instructions naming no language (`neutral`) have their own."""
     if provider == "vllm-plain":
         return PLAIN_PROMPT_VERSIONS[plain_variant(english, dont_know)]
     decision = provider in DECISION_PROVIDERS
@@ -1446,6 +1455,8 @@ def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_
             return ENGLISH_DONT_KNOW_REWORDED_PROMPT_VERSION
         if dont_know:
             return ENGLISH_DONT_KNOW_PROMPT_VERSION if decision else ENGLISH_DONT_KNOW_CHAT_PROMPT_VERSION
+        if neutral:
+            return ENGLISH_NEUTRAL_PROMPT_VERSION
         return ENGLISH_PROMPT_VERSION if decision else ENGLISH_CHAT_PROMPT_VERSION
     if dont_know_word == "english":
         return DONT_KNOW_WORD_PROMPT_VERSION
@@ -1891,6 +1902,13 @@ def parse_args() -> argparse.Namespace:
         "for each question and adds its results to the state as evidence (default: none, the state alone)",
     )
     parser.add_argument(
+        "--neutral-instructions",
+        action="store_true",
+        help="with --english on a decision provider: instructions that name no question language ('this multiple-choice "
+        "question'), for questions in another language asked under English instructions (French, German); its own prompt "
+        "version and run",
+    )
+    parser.add_argument(
         "--vllm-url",
         default=DEFAULT_VLLM_URL,
         help=f"vLLM server base URL for --provider {', '.join(VLLM_PROVIDERS)} (default: {DEFAULT_VLLM_URL})",
@@ -2223,6 +2241,8 @@ def parse_args() -> argparse.Namespace:
         parser.error(f"--provider {args.provider} sends one question per request; use --batch-size 1")
     if args.dont_know and args.provider == "vllm-yes-no":
         parser.error("--dont-know is not supported by --provider vllm-yes-no")
+    if args.neutral_instructions and (args.english is None or args.provider not in SYSTEM_ONE_PROVIDERS or args.dont_know):
+        parser.error("--neutral-instructions needs --english, a System One provider and no --dont-know")
     if args.request_params is not None:
         if args.provider != "vllm-plain":
             parser.error("--request-params is only supported by --provider vllm-plain")
@@ -3169,6 +3189,7 @@ def start_run(
     rerun: str | None = None,
     perplexity_mode: str | None = None,
     request_params: str | None = None,
+    neutral: bool = False,
 ) -> RunIdentity:
     """Create or resume the run of these settings. `seed` is None only for a vllm-plain run that sends none;
     `request_params` is a vllm-plain run's --request-params as sorted compact JSON (plain_params_text)."""
@@ -3213,6 +3234,9 @@ def start_run(
     if perplexity_mode is not None:
         # A grounded run never resumes one answered from the state alone, nor the other way round.
         identity_config["perplexity_mode"] = perplexity_mode
+    if neutral:
+        # English instructions naming no question language: another prompt, another run.
+        identity_config["neutral_instructions"] = True
     if request_params is not None:
         # vllm-plain: other request settings are another run.
         identity_config["request_params"] = request_params
@@ -3223,7 +3247,7 @@ def start_run(
     )
     run_key = hashlib.sha256(identity.encode()).hexdigest()
     now = utc_now()
-    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word)
+    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word, neutral)
     existing = connection.execute("SELECT prompt_version FROM runs WHERE run_key=?", (run_key,)).fetchone()
     if existing is not None and not restart and existing["prompt_version"] not in (None, prompt_version):
         raise ValueError(
@@ -5627,13 +5651,15 @@ def rescue_settings(run: sqlite3.Row, timeout: float, re_ask: bool = True) -> tu
     if re_ask and not english:
         raise ValueError(f"run {run['id']}: cannot re-ask its replies: it was asked with the Turkish instructions, and runs "
                          "are asked only in English now")
-    version = run_prompt_version(provider, english, dont_know, run["dont_know_word"])
+    neutral = run["prompt_version"] == ENGLISH_NEUTRAL_PROMPT_VERSION
+    version = run_prompt_version(provider, english, dont_know, run["dont_know_word"], neutral)
     if re_ask and run["prompt_version"] != version:
         raise ValueError(f"run {run['id']}: cannot re-ask its empty replies: asked with prompt version "
                          f"{run['prompt_version']}, but this runner sends {version}")
     settings = argparse.Namespace(
         provider=provider, model=run["model"], timeout=timeout, seed=run["seed"],
         english=Path(run["english"]) if english else None, dont_know=dont_know, dont_know_word=run["dont_know_word"] or "turkish",
+        neutral_instructions=neutral,
     )
     if provider == "openrouter-chat":
         vars(settings).update(openrouter_pin(run["ollama_url"]), openrouter_reasoning=run["thinking_mode"])
@@ -5956,6 +5982,8 @@ def reread_plain_run(connection: sqlite3.Connection, run_id: int, dry_run: bool)
 def decision_instructions(args: argparse.Namespace) -> str:
     """The instructions the decision-model requests carry (System One `choice` and Open-Jev's yes/no prompt)."""
     if args.english is not None:
+        if getattr(args, "neutral_instructions", False):
+            return ENGLISH_NEUTRAL_INSTRUCTIONS
         if args.dont_know and getattr(args, "dont_know_word", None) == "reworded":
             return ENGLISH_DONT_KNOW_REWORDED_INSTRUCTIONS
         return ENGLISH_DONT_KNOW_INSTRUCTIONS if args.dont_know else ENGLISH_INSTRUCTIONS
@@ -8457,6 +8485,7 @@ def main() -> int:
             rerun=args.rerun,
             perplexity_mode=args.perplexity_mode,
             request_params=plain_params_text(args.request_params) if args.provider == "vllm-plain" else None,
+            neutral=args.neutral_instructions,
         )
         if args.log_verbose:
             verbose_log, log_path = open_verbose_log(args.model)
