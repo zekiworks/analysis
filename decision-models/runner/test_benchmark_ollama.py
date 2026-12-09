@@ -188,6 +188,29 @@ class EnglishOnlyTests(unittest.TestCase):
                 parse_args()
 
 
+class DecisionInputSettlementTests(unittest.TestCase):
+    # Ümit #28080: a text Decisions API that reports no usage.cost but its billed input count is settled at that count
+    # times the price, so a shared cap counts what is billed rather than every request's whole worst case.
+    def test_billed_input_settles_below_the_worst_case_and_missing_usage_keeps_it(self) -> None:
+        import benchmark_ollama as b
+        with tempfile.TemporaryDirectory() as folder:
+            price = b.Price("synthetic test fixture", "local", "2026-12-09", input=0.1)
+            guard = b.SpendGuard(Path(folder) / "ledger.jsonl", 1.0, price, decision_input="input_tokens")
+            first = guard.reserve(4000, 0)
+            guard.settle(first, {"usage": {"input_tokens": 900}})
+            second = guard.reserve(4000, 0)
+            guard.settle(second, {"answers": {}})
+            lines = [json.loads(line) for line in (Path(folder) / "ledger.jsonl").read_text().splitlines()]
+            settled = [line for line in lines if line["t"] == "settle"]
+            self.assertAlmostEqual(settled[0]["charged"], 900 * 0.1 / 1_000_000)
+            self.assertEqual(settled[0]["billed_input_tokens"], 900)
+            self.assertAlmostEqual(settled[1]["charged"], second[1])  # no usage: the whole worst case
+            self.assertAlmostEqual(b.SpendGuard.exposure(lines), 900 * 0.1 / 1_000_000 + second[1])
+            with self.assertRaises(ValueError):  # only an input-only billed price
+                b.SpendGuard(Path(folder) / "other.jsonl", 1.0, b.Price("x", "local", "2026-12-09", input=0.1, output=1.0),
+                             decision_input="input_tokens")
+
+
 class NewerBankTests(unittest.TestCase):
     # logic #27874/#27876: the report read only the old `questions(id, printed_number, passage_id)` layout and failed
     # after the last answer on every bank that has only the benchmark_questions view

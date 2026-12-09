@@ -1508,6 +1508,16 @@ SUBQ_CHAT_MAX_TOKENS = 32768
 # charged and the ledger is halted, so nothing more is sent from that share (a corrected price needs a new ledger whose
 # cap is what is left of the share). Stored answers are never asked again, so a resumed run or the retained answers of
 # a first (calibration) run count once, in the ledger.
+# Text Decisions APIs that report no usage.cost but their billed input total, under these maker-specific fields: a
+# request is settled at that count times the list price, not at its whole worst case (the 26719 runner, Zeki-reviewed;
+# ported for Ümit #28080's capped English reruns).
+DECISION_INPUT_USAGE = {
+    "gemini-decisions": "total_input_tokens",
+    "jev": "input_tokens",
+    "liquid": "input_tokens",
+    "nace": "input_tokens",
+    "subq": "input_tokens",
+}
 SPEND_INPUT_MARGIN = 1024
 
 
@@ -1533,7 +1543,7 @@ class SpendGuard:
     file lock (processes) and a mutex (threads), each line flushed to disk before the request is sent. Every line read
     back is checked: a cut line (a crash while writing) is left behind on its own line and never joined to the next."""
 
-    def __init__(self, ledger: Path, cap_usd: float, price: Price) -> None:
+    def __init__(self, ledger: Path, cap_usd: float, price: Price, *, decision_input: str | None = None) -> None:
         if money(cap_usd) is None or cap_usd <= 0:
             raise ValueError(f"a spending cap must be a finite amount above 0, not {cap_usd!r}")
         for name, rate in price.rates().items():
@@ -1542,6 +1552,9 @@ class SpendGuard:
         if money(price.per_request) is None:
             raise ValueError(f"the price's per-request charge must be a finite amount of at least 0")
         self.ledger, self.cap, self.price = ledger, float(cap_usd), price
+        if decision_input is not None and (price.output or price.applies_to != "billed"):
+            raise ValueError("billed decision input accounting requires an input-only billed price")
+        self.decision_input = decision_input
         self._mutex = threading.Lock()
         self._tag = threading.local()
         with self._locked() as lines:
@@ -1554,7 +1567,8 @@ class SpendGuard:
 
     def bound(self, request_bytes: int, max_tokens: int) -> float:
         """A request's worst-case cost in USD (see SPEND_INPUT_MARGIN)."""
-        bound = ((request_bytes + SPEND_INPUT_MARGIN) * self.price.input + max_tokens * self.price.output) / 1_000_000 \
+        input_bound = request_bytes + SPEND_INPUT_MARGIN + self.price.extra_input_per_request
+        bound = (input_bound * self.price.input + max_tokens * self.price.output) / 1_000_000 \
             + self.price.per_request
         if money(bound) is None:
             raise ValueError(f"a request's worst case must be a finite amount of at least 0, not {bound!r}")
@@ -1610,20 +1624,27 @@ class SpendGuard:
         return ticket, bound
 
     def settle(self, ticket: tuple[str, float], result: Any) -> None:
-        """Settle a reservation at the reply's reported usage.cost when it is a finite amount of at least 0, else (no
-        reply, no or invalid cost) at its whole worst case. A cost above the worst case is kept, and that settlement halts
-        the ledger (halted)."""
+        """Settle a reservation at the reply's reported usage.cost when it is a finite amount of at least 0; else, for a
+        text Decisions API in DECISION_INPUT_USAGE, at its reported billed input count times the price; else (no reply,
+        no or invalid usage) at its whole worst case. A charge above the worst case is kept, and that settlement halts the
+        ledger (halted)."""
         ticket_id, bound = ticket
         usage = result.get("usage") if isinstance(result, dict) else None
         raw = usage.get("cost") if isinstance(usage, dict) else None
         reported = money(raw)
-        charged = bound if reported is None else reported
+        tokens = usage.get(self.decision_input) if self.decision_input and isinstance(usage, dict) and raw is None else None
+        billed_input = tokens if type(tokens) is int and tokens > 0 else None
+        charged = reported
+        if charged is None and billed_input is not None:
+            charged = self.price.cost({"input_tokens": billed_input}, requests=1)
+        if charged is None:
+            charged = bound
         with self._locked():
             self._append({"t": "settle", "id": ticket_id, "charged": charged,
                           "reported": reported if reported is not None else (None if raw is None else repr(raw)),
-                          "at": time.time()})
-        if reported is not None and reported > bound:
-            print(f"error: a request cost ${reported:.6f}, above its worst case ${bound:.6f}: the price is wrong; "
+                          "billed_input_tokens": billed_input, "at": time.time()})
+        if charged > bound:
+            print(f"error: a request cost ${charged:.6f}, above its worst case ${bound:.6f}: the price is wrong; "
                   "this ledger sends nothing more", file=sys.stderr)
 
     def empty_state(self, key: str) -> tuple[Any | None, bool, Any | None]:
@@ -8310,7 +8331,8 @@ def main() -> int:
         if price is None:
             print(f"error: no list price for {args.provider} {args.model}: a capped run needs one in PRICES", file=sys.stderr)
             return 2
-        SPEND_GUARD = SpendGuard(args.spend_ledger.resolve(), args.spend_cap_usd, price)
+        SPEND_GUARD = SpendGuard(args.spend_ledger.resolve(), args.spend_cap_usd, price,
+                                 decision_input=DECISION_INPUT_USAGE.get(args.provider))
     result_connection: sqlite3.Connection | None = None
     identity: RunIdentity | None = None
     verbose_log: TextIO | None = None
