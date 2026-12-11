@@ -408,7 +408,7 @@ function resultNote(f){
   :methodPanel?'<p class="whatLink"><button data-panel="'+methodPanel+'" data-anchor="'+safe(sciKey||f?.chosen||'')+'">'+safe(tr('What this measures →'))+'</button></p>':'';
  // the confidence-weighted index, the thesis confidence table and the tie groups, on a page of their own (Ümit #27919);
  // the index itself is the previous formula until the per-band score on the hard sets is ready (Ümit #28333)
- const scored=s.section==='Overall Intelligence'?'<div class="notice neutral">'+safe(tr('Previous formula, on our earlier and easier sets'))+'</div><p class="whatLink"><a href="/analysis/overall-intelligence/confidence/">'+safe(tr('Confidence-weighted scores and tie groups →'))+'</a></p><p class="whatLink"><a href="/analysis/overall-intelligence/small-models/">'+safe(tr('LFM3-1.7B and the small open models on harder Science →'))+'</a></p>':'';
+ const scored=s.section==='Overall Intelligence'?'<div class="notice neutral">'+safe(tr('Previous formula, on our earlier and easier sets'))+'</div><p class="whatLink"><a href="/analysis/overall-intelligence/confidence/">'+safe(tr('Confidence-weighted scores and tie groups →'))+'</a></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Open latest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
