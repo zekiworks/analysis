@@ -510,7 +510,8 @@ PRICES: dict[tuple[str, str], Price] = {
     ("liquid", "d1.3"): Price("Liquid AI's d1.3 price", "https://docs.liquid.ai/lfm/models/d1#models", "2026-12-12", 0.02),
     # Solon 1.0 (Ümit #29344-#29348): Sciforium's own pages list no price yet; Artificial Analysis lists $0.021 per
     # million input tokens (its Decision Index post, 12 December 2026). The probe's billed cost checks it before a run.
-    ("sciforium", "Sciforium/Solon-1.0"): Price(
+    # Sciforium names a model by its deployment: "/deployments/serverless/<model>" (its API refuses the bare ID).
+    ("sciforium", "/deployments/serverless/Sciforium/Solon-1.0"): Price(
         "Artificial Analysis's listed Solon 1.0 price (Sciforium's pages do not list it yet)",
         "https://x.com/ArtificialAnlys/status/2131582854975160639",
         "2026-12-12",
