@@ -84,6 +84,7 @@ from benchmark_ollama import (
     plain_prompt,
     probability_problems,
     regrade,
+    plain_answer,
     reread_plain_run,
     rescue_runs,
     run_prompt_version,
@@ -2132,6 +2133,19 @@ class PlainAnswerLineTests(unittest.TestCase):
             "(X = A, B, C, D or E).\n\nBody?\n\nOptions:\nA. option A\nB. option B\nC. option C\nD. option D\nE. option E")}],
             **self.PARAMS})
         self.assertEqual(record, {"response": self.reply("ANSWER: B"), "answers": {"7": {"answer": "B"}}})
+
+    def test_a_bare_option_letter_on_the_last_line_is_read_only_without_a_marker(self) -> None:
+        # Ümit #29427: an option letter alone on the last non-empty line counts when no ANSWER/CEVAP line or \boxed{X}
+        # names an option; anything else on that line, a lower-case letter, a letter outside the options or a cut-off
+        # reply gives no answer, and a valid marker anywhere still decides.
+        labels = list("ABCDE")
+        read = lambda content, finish="stop": plain_answer(self.reply(content, finish=finish), labels)
+        for content, expected in (("Reasoning.\nB", "B"), ("Reasoning.\n**C**\n\n", "C"), ("x\n(D).", "D"), ("x\n`E`", "E"),
+                                  ("x\nB is right", None), ("x\nb", None), ("x\nF", None), ("x\nA B", None),
+                                  ("ANSWER: A\nB", "A"), ("\\boxed{C}\nD", "C"), ("", None)):
+            with self.subTest(content=content):
+                self.assertEqual(read(content), expected)
+        self.assertIsNone(read("Reasoning.\nB", finish="length"))
 
     def test_the_instructions_are_logics_and_follow_the_question_letters(self) -> None:
         question = self.question(dont_know=True)

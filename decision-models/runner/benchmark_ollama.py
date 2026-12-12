@@ -1447,6 +1447,14 @@ PLAIN_ANSWER = re.compile(r"(?:ANSWER|CEVAP)\s*[:：]\s*\**\s*\(?([A-F])\b", re.
 # A final answer may also be written \boxed{X} (Ümit #27917/#27921; Zeki's Method #27922), e.g. \boxed{B}, \boxed{(B)},
 # \boxed{\text{B}}; only a box holding the letter alone counts, so \boxed{B. 6} is not an answer.
 BOXED_ANSWER = re.compile(r"\\boxed\s*\{\s*(?:\\text(?:bf)?\s*\{\s*)?\(?([A-F])\)?\s*\}", re.IGNORECASE)
+# A reply with no valid marker whose last non-empty line is one option letter alone counts too (Ümit #29427, 12 December
+# 2026), e.g. "F", "**F**", "(F)", "F."; a line holding anything else (a word, an option's text, two letters) is not an
+# answer. Upper case only, so a stray "a" is never read as option A.
+BARE_LETTER_LINE = re.compile(r"^[\s*_`(\[]*([A-F])[\s*_`)\].]*$")
+# The answer reader's version: the hash of its three patterns and its rule, stored with every re-read answer.
+PLAIN_READER_VERSION = hashlib.sha256(json.dumps(
+    [PLAIN_ANSWER.pattern, BOXED_ANSWER.pattern, BARE_LETTER_LINE.pattern,
+     "last valid marker; else a bare letter alone on the last non-empty line; a cut-off reply has none"]).encode()).hexdigest()[:12]
 
 
 def plain_variant(english: bool, dont_know: bool) -> str:
@@ -5445,13 +5453,22 @@ def plain_line_letters(result: Any) -> list[str]:
 
 def plain_answer(result: Any, labels: list[str]) -> str | None:
     """A vllm-plain reply's answer: the letter of its last valid answer marker, one naming one of `labels`, the question's
-    options (Ümit #27921, Zeki's Method #27922: a model may correct itself); None when the reply was cut off at the output
-    limit (finish_reason "length"), even with a marker, and when no marker names an option. Until 9 December 2026 the
-    last ANSWER or CEVAP line decided, \\boxed{X} was not read, and a last line naming no option left the reply invalid."""
+    options (Ümit #27921, Zeki's Method #27922: a model may correct itself); with no valid marker, an option letter
+    standing alone on the content's last non-empty line (BARE_LETTER_LINE, Ümit #29427); None when the reply was cut off
+    at the output limit (finish_reason "length"), even with a marker, and otherwise. Until 9 December 2026 the last
+    ANSWER or CEVAP line decided and \\boxed{X} was not read; until 12 December 2026 a bare last-line letter was not read."""
     if finish_reason(result) == CUT_FINISH_REASON:
         return None
     valid = [letter for letter in plain_line_letters(result) if letter in labels]
-    return valid[-1] if valid else None
+    if valid:
+        return valid[-1]
+    try:
+        content = result["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        return None
+    lines = [line for line in content.splitlines() if line.strip()] if isinstance(content, str) else []
+    bare = BARE_LETTER_LINE.match(lines[-1]) if lines else None
+    return bare.group(1) if bare and bare.group(1) in labels else None
 
 
 def ask_vllm_plain(
@@ -6078,7 +6095,8 @@ def reread_plain_run(connection: sqlite3.Connection, run_id: int, dry_run: bool)
         for row, question, letter, record in changed:
             key = str(question.question_id)
             entry = record.setdefault("answers", {}).setdefault(key, {})
-            record["reread"] = {"harness_commit": harness, "at": now, "answer_before": entry.get("answer")}
+            record["reread"] = {"harness_commit": harness, "at": now, "answer_before": entry.get("answer"),
+                                "reader": PLAIN_READER_VERSION}
             entry["answer"] = letter
             connection.execute(
                 "UPDATE answers SET predicted_answer=?,correct=?,raw_response=? WHERE run_id=? AND ordinal=?",
