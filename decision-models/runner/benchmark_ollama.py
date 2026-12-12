@@ -226,6 +226,12 @@ SYSTEM_ONE = {
     "meragpt": SystemOneService(
         "meraGPT", "https://meragpt.com", key_vars=("MERAGPT_API_KEY",), key_required=True, request_id_header="x-request-id"
     ),
+    # Sciforium's Solon decision models (Sciforium/Solon-1.0, Sciforium/Solon-1.0-Flash) through its System One endpoint
+    # (api.sciforium.com/v1/systemone; sciforium.ai/models/solon-1-0, read 12 December 2026), which takes the same request
+    # at the default path and returns the same answers. Text input only. Prepaid credits; 60 requests per minute per key.
+    "sciforium": SystemOneService(
+        "Sciforium", "https://api.sciforium.com", key_vars=("SCIFORIUM_API_KEY",), key_required=True
+    ),
     # OpenRouter's System One route (openrouter.ai/api/v1/systemone) for the decision models it lists, which takes the
     # same request and returns the same answers. A request names the model with its vendor prefix
     # (microsoft/microsoft-decision-1, inception/mercury-decide, google/gemini-decision-1): a bare name is read as
@@ -502,6 +508,14 @@ PRICES: dict[tuple[str, str], Price] = {
     # d1.3, released 12 December 2026 on the Liquid API (Ümit #29272/#29291): Liquid's model table lists $0.02 per
     # million input tokens, input tokens only billed, 65,536 input tokens per question (docs updated 11 Dec 2026).
     ("liquid", "d1.3"): Price("Liquid AI's d1.3 price", "https://docs.liquid.ai/lfm/models/d1#models", "2026-12-12", 0.02),
+    # Solon 1.0 (Ümit #29344-#29348): Sciforium's own pages list no price yet; Artificial Analysis lists $0.021 per
+    # million input tokens (its Decision Index post, 12 December 2026). The probe's billed cost checks it before a run.
+    ("sciforium", "Sciforium/Solon-1.0"): Price(
+        "Artificial Analysis's listed Solon 1.0 price (Sciforium's pages do not list it yet)",
+        "https://x.com/ArtificialAnlys/status/2131582854975160639",
+        "2026-12-12",
+        0.021,
+    ),
     # Microsoft-Decision-1 and Inception's Mercury Decide (its paid listing, not inception/mercury-decide:free) via
     # OpenRouter: input tokens only; the one output token each answer reports is not charged.
     ("openrouter", "microsoft/microsoft-decision-1"): Price(
