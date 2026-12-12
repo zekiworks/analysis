@@ -1552,6 +1552,7 @@ DECISION_INPUT_USAGE = {
     "jev": "input_tokens",
     "liquid": "input_tokens",
     "nace": "input_tokens",
+    "sciforium": "input_tokens",
     "subq": "input_tokens",
 }
 SPEND_INPUT_MARGIN = 1024
