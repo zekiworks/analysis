@@ -65,7 +65,8 @@
     "false_alarm_rate",
     "invalid",
     "probabilities",
-    "seed_groups"
+    "seed_groups",
+    "score_interval_95"
    ],
    "properties": {
     "latency": {
@@ -112,6 +113,9 @@
     },
     "chosen_answer_brier": {
      "type": "string"
+    },
+    "score_interval_95": {
+     "type": "string"
     }
    }
   },
@@ -139,7 +143,8 @@
      "wrong_answer_recall",
      "false_alarm_rate",
      "invalid",
-     "probabilities"
+     "probabilities",
+     "score_interval_95"
     ],
     "properties": {
      "run": {
@@ -307,6 +312,16 @@
      "measurement_gap": {
       "type": "string",
       "minLength": 10
+     },
+     "score_interval_95": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "number",
+       "minimum": -50,
+       "maximum": 100
+      }
      }
     },
     "dependentRequired": {

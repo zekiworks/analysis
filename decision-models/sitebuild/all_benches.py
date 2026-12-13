@@ -133,7 +133,11 @@ GRADING_COPY = (
     "Accuracy is correct first outcomes divided by the frozen cohort size; missing or invalid terminal outputs count "
     "wrong. The displayed score is (accuracy − 1/3) / (2/3) × 100. Zero means uniform random choice among three labels, "
     "100 means every pair correct, and below-chance scores may be negative. ECE uses 10 equal-width probability bins and "
-    "is null when usable option probabilities are absent.",
+    "is null when usable option probabilities are absent. A row is ranked only when its score's 95% interval lies above "
+    "0; the interval resamples passages with replacement, a passage's pairs and a three-seed row's three seeds moving "
+    "together. Otherwise the row is listed unranked: 'near guessing' when the interval includes 0, 'below guessing' "
+    "when it lies entirely below 0. A row where more than 20% of the replies have no usable answer is marked 'mostly "
+    "unanswered': its score then says little about how well the model reads.",
     "{models} models have completed this cohort so far, {decision} decision models and {chat} chat models: {api} through "
     "their makers' APIs and {local} on our own GPUs (open decision models and chat models; a chat model's thinking "
     "setting is its row's tag). These numbers apply only to this cohort and request setting. Additional models receive "
@@ -142,14 +146,17 @@ GRADING_COPY = (
     # Answer rule v2 and the fresh chat runs: grading's reviewed Method text, its four sections as given (Zeki #8088;
     # Ümit #7486), code spans in quotes. A section is (heading, text); 'the history' links the file that still holds
     # the replaced runs (page_config.json all_benches history).
-    # Answer rule v3 (Ümit #27917/#27921, Zeki #27922, 9 Dec): one rule for every bench; v1 and v2 kept as history
-    ("How a chat model's answer is read (answer rule v3, from 9 Dec).",
+    # Answer rule v3 (Ümit #27917/#27921, Zeki #27922, 9 Dec): one rule for every bench; v1 and v2 kept as history.
+    # v4 (Ümit #29427, 12 Dec): a bare option letter on the reply's last line, as the runner reads it (jack #29438)
+    ("How a chat model's answer is read (answer rule v4, from 12 Dec).",
      "A chat model writes its reasoning and then its choice. We read the final visible reply, never the model's separate "
      "reasoning. The answer is the last valid marker in that reply: 'ANSWER: X' (the word in any letter case) or "
      "'\\boxed{X}', where X must be an uppercase A, B or C. A model may correct itself; the later marker counts. A reply "
-     "with no valid marker counts wrong. A reply cut off at the output limit also counts wrong, even if it wrote a "
-     "marker before the cut. Each chat row's notes give how many of its replies had no usable answer (no valid marker, "
-     "or cut off) and how many of those were cut off; a cut-off reply may have written a marker before the cut."),
+     "with neither marker is read from an option letter standing alone on its last line, such as 'C' or '**C**'. A reply "
+     "with none of these counts wrong. A reply cut off at the output limit also counts wrong, even if it wrote a "
+     "marker before the cut. Each chat row's notes give how many of its replies had no usable answer (neither a valid "
+     "marker nor a bare final letter, or cut off) and how many of those were cut off; a cut-off reply may have written "
+     "a marker before the cut."),
     ("Why the rule changed.",
      "The first rule (v1) accepted the word only in uppercase, 'ANSWER:'. LFM3-1.7B with thinking on writes "
      "'Answer: X', so v1 counted about 40% of its replies wrong although they named an option. That was found by "
@@ -158,7 +165,9 @@ GRADING_COPY = (
      "counts a cut-off reply wrong. The stored replies were read again under it, without asking the models again: on "
      "this bench it changed 13 replies in 8 rows, all of them replies cut off after writing a marker, which v2 had "
      "counted; 3 of those had been right. No reply here used '\\boxed{X}' without an 'ANSWER' marker, so that part "
-     "changed nothing."),
+     "changed nothing. Rule v4 (12 Dec 2026) also reads an option letter standing alone on a reply's last line, for "
+     "every bench on this site. Read again under it, 5,553 replies in 31 chat rows changed, every one from no answer "
+     "to an answer: 2,274 right and 3,279 wrong. No reply changed from one answer to another."),
     ("Fresh runs, not rescoring.",
      "The earlier chat runs did not keep their replies, so they could not be read again. The 10 existing chat rows were "
      "therefore replaced by fresh runs with the same model, sampling settings and number of requests at a time, keeping "
@@ -1295,8 +1304,31 @@ class GradingBench(ui.Bench):
     def columns(self, part: str | None, measure: str | None) -> ui.Columns:
         return ui.Columns("Rank", "Model", self.column(measure, num=False),
                           tuple(self.column(key) for key, *_ in GRADING_MEASURES if key != measure),  # type: ignore[arg-type]
-                          rank_note="The place by the chosen measure among the models in view, 1, 2, 3; a model "
-                                    "without that measure is listed after them with –.")
+                          rank_note="The place by the chosen measure among the ranked models in view, 1, 2, 3; a model "
+                                    "without that measure, or unranked (its score's 95% interval not above 0), is "
+                                    "listed with –.")
+
+    def standing(self, model: dict[str, Any]) -> tuple[bool, str]:
+        """Whether a row is ranked and its words when it is not (Ümit #29566/#29591, item 8): ranked only when the
+        lower end of its score's 95% interval (metrics.json score_interval_95) is above 0; else 'near guessing' when the
+        interval includes 0, 'below guessing' when it lies entirely below 0. The bounds are compared at full precision.
+        A file from before the rule (no score_interval_95 in its definitions) ranks every row as it did; a file that
+        defines it must give every row one (grading #29608: a missing interval is never a rank)."""
+        found = self.metrics[model["scores"][GRADING]["runs"][0]].get("score_interval_95")
+        if found is None:
+            if "score_interval_95" in self.file.get("definitions", {}):
+                raise ValueError(f"{model['scores'][GRADING]['runs'][0]}: no score_interval_95 in the metrics file")
+            return True, ""
+        if found[0] > 0:
+            return True, ""
+        return False, ("near guessing" if found[1] >= 0 else "below guessing") + " · unranked"
+
+    def unanswered(self, model: dict[str, Any]) -> float:
+        """The share of a row's replies with no usable answer (a three-seed row's mean rate)."""
+        row = model["scores"][GRADING]
+        if self.seeds(model):
+            return row["invalid_rate_mean"]
+        return (self.metrics[row["runs"][0]]["invalid"] or 0) / GRADING_PAIRS
 
     def axis(self, part: str | None, measure: str | None) -> ui.Axis | None:
         found = [value for value in (self.value(model, measure) for model in self.models) if value]
@@ -1415,7 +1447,12 @@ class GradingBench(ui.Bench):
         invalid = (f"Invalid replies: {small_share(row['invalid_rate_mean'])} of {bp.count(GRADING_PAIRS)} on average "
                    f"({per_seed}), counted wrong" if seeds else
                    f"Invalid replies: {bp.count(metrics['invalid'])} of {bp.count(GRADING_PAIRS)}, counted wrong")
+        ranked, words = self.standing(model)
+        interval = metrics.get("score_interval_95")
         lines = [f"<strong>{esc(row.get('display_name') or row['name'])}</strong> · {esc(row.get('maker') or 'maker not given')}",
+                 *([f"Score {number(row['score_0_100'])}, 95% interval {number(interval[0])} to {number(interval[1])} "
+                    f"(passages resampled{', its seeds together' if seeds else ''}): "
+                    + ("ranked, its interval above 0" if ranked else words)] if interval else []),
                  esc(self.class_text(model) or "Size not disclosed"),
                  esc(row_notes(row)),
                  "Hardware: " + (found[1] if (found := grading_hardware(row)) else "the maker's API (its latency includes the network)"),
@@ -1484,6 +1521,11 @@ class GradingBench(ui.Bench):
             # three-seed row's as their mean rate, each seed's count in its box (grading #7060).
             flag = (f"{small_share(row['invalid_rate_mean'])} invalid, mean of {len(self.seeds(model))} seeds"
                     if self.seeds(model) else f"{bp.count(invalid)} invalid" if invalid else "")
+            # Ümit #29566/#29591, items 8 and 9: an unranked row says why, and a row with more than 20% of its replies
+            # unanswered says so, beside its name
+            ranked, words = self.standing(model)
+            flag = " · ".join(part for part in (words, "mostly unanswered" if self.unanswered(model) > 0.2 else "", flag)
+                              if part)
             written = self.written(model, key)
             # On a phone, under the name: its latency and its cost, each labelled, the API list price or our GPU time
             # with the hardware it was measured on, never one figure for both (Zeki #6754, grading #6823); the table's
@@ -1512,7 +1554,7 @@ class GradingBench(ui.Bench):
                 helpers=tuple(self.shown(model, other) for other, *_ in GRADING_MEASURES if other != key),  # type: ignore[arg-type]
                 details=self.details(model),
                 filters={"models": model["kind"], "class": model["class"] or ""},
-                untiered=not has,
+                untiered=not has or not ranked,
                 chart=ui.Bar(self.share(model, key), written[0]) if written else None,
                 missing=self.missing(model, key)))
         return out

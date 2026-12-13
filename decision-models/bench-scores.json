@@ -4,7 +4,7 @@
    "bench": "reading-text",
    "title": "Reading · Turkish",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-09T10:44:40Z",
+   "updated": "2026-12-12T12:43:50Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 2,198 Turkish reading and grammar questions right (accuracy 100%)"
@@ -1767,10 +1767,10 @@
      "params_total": 4.66,
      "params_active": 4.66,
      "quantization": "BF16",
-     "score_0_100": 48.64649681528662,
+     "score_0_100": 48.76023657870792,
      "raw": {
       "metric": "accuracy",
-      "value": 0.589171974522293,
+      "value": 0.5900818926296634,
       "questions": 2198,
       "options": 5
      },
@@ -2517,10 +2517,10 @@
      "params_total": 4.66,
      "params_active": 4.66,
      "quantization": "BF16",
-     "score_0_100": 32.722929936305725,
+     "score_0_100": 32.77979981801637,
      "raw": {
       "metric": "accuracy",
-      "value": 0.46178343949044587,
+      "value": 0.462238398544131,
       "questions": 2198,
       "options": 5
      },
@@ -2717,10 +2717,10 @@
      "params_total": 2.7,
      "params_active": 2.7,
      "quantization": "BF16",
-     "score_0_100": 17.3680618744313,
+     "score_0_100": 17.538671519563238,
      "raw": {
       "metric": "accuracy",
-      "value": 0.33894449499545043,
+      "value": 0.3403093721565059,
       "questions": 2198,
       "options": 5
      },
@@ -3017,10 +3017,10 @@
      "params_total": 2.27,
      "params_active": 2.27,
      "quantization": "BF16",
-     "score_0_100": 6.733393994540489,
+     "score_0_100": 6.790263876251139,
      "raw": {
       "metric": "accuracy",
-      "value": 0.2538671519563239,
+      "value": 0.2543221110100091,
       "questions": 2198,
       "options": 5
      },
@@ -3057,6 +3057,31 @@
      "notes": "GLiClass server (our servers/gliclass_server.py: the card's gliclass pipeline and its System One mapping), self-hosted, BF16"
     },
     {
+     "repo": "LiquidAI/LFM2.5-8B-A1B",
+     "commit": "dd83f5c",
+     "name": "LFM2.5-8B-A1B",
+     "tag": "default reasoning · chat",
+     "model_key": "lfm2.5-8b-a1b",
+     "maker": "Liquid AI",
+     "kind": "chat",
+     "params_total": 8.47,
+     "params_active": 1.69,
+     "quantization": "BF16",
+     "score_0_100": 3.5486806187443114,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.2283894449499545,
+      "questions": 2198,
+      "options": 5
+     },
+     "calibration_error": null,
+     "improvement_points": null,
+     "runs": [
+      "text:1288"
+     ],
+     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768"
+    },
+    {
      "repo": "fastino/GLiDE-0.4B",
      "commit": "6bda7ab",
      "name": "GLiDE 0.4B",
@@ -3080,31 +3105,6 @@
       "text:931"
      ],
      "notes": "GLiDE server (Fastino's release code), self-hosted"
-    },
-    {
-     "repo": "LiquidAI/LFM2.5-8B-A1B",
-     "commit": "dd83f5c",
-     "name": "LFM2.5-8B-A1B",
-     "tag": "default reasoning · chat",
-     "model_key": "lfm2.5-8b-a1b",
-     "maker": "Liquid AI",
-     "kind": "chat",
-     "params_total": 8.47,
-     "params_active": 1.69,
-     "quantization": "BF16",
-     "score_0_100": 2.1838034576888052,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.21747042766151045,
-      "questions": 2198,
-      "options": 5
-     },
-     "calibration_error": null,
-     "improvement_points": null,
-     "runs": [
-      "text:1288"
-     ],
-     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision LiquidAI/LFM2.5-8B-A1B@dd83f5c), one question per request, plain answer line CEVAP: X (no answer schema); sampling repetition_penalty 1.05, seed 0, temperature 0.2, top_k 80; output cap 32,768"
     },
     {
      "repo": "fastino/GLiNER2.5-multi-Decide",
@@ -3217,10 +3217,10 @@
      "params_total": 2.52,
      "params_active": 2.52,
      "quantization": "BF16",
-     "score_0_100": -17.948134667879888,
+     "score_0_100": -15.38898999090082,
      "raw": {
       "metric": "accuracy",
-      "value": 0.056414922656960874,
+      "value": 0.07688808007279345,
       "questions": 2198,
       "options": 5
      },
@@ -3237,7 +3237,7 @@
    "bench": "turkish-reading",
    "title": "Turkish Reading",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-09T10:44:40Z",
+   "updated": "2026-12-12T12:43:50Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 656 Turkish reading questions (units 1 to 6) right (accuracy 100%)"
@@ -5425,10 +5425,10 @@
      "params_total": 4.66,
      "params_active": 4.66,
      "quantization": "BF16",
-     "score_0_100": 73.89481707317071,
+     "score_0_100": 74.27591463414635,
      "raw": {
       "metric": "accuracy",
-      "value": 0.7911585365853658,
+      "value": 0.7942073170731707,
       "questions": 656,
       "options": 5
      },
@@ -5825,10 +5825,10 @@
      "params_total": 4.66,
      "params_active": 4.66,
      "quantization": "BF16",
-     "score_0_100": 60.55640243902438,
+     "score_0_100": 60.746951219512205,
      "raw": {
       "metric": "accuracy",
-      "value": 0.6844512195121951,
+      "value": 0.6859756097560976,
       "questions": 656,
       "options": 5
      },
@@ -5950,10 +5950,10 @@
      "params_total": 2.7,
      "params_active": 2.7,
      "quantization": "BF16",
-     "score_0_100": 31.78353658536585,
+     "score_0_100": 32.16463414634146,
      "raw": {
       "metric": "accuracy",
-      "value": 0.45426829268292684,
+      "value": 0.4573170731707317,
       "questions": 656,
       "options": 5
      },
@@ -6275,10 +6275,10 @@
      "params_total": 8.47,
      "params_active": 1.69,
      "quantization": "BF16",
-     "score_0_100": 7.583841463414634,
+     "score_0_100": 9.67987804878049,
      "raw": {
       "metric": "accuracy",
-      "value": 0.2606707317073171,
+      "value": 0.2774390243902439,
       "questions": 656,
       "options": 5
      },
@@ -6450,10 +6450,10 @@
      "params_total": 2.52,
      "params_active": 2.52,
      "quantization": "BF16",
-     "score_0_100": -16.615853658536587,
+     "score_0_100": -12.233231707317074,
      "raw": {
       "metric": "accuracy",
-      "value": 0.06707317073170732,
+      "value": 0.10213414634146341,
       "questions": 656,
       "options": 5
      },
@@ -6470,7 +6470,7 @@
    "bench": "turkish-grammar",
    "title": "Turkish Grammar",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-09T10:44:40Z",
+   "updated": "2026-12-12T12:43:50Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 1,542 Turkish grammar questions (units 7 to 20) right (accuracy 100%)"
@@ -9133,10 +9133,10 @@
      "params_total": 2.7,
      "params_active": 2.7,
      "quantization": "BF16",
-     "score_0_100": 11.235408560311285,
+     "score_0_100": 11.316472114137484,
      "raw": {
       "metric": "accuracy",
-      "value": 0.2898832684824903,
+      "value": 0.2905317769130999,
       "questions": 1542,
       "options": 5
      },
@@ -9508,10 +9508,10 @@
      "params_total": 2.27,
      "params_active": 2.27,
      "quantization": "BF16",
-     "score_0_100": 1.9941634241245134,
+     "score_0_100": 2.075226977950713,
      "raw": {
       "metric": "accuracy",
-      "value": 0.21595330739299612,
+      "value": 0.21660181582360571,
       "questions": 1542,
       "options": 5
      },
@@ -9558,10 +9558,10 @@
      "params_total": 8.47,
      "params_active": 1.69,
      "quantization": "BF16",
-     "score_0_100": -0.1134889753566827,
+     "score_0_100": 0.9403372243839171,
      "raw": {
       "metric": "accuracy",
-      "value": 0.19909208819714655,
+      "value": 0.20752269779507135,
       "questions": 1542,
       "options": 5
      },
@@ -9683,10 +9683,10 @@
      "params_total": 2.52,
      "params_active": 2.52,
      "quantization": "BF16",
-     "score_0_100": -18.51491569390402,
+     "score_0_100": -16.731517509727627,
      "raw": {
       "metric": "accuracy",
-      "value": 0.05188067444876784,
+      "value": 0.06614785992217899,
       "questions": 1542,
       "options": 5
      },
@@ -9703,7 +9703,7 @@
    "bench": "reading-english",
    "title": "Reading · English",
    "url": "https://zekiworks.github.io/analysis/decision-models/english/",
-   "updated": "2026-12-09T10:44:40Z",
+   "updated": "2026-12-12T12:43:50Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 547 kept reading questions, translated into English, right (accuracy 100%)"
@@ -12689,10 +12689,10 @@
      "params_total": 5.12,
      "params_active": 5.12,
      "quantization": "BF16",
-     "score_0_100": 70.29250457038391,
+     "score_0_100": 70.52102376599633,
      "raw": {
       "metric": "accuracy",
-      "value": 0.7623400365630713,
+      "value": 0.7641681901279708,
       "questions": 547,
       "options": 5
      },
@@ -13677,10 +13677,10 @@
      "params_total": 1.71,
      "params_active": 1.71,
      "quantization": "BF16",
-     "score_0_100": -22.79098110907983,
+     "score_0_100": -16.849482023156614,
      "raw": {
       "metric": "accuracy",
-      "value": 0.017672151127361365,
+      "value": 0.06520414381474711,
       "questions": 547,
       "options": 5
      },

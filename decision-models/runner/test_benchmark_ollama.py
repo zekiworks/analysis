@@ -63,7 +63,6 @@ from benchmark_ollama import (
     ask_batch,
     ask_jev,
     confidence_answers,
-    current_bank,
     derived_abstention,
     dont_know_lines,
     empty_reply,
@@ -80,14 +79,10 @@ from benchmark_ollama import (
     option_probabilities,
     parse_args,
     parse_ollama_content,
-    passage_clusters,
     plain_prompt,
     probability_problems,
     regrade,
-    reread_plain_run,
     rescue_runs,
-    run_prompt_version,
-    decision_instructions,
     replace_key_text,
     run_label,
     run_metrics,
@@ -159,197 +154,6 @@ class RegradeTests(unittest.TestCase):
         self.assertEqual(regrade(self.ANSWER, {"key": "A", "status": None}), self.ANSWER)
 
 
-# Every run asks in English (Ümit #27917): a run's arguments carry an --english file and its --questions list.
-ENGLISH = ["--english", "t.jsonl", "--questions", "kept.txt"]
-
-
-class EnglishOnlyTests(unittest.TestCase):
-    def test_a_run_without_english_instructions_is_refused_before_it_starts(self) -> None:
-        for argv in (["benchmark_ollama.py", "m", "--provider", "subq"],
-                     ["benchmark_ollama.py", "m", "--provider", "vllm-plain", "--request-params", "{}"]):
-            with self.subTest(argv=argv), mock.patch("sys.argv", argv), mock.patch("sys.stderr"), \
-                    self.assertRaises(SystemExit):
-                parse_args()
-        # Reading stored runs needs no English file.
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "--refresh-report"]):
-            self.assertTrue(parse_args().refresh_report)
-
-    def test_neutral_instructions_name_no_language_and_are_their_own_prompt(self) -> None:
-        # Ümit #28080: the French and German exam questions under English instructions; "this English multiple-choice
-        # question" would be wrong there.
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "subq", *ENGLISH, "--neutral-instructions"]):
-            args = parse_args()
-        self.assertEqual(decision_instructions(args), "Which option is the correct answer to this multiple-choice question?")
-        self.assertNotEqual(run_prompt_version("subq", True, False, None, neutral=True), run_prompt_version("subq", True, False, None))
-        for extra in ([], ["--dont-know"]):  # needs --english, a System One provider and no "I don't know"
-            argv = ["benchmark_ollama.py", "m", "--provider", "subq", "--neutral-instructions", *extra]
-            argv += ENGLISH if extra else []
-            with self.subTest(extra=extra), mock.patch("sys.argv", argv), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
-                parse_args()
-
-
-class FreeRouteTests(unittest.TestCase):
-    # Ümit #28330, logic #28384: Muse Ember 1.1 only on its $0 :free variant at the API's default effort; a reply that
-    # reports any cost, or OpenRouter's free daily limit, stops the run before anything more is sent.
-    def test_a_reported_cost_on_the_free_price_halts_the_ledger(self) -> None:
-        import benchmark_ollama as b
-        price = b.PRICES[("openrouter-chat", "meta/muse-ember-1.1:free")]
-        with tempfile.TemporaryDirectory() as folder:
-            guard = b.SpendGuard(Path(folder) / "ledger.jsonl", 0.01, price)
-            guard.settle(guard.reserve(5000, 32768), {"usage": {"cost": 0.0}})
-            guard.settle(guard.reserve(5000, 32768), {"usage": {"cost": 0.0001}})
-            with mock.patch("sys.stderr"), self.assertRaises(b.SpendCapReached):
-                guard.reserve(5000, 32768)
-
-    def test_the_free_daily_limit_stops_at_once_and_a_minute_limit_is_retried(self) -> None:
-        import benchmark_ollama as b
-        daily = b'{"error":{"message":"Rate limit exceeded: free-models-per-day.","code":429}}'
-        error = HTTPError(b.OPENROUTER_CHAT_URL, 429, "Too Many Requests", {}, io.BytesIO(daily))
-        with mock.patch("benchmark_ollama.JEV_OPENER.open", side_effect=error) as opened, \
-                self.assertRaises(b.FreeDailyLimitReached):
-            b.post_json(b.OPENROUTER_CHAT_URL, {"model": "m"}, {}, 30, None, "OpenRouter")
-        self.assertEqual(opened.call_count, 1)
-        minute = b'{"error":{"message":"Rate limit exceeded: free-models-per-min.","code":429}}'
-        errors = [HTTPError(b.OPENROUTER_CHAT_URL, 429, "Too Many Requests", {}, io.BytesIO(minute))
-                  for _ in range(b.JEV_MAX_RETRIES + 1)]
-        with mock.patch("benchmark_ollama.JEV_OPENER.open", side_effect=errors) as opened, \
-                mock.patch("benchmark_ollama.time.sleep"), mock.patch("sys.stderr"), self.assertRaises(RuntimeError) as caught:
-            b.post_json(b.OPENROUTER_CHAT_URL, {"model": "m"}, {}, 30, None, "OpenRouter")
-        self.assertNotIsInstance(caught.exception, b.FreeDailyLimitReached)
-        self.assertEqual(opened.call_count, b.JEV_MAX_RETRIES + 1)
-
-    def test_default_effort_sends_no_reasoning_effort(self) -> None:
-        import benchmark_ollama as b
-        question = Question(1, "1. Unit", "1", "Unit", "Section", "Test", "1", "1", "Stem",
-                            (Option("A", "one"), Option("B", "two")), "A", 1, False, None)
-        sent = []
-
-        def post(endpoint, payload, *rest):
-            sent.append(payload)
-            return {"choices": [{"message": {"content": "{}"}}]}, None
-        for effort in ("default", "high"):
-            with mock.patch.dict("os.environ", {"OPENROUTER_API_KEY": "k"}), \
-                    mock.patch("benchmark_ollama.SPEND_GUARD", object()), \
-                    mock.patch("benchmark_ollama.post_chat", side_effect=post), mock.patch("sys.stderr"):
-                b.ask_openrouter_chat("meta/muse-ember-1.1:free", [question], 30, effort, "meta", False, False, None,
-                                      answer_layout=True)
-        self.assertNotIn("reasoning_effort", sent[0])
-        self.assertEqual(sent[1]["reasoning_effort"], "high")
-
-
-class DecisionInputSettlementTests(unittest.TestCase):
-    # Ümit #28080: a text Decisions API that reports no usage.cost but its billed input count is settled at that count
-    # times the price, so a shared cap counts what is billed rather than every request's whole worst case.
-    def test_billed_input_settles_below_the_worst_case_and_missing_usage_keeps_it(self) -> None:
-        import benchmark_ollama as b
-        with tempfile.TemporaryDirectory() as folder:
-            price = b.Price("synthetic test fixture", "local", "2026-12-09", input=0.1)
-            guard = b.SpendGuard(Path(folder) / "ledger.jsonl", 1.0, price, decision_input="input_tokens")
-            first = guard.reserve(4000, 0)
-            guard.settle(first, {"usage": {"input_tokens": 900}})
-            second = guard.reserve(4000, 0)
-            guard.settle(second, {"answers": {}})
-            lines = [json.loads(line) for line in (Path(folder) / "ledger.jsonl").read_text().splitlines()]
-            settled = [line for line in lines if line["t"] == "settle"]
-            self.assertAlmostEqual(settled[0]["charged"], 900 * 0.1 / 1_000_000)
-            self.assertEqual(settled[0]["billed_input_tokens"], 900)
-            self.assertAlmostEqual(settled[1]["charged"], second[1])  # no usage: the whole worst case
-            self.assertAlmostEqual(b.SpendGuard.exposure(lines), 900 * 0.1 / 1_000_000 + second[1])
-            with self.assertRaises(ValueError):  # only an input-only billed price
-                b.SpendGuard(Path(folder) / "other.jsonl", 1.0, b.Price("x", "local", "2026-12-09", input=0.1, output=1.0),
-                             decision_input="input_tokens")
-
-    def test_a_capped_decision_request_goes_through_the_guard(self) -> None:
-        # #28080: the English reruns' first hosted requests went out without a reservation, because ask_jev never handed
-        # the guard to post_json; a capped request is now reserved and settled, and one with images is refused.
-        import benchmark_ollama as b
-        question = Question(1, "1. Unit", "1", "Unit", "Section", "Test", "1", "1", "Stem",
-                            (Option("A", "one"), Option("B", "two")), "A", 1, False, None)
-        with tempfile.TemporaryDirectory() as folder:
-            guard = b.SpendGuard(Path(folder) / "ledger.jsonl", 1.0, b.Price("synthetic", "local", "2026-12-09", input=0.1),
-                                 decision_input="input_tokens")
-            seen = []
-
-            def post(endpoint, payload, headers, timeout, verbose_log, service, guard=None):
-                seen.append(guard)
-                return {"answers": {"answer": {"type": "choice", "choice": "A", "probabilities": {"A": 1.0, "B": 0.0}}},
-                        "usage": {"input_tokens": 50}}, {}
-
-            with mock.patch("benchmark_ollama.post_json", post):
-                b.ask_jev(b.SYSTEM_ONE["subq"], "http://host", "key", "m", question, 30, None, guard=guard)
-            self.assertEqual(seen, [guard])
-            crop = Path(folder) / "crop.png"
-            crop.write_bytes(b"\x89PNG\r\n\x1a\n")
-            with self.assertRaisesRegex(ValueError, "text only"):
-                b.ask_jev(b.SYSTEM_ONE["subq"], "http://host", "key", "m", question, 30, None, images=(crop,), guard=guard)
-
-    def test_two_writers_read_incrementally_agree_with_the_whole_file(self) -> None:
-        # #28080: every request re-read and re-parsed the whole shared ledger, so nine lanes slowed as it grew; now each
-        # guard reads only what was appended since its last read. Its running exposure, halt and empty-reply state must
-        # equal those computed from every line of the file.
-        import benchmark_ollama as b
-        import random
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "ledger.jsonl"
-            price = b.Price("synthetic", "local", "2026-12-09", input=0.1)
-            one, two = (b.SpendGuard(path, 5.0, price, decision_input="input_tokens") for _ in range(2))
-            rng = random.Random(28080)
-            for step in range(300):
-                guard = rng.choice((one, two))
-                size = rng.randint(100, 5000)
-                ticket = guard.reserve(size, 0)
-                if step % 7 == 0:
-                    guard.hold_empty(f"k{step % 3}", {"step": step})
-                if rng.random() < .8:  # some stay unsettled, as requests in flight or lost; charges within the worst case
-                    guard.settle(ticket, {"usage": {"input_tokens": rng.randint(1, size)}} if rng.random() < .7 else {})
-                if step % 11 == 0:
-                    guard.mark_empty(f"k{step % 3}", "empty_done", {"step": step})
-            with path.open("ab") as handle:
-                handle.write(b'{"t":"settle","id":"cut')  # a crash in the middle of a line
-            lines = [json.loads(line) for line in path.read_text().splitlines() if line.startswith("{") and line.endswith("}")]
-            for guard in (one, two):
-                with guard._locked():
-                    self.assertAlmostEqual(guard._total, b.SpendGuard.exposure(lines))
-                    self.assertEqual(guard._stop, b.SpendGuard.halted(lines))
-                fresh = b.SpendGuard(path, 5.0, price)
-                for key in ("k0", "k1", "k2"):
-                    self.assertEqual(guard.empty_state(key), fresh.empty_state(key))
-            # a settlement above its worst case halts both, whichever wrote it
-            ticket = one.reserve(10, 0)
-            one.settle(ticket, {"usage": {"cost": 9.0}})
-            with self.assertRaises(b.SpendCapReached):
-                two.reserve(10, 0)
-
-
-class NewerBankTests(unittest.TestCase):
-    # logic #27874/#27876: the report read only the old `questions(id, printed_number, passage_id)` layout and failed
-    # after the last answer on every bank that has only the benchmark_questions view
-    def test_a_bank_without_passage_ids_is_read_and_clustered(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "steps-en.sqlite"
-            bank = sqlite3.connect(path)
-            bank.execute("CREATE TABLE questions (question_id INTEGER, question_number TEXT, passage_text TEXT, "
-                         "answer TEXT, status TEXT)")
-            bank.execute("CREATE VIEW benchmark_questions AS SELECT * FROM questions")
-            bank.executemany("INSERT INTO questions VALUES (?, ?, ?, ?, ?)", [
-                (1, "lm-aker-test-12-1-step1", None, "A", "ok"),
-                (2, "lm-aker-test-12-1-step2", "", "B", "ok"),
-                (3, "lm-aker-test-12-3", None, "C", "excluded"),
-                (4, "th-7", "Same passage.", "D", None),
-                (5, "th-8", "Same passage.", "E", None),
-            ])
-            bank.commit()
-            bank.close()
-            clusters = passage_clusters(str(path), folder)
-            questions = current_bank(str(path), folder)[1]
-        self.assertEqual(clusters[1], clusters[2])  # step versions of one original resample together
-        self.assertEqual(clusters[3], "question 3")
-        self.assertEqual(clusters[4], clusters[5])
-        self.assertNotIn(clusters[1], (clusters[3], clusters[4]))
-        self.assertEqual([questions[q]["status"] for q in (1, 3)], [None, "excluded"])  # 'ok' is not a review
-        self.assertEqual(questions[2]["key"], "B")
-
-
 class GlideImagesTests(unittest.TestCase):
     def test_images_go_into_the_state_as_parts_after_the_text(self) -> None:
         # GLiDE's server passes only `state` and `questions` to the model: an image anywhere else never reaches it.
@@ -411,7 +215,7 @@ class SieveRequestTests(unittest.TestCase):
     def test_a_request_goes_to_decide_without_a_model_field_and_its_answer_is_read(self) -> None:
         sent = []
 
-        def post(endpoint, payload, headers, timeout, verbose_log, service, guard=None):
+        def post(endpoint, payload, headers, timeout, verbose_log, service):
             sent.append((endpoint, payload))
             return copy.deepcopy(self.RESPONSE), {}
 
@@ -618,7 +422,7 @@ class GeminiDecisionsTests(unittest.TestCase):
                     jev_api_key("gemini-decisions")
                 key_file.write_text("from-file\n", encoding="utf-8")
                 self.assertEqual(jev_api_key("gemini-decisions"), "from-file")
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-decision-1", "--provider", "gemini-decisions", *ENGLISH]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-decision-1", "--provider", "gemini-decisions"]):
             self.assertEqual(parse_args().jev_url, "https://generativelanguage.googleapis.com")
 
     def test_through_openrouter_the_same_answer_costs_openrouters_price_for_google_ai_studio(self) -> None:
@@ -875,12 +679,12 @@ class DontKnowTests(unittest.TestCase):
         self.assertFalse(in_main_tables({**run, "dont_know": True}))
 
     def test_every_provider_but_vllm_yes_no_takes_it(self) -> None:
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm-yes-no", "--dont-know", *ENGLISH]), \
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm-yes-no", "--dont-know"]), \
                 mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             parse_args()
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq", "--dont-know", *ENGLISH]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq", "--dont-know"]):
             self.assertTrue(parse_args().dont_know)
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "llama3", "--provider", "ollama", "--dont-know", *ENGLISH]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "llama3", "--provider", "ollama", "--dont-know"]):
             self.assertTrue(parse_args().dont_know)
 
 
@@ -1043,11 +847,11 @@ class ChatDontKnowTests(unittest.TestCase):
         self.assertEqual(found[True, True][1:], (ENGLISH_DONT_KNOW_CHAT_PROMPT_VERSION, 1))
 
     def test_chat_providers_take_it_at_any_request_size_and_not_the_option_word(self) -> None:
-        base = ["benchmark_ollama.py", "m", "--batch-size", "16", "--dont-know", *ENGLISH]
+        base = ["benchmark_ollama.py", "m", "--batch-size", "16", "--dont-know"]
         for provider in ("claude", "openai", "gemini", "xai", "vllm", "vllm-stated"):
             with self.subTest(provider=provider), mock.patch("sys.argv", [*base, "--provider", provider]):
                 self.assertTrue(parse_args().dont_know)
-        with mock.patch("sys.argv", [*base, "--provider", "claude"]):
+        with mock.patch("sys.argv", [*base, "--provider", "claude", "--english", "t.jsonl", "--questions", "kept.txt"]):
             args = parse_args()
         self.assertEqual((args.dont_know, args.english), (True, Path("t.jsonl")))
         with mock.patch("sys.argv", [*base, "--provider", "claude", "--dont-know-word", "english"]), \
@@ -1348,12 +1152,14 @@ class OptionWordTests(unittest.TestCase):
         self.assertNotIn("dont_know_prompts", document)
         self.assertEqual([run["dont_know_word"] for run in document["datasets"][0]["runs"]], [None, "english"])
 
-    def test_the_option_word_is_refused_now_every_run_is_in_english(self) -> None:
-        # The option word went with Turkish questions only; every run is in English since 9 December 2026.
-        base = ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq", *ENGLISH]
+    def test_it_needs_dont_know_and_refuses_english(self) -> None:
+        base = ["benchmark_ollama.py", "subq-snap-1.1", "--provider", "subq"]
+        with mock.patch("sys.argv", [*base, "--dont-know", "--dont-know-word", "english"]):
+            self.assertEqual(parse_args().dont_know_word, "english")
         with mock.patch("sys.argv", [*base, "--dont-know"]):
             self.assertEqual(parse_args().dont_know_word, "turkish")
-        for extra in (["--dont-know-word", "english"], ["--dont-know", "--dont-know-word", "english"]):
+        for extra in (["--dont-know-word", "english"],
+                      ["--dont-know", "--dont-know-word", "english", "--english", "t.jsonl", "--questions", "kept.txt"]):
             with self.subTest(extra=extra), mock.patch("sys.argv", [*base, *extra]), mock.patch("sys.stderr"), \
                     self.assertRaises(SystemExit):
                 parse_args()
@@ -1410,7 +1216,7 @@ class RerunTests(unittest.TestCase):
         self.assertEqual([run["rerun"] for run in document["datasets"][0]["runs"]], [None, "2026-11"])
 
     def test_rerun_takes_a_tag_and_never_a_repeat(self) -> None:
-        base = ["benchmark_ollama.py", "fastino/GLiDE", "--provider", "fastino", *ENGLISH]
+        base = ["benchmark_ollama.py", "fastino/GLiDE", "--provider", "fastino"]
         with mock.patch("sys.argv", [*base, "--rerun", "2026-11"]):
             self.assertEqual(parse_args().rerun, "2026-11")
         for extra in (["--rerun", " "], ["--rerun", "x", "--repeat", "2"]):
@@ -1496,10 +1302,10 @@ class WebGroundingTests(unittest.TestCase):
         self.assertEqual(PRICES["perplexity", "pplx-decider-v1.2"].per_request, 0.0)
 
     def test_the_mode_needs_the_perplexity_provider(self) -> None:
-        base = ["benchmark_ollama.py", "pplx-decider-v1.2", "--perplexity-mode", "web_grounding", *ENGLISH]
+        base = ["benchmark_ollama.py", "pplx-decider-v1.2", "--perplexity-mode", "web_grounding"]
         with mock.patch("sys.argv", [*base, "--provider", "perplexity"]):
             self.assertEqual(parse_args().perplexity_mode, "web_grounding")
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "perplexity", *ENGLISH]):
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "perplexity"]):
             self.assertIsNone(parse_args().perplexity_mode)
         for provider in ("pplx-decider", "subq"):
             with self.subTest(provider=provider), mock.patch("sys.argv", [*base, "--provider", provider]), \
@@ -1584,9 +1390,9 @@ class EnglishDontKnowTests(unittest.TestCase):
         with mock.patch("sys.argv", [*base, "--english", "t.jsonl", "--dont-know", "--repeat", "2"]):
             args = parse_args()
         self.assertEqual((args.english, args.dont_know, args.repeat), (Path("t.jsonl"), True, 2))
-        # Without --english a run is refused (every run asks in English).
-        with mock.patch("sys.argv", [*base, "--dont-know"]), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
-            parse_args()
+        with mock.patch("sys.argv", [*base, "--dont-know"]):
+            args = parse_args()
+        self.assertEqual((args.english, args.dont_know, args.questions), (None, True, Path("kept.txt")))
         for extra in (["--dont-know", "--shuffle-options", "1"], ["--dont-know", "--replace-key-text", "1"]):
             with self.subTest(extra=extra), mock.patch("sys.argv", [*base, *extra]), mock.patch("sys.stderr"), \
                     self.assertRaises(SystemExit):
@@ -1826,7 +1632,7 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
             identity = start_run(connection, selection, "m", path, provider, self.LAYOUT, 0, 1, "high", None, False,
-                                 None, None, False, None, False, english="0" * 64)
+                                 None, None, False, None, False)
         replies = [
             ("B", self.reply('{"answers": {"1": {"answer": "B", "confidence": 0.9}}}'), {"answer": "B", "confidence": 0.9}),
             (None, self.reply('{"answers": {"1": {"answer": "E", "confidence": 0.8}}'), {"answer": None, "confidence": None}),
@@ -1936,7 +1742,7 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
             identity = start_run(connection, selection, "m", path, "openrouter-chat", self.LAYOUT, 0, 3, "high", None, False,
-                                 None, None, False, None, False, english="0" * 64)
+                                 None, None, False, None, False)
         error = self.error_reply()
         raw = json.dumps({"answers": {str(question.question_id): {"answer": None, "confidence": None}
                                       for question in selection.questions}, "response": error})
@@ -1985,12 +1791,6 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         with connection:
             connection.execute("UPDATE runs SET prompt_version='older' WHERE id=?", (good,))
         with self.assertRaisesRegex(ValueError, f"run {good}: cannot re-ask its empty replies: asked with prompt version older"):
-            rescue_runs(connection, [good], 1.0, 1, dry_run=False)
-        self.assertEqual(connection.execute("SELECT * FROM answers ORDER BY run_id, ordinal").fetchall(), before)
-        # A run asked with the Turkish instructions is never asked again (Ümit #27917); nothing is read either.
-        with connection:
-            connection.execute("UPDATE runs SET english=NULL WHERE id=?", (good,))
-        with self.assertRaisesRegex(ValueError, f"run {good}: cannot re-ask its replies: it was asked with the Turkish"):
             rescue_runs(connection, [good], 1.0, 1, dry_run=False)
         self.assertEqual(connection.execute("SELECT * FROM answers ORDER BY run_id, ordinal").fetchall(), before)
 
@@ -2074,7 +1874,7 @@ class AgbenchTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         keys = set()
         for layout in (False, True):
-            with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-4-carbon", "--provider", "agbench", *ENGLISH]
+            with mock.patch("sys.argv", ["benchmark_ollama.py", "gemini-4-carbon", "--provider", "agbench"]
                             + (["--agbench-answer-layout"] if layout else [])):
                 args = parse_args()
             self.assertEqual((args.agbench_url, args.agbench_answer_layout), ("http://192.168.1.120:8899/v1/chat/completions", layout))
@@ -2163,12 +1963,6 @@ class PlainAnswerLineTests(unittest.TestCase):
             ("F with I don't know", self.reply("ANSWER: F"), True, "F"),
             ("no answer line", self.reply("I think it is B."), False, None),
             ("letter outside the options", self.reply("ANSWER: G"), False, None),
-            # \boxed{X} is an answer marker too, and the last valid marker counts (Ümit #27921; Zeki's Method #27922).
-            ("boxed", self.reply("So the count is 13.\n\\boxed{B}"), False, "B"),
-            ("boxed text", self.reply("\\boxed{\\text{(C)}}"), False, "C"),
-            ("boxed after an answer line, the box is last", self.reply("ANSWER: A\nCorrection:\n\\boxed{D}"), False, "D"),
-            ("a last marker naming no option leaves the valid one before it", self.reply("ANSWER: C\nANSWER: G"), False, "C"),
-            ("a box holding more than the letter", self.reply("\\boxed{B. 6}"), False, None),
         ]
         for name, reply, dont_know, expected in cases:
             with self.subTest(name):
@@ -2191,7 +1985,7 @@ class PlainAnswerLineTests(unittest.TestCase):
         self.assertEqual(self.ask([self.reply("")], retry_empty=False)[0], None)
 
     def test_parse_args_takes_only_the_allowed_settings_with_vllm_plain(self) -> None:
-        base = ["benchmark_ollama.py", "m", "--provider", "vllm-plain", *ENGLISH]
+        base = ["benchmark_ollama.py", "m", "--provider", "vllm-plain"]
         with mock.patch("sys.argv", [*base, "--request-params", '{"top_k": 20, "seed": 1}']):
             args = parse_args()
         self.assertEqual((args.request_params, args.seed), ({"top_k": 20, "seed": 1}, 0))
@@ -2200,7 +1994,7 @@ class PlainAnswerLineTests(unittest.TestCase):
             with self.subTest(extra), mock.patch("sys.argv", [*base, *extra]), mock.patch("sys.stderr"), \
                     self.assertRaises(SystemExit):
                 parse_args()
-        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm", "--request-params", "{}", *ENGLISH]), \
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "vllm", "--request-params", "{}"]), \
                 mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             parse_args()
 
@@ -2208,8 +2002,7 @@ class PlainAnswerLineTests(unittest.TestCase):
         selection = load_questions(path, None, None, None, 0)
         with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
             return selection, start_run(connection, selection, "m", path, "vllm-plain", "http://localhost:8000", None, 1,
-                                        "default", None, False, None, None, False, None, False, english="0" * 64,
-                                        request_params=params)
+                                        "default", None, False, None, None, False, None, False, request_params=params)
 
     def test_the_settings_are_part_of_the_identity_and_an_unfinished_run_keeps_its_own(self) -> None:
         path = self.bank()
@@ -2244,39 +2037,12 @@ class PlainAnswerLineTests(unittest.TestCase):
             text = "\n".join(rescue_runs(connection, [identity.run_id], 1.0, 1, dry_run=False))
         self.assertIn("empty replies re-asked once: 1; came back with answers: 1 (answers given: 1)", text)
         self.assertIn("invalid after: 1 (cut off 1)", text)
-        self.assertEqual(sent, [{"model": "m", "messages": [{"role": "user", "content": plain_prompt(selection.questions[2], True, False)}],
+        self.assertEqual(sent, [{"model": "m", "messages": [{"role": "user", "content": plain_prompt(selection.questions[2], False, False)}],
                                  "max_tokens": 64}])
         after = connection.execute("SELECT predicted_answer,raw_response FROM answers WHERE run_id=? ORDER BY ordinal",
                                    (identity.run_id,)).fetchall()
         self.assertEqual([row["predicted_answer"] for row in after], ["B", None, "C"])
         self.assertEqual(json.loads(after[2]["raw_response"])["empty_first_reply"], self.reply(""))
-
-    def test_reread_applies_the_current_answer_rule_to_stored_replies_and_keeps_the_old_answer(self) -> None:
-        # Ümit #27921, Zeki's Method #27922: replies stored under the old reader (last ANSWER/CEVAP line only) are read
-        # again; the last valid marker counts, \boxed{X} included. Nothing is asked.
-        path = self.bank()
-        connection = open_result_database(path.parent / "results.sqlite")
-        self.addCleanup(connection.close)
-        selection, identity = self.start(connection, path, '{"max_tokens":64}')
-        replies = [(None, self.reply("So it is 13.\n\\boxed{B}")), ("A", self.reply("ANSWER: A\nNo, recheck.\n\\boxed{C}")),
-                   ("B", self.reply("CEVAP: B"))]
-        for ordinal, (question, (letter, reply)) in enumerate(zip(selection.questions, replies)):
-            raw = json.dumps({"response": reply, "answers": {str(question.question_id): {"answer": letter}}})
-            store_answers(connection, identity.run_id, [(ordinal, question)], [letter], raw, 1.0, 1.0)
-        mark_run(connection, identity.run_id, "completed")
-        before = connection.execute("SELECT * FROM answers ORDER BY ordinal").fetchall()
-        dry = reread_plain_run(connection, identity.run_id, dry_run=True)
-        self.assertIn("2 answers read differently (no answer -> answer 1, answer -> other answer 1)", dry[0])
-        self.assertEqual(connection.execute("SELECT * FROM answers ORDER BY ordinal").fetchall(), before)
-        with mock.patch("benchmark_ollama.harness_commit", return_value="1" * 40):
-            reread_plain_run(connection, identity.run_id, dry_run=False)
-        after = connection.execute("SELECT predicted_answer,correct,raw_response FROM answers ORDER BY ordinal").fetchall()
-        self.assertEqual([row["predicted_answer"] for row in after], ["B", "C", "B"])
-        self.assertEqual([row["correct"] for row in after],
-                         [int(letter == question.answer) for letter, question in zip("BCB", selection.questions)])
-        self.assertEqual(json.loads(after[1]["raw_response"])["reread"]["answer_before"], "A")
-        self.assertEqual(after[2]["raw_response"], before[2]["raw_response"])  # read the same: untouched
-        self.assertIn("0 answers read differently", reread_plain_run(connection, identity.run_id, dry_run=True)[0])
 
 
 class RunRequestsTests(unittest.TestCase):

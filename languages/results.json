@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-04T02:34:45+00:00",
+ "updated": "2026-12-12T22:32:06+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -42,143 +42,143 @@
    "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
    "sets": {
     "english": {
-     "run": 1824,
-     "date": "2026-12-03",
+     "run": 3682,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3247,
+     "right": 3240,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 1.77,
+      "median_s_per_problem": 0.86,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 746,
-      "cost_per_1000_usd": 0.0374,
+      "gpu_seconds": 727,
+      "cost_per_1000_usd": 0.0364,
       "cost_basis": "https://www.baseten.co/library/bison-1/: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 374,
+      "input_tokens_per_problem": 364,
       "output_tokens_per_problem": 1,
-      "gpu_cost_per_1000_usd": 0.1556,
+      "gpu_cost_per_1000_usd": 0.1516,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "french": {
-     "run": 1825,
-     "date": "2026-12-03",
+     "run": 3828,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3658,
+     "right": 3654,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 2.05,
+      "median_s_per_problem": 1.03,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 936,
-      "cost_per_1000_usd": 0.0446,
+      "gpu_seconds": 940,
+      "cost_per_1000_usd": 0.0436,
       "cost_basis": "https://www.baseten.co/library/bison-1/: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 446,
+      "input_tokens_per_problem": 436,
       "output_tokens_per_problem": 1,
-      "gpu_cost_per_1000_usd": 0.1727,
+      "gpu_cost_per_1000_usd": 0.1734,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "german": {
-     "run": 1826,
-     "date": "2026-12-03",
+     "run": 3831,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3881,
+     "right": 3875,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 1.85,
+      "median_s_per_problem": 0.93,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 904,
-      "cost_per_1000_usd": 0.0383,
+      "gpu_seconds": 911,
+      "cost_per_1000_usd": 0.0373,
       "cost_basis": "https://www.baseten.co/library/bison-1/: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 383,
+      "input_tokens_per_problem": 373,
       "output_tokens_per_problem": 1,
-      "gpu_cost_per_1000_usd": 0.159,
+      "gpu_cost_per_1000_usd": 0.1603,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "english_broken": {
-     "run": 1827,
-     "date": "2026-12-03",
+     "run": 3841,
+     "date": "2026-12-09",
      "questions": 3084,
-     "right": 2570,
+     "right": 2603,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1851,
+     "intact_right": 1840,
      "broken": 1180,
-     "broken_caught": 719,
-     "flawed_on_intact": 20,
+     "broken_caught": 763,
+     "flawed_on_intact": 37,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 1.81,
+      "median_s_per_problem": 0.9,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 710,
-      "cost_per_1000_usd": 0.0391,
+      "gpu_seconds": 713,
+      "cost_per_1000_usd": 0.0381,
       "cost_basis": "https://www.baseten.co/library/bison-1/: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 391,
+      "input_tokens_per_problem": 381,
       "output_tokens_per_problem": 1,
-      "gpu_cost_per_1000_usd": 0.1592,
+      "gpu_cost_per_1000_usd": 0.1599,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "french_broken": {
-     "run": 1828,
-     "date": "2026-12-03",
+     "run": 3858,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 2910,
+     "right": 2897,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1900,
+     "intact_right": 1899,
      "broken": 1498,
-     "broken_caught": 1010,
-     "flawed_on_intact": 33,
+     "broken_caught": 998,
+     "flawed_on_intact": 27,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 2.08,
+      "median_s_per_problem": 1.03,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 881,
-      "cost_per_1000_usd": 0.0463,
+      "gpu_seconds": 864,
+      "cost_per_1000_usd": 0.0453,
       "cost_basis": "https://www.baseten.co/library/bison-1/: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 463,
+      "input_tokens_per_problem": 453,
       "output_tokens_per_problem": 1,
-      "gpu_cost_per_1000_usd": 0.1756,
+      "gpu_cost_per_1000_usd": 0.1722,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "german_broken": {
-     "run": 1831,
-     "date": "2026-12-03",
+     "run": 3859,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 3204,
+     "right": 3219,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 2023,
+     "intact_right": 2027,
      "broken": 1600,
-     "broken_caught": 1181,
-     "flawed_on_intact": 21,
+     "broken_caught": 1192,
+     "flawed_on_intact": 23,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 1.9,
+      "median_s_per_problem": 0.99,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 9929,
-      "cost_per_1000_usd": 0.0404,
+      "gpu_seconds": 1148,
+      "cost_per_1000_usd": 0.0394,
       "cost_basis": "https://www.baseten.co/library/bison-1/: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 404,
+      "input_tokens_per_problem": 394,
       "output_tokens_per_problem": 1,
-      "gpu_cost_per_1000_usd": 1.8697,
+      "gpu_cost_per_1000_usd": 0.2162,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
@@ -192,574 +192,126 @@
    "route": "Celeris's API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1737,
-     "date": "2026-12-03",
+     "run": 3838,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3144,
+     "right": 3148,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.4,
+      "median_s_per_problem": 1.38,
       "problems_per_request": 1,
-      "in_flight": null,
-      "input_tokens_per_problem": 375,
+      "in_flight": 1,
+      "input_tokens_per_problem": 365,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0015,
-      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price",
-      "note": "Requests in flight at once: not known; the run's concurrency setting was not stored"
+      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1756,
-     "date": "2026-12-03",
+     "run": 3875,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3550,
+     "right": 3552,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.4,
+      "median_s_per_problem": 0.47,
       "problems_per_request": 1,
-      "in_flight": null,
-      "input_tokens_per_problem": 447,
+      "in_flight": 1,
+      "input_tokens_per_problem": 437,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0018,
-      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price",
-      "note": "Requests in flight at once: not known; the run's concurrency setting was not stored"
+      "cost_per_1000_usd": 0.0017,
+      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1767,
-     "date": "2026-12-03",
+     "run": 3891,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3770,
+     "right": 3760,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.4,
+      "median_s_per_problem": 0.47,
       "problems_per_request": 1,
-      "in_flight": null,
-      "input_tokens_per_problem": 384,
+      "in_flight": 1,
+      "input_tokens_per_problem": 374,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0015,
-      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price",
-      "note": "Requests in flight at once: not known; the run's concurrency setting was not stored"
+      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price"
      }
     },
     "english_broken": {
-     "run": 1778,
-     "date": "2026-12-03",
+     "run": 3901,
+     "date": "2026-12-09",
      "questions": 3084,
-     "right": 2246,
+     "right": 2299,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1787,
+     "intact_right": 1790,
      "broken": 1180,
-     "broken_caught": 459,
-     "flawed_on_intact": 30,
+     "broken_caught": 509,
+     "flawed_on_intact": 35,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.39,
+      "median_s_per_problem": 0.46,
       "problems_per_request": 1,
-      "in_flight": null,
-      "input_tokens_per_problem": 391,
+      "in_flight": 1,
+      "input_tokens_per_problem": 381,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0016,
-      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price",
-      "note": "Requests in flight at once: not known; the run's concurrency setting was not stored"
+      "cost_per_1000_usd": 0.0015,
+      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1782,
-     "date": "2026-12-03",
+     "run": 3906,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 2335,
+     "right": 2395,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1850,
+     "intact_right": 1858,
      "broken": 1498,
-     "broken_caught": 485,
+     "broken_caught": 537,
      "flawed_on_intact": 24,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.39,
+      "median_s_per_problem": 0.46,
       "problems_per_request": 1,
-      "in_flight": null,
-      "input_tokens_per_problem": 463,
+      "in_flight": 1,
+      "input_tokens_per_problem": 453,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0019,
-      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price",
-      "note": "Requests in flight at once: not known; the run's concurrency setting was not stored"
+      "cost_per_1000_usd": 0.0018,
+      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1787,
-     "date": "2026-12-03",
+     "run": 3909,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 2642,
+     "right": 2695,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 1985,
+     "intact_right": 1981,
      "broken": 1600,
-     "broken_caught": 657,
-     "flawed_on_intact": 20,
+     "broken_caught": 714,
+     "flawed_on_intact": 28,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.39,
+      "median_s_per_problem": 0.46,
       "problems_per_request": 1,
-      "in_flight": null,
-      "input_tokens_per_problem": 404,
+      "in_flight": 1,
+      "input_tokens_per_problem": 394,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0016,
-      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price",
-      "note": "Requests in flight at once: not known; the run's concurrency setting was not stored"
-     }
-    }
-   }
-  },
-  {
-   "name": "Chinese Decision Pointer 4B",
-   "tag": "our GPU · decision",
-   "kind": "decision",
-   "model": "Chinese-Decision-Pointer-4B",
-   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1919,
-     "date": "2026-12-04",
-     "questions": 3316,
-     "right": 2906,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.35,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 145,
-      "cost_per_1000_usd": 0.0302,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french": {
-     "run": 1923,
-     "date": "2026-12-04",
-     "questions": 3749,
-     "right": 3314,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.4,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 181,
-      "cost_per_1000_usd": 0.0334,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german": {
-     "run": 1925,
-     "date": "2026-12-04",
-     "questions": 3932,
-     "right": 3583,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.34,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 170,
-      "cost_per_1000_usd": 0.0299,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 1926,
-     "date": "2026-12-04",
-     "questions": 3084,
-     "right": 1847,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1651,
-     "broken": 1180,
-     "broken_caught": 196,
-     "flawed_on_intact": 25,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.36,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 136,
-      "cost_per_1000_usd": 0.0305,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french_broken": {
-     "run": 1928,
-     "date": "2026-12-04",
-     "questions": 3471,
-     "right": 1995,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1728,
-     "broken": 1498,
-     "broken_caught": 267,
-     "flawed_on_intact": 7,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.4,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 170,
-      "cost_per_1000_usd": 0.0339,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german_broken": {
-     "run": 1929,
-     "date": "2026-12-04",
-     "questions": 3673,
-     "right": 2256,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1879,
-     "broken": 1600,
-     "broken_caught": 377,
-     "flawed_on_intact": 20,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.35,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 161,
-      "cost_per_1000_usd": 0.0303,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "Claude Opus 5.5",
-   "tag": "high · chat · 16 per request",
-   "kind": "chat",
-   "model": "claude-opus-5-5",
-   "route": "the Claude subscription (claude --print); 16 questions per request",
-   "sets": {
-    "english": {
-     "run": 68,
-     "date": "2026-11-21",
-     "questions": 3316,
-     "right": 3297,
-     "no_letter": 0,
-     "per_request": 16,
-     "timing": {
-      "median_s_per_problem": 0.39,
-      "problems_per_request": 16,
-      "in_flight": 1,
-      "input_tokens_per_problem": 512,
-      "output_tokens_per_problem": 34,
-      "cost_per_1000_usd": 3.6202,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
-      "note": "batched, not comparable with one-per-request runs"
-     }
-    },
-    "english_broken": {
-     "run": 103,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 2914,
-     "no_letter": 0,
-     "per_request": 16,
-     "intact": 1904,
-     "intact_right": 1878,
-     "broken": 1180,
-     "broken_caught": 1036,
-     "flawed_on_intact": 14,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.78,
-      "problems_per_request": 16,
-      "in_flight": 1,
-      "input_tokens_per_problem": 524,
-      "output_tokens_per_problem": 75,
-      "cost_per_1000_usd": 4.5073,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
-      "note": "batched, not comparable with one-per-request runs"
-     }
-    }
-   }
-  },
-  {
-   "name": "Claude Opus 5.5",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "anthropic/claude-opus-5-5",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1739,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3301,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.68,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 682,
-      "output_tokens_per_problem": 49,
-      "cost_per_1000_usd": 3.6996,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1768,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3715,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.69,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 822,
-      "output_tokens_per_problem": 50,
-      "cost_per_1000_usd": 4.2897,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german": {
-     "run": 1785,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3923,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.69,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 787,
-      "output_tokens_per_problem": 45,
-      "cost_per_1000_usd": 4.0423,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1792,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2953,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1875,
-     "broken": 1180,
-     "broken_caught": 1078,
-     "flawed_on_intact": 19,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.59,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 690,
-      "output_tokens_per_problem": 138,
-      "cost_per_1000_usd": 5.5097,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french_broken": {
-     "run": 1801,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 3238,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1950,
-     "broken": 1498,
-     "broken_caught": 1288,
-     "flawed_on_intact": 6,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.98,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 830,
-      "output_tokens_per_problem": 155,
-      "cost_per_1000_usd": 6.4276,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german_broken": {
-     "run": 1807,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3536,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 2061,
-     "broken": 1600,
-     "broken_caught": 1475,
-     "flawed_on_intact": 6,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.67,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 797,
-      "output_tokens_per_problem": 144,
-      "cost_per_1000_usd": 6.0725,
-      "cost_basis": "https://platform.claude.com/docs/en/about-claude/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    }
-   }
-  },
-  {
-   "name": "DeepSeek-V4.1-Flash",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "alibaba-token-plan/deepseek-v4.1-flash-1017",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1863,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3271,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.72,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 510,
-      "output_tokens_per_problem": 286,
-      "cost_per_1000_usd": 0.2479,
-      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1867,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3694,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.78,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 604,
-      "output_tokens_per_problem": 326,
-      "cost_per_1000_usd": 0.2859,
-      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german": {
-     "run": 1869,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3901,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.62,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 549,
-      "output_tokens_per_problem": 279,
-      "cost_per_1000_usd": 0.2496,
-      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1872,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2547,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1848,
-     "broken": 1180,
-     "broken_caught": 699,
-     "flawed_on_intact": 39,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.13,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 516,
-      "output_tokens_per_problem": 665,
-      "cost_per_1000_usd": 0.4767,
-      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french_broken": {
-     "run": 1895,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2866,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1912,
-     "broken": 1498,
-     "broken_caught": 954,
-     "flawed_on_intact": 31,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.24,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 611,
-      "output_tokens_per_problem": 707,
-      "cost_per_1000_usd": 0.516,
-      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german_broken": {
-     "run": 1896,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3204,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 2028,
-     "broken": 1600,
-     "broken_caught": 1176,
-     "flawed_on_intact": 31,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.1,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 558,
-      "output_tokens_per_problem": 656,
-      "cost_per_1000_usd": 0.4772,
-      "cost_basis": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017: reported tokens × maker list API price; estimated, nothing billed (subscription)"
+      "cost_basis": "https://docs.celeris.ai/pricing: reported tokens × maker list API price"
      }
     }
    }
@@ -772,283 +324,126 @@
    "route": "Nace.AI's API (every reply names drex-max-v1.2); 1 question per request",
    "sets": {
     "english": {
-     "run": 1747,
-     "date": "2026-12-03",
+     "run": 3839,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3232,
+     "right": 3225,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.41,
+      "median_s_per_problem": 2.14,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 366,
-      "output_tokens_per_problem": 166,
-      "cost_per_1000_usd": 0.022,
+      "input_tokens_per_problem": 354,
+      "output_tokens_per_problem": 167,
+      "cost_per_1000_usd": 0.0212,
       "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1784,
-     "date": "2026-12-03",
+     "run": 3892,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3635,
+     "right": 3652,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.41,
+      "median_s_per_problem": 0.45,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 440,
-      "output_tokens_per_problem": 166,
-      "cost_per_1000_usd": 0.0264,
+      "input_tokens_per_problem": 428,
+      "output_tokens_per_problem": 167,
+      "cost_per_1000_usd": 0.0257,
       "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1797,
-     "date": "2026-12-03",
+     "run": 3913,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3858,
+     "right": 3871,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.4,
+      "median_s_per_problem": 0.44,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 374,
-      "output_tokens_per_problem": 167,
-      "cost_per_1000_usd": 0.0224,
+      "input_tokens_per_problem": 362,
+      "output_tokens_per_problem": 168,
+      "cost_per_1000_usd": 0.0217,
       "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
      }
     },
     "english_broken": {
-     "run": 1805,
-     "date": "2026-12-03",
+     "run": 3920,
+     "date": "2026-12-09",
      "questions": 3084,
      "right": 2423,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1808,
+     "intact_right": 1833,
      "broken": 1180,
-     "broken_caught": 615,
-     "flawed_on_intact": 55,
+     "broken_caught": 590,
+     "flawed_on_intact": 34,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.4,
+      "median_s_per_problem": 0.44,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 381,
+      "input_tokens_per_problem": 368,
       "output_tokens_per_problem": 190,
-      "cost_per_1000_usd": 0.0229,
+      "cost_per_1000_usd": 0.0221,
       "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1808,
-     "date": "2026-12-03",
+     "run": 3921,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 2657,
+     "right": 2719,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1882,
+     "intact_right": 1898,
      "broken": 1498,
-     "broken_caught": 775,
-     "flawed_on_intact": 36,
+     "broken_caught": 821,
+     "flawed_on_intact": 29,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.4,
+      "median_s_per_problem": 0.42,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 455,
+      "input_tokens_per_problem": 443,
       "output_tokens_per_problem": 190,
-      "cost_per_1000_usd": 0.0273,
+      "cost_per_1000_usd": 0.0266,
       "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1810,
-     "date": "2026-12-03",
+     "run": 3922,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 2974,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 2002,
-     "broken": 1600,
-     "broken_caught": 972,
-     "flawed_on_intact": 41,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.39,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 393,
-      "output_tokens_per_problem": 190,
-      "cost_per_1000_usd": 0.0236,
-      "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
-     }
-    }
-   }
-  },
-  {
-   "name": "GLM-5.3",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "alibaba-token-plan/glm-5.3",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1864,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3231,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.36,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 437,
-      "output_tokens_per_problem": 62,
-      "cost_per_1000_usd": 0.6195,
-      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1866,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3663,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.45,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 527,
-      "output_tokens_per_problem": 70,
-      "cost_per_1000_usd": 0.7327,
-      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german": {
-     "run": 1868,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3865,
-     "no_letter": 1,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.39,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 470,
-      "output_tokens_per_problem": 68,
-      "cost_per_1000_usd": 0.6714,
-      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1870,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2515,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1835,
-     "broken": 1180,
-     "broken_caught": 680,
-     "flawed_on_intact": 33,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.64,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 445,
-      "output_tokens_per_problem": 119,
-      "cost_per_1000_usd": 0.8033,
-      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french_broken": {
-     "run": 1871,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2827,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1911,
-     "broken": 1498,
-     "broken_caught": 916,
-     "flawed_on_intact": 22,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.78,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 535,
-      "output_tokens_per_problem": 129,
-      "cost_per_1000_usd": 0.9226,
-      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german_broken": {
-     "run": 1873,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3116,
+     "right": 3015,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
      "intact_right": 2025,
      "broken": 1600,
-     "broken_caught": 1091,
+     "broken_caught": 990,
      "flawed_on_intact": 21,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 1.63,
+      "median_s_per_problem": 0.41,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 479,
-      "output_tokens_per_problem": 112,
-      "cost_per_1000_usd": 0.8131,
-      "cost_basis": "https://openrouter.ai/z-ai/glm-5.3: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    }
-   }
-  },
-  {
-   "name": "GLiDE 2B",
-   "tag": "our GPU · decision",
-   "kind": "decision",
-   "model": "glide-2b",
-   "route": "our GPU (a DGX Spark), the maker's own server; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1860,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 2397,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.25,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 108,
-      "cost_per_1000_usd": 0.0225,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+      "input_tokens_per_problem": 381,
+      "output_tokens_per_problem": 191,
+      "cost_per_1000_usd": 0.0228,
+      "cost_basis": "https://nace.ai/drex: reported tokens × maker list API price"
      }
     }
    }
@@ -1061,544 +456,144 @@
    "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
    "sets": {
     "english": {
-     "run": 1818,
-     "date": "2026-12-03",
+     "run": 3683,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3230,
+     "right": 3240,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.94,
+      "median_s_per_problem": 0.42,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 395,
-      "cost_per_1000_usd": 0.0136,
+      "gpu_seconds": 375,
+      "cost_per_1000_usd": 0.0131,
       "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 340,
+      "input_tokens_per_problem": 328,
       "output_tokens_per_problem": 0,
-      "gpu_cost_per_1000_usd": 0.0824,
+      "gpu_cost_per_1000_usd": 0.0782,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "french": {
-     "run": 1819,
-     "date": "2026-12-03",
+     "run": 3821,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3649,
+     "right": 3659,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 1.17,
+      "median_s_per_problem": 0.53,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 528,
-      "cost_per_1000_usd": 0.0166,
+      "gpu_seconds": 509,
+      "cost_per_1000_usd": 0.0161,
       "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 414,
+      "input_tokens_per_problem": 402,
       "output_tokens_per_problem": 0,
-      "gpu_cost_per_1000_usd": 0.0974,
+      "gpu_cost_per_1000_usd": 0.0939,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "german": {
-     "run": 1820,
-     "date": "2026-12-03",
+     "run": 3829,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3864,
+     "right": 3874,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.93,
+      "median_s_per_problem": 0.45,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 463,
-      "cost_per_1000_usd": 0.0139,
+      "gpu_seconds": 459,
+      "cost_per_1000_usd": 0.0134,
       "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 348,
+      "input_tokens_per_problem": 336,
       "output_tokens_per_problem": 0,
-      "gpu_cost_per_1000_usd": 0.0814,
+      "gpu_cost_per_1000_usd": 0.0807,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     },
     "english_broken": {
-     "run": 1821,
-     "date": "2026-12-03",
+     "run": 3830,
+     "date": "2026-12-09",
      "questions": 3084,
-     "right": 2461,
+     "right": 2478,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1820,
+     "intact_right": 1842,
      "broken": 1180,
-     "broken_caught": 641,
-     "flawed_on_intact": 46,
+     "broken_caught": 636,
+     "flawed_on_intact": 25,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.9,
+      "median_s_per_problem": 0.46,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 352,
+      "gpu_seconds": 368,
+      "cost_per_1000_usd": 0.0137,
+      "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
+      "input_tokens_per_problem": 342,
+      "output_tokens_per_problem": 0,
+      "gpu_cost_per_1000_usd": 0.0825,
+      "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "french_broken": {
+     "run": 3832,
+     "date": "2026-12-09",
+     "questions": 3471,
+     "right": 2759,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1908,
+     "broken": 1498,
+     "broken_caught": 851,
+     "flawed_on_intact": 16,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.56,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 487,
+      "cost_per_1000_usd": 0.0167,
+      "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
+      "input_tokens_per_problem": 417,
+      "output_tokens_per_problem": 0,
+      "gpu_cost_per_1000_usd": 0.097,
+      "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+     }
+    },
+    "german_broken": {
+     "run": 3833,
+     "date": "2026-12-09",
+     "questions": 3673,
+     "right": 3055,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2022,
+     "broken": 1600,
+     "broken_caught": 1033,
+     "flawed_on_intact": 21,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.49,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "gpu_seconds": 446,
       "cost_per_1000_usd": 0.0142,
       "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
       "input_tokens_per_problem": 355,
       "output_tokens_per_problem": 0,
-      "gpu_cost_per_1000_usd": 0.0789,
+      "gpu_cost_per_1000_usd": 0.084,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french_broken": {
-     "run": 1822,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2697,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1892,
-     "broken": 1498,
-     "broken_caught": 805,
-     "flawed_on_intact": 33,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.13,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 474,
-      "cost_per_1000_usd": 0.0172,
-      "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 429,
-      "output_tokens_per_problem": 0,
-      "gpu_cost_per_1000_usd": 0.0945,
-      "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german_broken": {
-     "run": 1823,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3017,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 2013,
-     "broken": 1600,
-     "broken_caught": 1004,
-     "flawed_on_intact": 32,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.94,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 427,
-      "cost_per_1000_usd": 0.0147,
-      "cost_basis": "https://docs.fastino.ai/pricing: reported tokens × maker list API price (served on our GPU; the maker's API price for the same model)",
-      "input_tokens_per_problem": 367,
-      "output_tokens_per_problem": 0,
-      "gpu_cost_per_1000_usd": 0.0804,
-      "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "GPT-6 Luna",
-   "tag": "API · decision",
-   "kind": "decision",
-   "model": "gpt-6-luna",
-   "route": "OpenAI's Decisions API; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1748,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3147,
-     "no_letter": 5,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.23,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 383,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0383,
-      "cost_basis": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability: reported tokens × maker list API price"
-     }
-    },
-    "french": {
-     "run": 1752,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3574,
-     "no_letter": 3,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.18,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 449,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0449,
-      "cost_basis": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability: reported tokens × maker list API price"
-     }
-    },
-    "german": {
-     "run": 1757,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3808,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.18,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 391,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0391,
-      "cost_basis": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability: reported tokens × maker list API price"
-     }
-    },
-    "english_broken": {
-     "run": 1763,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2392,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1744,
-     "broken": 1180,
-     "broken_caught": 648,
-     "flawed_on_intact": 95,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.19,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 397,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0397,
-      "cost_basis": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability: reported tokens × maker list API price"
-     }
-    },
-    "french_broken": {
-     "run": 1769,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2648,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1834,
-     "broken": 1498,
-     "broken_caught": 814,
-     "flawed_on_intact": 51,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.19,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 463,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0463,
-      "cost_basis": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability: reported tokens × maker list API price"
-     }
-    },
-    "german_broken": {
-     "run": 1775,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3000,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1960,
-     "broken": 1600,
-     "broken_caught": 1040,
-     "flawed_on_intact": 60,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.2,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 408,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0408,
-      "cost_basis": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability: reported tokens × maker list API price"
-     }
-    }
-   }
-  },
-  {
-   "name": "GPT-6.2 Astra",
-   "tag": "high · chat · 16 per request",
-   "kind": "chat",
-   "model": "gpt-6.2-astra",
-   "route": "the ChatGPT subscription (Codex); 16 questions per request",
-   "sets": {
-    "english": {
-     "run": 67,
-     "date": "2026-11-21",
-     "questions": 3316,
-     "right": 3310,
-     "no_letter": 0,
-     "per_request": 16,
-     "timing": {
-      "median_s_per_problem": 0.75,
-      "problems_per_request": 16,
-      "in_flight": 1,
-      "input_tokens_per_problem": 587,
-      "output_tokens_per_problem": 23,
-      "cost_per_1000_usd": 4.0758,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
-      "note": "batched, not comparable with one-per-request runs"
-     }
-    },
-    "english_broken": {
-     "run": 102,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 3072,
-     "no_letter": 0,
-     "per_request": 16,
-     "intact": 1904,
-     "intact_right": 1897,
-     "broken": 1180,
-     "broken_caught": 1175,
-     "flawed_on_intact": 3,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.02,
-      "problems_per_request": 16,
-      "in_flight": 1,
-      "input_tokens_per_problem": 598,
-      "output_tokens_per_problem": 46,
-      "cost_per_1000_usd": 4.8087,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
-      "note": "batched, not comparable with one-per-request runs"
-     }
-    }
-   }
-  },
-  {
-   "name": "GPT-6.2 Astra",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "openai-codex/gpt-6.2-astra",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1862,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3307,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 2.41,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 406,
-      "output_tokens_per_problem": 20,
-      "cost_per_1000_usd": 4.054,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1865,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3725,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 2.1,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 471,
-      "output_tokens_per_problem": 21,
-      "cost_per_1000_usd": 4.6006,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german": {
-     "run": 1874,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3927,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.98,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 421,
-      "output_tokens_per_problem": 20,
-      "cost_per_1000_usd": 4.1614,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1897,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2996,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1893,
-     "broken": 1180,
-     "broken_caught": 1103,
-     "flawed_on_intact": 7,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.32,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 414,
-      "output_tokens_per_problem": 37,
-      "cost_per_1000_usd": 4.7949,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    }
-   }
-  },
-  {
-   "name": "GPT-6.2 Sol",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "openai-codex/gpt-6.2-sol",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1746,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3302,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.37,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 406,
-      "output_tokens_per_problem": 21,
-      "cost_per_1000_usd": 1.0165,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1804,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3721,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.42,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 471,
-      "output_tokens_per_problem": 21,
-      "cost_per_1000_usd": 1.1487,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german": {
-     "run": 1813,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3923,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.41,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 421,
-      "output_tokens_per_problem": 20,
-      "cost_per_1000_usd": 1.0396,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1817,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2688,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1894,
-     "broken": 1180,
-     "broken_caught": 794,
-     "flawed_on_intact": 4,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.81,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 414,
-      "output_tokens_per_problem": 41,
-      "cost_per_1000_usd": 1.2356,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french_broken": {
-     "run": 1857,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2954,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1954,
-     "broken": 1498,
-     "broken_caught": 1000,
-     "flawed_on_intact": 2,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.77,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 480,
-      "output_tokens_per_problem": 41,
-      "cost_per_1000_usd": 1.3711,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german_broken": {
-     "run": 1859,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3356,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 2067,
-     "broken": 1600,
-     "broken_caught": 1289,
-     "flawed_on_intact": 1,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.76,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 431,
-      "output_tokens_per_problem": 39,
-      "cost_per_1000_usd": 1.2526,
-      "cost_basis": "https://developers.openai.com/api/docs/pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)"
      }
     }
    }
@@ -1611,125 +606,125 @@
    "route": "Google's Decisions API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1743,
-     "date": "2026-12-03",
+     "run": 3834,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3246,
+     "right": 3242,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 1.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 368,
+      "input_tokens_per_problem": 358,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0368,
+      "cost_per_1000_usd": 0.0358,
       "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1751,
-     "date": "2026-12-03",
+     "run": 3866,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3664,
+     "right": 3663,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
       "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 440,
+      "input_tokens_per_problem": 430,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.044,
+      "cost_per_1000_usd": 0.043,
       "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1759,
-     "date": "2026-12-03",
+     "run": 3882,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3870,
+     "right": 3864,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 0.24,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 377,
+      "input_tokens_per_problem": 367,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0377,
+      "cost_per_1000_usd": 0.0367,
       "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision: reported tokens × maker list API price"
      }
     },
     "english_broken": {
-     "run": 1766,
-     "date": "2026-12-03",
+     "run": 3887,
+     "date": "2026-12-09",
      "questions": 3084,
-     "right": 2794,
+     "right": 2802,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1792,
+     "intact_right": 1772,
      "broken": 1180,
-     "broken_caught": 1002,
-     "flawed_on_intact": 89,
+     "broken_caught": 1030,
+     "flawed_on_intact": 112,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.22,
+      "median_s_per_problem": 0.25,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 383,
+      "input_tokens_per_problem": 373,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0383,
+      "cost_per_1000_usd": 0.0373,
       "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1771,
-     "date": "2026-12-03",
+     "run": 3895,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 3133,
+     "right": 3151,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1876,
+     "intact_right": 1847,
      "broken": 1498,
-     "broken_caught": 1257,
-     "flawed_on_intact": 54,
+     "broken_caught": 1304,
+     "flawed_on_intact": 90,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.22,
+      "median_s_per_problem": 0.25,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 455,
+      "input_tokens_per_problem": 445,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0455,
+      "cost_per_1000_usd": 0.0445,
       "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1776,
-     "date": "2026-12-03",
+     "run": 3898,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 3422,
+     "right": 3417,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 1971,
+     "intact_right": 1948,
      "broken": 1600,
-     "broken_caught": 1451,
-     "flawed_on_intact": 74,
+     "broken_caught": 1469,
+     "flawed_on_intact": 103,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.22,
+      "median_s_per_problem": 0.24,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 396,
+      "input_tokens_per_problem": 386,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0396,
+      "cost_per_1000_usd": 0.0386,
       "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision: reported tokens × maker list API price"
      }
     }
@@ -1743,667 +738,126 @@
    "route": "TypeSafe's API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1745,
-     "date": "2026-12-03",
+     "run": 3837,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3175,
+     "right": 3185,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 1.43,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 606,
+      "output_tokens_per_problem": 52,
+      "cost_per_1000_usd": 0.0254,
+      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
+     }
+    },
+    "french": {
+     "run": 3865,
+     "date": "2026-12-09",
+     "questions": 3749,
+     "right": 3580,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
       "median_s_per_problem": 0.18,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 625,
+      "input_tokens_per_problem": 708,
       "output_tokens_per_problem": 52,
-      "cost_per_1000_usd": 0.0262,
+      "cost_per_1000_usd": 0.0297,
       "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
      }
     },
-    "french": {
-     "run": 1749,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3578,
+    "german": {
+     "run": 3879,
+     "date": "2026-12-09",
+     "questions": 3932,
+     "right": 3796,
      "no_letter": 0,
      "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.18,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 640,
+      "output_tokens_per_problem": 52,
+      "cost_per_1000_usd": 0.0269,
+      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
+     }
+    },
+    "english_broken": {
+     "run": 3886,
+     "date": "2026-12-09",
+     "questions": 3084,
+     "right": 2446,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1812,
+     "broken": 1180,
+     "broken_caught": 634,
+     "flawed_on_intact": 22,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
      "timing": {
       "median_s_per_problem": 0.19,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 726,
-      "output_tokens_per_problem": 52,
-      "cost_per_1000_usd": 0.0305,
-      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
-     }
-    },
-    "german": {
-     "run": 1755,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3788,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.18,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 658,
-      "output_tokens_per_problem": 52,
-      "cost_per_1000_usd": 0.0276,
-      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
-     }
-    },
-    "english_broken": {
-     "run": 1760,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2414,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1789,
-     "broken": 1180,
-     "broken_caught": 625,
-     "flawed_on_intact": 37,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.18,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 643,
+      "input_tokens_per_problem": 624,
       "output_tokens_per_problem": 59,
-      "cost_per_1000_usd": 0.027,
+      "cost_per_1000_usd": 0.0262,
       "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1764,
-     "date": "2026-12-03",
+     "run": 3889,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 2654,
+     "right": 2710,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1855,
+     "intact_right": 1862,
      "broken": 1498,
-     "broken_caught": 799,
-     "flawed_on_intact": 26,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.18,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 745,
-      "output_tokens_per_problem": 59,
-      "cost_per_1000_usd": 0.0313,
-      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
-     }
-    },
-    "german_broken": {
-     "run": 1770,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 2959,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1986,
-     "broken": 1600,
-     "broken_caught": 973,
-     "flawed_on_intact": 31,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.18,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 681,
-      "output_tokens_per_problem": 59,
-      "cost_per_1000_usd": 0.0286,
-      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
-     }
-    }
-   }
-  },
-  {
-   "name": "Kimi K3.1 Pro",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "kimi-code/k3.1-pro",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1741,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3285,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 4.75,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 555,
-      "output_tokens_per_problem": 101,
-      "cost_per_1000_usd": 2.1163,
-      "cost_basis": "https://openrouter.ai/moonshotai/kimi-k3.1-pro: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1811,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3703,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 4.56,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 680,
-      "output_tokens_per_problem": 119,
-      "cost_per_1000_usd": 2.5536,
-      "cost_basis": "https://openrouter.ai/moonshotai/kimi-k3.1-pro: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1816,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2617,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1880,
-     "broken": 1180,
-     "broken_caught": 737,
-     "flawed_on_intact": 9,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 5.57,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 562,
-      "output_tokens_per_problem": 156,
-      "cost_per_1000_usd": 2.6828,
-      "cost_basis": "https://openrouter.ai/moonshotai/kimi-k3.1-pro: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    }
-   }
-  },
-  {
-   "name": "KnowLine 2B Gen1",
-   "tag": "our GPU · decision",
-   "kind": "decision",
-   "model": "PelaAI/KnowLine-2B-Gen1",
-   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1904,
-     "date": "2026-12-04",
-     "questions": 3316,
-     "right": 2360,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.09,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 39,
-      "cost_per_1000_usd": 0.0081,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french": {
-     "run": 1905,
-     "date": "2026-12-04",
-     "questions": 3749,
-     "right": 2826,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.11,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 53,
-      "cost_per_1000_usd": 0.0098,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german": {
-     "run": 1906,
-     "date": "2026-12-04",
-     "questions": 3932,
-     "right": 3095,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.1,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 48,
-      "cost_per_1000_usd": 0.0084,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 1907,
-     "date": "2026-12-04",
-     "questions": 3084,
-     "right": 1383,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1294,
-     "broken": 1180,
-     "broken_caught": 89,
+     "broken_caught": 848,
      "flawed_on_intact": 24,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.1,
+      "median_s_per_problem": 0.2,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 39,
-      "cost_per_1000_usd": 0.0087,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french_broken": {
-     "run": 1908,
-     "date": "2026-12-04",
-     "questions": 3471,
-     "right": 1562,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1461,
-     "broken": 1498,
-     "broken_caught": 101,
-     "flawed_on_intact": 41,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.12,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 51,
-      "cost_per_1000_usd": 0.0102,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+      "input_tokens_per_problem": 727,
+      "output_tokens_per_problem": 59,
+      "cost_per_1000_usd": 0.0305,
+      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1909,
-     "date": "2026-12-04",
+     "run": 3894,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 1707,
+     "right": 2995,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 1589,
+     "intact_right": 1995,
      "broken": 1600,
-     "broken_caught": 118,
-     "flawed_on_intact": 36,
+     "broken_caught": 1000,
+     "flawed_on_intact": 25,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.1,
+      "median_s_per_problem": 0.19,
       "problems_per_request": 1,
       "in_flight": 1,
-      "gpu_seconds": 47,
-      "cost_per_1000_usd": 0.0089,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "LFM2.5-24B-A2B",
-   "tag": "thinking on (no off mode) · chat",
-   "kind": "chat",
-   "model": "lfm2.5-24b-a2b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 111,
-     "date": "2026-11-22",
-     "questions": 3316,
-     "right": 2899,
-     "no_letter": 2,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 79.34,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 9582,
-      "cost_per_1000_usd": 1.9987,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french": {
-     "run": 1556,
-     "date": "2026-12-02",
-     "questions": 3749,
-     "right": 3286,
-     "no_letter": 9,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 81.96,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 11521,
-      "cost_per_1000_usd": 2.1256,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
-     }
-    },
-    "german": {
-     "run": 1568,
-     "date": "2026-12-02",
-     "questions": 3932,
-     "right": 3565,
-     "no_letter": 1,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 71.04,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 10468,
-      "cost_per_1000_usd": 1.8414,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
-     }
-    },
-    "english_broken": {
-     "run": 1572,
-     "date": "2026-12-02",
-     "questions": 3084,
-     "right": 2066,
-     "no_letter": 1,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1583,
-     "broken": 1180,
-     "broken_caught": 483,
-     "flawed_on_intact": 134,
-     "no_letter_intact": 1,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 105.79,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 10924,
-      "cost_per_1000_usd": 2.45,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
-     }
-    },
-    "french_broken": {
-     "run": 1574,
-     "date": "2026-12-02",
-     "questions": 3471,
-     "right": 2353,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1633,
-     "broken": 1498,
-     "broken_caught": 720,
-     "flawed_on_intact": 142,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 101.55,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 59731,
-      "cost_per_1000_usd": 11.9026,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
-     }
-    },
-    "german_broken": {
-     "run": 1806,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 2673,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1819,
-     "broken": 1600,
-     "broken_caught": 854,
-     "flawed_on_intact": 116,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 90.2,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 11373,
-      "cost_per_1000_usd": 2.1417,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); logic's load shared with Toolbench's Finance runs, so the time and its cost are not this run's alone"
-     }
-    }
-   }
-  },
-  {
-   "name": "LFM3-1.7B",
-   "tag": "thinking off · chat",
-   "kind": "chat",
-   "model": "lfm3-1.7b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 119,
-     "date": "2026-11-22",
-     "questions": 3316,
-     "right": 2432,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 4.73,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 1014,
-      "cost_per_1000_usd": 0.2115,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); card shared with other benches' runs"
-     }
-    },
-    "english_broken": {
-     "run": 121,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 1761,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1230,
-     "broken": 1180,
-     "broken_caught": 531,
-     "flawed_on_intact": 284,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 5.62,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 867,
-      "cost_per_1000_usd": 0.1808,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); card shared with other benches' runs"
-     }
-    }
-   }
-  },
-  {
-   "name": "LFM3-1.7B",
-   "tag": "thinking on · chat",
-   "kind": "chat",
-   "model": "lfm3-1.7b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 114,
-     "date": "2026-11-22",
-     "questions": 3316,
-     "right": 2440,
-     "no_letter": 9,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 5.71,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 1170,
-      "cost_per_1000_usd": 0.244,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); card shared with other benches' runs"
-     }
-    },
-    "english_broken": {
-     "run": 116,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 1766,
-     "no_letter": 1,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1218,
-     "broken": 1180,
-     "broken_caught": 548,
-     "flawed_on_intact": 305,
-     "no_letter_intact": 1,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 6.51,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 1006,
-      "cost_per_1000_usd": 0.2098,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice); card shared with other benches' runs"
-     }
-    }
-   }
-  },
-  {
-   "name": "Liquid d1-2B",
-   "tag": "our GPU · decision",
-   "kind": "decision",
-   "model": "LiquidAI/d1-2B",
-   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1898,
-     "date": "2026-12-04",
-     "questions": 3316,
-     "right": 2144,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.09,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 41,
-      "cost_per_1000_usd": 0.0086,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french": {
-     "run": 1899,
-     "date": "2026-12-04",
-     "questions": 3749,
-     "right": 2505,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.1,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 47,
-      "cost_per_1000_usd": 0.0087,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german": {
-     "run": 1900,
-     "date": "2026-12-04",
-     "questions": 3932,
-     "right": 2784,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.11,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 57,
-      "cost_per_1000_usd": 0.01,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 1901,
-     "date": "2026-12-04",
-     "questions": 3084,
-     "right": 1350,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1105,
-     "broken": 1180,
-     "broken_caught": 245,
-     "flawed_on_intact": 162,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.09,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 39,
-      "cost_per_1000_usd": 0.0087,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french_broken": {
-     "run": 1902,
-     "date": "2026-12-04",
-     "questions": 3471,
-     "right": 1453,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1201,
-     "broken": 1498,
-     "broken_caught": 252,
-     "flawed_on_intact": 154,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.1,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 44,
-      "cost_per_1000_usd": 0.0088,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german_broken": {
-     "run": 1903,
-     "date": "2026-12-04",
-     "questions": 3673,
-     "right": 1680,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1396,
-     "broken": 1600,
-     "broken_caught": 284,
-     "flawed_on_intact": 145,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.09,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 49,
-      "cost_per_1000_usd": 0.0092,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
+      "input_tokens_per_problem": 664,
+      "output_tokens_per_problem": 59,
+      "cost_per_1000_usd": 0.0279,
+      "cost_basis": "https://docs.typesafe.ai/models: reported tokens × maker list API price"
      }
     }
    }
@@ -2416,125 +870,125 @@
    "route": "Liquid's Decisions API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1795,
-     "date": "2026-12-03",
+     "run": 3835,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3175,
+     "right": 3183,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.21,
+      "median_s_per_problem": 1.42,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 307,
+      "input_tokens_per_problem": 294,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0061,
+      "cost_per_1000_usd": 0.0059,
       "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1796,
-     "date": "2026-12-03",
+     "run": 3868,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3582,
+     "right": 3605,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
       "median_s_per_problem": 0.22,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 387,
+      "input_tokens_per_problem": 374,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0077,
+      "cost_per_1000_usd": 0.0075,
       "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1798,
-     "date": "2026-12-03",
+     "run": 3883,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3776,
+     "right": 3797,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.21,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 326,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0065,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
-     }
-    },
-    "english_broken": {
-     "run": 1799,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2405,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1807,
-     "broken": 1180,
-     "broken_caught": 598,
-     "flawed_on_intact": 21,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.21,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 316,
+      "input_tokens_per_problem": 313,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0063,
       "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
      }
     },
+    "english_broken": {
+     "run": 3890,
+     "date": "2026-12-09",
+     "questions": 3084,
+     "right": 2381,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1822,
+     "broken": 1180,
+     "broken_caught": 559,
+     "flawed_on_intact": 17,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.24,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 304,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0061,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    },
     "french_broken": {
-     "run": 1800,
-     "date": "2026-12-03",
+     "run": 3896,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 2678,
+     "right": 2659,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1866,
+     "intact_right": 1875,
      "broken": 1498,
-     "broken_caught": 812,
-     "flawed_on_intact": 21,
+     "broken_caught": 784,
+     "flawed_on_intact": 16,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.24,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 384,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0077,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    },
+    "german_broken": {
+     "run": 3900,
+     "date": "2026-12-09",
+     "questions": 3673,
+     "right": 2882,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 1999,
+     "broken": 1600,
+     "broken_caught": 883,
+     "flawed_on_intact": 9,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
       "median_s_per_problem": 0.22,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 397,
+      "input_tokens_per_problem": 327,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0079,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
-     }
-    },
-    "german_broken": {
-     "run": 1802,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 2892,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1989,
-     "broken": 1600,
-     "broken_caught": 903,
-     "flawed_on_intact": 16,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.21,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 340,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0068,
+      "cost_per_1000_usd": 0.0065,
       "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
      }
     }
@@ -2548,115 +1002,247 @@
    "route": "Liquid's Decisions API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1786,
-     "date": "2026-12-03",
+     "run": 3903,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3247,
+     "right": 3243,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.21,
+      "median_s_per_problem": 0.24,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 307,
+      "input_tokens_per_problem": 294,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0129,
+      "cost_per_1000_usd": 0.0124,
       "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1788,
-     "date": "2026-12-03",
+     "run": 3905,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3645,
+     "right": 3654,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.24,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 374,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0157,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    },
+    "german": {
+     "run": 3908,
+     "date": "2026-12-09",
+     "questions": 3932,
+     "right": 3871,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 313,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0132,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    },
+    "english_broken": {
+     "run": 3910,
+     "date": "2026-12-09",
+     "questions": 3084,
+     "right": 2552,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1845,
+     "broken": 1180,
+     "broken_caught": 707,
+     "flawed_on_intact": 19,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 304,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0127,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    },
+    "french_broken": {
+     "run": 3911,
+     "date": "2026-12-09",
+     "questions": 3471,
+     "right": 2872,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1904,
+     "broken": 1498,
+     "broken_caught": 968,
+     "flawed_on_intact": 21,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 384,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0161,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    },
+    "german_broken": {
+     "run": 3912,
+     "date": "2026-12-09",
+     "questions": 3673,
+     "right": 3125,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2015,
+     "broken": 1600,
+     "broken_caught": 1110,
+     "flawed_on_intact": 19,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.23,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 327,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0137,
+      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+     }
+    }
+   }
+  },
+  {
+   "name": "Liquid d1.3",
+   "tag": "API · decision",
+   "kind": "decision",
+   "model": "d1.3",
+   "route": "Liquid's Decisions API; 1 question per request",
+   "sets": {
+    "english": {
+     "run": 4003,
+     "date": "2026-12-11",
+     "questions": 3316,
+     "right": 3216,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
       "median_s_per_problem": 0.22,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 387,
+      "input_tokens_per_problem": 294,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0163,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0059,
+      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+     }
+    },
+    "french": {
+     "run": 4004,
+     "date": "2026-12-11",
+     "questions": 3749,
+     "right": 3622,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.21,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 374,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0075,
+      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1790,
-     "date": "2026-12-03",
+     "run": 4005,
+     "date": "2026-12-11",
      "questions": 3932,
-     "right": 3854,
+     "right": 3825,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.21,
+      "median_s_per_problem": 0.22,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 326,
+      "input_tokens_per_problem": 313,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0137,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0063,
+      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
      }
     },
     "english_broken": {
-     "run": 1791,
-     "date": "2026-12-03",
+     "run": 4006,
+     "date": "2026-12-11",
      "questions": 3084,
-     "right": 2533,
+     "right": 2547,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1850,
+     "intact_right": 1829,
      "broken": 1180,
-     "broken_caught": 683,
-     "flawed_on_intact": 23,
+     "broken_caught": 718,
+     "flawed_on_intact": 34,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
       "median_s_per_problem": 0.21,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 316,
+      "input_tokens_per_problem": 304,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0133,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0061,
+      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1793,
-     "date": "2026-12-03",
+     "run": 4007,
+     "date": "2026-12-11",
      "questions": 3471,
-     "right": 2833,
+     "right": 2869,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1886,
+     "intact_right": 1869,
      "broken": 1498,
-     "broken_caught": 947,
-     "flawed_on_intact": 26,
+     "broken_caught": 1000,
+     "flawed_on_intact": 33,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.21,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 397,
+      "input_tokens_per_problem": 384,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0167,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0077,
+      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1794,
-     "date": "2026-12-03",
+     "run": 4008,
+     "date": "2026-12-11",
      "questions": 3673,
-     "right": 3097,
+     "right": 3084,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 2007,
+     "intact_right": 1999,
      "broken": 1600,
-     "broken_caught": 1090,
+     "broken_caught": 1085,
      "flawed_on_intact": 31,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
@@ -2664,10 +1250,10 @@
       "median_s_per_problem": 0.21,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 340,
+      "input_tokens_per_problem": 327,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0143,
-      "cost_basis": "https://www.liquid.ai/blog/d1-2: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0065,
+      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
      }
     }
    }
@@ -2680,178 +1266,126 @@
    "route": "Liquid's Decisions API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1740,
-     "date": "2026-12-03",
+     "run": 3914,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3250,
+     "right": 3254,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.28,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 307,
+      "input_tokens_per_problem": 294,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0129,
+      "cost_per_1000_usd": 0.0124,
       "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1753,
-     "date": "2026-12-03",
+     "run": 3915,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3656,
+     "right": 3664,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.29,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 387,
+      "input_tokens_per_problem": 374,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0163,
+      "cost_per_1000_usd": 0.0157,
       "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1762,
-     "date": "2026-12-03",
+     "run": 3916,
+     "date": "2026-12-09",
      "questions": 3932,
-     "right": 3867,
+     "right": 3880,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.28,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 326,
+      "input_tokens_per_problem": 313,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0137,
+      "cost_per_1000_usd": 0.0132,
       "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
      }
     },
     "english_broken": {
-     "run": 1774,
-     "date": "2026-12-03",
+     "run": 3917,
+     "date": "2026-12-09",
      "questions": 3084,
-     "right": 2650,
+     "right": 2621,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1857,
+     "intact_right": 1860,
      "broken": 1180,
-     "broken_caught": 793,
-     "flawed_on_intact": 22,
+     "broken_caught": 761,
+     "flawed_on_intact": 15,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.29,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 316,
+      "input_tokens_per_problem": 304,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0133,
+      "cost_per_1000_usd": 0.0127,
       "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1780,
-     "date": "2026-12-03",
+     "run": 3918,
+     "date": "2026-12-09",
      "questions": 3471,
-     "right": 2891,
+     "right": 2905,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1908,
+     "intact_right": 1912,
      "broken": 1498,
-     "broken_caught": 983,
-     "flawed_on_intact": 18,
+     "broken_caught": 993,
+     "flawed_on_intact": 13,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.26,
+      "median_s_per_problem": 0.23,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 397,
+      "input_tokens_per_problem": 384,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0167,
+      "cost_per_1000_usd": 0.0161,
       "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1783,
-     "date": "2026-12-03",
+     "run": 3919,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 3153,
+     "right": 3171,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 2032,
+     "intact_right": 2046,
      "broken": 1600,
-     "broken_caught": 1121,
-     "flawed_on_intact": 16,
+     "broken_caught": 1125,
+     "flawed_on_intact": 6,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.25,
+      "median_s_per_problem": 0.24,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 340,
+      "input_tokens_per_problem": 327,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0143,
+      "cost_per_1000_usd": 0.0137,
       "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
-     }
-    }
-   }
-  },
-  {
-   "name": "MAI Code 2 Flash",
-   "tag": "high · chat · 16 per request",
-   "kind": "chat",
-   "model": "mai-code-2-flash",
-   "route": "the GitHub Copilot subscription; 16 questions per request",
-   "sets": {
-    "english": {
-     "run": 66,
-     "date": "2026-11-21",
-     "questions": 3316,
-     "right": 3194,
-     "no_letter": 0,
-     "per_request": 16,
-     "timing": {
-      "median_s_per_problem": 0.8,
-      "problems_per_request": 16,
-      "in_flight": 1,
-      "input_tokens_per_problem": 246,
-      "output_tokens_per_problem": 78,
-      "cost_per_1000_usd": 0.0317,
-      "cost_basis": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
-      "note": "batched, not comparable with one-per-request runs"
-     }
-    },
-    "english_broken": {
-     "run": 101,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 2482,
-     "no_letter": 0,
-     "per_request": 16,
-     "intact": 1904,
-     "intact_right": 1785,
-     "broken": 1180,
-     "broken_caught": 697,
-     "flawed_on_intact": 61,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.53,
-      "problems_per_request": 16,
-      "in_flight": 1,
-      "input_tokens_per_problem": 257,
-      "output_tokens_per_problem": 141,
-      "cost_per_1000_usd": 0.048,
-      "cost_basis": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing: reported tokens × maker list API price; estimated, nothing billed (subscription)",
-      "note": "batched, not comparable with one-per-request runs"
      }
     }
    }
@@ -2864,733 +1398,258 @@
    "route": "OpenRouter (Azure); 1 question per request",
    "sets": {
     "english": {
-     "run": 1742,
-     "date": "2026-12-03",
+     "run": 3840,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3209,
+     "right": 3208,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.3,
+      "median_s_per_problem": 1.41,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 306,
+      "input_tokens_per_problem": 295,
       "output_tokens_per_problem": 1,
-      "cost_per_1000_usd": 0.0128,
+      "cost_per_1000_usd": 0.0124,
       "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1754,
-     "date": "2026-12-03",
+     "run": 3869,
+     "date": "2026-12-09",
      "questions": 3749,
-     "right": 3620,
+     "right": 3619,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
       "median_s_per_problem": 0.31,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 378,
+      "input_tokens_per_problem": 367,
+      "output_tokens_per_problem": 1,
+      "cost_per_1000_usd": 0.0154,
+      "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
+     }
+    },
+    "german": {
+     "run": 3885,
+     "date": "2026-12-09",
+     "questions": 3932,
+     "right": 3821,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.33,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 305,
+      "output_tokens_per_problem": 1,
+      "cost_per_1000_usd": 0.0128,
+      "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
+     }
+    },
+    "english_broken": {
+     "run": 3893,
+     "date": "2026-12-09",
+     "questions": 3084,
+     "right": 2404,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1818,
+     "broken": 1180,
+     "broken_caught": 586,
+     "flawed_on_intact": 35,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.32,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 307,
+      "output_tokens_per_problem": 1,
+      "cost_per_1000_usd": 0.0129,
+      "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
+     }
+    },
+    "french_broken": {
+     "run": 3899,
+     "date": "2026-12-09",
+     "questions": 3471,
+     "right": 2645,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1879,
+     "broken": 1498,
+     "broken_caught": 766,
+     "flawed_on_intact": 26,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.31,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 380,
       "output_tokens_per_problem": 1,
       "cost_per_1000_usd": 0.0159,
       "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
      }
     },
-    "german": {
-     "run": 1761,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3820,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.3,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 315,
-      "output_tokens_per_problem": 1,
-      "cost_per_1000_usd": 0.0132,
-      "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
-     }
-    },
-    "english_broken": {
-     "run": 1773,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2384,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1820,
-     "broken": 1180,
-     "broken_caught": 564,
-     "flawed_on_intact": 30,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.3,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 318,
-      "output_tokens_per_problem": 1,
-      "cost_per_1000_usd": 0.0134,
-      "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
-     }
-    },
-    "french_broken": {
-     "run": 1779,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2619,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1897,
-     "broken": 1498,
-     "broken_caught": 722,
-     "flawed_on_intact": 13,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.3,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 390,
-      "output_tokens_per_problem": 1,
-      "cost_per_1000_usd": 0.0164,
-      "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
-     }
-    },
     "german_broken": {
-     "run": 1781,
-     "date": "2026-12-03",
+     "run": 3904,
+     "date": "2026-12-09",
      "questions": 3673,
-     "right": 2905,
+     "right": 2934,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 1997,
+     "intact_right": 1987,
      "broken": 1600,
-     "broken_caught": 908,
-     "flawed_on_intact": 28,
+     "broken_caught": 947,
+     "flawed_on_intact": 44,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.29,
+      "median_s_per_problem": 0.31,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 332,
+      "input_tokens_per_problem": 322,
       "output_tokens_per_problem": 1,
-      "cost_per_1000_usd": 0.0139,
+      "cost_per_1000_usd": 0.0135,
       "cost_basis": "https://openrouter.ai/microsoft/microsoft-decision-1.1: reported tokens × maker list API price"
      }
     }
    }
   },
   {
-   "name": "Perplexity Decider Flash v1.3",
-   "tag": "our GPU · decision",
-   "kind": "decision",
-   "model": "pplx-decider-flash-v1.3",
-   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1910,
-     "date": "2026-12-04",
-     "questions": 3316,
-     "right": 3041,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.3,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 126,
-      "cost_per_1000_usd": 0.0263,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french": {
-     "run": 1911,
-     "date": "2026-12-04",
-     "questions": 3749,
-     "right": 3422,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.32,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 149,
-      "cost_per_1000_usd": 0.0275,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german": {
-     "run": 1912,
-     "date": "2026-12-04",
-     "questions": 3932,
-     "right": 3665,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.29,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 145,
-      "cost_per_1000_usd": 0.0255,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 1913,
-     "date": "2026-12-04",
-     "questions": 3084,
-     "right": 2171,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1675,
-     "broken": 1180,
-     "broken_caught": 496,
-     "flawed_on_intact": 97,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.29,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 118,
-      "cost_per_1000_usd": 0.0265,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french_broken": {
-     "run": 1914,
-     "date": "2026-12-04",
-     "questions": 3471,
-     "right": 2431,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1765,
-     "broken": 1498,
-     "broken_caught": 666,
-     "flawed_on_intact": 53,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.33,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 144,
-      "cost_per_1000_usd": 0.0287,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german_broken": {
-     "run": 1915,
-     "date": "2026-12-04",
-     "questions": 3673,
-     "right": 2721,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1891,
-     "broken": 1600,
-     "broken_caught": 830,
-     "flawed_on_intact": 57,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.3,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 147,
-      "cost_per_1000_usd": 0.0277,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "Qwen3.5-2B",
-   "tag": "thinking off · chat",
-   "kind": "chat",
-   "model": "qwen3.5-2b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 162,
-     "date": "2026-11-22",
-     "questions": 3316,
-     "right": 1666,
-     "no_letter": 224,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 3.02,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 515,
-      "cost_per_1000_usd": 0.1074,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 164,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 1155,
-     "no_letter": 137,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 727,
-     "broken": 1180,
-     "broken_caught": 428,
-     "flawed_on_intact": 382,
-     "no_letter_intact": 82,
-     "no_letter_broken": 55,
-     "timing": {
-      "median_s_per_problem": 2.71,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 403,
-      "cost_per_1000_usd": 0.0841,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "Qwen3.5-2B",
-   "tag": "thinking on · chat",
-   "kind": "chat",
-   "model": "qwen3.5-2b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 139,
-     "date": "2026-11-22",
-     "questions": 3316,
-     "right": 2526,
-     "no_letter": 14,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 42.09,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 4631,
-      "cost_per_1000_usd": 0.966,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 141,
-     "date": "2026-11-22",
-     "questions": 3084,
-     "right": 1835,
-     "no_letter": 4,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1319,
-     "broken": 1180,
-     "broken_caught": 516,
-     "flawed_on_intact": 241,
-     "no_letter_intact": 3,
-     "no_letter_broken": 1,
-     "timing": {
-      "median_s_per_problem": 48.76,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 5246,
-      "cost_per_1000_usd": 1.0942,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "Qwen3.8-27B",
-   "tag": "low · chat",
-   "kind": "chat",
-   "model": "qwen38-27b-bf16",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 91,
-     "date": "2026-11-22",
-     "questions": 3316,
-     "right": 3241,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 30.71,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 3306,
-      "cost_per_1000_usd": 0.6896,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "Qwen4 Max",
-   "tag": "high · chat · direct",
-   "kind": "chat",
-   "model": "alibaba-token-plan/qwen4-max",
-   "route": "the subscription through toolbench's direct adapter (our prompt only); 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1738,
-     "date": "2026-12-03",
-     "questions": 3316,
-     "right": 3295,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 2.27,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 441,
-      "output_tokens_per_problem": 73,
-      "cost_per_1000_usd": 0.9881,
-      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french": {
-     "run": 1789,
-     "date": "2026-12-03",
-     "questions": 3749,
-     "right": 3699,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 2.35,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 513,
-      "output_tokens_per_problem": 80,
-      "cost_per_1000_usd": 1.1288,
-      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german": {
-     "run": 1803,
-     "date": "2026-12-03",
-     "questions": 3932,
-     "right": 3906,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 2.29,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 457,
-      "output_tokens_per_problem": 73,
-      "cost_per_1000_usd": 1.0124,
-      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "english_broken": {
-     "run": 1809,
-     "date": "2026-12-03",
-     "questions": 3084,
-     "right": 2745,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1887,
-     "broken": 1180,
-     "broken_caught": 858,
-     "flawed_on_intact": 11,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.57,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 451,
-      "output_tokens_per_problem": 207,
-      "cost_per_1000_usd": 1.6084,
-      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "french_broken": {
-     "run": 1812,
-     "date": "2026-12-03",
-     "questions": 3471,
-     "right": 2976,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1943,
-     "broken": 1498,
-     "broken_caught": 1033,
-     "flawed_on_intact": 9,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.8,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 522,
-      "output_tokens_per_problem": 251,
-      "cost_per_1000_usd": 1.9111,
-      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    },
-    "german_broken": {
-     "run": 1815,
-     "date": "2026-12-03",
-     "questions": 3673,
-     "right": 3311,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 2053,
-     "broken": 1600,
-     "broken_caught": 1258,
-     "flawed_on_intact": 14,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 2.77,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 467,
-      "output_tokens_per_problem": 215,
-      "cost_per_1000_usd": 1.6701,
-      "cost_basis": "https://openrouter.ai/qwen/qwen4-max: reported tokens × maker list API price; estimated, nothing billed (subscription)"
-     }
-    }
-   }
-  },
-  {
-   "name": "SmolLM3-3B",
-   "tag": "thinking off · chat",
-   "kind": "chat",
-   "model": "smollm3-3b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 372,
-     "date": "2026-11-24",
-     "questions": 3316,
-     "right": 1495,
-     "no_letter": 777,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.14,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 222,
-      "cost_per_1000_usd": 0.0463,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 380,
-     "date": "2026-11-24",
-     "questions": 3084,
-     "right": 962,
-     "no_letter": 563,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 826,
-     "broken": 1180,
-     "broken_caught": 136,
-     "flawed_on_intact": 48,
-     "no_letter_intact": 395,
-     "no_letter_broken": 168,
-     "timing": {
-      "median_s_per_problem": 0.16,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 256,
-      "cost_per_1000_usd": 0.0534,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "SmolLM3-3B",
-   "tag": "thinking on · chat",
-   "kind": "chat",
-   "model": "smollm3-3b",
-   "route": "vLLM on our GPU (RTX PRO 6000), BF16; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 176,
-     "date": "2026-11-23",
-     "questions": 3316,
-     "right": 1946,
-     "no_letter": 674,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 115.73,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 32971,
-      "cost_per_1000_usd": 6.8772,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 235,
-     "date": "2026-11-23",
-     "questions": 3084,
-     "right": 1329,
-     "no_letter": 784,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 994,
-     "broken": 1180,
-     "broken_caught": 335,
-     "flawed_on_intact": 120,
-     "no_letter_intact": 483,
-     "no_letter_broken": 301,
-     "timing": {
-      "median_s_per_problem": 123.96,
-      "problems_per_request": 1,
-      "in_flight": 32,
-      "gpu_seconds": 33480,
-      "cost_per_1000_usd": 6.9834,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    }
-   }
-  },
-  {
-   "name": "SubQ Snap 1.2",
+   "name": "Solon 1.0",
    "tag": "API · decision",
    "kind": "decision",
-   "model": "subq-snap-1.2",
-   "route": "SubQ's API; 1 question per request",
+   "model": "/deployments/serverless/Sciforium/Solon-1.0",
+   "route": "Sciforium's API; 1 question per request",
    "sets": {
     "english": {
-     "run": 1744,
-     "date": "2026-12-03",
+     "run": 4066,
+     "date": "2026-12-12",
      "questions": 3316,
-     "right": 3224,
+     "right": 3263,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.22,
+      "median_s_per_problem": 0.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 366,
+      "input_tokens_per_problem": 314,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0147,
-      "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0066,
+      "cost_basis": "https://x.com/ArtificialAnlys/status/2131582854975160639: reported tokens × maker list API price"
      }
     },
     "french": {
-     "run": 1750,
-     "date": "2026-12-03",
+     "run": 4068,
+     "date": "2026-12-12",
      "questions": 3749,
-     "right": 3625,
+     "right": 3692,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 0.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 440,
+      "input_tokens_per_problem": 386,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0176,
-      "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0081,
+      "cost_basis": "https://x.com/ArtificialAnlys/status/2131582854975160639: reported tokens × maker list API price"
      }
     },
     "german": {
-     "run": 1758,
-     "date": "2026-12-03",
+     "run": 4069,
+     "date": "2026-12-12",
      "questions": 3932,
-     "right": 3823,
+     "right": 3893,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 0.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 374,
+      "input_tokens_per_problem": 323,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.015,
-      "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0068,
+      "cost_basis": "https://x.com/ArtificialAnlys/status/2131582854975160639: reported tokens × maker list API price"
      }
     },
     "english_broken": {
-     "run": 1765,
-     "date": "2026-12-03",
+     "run": 4076,
+     "date": "2026-12-12",
      "questions": 3084,
-     "right": 2396,
+     "right": 2797,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1904,
-     "intact_right": 1813,
+     "intact_right": 1837,
      "broken": 1180,
-     "broken_caught": 583,
-     "flawed_on_intact": 60,
+     "broken_caught": 960,
+     "flawed_on_intact": 45,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 0.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 381,
+      "input_tokens_per_problem": 329,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0152,
-      "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0069,
+      "cost_basis": "https://x.com/ArtificialAnlys/status/2131582854975160639: reported tokens × maker list API price"
      }
     },
     "french_broken": {
-     "run": 1772,
-     "date": "2026-12-03",
+     "run": 4077,
+     "date": "2026-12-12",
      "questions": 3471,
-     "right": 2568,
+     "right": 3048,
      "no_letter": 0,
      "per_request": 1,
      "intact": 1973,
-     "intact_right": 1875,
+     "intact_right": 1924,
      "broken": 1498,
-     "broken_caught": 693,
-     "flawed_on_intact": 52,
+     "broken_caught": 1124,
+     "flawed_on_intact": 26,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 0.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 455,
+      "input_tokens_per_problem": 401,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0182,
-      "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0084,
+      "cost_basis": "https://x.com/ArtificialAnlys/status/2131582854975160639: reported tokens × maker list API price"
      }
     },
     "german_broken": {
-     "run": 1777,
-     "date": "2026-12-03",
+     "run": 4164,
+     "date": "2026-12-12",
      "questions": 3673,
-     "right": 2821,
+     "right": 3365,
      "no_letter": 0,
      "per_request": 1,
      "intact": 2073,
-     "intact_right": 1983,
+     "intact_right": 2043,
      "broken": 1600,
-     "broken_caught": 838,
-     "flawed_on_intact": 56,
+     "broken_caught": 1322,
+     "flawed_on_intact": 17,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 0.23,
+      "median_s_per_problem": 0.43,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 393,
+      "input_tokens_per_problem": 342,
       "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0157,
-      "cost_basis": "https://docs.subq.ai/using-the-api/models/: reported tokens × maker list API price"
+      "cost_per_1000_usd": 0.0072,
+      "cost_basis": "https://x.com/ArtificialAnlys/status/2131582854975160639: reported tokens × maker list API price"
      }
     }
    }
@@ -3603,252 +1662,126 @@
    "route": "SubQ's API; 1 question per request",
    "sets": {
     "english": {
-     "run": 3643,
-     "date": "2026-12-08",
+     "run": 3836,
+     "date": "2026-12-09",
      "questions": 3316,
-     "right": 3216,
+     "right": 3236,
      "no_letter": 0,
      "per_request": 1,
      "timing": {
-      "median_s_per_problem": 1.22,
+      "median_s_per_problem": 1.81,
       "problems_per_request": 1,
       "in_flight": 1,
-      "input_tokens_per_problem": 366,
+      "input_tokens_per_problem": 354,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0141,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "french": {
+     "run": 3873,
+     "date": "2026-12-09",
+     "questions": 3749,
+     "right": 3647,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.32,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 428,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0171,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "german": {
+     "run": 3888,
+     "date": "2026-12-09",
+     "questions": 3932,
+     "right": 3840,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.33,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 362,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0145,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "english_broken": {
+     "run": 3897,
+     "date": "2026-12-09",
+     "questions": 3084,
+     "right": 2575,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1808,
+     "broken": 1180,
+     "broken_caught": 767,
+     "flawed_on_intact": 71,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.29,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 368,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0147,
       "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
      }
     },
-    "french": {
-     "run": 3644,
-     "date": "2026-12-08",
-     "questions": 3749,
-     "right": 3630,
+    "french_broken": {
+     "run": 3902,
+     "date": "2026-12-09",
+     "questions": 3471,
+     "right": 2865,
      "no_letter": 0,
      "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.9,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 440,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0176,
-      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
-     }
-    },
-    "german": {
-     "run": 3645,
-     "date": "2026-12-08",
-     "questions": 3932,
-     "right": 3832,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 1.25,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 374,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.015,
-      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
-     }
-    },
-    "english_broken": {
-     "run": 3646,
-     "date": "2026-12-08",
-     "questions": 3084,
-     "right": 2554,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1791,
-     "broken": 1180,
-     "broken_caught": 763,
-     "flawed_on_intact": 80,
+     "intact": 1973,
+     "intact_right": 1887,
+     "broken": 1498,
+     "broken_caught": 978,
+     "flawed_on_intact": 49,
      "no_letter_intact": 0,
      "no_letter_broken": 0,
      "timing": {
-      "median_s_per_problem": 1.44,
+      "median_s_per_problem": 0.27,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 443,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0177,
+      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
+     }
+    },
+    "german_broken": {
+     "run": 3907,
+     "date": "2026-12-09",
+     "questions": 3673,
+     "right": 3103,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 1984,
+     "broken": 1600,
+     "broken_caught": 1119,
+     "flawed_on_intact": 59,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.27,
       "problems_per_request": 1,
       "in_flight": 1,
       "input_tokens_per_problem": 381,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0152,
       "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
-     }
-    },
-    "french_broken": {
-     "run": 3647,
-     "date": "2026-12-08",
-     "questions": 3471,
-     "right": 2797,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1858,
-     "broken": 1498,
-     "broken_caught": 939,
-     "flawed_on_intact": 71,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.72,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 455,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0182,
-      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
-     }
-    },
-    "german_broken": {
-     "run": 3660,
-     "date": "2026-12-08",
-     "questions": 3673,
-     "right": 3051,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1973,
-     "broken": 1600,
-     "broken_caught": 1078,
-     "flawed_on_intact": 69,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 1.86,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "input_tokens_per_problem": 393,
-      "output_tokens_per_problem": 0,
-      "cost_per_1000_usd": 0.0157,
-      "cost_basis": "https://docs.subq.ai/using-the-api/release-notes/: reported tokens × maker list API price"
-     }
-    }
-   }
-  },
-  {
-   "name": "Verdin-4B-v1.1",
-   "tag": "our GPU · decision",
-   "kind": "decision",
-   "model": "Verdin-4B-v1.1",
-   "route": "our GPU (RTX PRO 6000), the maker's own server; 1 question per request",
-   "sets": {
-    "english": {
-     "run": 1930,
-     "date": "2026-12-04",
-     "questions": 3316,
-     "right": 2863,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.17,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 74,
-      "cost_per_1000_usd": 0.0154,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french": {
-     "run": 1931,
-     "date": "2026-12-04",
-     "questions": 3749,
-     "right": 3264,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.23,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 104,
-      "cost_per_1000_usd": 0.0192,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german": {
-     "run": 1932,
-     "date": "2026-12-04",
-     "questions": 3932,
-     "right": 3534,
-     "no_letter": 0,
-     "per_request": 1,
-     "timing": {
-      "median_s_per_problem": 0.17,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 89,
-      "cost_per_1000_usd": 0.0157,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "english_broken": {
-     "run": 1933,
-     "date": "2026-12-04",
-     "questions": 3084,
-     "right": 1877,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1904,
-     "intact_right": 1576,
-     "broken": 1180,
-     "broken_caught": 301,
-     "flawed_on_intact": 53,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.2,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 80,
-      "cost_per_1000_usd": 0.0179,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "french_broken": {
-     "run": 1934,
-     "date": "2026-12-04",
-     "questions": 3471,
-     "right": 2124,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 1973,
-     "intact_right": 1652,
-     "broken": 1498,
-     "broken_caught": 472,
-     "flawed_on_intact": 55,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.23,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 102,
-      "cost_per_1000_usd": 0.0203,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
-     }
-    },
-    "german_broken": {
-     "run": 1935,
-     "date": "2026-12-04",
-     "questions": 3673,
-     "right": 2344,
-     "no_letter": 0,
-     "per_request": 1,
-     "intact": 2073,
-     "intact_right": 1816,
-     "broken": 1600,
-     "broken_caught": 528,
-     "flawed_on_intact": 52,
-     "no_letter_intact": 0,
-     "no_letter_broken": 0,
-     "timing": {
-      "median_s_per_problem": 0.19,
-      "problems_per_request": 1,
-      "in_flight": 1,
-      "gpu_seconds": 96,
-      "cost_per_1000_usd": 0.0181,
-      "cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
     }
    }
