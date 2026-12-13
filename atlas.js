@@ -500,7 +500,8 @@ function ciValue(r){
 }
 function numCell(v,n=1){return '<span class="value">'+val(v,n)+'</span>'}
 function duration(seconds){
- return seconds<1?fmtNum(seconds*1000,2)+' ms':fmtNum(seconds,2)+' s';
+ // seconds everywhere, never ms (Ümit #30352 item 5: 0.41 s, not 410 ms); three decimals below a tenth of a second
+ return fmtNum(seconds,seconds<0.1?3:2)+' s';
 }
 function money(amount,upper){
  const precision=amount>0&&amount<0.001?Math.min(16,Math.ceil(-Math.log10(amount))+2):4;
@@ -693,7 +694,14 @@ function resultSurface(f){
   const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';const cls=['Model and setup','Candidate and setup'].includes(h)?' class="modelCol"':h==='Published rank¹'?' class="rankCol"':'';if(k===null||candidates)return '<th scope="col"'+cls+tip+'>'+safe(h)+'</th>';
    const on=s.sort===k;return '<th scope="col"'+cls+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
   // a table where the 13-model test separates no pair: one line instead of a column of identical letters (Ümit #30359)
-  content=(f.rows.some(r=>r.tiesNone)?'<p class="sourceNote">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('No two of the 13 models are separated by a test on these questions.'))+'</p>':'')+'<div class="tableScroll"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
+  // where letters show, one line says what they compare; where a filter hides rows, one line says ranks still count them
+  // (Ümit #30379: "7" three times read as the decision models' own places)
+  const note=m=>'<p class="sourceNote">'+safe(s.ui==='tr'?HildeI18n.translate(m):m)+'</p>';
+  const inTrack=(data.get(s.snapshot)||[]).filter(x=>x.section===s.section&&x.track===(f.rows[0]?.track)).length;
+  content=(f.rows.some(r=>r.tiesNone)?note('No two of the 13 models are separated by a test on these questions.'):'')
+   +(showTie&&f.rows.some(r=>r.tieGroup)?note('Letters compare the 13 index models; other rows have none.'):'')
+   +(f.rows.length<inTrack&&f.rows.some(r=>Number.isInteger(r.rank))?note('Ranks count every model in this experiment, including those the filter hides.'):'')
+   +'<div class="tableScroll"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
     const [label,m,u]=metric(r);
     if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
     let main='<td class="checkCol">'+checkbox(r)+'</td>';
