@@ -4876,9 +4876,13 @@ def post_json(
                 write_verbose(verbose_log, f"RAW RESPONSE HTTP {response.status}", raw_response)
             break
         except HTTPError as exc:
-            if ticket is not None:
-                guard.settle(ticket, None)
             detail = exc.read().decode("utf-8", errors="replace")
+            if ticket is not None:
+                # Nace.AI bills only successful requests (console.nace.ai/docs/drex/reference/pricing: errors are not
+                # billed); its rate-limit refusal settles at nothing, not at the request's worst case (Ümit #30563 run:
+                # 2,659 refusals had taken $0.27 of a $0.50 cap that real billing had $0.23 of).
+                unbilled = exc.code == 429 and service == "Nace.AI" and "rate_limit_error" in detail
+                guard.settle(ticket, {"usage": {"cost": 0}} if unbilled else None)
             write_verbose(verbose_log, f"RAW RESPONSE HTTP {exc.code}", detail)
             if exc.code == 429 and FREE_DAILY_LIMIT in detail:
                 raise FreeDailyLimitReached(f"{service}: the free-model daily limit is used up: {detail}") from exc
