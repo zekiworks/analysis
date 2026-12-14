@@ -473,10 +473,11 @@ PRICES: dict[tuple[str, str], Price] = {
         "https://nace.ai/drex", "2026-10-30", 0.06,
     ),
     # drex-max-v1.2: what Nace serves since retiring drex-max-v1.1 on 25 Nov (every reply names it, zeki #21435); asked
-    # by its own id from 2 Dec (Ümit #22094). Nace lists no separate rate, so the drex-max family's $0.06 applies.
+    # by its own id from 2 Dec (Ümit #22094). Nace's pricing page now lists it at $0.04 per 1M input tokens, the same as
+    # drex-max-v2 (read 14 Dec 2026; Ümit #31170); until then we used the drex-max family's $0.06 from nace.ai/drex.
     ("nace", "drex-max-v1.2"): Price(
-        "Nace.AI's list price for its Drex Max models (no separate rate listed for v1.2)",
-        "https://nace.ai/drex", "2026-12-02", 0.06,
+        "Nace.AI's list price", "https://console.nace.ai/docs/drex/reference/pricing", "2026-12-14", 0.04,
+        change="$0.06 per 1M input tokens (nace.ai/drex, read 2 Dec 2026) until Nace's pricing page listed $0.04",
     ),
     # drex-max-v2: Nace's Drex Max v2 (released 11 December 2026; drex-latest points to it), asked by its own id
     # (Ümit #30563). console.nace.ai/docs/drex/reference/pricing lists $0.04 per 1M input tokens, output not billed.
