@@ -4,6 +4,7 @@ What changed in each results version that went live (`results_version` in `resul
 
 ## Results 20b67b25 (14 December 2026)
 
+- The Vision tab (the page-image and OCR runs on the Turkish questions) is off the site, with every link to it: the top menu, the model pages' Vision section, the method summary, the Highlights card, the Page images column of the Artificial Analysis comparison, the Vision area of the repeat checks, the in-progress table's Page images column and the All benches page's Vision bench. Its data files (vision.json, vision-repeats.json) stay in the repository but are no longer linked from the pages; no other number changes.
 - Drex Max v2 (Nace.AI's hosted model, released 11 December, asked for by its own id; every reply names drex-max-v2) joins English reading from its stored English run (run 1712, one question per request): 487 of the 547 kept questions right (89.0%), against 490 (89.6%) for Drex Max v1.2. It has no Turkish Text run.
 
 ## Results 2e2c1329 (13 December 2026)

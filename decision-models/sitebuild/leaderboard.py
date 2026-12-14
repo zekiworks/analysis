@@ -707,26 +707,22 @@ def class_line(site: Site, runs: list[dict[str, Any]]) -> str:
 # not to run (MiniCPM5-2B thinking on's Turkish side, Ümit via Zeki #7178, #8830), not a technical block.
 PROGRESS_STATES = {"queued": "Queued", "running": "Running", "blocked": "Blocked", "skipped": "Skipped", "done": "Done",
                    "none": "–"}
-PROGRESS_SIDES = (("english", "English"), ("turkish", "Turkish"), ("page_images", "Page images"))
+PROGRESS_SIDES = (("english", "English"), ("turkish", "Turkish"))  # Page images left with the Vision tab (Ümit #30781)
 
 
 def in_progress(site: Site, board: Board) -> str:
     """The In progress table under the Leaderboard (the project lead via Zeki #5064, #5065, #5071; Ümit #5067): the
-    models joining Reading, each with the state of its English, Turkish and Page images sides from page_config.json
+    models joining Reading, each with the state of its English and Turkish sides from page_config.json
     `in_progress` (queued, running, blocked, skipped, done, or none where a side does not apply, each with an optional note),
     so a model shows before its results do, never as a 0. A side is done exactly when the model (provider and model
-    id) has a published run of it, a Page images side when vision.json holds every one of its cells (none missing; a
-    model publishes each cell as it completes, Zeki #5177): the build stops otherwise (mark it done, or take the model off
+    id) has a published run of it: the build stops otherwise (mark it done, or take the model off
     once every side is in). A model not set up yet (no model id) has no done side. Empty when no model is listed."""
     section = site.config.get("in_progress") or {}
     if not section.get("models"):
         return ""
-    vision = site.vision["models"]
     published = {
         "turkish": {(run["provider"], run["model"]) for run in site.runs},
         "english": {(item["provider"], item["model"]) for item in [*board.english["models"], *english_only(board.english)]},
-        "page_images": {(item["provider"], item["model"]) for item in (vision if isinstance(vision, list) else vision.values())
-                        if not item.get("missing")},
     }
     rows = []
     for model in section["models"]:

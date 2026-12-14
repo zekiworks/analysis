@@ -18,7 +18,7 @@ build_page.py, and writes the pages. All benches (sitebuild/all_benches.py) draw
 every build, --no-images and --fast too, as its scores come from the benches' files read at each build: Chrome is
 needed either way.
 
-The home page, index.html, is the Text tab; vision/ (sitebuild/vision.py) is the Page images tab, dont-know/
+The home page, index.html, is the Text tab; dont-know/
 (sitebuild/dont_know.py) the Hallucination tab and turkish-vs-english/ (sitebuild/english_reading.py) the Turkish vs
 English tab, with a redirect at its earlier address english-reading/. index.html keeps its copy; this script rewrites
 what is inside its <!-- build:name --> markers: the meta tags, the
@@ -76,7 +76,8 @@ HOME_KEYS = ("results_version", "questions", "sure_threshold", "units", "prices"
              "replay", "baselines")
 # The modules of sitebuild/ that write pages, in build order: questions writes data/picks.json, the Compare page's
 # outcomes per question. The About page comes after them, from the home page's parts (sitebuild/about.py).
-PAGE_MODULES: tuple[str, ...] = ("questions", "topics", "models", "compare", "vision", "dont_know",
+# sitebuild/vision.py writes no page: the Page images tab is off the site (Ümit #30781); its helpers stay in use.
+PAGE_MODULES: tuple[str, ...] = ("questions", "topics", "models", "compare", "dont_know",
                                  "english_reading", "english_view", "aa_index", "web_grounding", "pws_decisions", "data",
                                  "method", "highlights", "experiments", "bench_scores", "all_benches")
 # The pages' title is the site's name: the question "When should you trust a decision model?" is gone from every page

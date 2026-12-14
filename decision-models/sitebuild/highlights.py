@@ -1,8 +1,7 @@
 """The Highlights tab (highlights/): a few short cards, one striking finding each, with a heading that states it, a line
 or two with its numbers and a link to the page that shows the evidence. The page is about English reading
-(results.json english_reading: its kept questions, its English "I don't know" runs and its English-only setups); one
-last short card points to the Vision tab, the page's only word on the questions' original language. Every number and
-comparison is computed from results.json and vision.json when the site is built; a card's heading makes a claim, and the
+(results.json english_reading: its kept questions, its English "I don't know" runs and its English-only setups). Every
+number and comparison is computed from results.json when the site is built; a card's heading makes a claim, and the
 build stops when the data no longer supports it (finding), so the page never says what the data does not."""
 
 from __future__ import annotations
@@ -12,7 +11,6 @@ from typing import Any
 
 import build_page as bp
 
-from sitebuild import vision
 from sitebuild.english_reading import (SIGNIFICANT, english_members, english_only, english_value, idk_key, setup_key,
                                        setup_run)
 from sitebuild.site import Site, billions, esc, pct, rel
@@ -172,31 +170,13 @@ def small_english(site: Site) -> str:
                 "english/", "English reading")
 
 
-def page_images(site: Site) -> str:
-    """A short pointer to the Vision tab: its picture-alone average over the decision models (vision.differences' B of
-    vision.decision_only, as the tab's summary), with the one note on the questions' language; once a chat model has a
-    Vision result, a sentence that the average leaves it out."""
-    decided = vision.decision_only(site, site.vision)
-    found = vision.differences(decided)
-    finding("B" in found, "Vision has results for the picture alone")
-    picture, images = found["B"]
-    finding(picture < 0, "the picture alone scores lower than the text on average")
-    chat = len(site.vision["models"]) - len(decided["models"])
-    return card(f"From a page picture alone, models score {-picture:.1f} points lower than from the text",
-                [f"Averaged over {images} image models. Vision's questions are original Turkish page images; the Vision "
-                 "tab has every result."
-                 + (f" The average covers the decision models only; the Vision tab shows the {bp.in_words(chat)} chat "
-                    f"model{'' if chat == 1 else 's'} apart." if chat else "")],
-                vision.PATH, "The Vision tab")
-
-
 def build(site: Site) -> dict[str, str]:
     english = (best_decision(site), chat_ahead(site), holding_back(site), kinds_holding_back(site), small_english(site))
-    cards = (*english, page_images(site))
+    cards = english  # the Vision tab's card left with the tab (Ümit #30781)
     count = bp.in_words(len(english))
     body = f"""    <section class="card">
       <h1>Highlights</h1>
       <ul class="exp-cards highlights">{"".join(cards)}</ul>
     </section>"""
-    return {PATH: site.page(PATH, TITLE, f"{count.capitalize()} English reading findings and one from the Vision tab, each with its "
+    return {PATH: site.page(PATH, TITLE, f"{count.capitalize()} English reading findings, each with its "
                                          "numbers and a link to the evidence.", body)}

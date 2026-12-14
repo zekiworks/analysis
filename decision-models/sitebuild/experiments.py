@@ -1,6 +1,6 @@
 """The Experiments tab (experiments/): first, under the page title, the repeat checks (results.json repeat_checks; the
 project lead via Zeki #4831, #4838, #4844: at the top, one compact table per area, stacked, ranked by Run 2): for each
-area (Turkish Text, English reading, Vision with the picture only) under its own heading and scope, a table in the
+area (Turkish Text, English reading; the Vision area left with its tab, Ümit #30781) under its own heading and scope, a table in the
 Leaderboard's layout (v3.css .lb-table): Rank over the rows with a Run 2, the model (maker dot in its family's colour,
 official name with its tag, linked to its model page), Run 2 (the first repeat) and the first run as share and right
 answers over the area's questions, the questions and the status; every run's ids, dates, settings and cost and the note
@@ -8,7 +8,7 @@ in the row's details box (site.js leaderboardDetails, as the Leaderboard's). The
 for each test beside the ranking, each with one line on what it measures and a status label from the data:
 Hallucination (results.json dont_know and the chat setups still running), Web grounding (web-grounding.json),
 PWS-Decisions (pws-decisions.json, with its setups still waiting) and the Artificial Analysis comparison
-(page_config.json aa_decision_index). Page images is the top bar's Vision tab. The pages themselves are unchanged."""
+(page_config.json aa_decision_index). The pages themselves are unchanged."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def plural(count: int, noun: str) -> str:
 
 
 def cards(site: Site) -> list[tuple[str, str, str, str]]:
-    """(path, title, what it measures, status) of each experiment. Page images is the Vision tab of the top bar, not one."""
+    """(path, title, what it measures, status) of each experiment."""
     found = []
     idk = site.results["dont_know"]
     running = running_setups(site)
@@ -137,6 +137,8 @@ def repeat_checks(site: Site) -> str:
         return ""
     tables = []
     for area in section["areas"]:
+        if area["area"] == "vision":  # left with the Vision tab (Ümit #30781); results.json keeps its records
+            continue
         entries = [entry for entry in section["entries"] if entry["area"] == area["area"]]
         if not entries:
             continue

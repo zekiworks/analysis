@@ -1516,7 +1516,7 @@ IMAGE_THEMES = {
 # reports and slides.
 THEMES = tuple(IMAGE_THEMES)
 # The sharing images: their key in the code and the start of their file names, which end in a hash of the file.
-IMAGE_STEMS = (("preview", "preview"), ("english", "preview-english"), ("vision", "preview-vision"))
+IMAGE_STEMS = (("preview", "preview"), ("english", "preview-english"))  # the Vision tab's image left with it (Ümit #30781)
 # How many setups a sharing image ranks: few enough that a phone shows each name and number at a readable size.
 IMAGE_TOP = 10
 FIGURE_STYLE = """
@@ -1621,19 +1621,6 @@ def english_image(snap: Snapshot, size: dict[str, int], theme: str) -> str:
                          rows, f"The full ranking of all {count(len(rows))} setups is on the English reading page.")
 
 
-def vision_image(snap: Snapshot, size: dict[str, int], theme: str, vision: dict[str, Any]) -> str:
-    """The Page images page's link preview: the most accurate models from a picture of the question alone (condition
-    B)."""
-    rows = [(shown_name(model), model["conditions"]["B"]["accuracy"]) for model in vision["models"]
-            if model["conditions"].get("B", {}).get("accuracy") is not None]
-    title = (f"Page images: the {IMAGE_TOP} most accurate of {count(len(rows))} models" if len(rows) > IMAGE_TOP
-             else f"Page images: all {count(len(rows))} models, from a picture alone")
-    return ranking_image(snap, size, theme, title,
-                         f"{count(vision['subset']['questions'])} questions at underlined or numbered words, "
-                         "asked as a picture of the page alone.",
-                         rows, "The text, text plus picture and OCR conditions are on the Page images page.")
-
-
 def png_size(path: Path) -> tuple[int, int]:
     data = path.read_bytes()[16:24]
     return int.from_bytes(data[:4], "big"), int.from_bytes(data[4:], "big")
@@ -1659,10 +1646,8 @@ def render_images(snap: Snapshot, folder: Path = ROOT) -> dict[str, dict[str, st
     """Draw every sharing image in both themes and save it under folder's share/ as <stem>-<theme>-<hash>.png, the hash
     being the start of the file's SHA-256. Returns the names by image and theme, relative to folder."""
     sizes = snap.config["images"]
-    vision = json.loads((folder / "vision.json").read_text(encoding="utf-8"))
     pages = {"preview": (lambda theme: accuracy_image(snap, sizes["preview"], theme), sizes["preview"]),
-             "english": (lambda theme: english_image(snap, sizes["preview"], theme), sizes["preview"]),
-             "vision": (lambda theme: vision_image(snap, sizes["preview"], theme, vision), sizes["preview"])}
+             "english": (lambda theme: english_image(snap, sizes["preview"], theme), sizes["preview"])}
     names: dict[str, dict[str, str]] = {}
     (folder / "share").mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as work:

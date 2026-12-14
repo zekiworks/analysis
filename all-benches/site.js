@@ -114,7 +114,7 @@ const ASKED_CLASSES = ADDRESS.has('class')
 const modelsQuery = (type, classes) => [type ? `models=${type}` : '', classes.length ? `class=${classes.join(',')}` : '']
   .filter(Boolean).join('&');
 /* The pages with model keys, inside the site (its root: the top bar's title link). */
-const MODEL_PAGES = ['', 'english/', 'turkish-vs-english/', 'dont-know/', 'web-grounding/', 'pws-decisions/', 'vision/'];
+const MODEL_PAGES = ['', 'english/', 'turkish-vs-english/', 'dont-know/', 'web-grounding/', 'pws-decisions/'];
 const keepModels = (type, classes) => {
   const root = document.querySelector('.site-title')?.href;
   const pages = root ? MODEL_PAGES.map(page => new URL(page, root).pathname) : [];

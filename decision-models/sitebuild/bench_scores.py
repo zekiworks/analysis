@@ -235,8 +235,8 @@ def english_bench(site: Site) -> dict[str, Any]:
 
 
 def benches(site: Site) -> list[dict[str, Any]]:
-    """The five benches: Turkish (all), Turkish Reading, Turkish Grammar, English, Vision."""
-    return [text_bench(site), *(text_bench(site, part) for part in PARTS), english_bench(site), vision_bench(site)]
+    """The four benches: Turkish (all), Turkish Reading, Turkish Grammar, English. Vision left with its tab (Ümit #30781)."""
+    return [text_bench(site), *(text_bench(site, part) for part in PARTS), english_bench(site)]
 
 
 def build(site: Site) -> dict[str, str]:

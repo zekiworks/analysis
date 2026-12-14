@@ -9,7 +9,7 @@ ones that keep the query and the fragment.
 
 Data: only the benches' published bench-scores.json files, one schema for the three sites (#4062): this site's own
 Reading benches (sitebuild/bench_scores.py, the same rows its bench-scores.json publishes): Turkish Reading, Turkish
-Grammar, English Reading and Vision on the page (#4239), and Reading · Turkish (all 2,198 questions), which only the
+Grammar and English Reading on the page (#4239), and Reading · Turkish (all 2,198 questions), which only the
 Combined score uses; and the other sites' files at their published addresses (page_config.json all_benches.benches,
 one bench each), which the build reads and keeps in SNAPSHOT (in the repo, copied into OUT): a file the address does
 not serve yet is "not published yet"; when the address cannot be reached, the build keeps what it read before. The
@@ -27,7 +27,7 @@ states (#tied); no interval or range is shown.
 The page in order (after the Jev Decision Index page on Hugging Face, Ümit #4239): the line on what it measures; the
 ranking: three key rows, the type (All · Chat models · Decision models, Decision models first) and the size (the Reading
 site's Leaderboard's classes, Site.model_class), which choose the models in view across the page, and the score
-(Combined · Turkish Reading · Turkish Grammar · English Reading · Vision · Logic · Math · Backgammon · Grading), which picks what
+(Combined · Turkish Reading · Turkish Grammar · English Reading · Logic · Math · Backgammon · Grading), which picks what
 the ranking chart ranks by (a row per model: its maker's mark and name, then its bar in its maker's colour and its
 score, so a long name reads in line with its bar, Ümit #4665), then the table of every model
 in view on every bench, sortable by any column; How it's scored; Head to head; Full results (calibration, learning,
@@ -84,13 +84,12 @@ SNAPSHOT_COPY = "benches.json"
 SHARE = "share/"
 UP, DOWN = "\u2191", "\u2193"
 # This site's benches in bench_scores.benches' order, (key, label, short label for the main table's heads, shown): the
-# score selector's Turkish Reading, Turkish Grammar, English Reading and Vision (Ümit #4239), and Reading · Turkish (all
+# score selector's Turkish Reading, Turkish Grammar and English Reading (Ümit #4239; Vision left with its tab, #30781), and Reading · Turkish (all
 # 2,198 questions), which only the Combined score uses (not shown). The other sites' benches follow
 # (page_config.json all_benches.benches). The combined score averages COMBINED: Reading · Turkish, the pooled Logic &
 # Math and Backgammon, as before the splits (#4173, #4234, #4239).
 READING = (("reading", "Reading · Turkish", "TR Reading & Grammar", False), ("turkish-reading", "Turkish Reading", "TR Reading", True),
-           ("turkish-grammar", "Turkish Grammar", "TR Grammar", True), ("reading-english", "English Reading", "EN Reading", True),
-           ("reading-vision", "Vision", "Vision", True))
+           ("turkish-grammar", "Turkish Grammar", "TR Grammar", True), ("reading-english", "English Reading", "EN Reading", True))
 COMBINED = ("reading", "logic-math", "backgammon")
 # Combined's three benchmark groups as a row's breakdown names them (combined_parts), the label beside Combined and the
 # unit, at each chart's head and once in the table's caption: a score of 0 to 100 is no accuracy and never takes a %
@@ -1608,7 +1607,7 @@ def scoring(data: Data) -> str:
       <h2>How it's scored</h2>
       <ul>
         <li>Every bench on one scale: <strong>0 = random guessing, 100 = perfect</strong>; higher is better {UP}.</li>
-        <li><strong>Turkish Reading</strong> ({count("turkish-reading")} questions) and <strong>Turkish Grammar</strong> ({count("turkish-grammar")}), 5 options each, <strong>English Reading</strong> ({count("reading-english")} of the reading questions translated into English, 5 options) and {logic}: accuracy corrected for chance, (accuracy − 1/k) / (1 − 1/k) × 100, k the number of options. <strong>Vision</strong>: the same on Reading's {count("reading-vision")} questions that depend on the printed page, read from the page image alone.</li>
+        <li><strong>Turkish Reading</strong> ({count("turkish-reading")} questions) and <strong>Turkish Grammar</strong> ({count("turkish-grammar")}), 5 options each, <strong>English Reading</strong> ({count("reading-english")} of the reading questions translated into English, 5 options) and {logic}: accuracy corrected for chance, (accuracy − 1/k) / (1 − 1/k) × 100, k the number of options.</li>
         <li><strong>Backgammon</strong>: 0 = the error rate of a player that picks a random legal move, 100 = no error.</li>{grading}
         <li><strong>Combined</strong> = the plain mean of Reading · Turkish (all {count("reading")} Turkish questions), Logic &amp; Math (pooled) and Backgammon, equal weights, as before the splits, only for a model that ran all three, one model on every bench (<a href="method/#combined">the rule</a>).</li>
         <li><strong>{INDEX_LABEL}</strong> = the plain mean of English Reading, Logic, Math and Answer Check, equal weights, only for a model on all four, one model on every bench, as for Combined (<a href="method/#index">the rule</a>).</li>
@@ -2096,7 +2095,7 @@ def frame(data: Data, path: str, title: str, description: str, body: str, image:
   </main>
   <footer class="footer">
     {footer or f'<nav class="footer-links" aria-label="Site"><a href="{root}">{TITLE}</a> · <a href="{root}{METHOD}">Methodology</a> · <a href="{esc(data.site.config["site_url"])}">Reading bench</a></nav>'}
-    {"" if footer else f"<p>Reading · Turkish, English and Vision: {data.site.version()}</p>"}
+    {"" if footer else f"<p>Reading · Turkish and English: {data.site.version()}</p>"}
   </footer>
 </body>
 </html>
@@ -2257,14 +2256,14 @@ def page(data: Data, image: str) -> str:
     {"".join(model_page(data, model) for model in data.models.values())}"""
     name = data.by_key[GRADING]["label"]
     return frame(data, PATH, TITLE, f"The decision and chat models on every bench of the three sites and {name} on one page: "
-                 f"Turkish reading and grammar, English reading, Vision, Logic, Math, Backgammon and {name}, each scored 0 to 100 (0 = "
+                 f"Turkish reading and grammar, English reading, Logic, Math, Backgammon and {name}, each scored 0 to 100 (0 = "
                  "chance, 100 = perfect), their combined score, head to head, and each bench's full table.", body, image,
                  scripts=("all-benches.js",))
 
 
 def method_page(data: Data, image: str) -> str:
     site = data.site
-    n_text, n_reading, n_grammar, n_english, n_vision = (data.by_key[key]["bench"]["models"][0]["raw"]["questions"]
+    n_text, n_reading, n_grammar, n_english = (data.by_key[key]["bench"]["models"][0]["raw"]["questions"]
                                                          for key, *_ in READING)
     split = data.by_key["logic"]["shown"]
     sources = "".join(
@@ -2285,7 +2284,6 @@ def method_page(data: Data, image: str) -> str:
       <ul>
         <li><strong>Turkish Reading</strong> and <strong>Turkish Grammar</strong>: the Reading site's {bp.count(n_reading)} Turkish reading questions (units 1 to 6) and its {bp.count(n_grammar)} grammar questions (units 7 to 20), 5 options each, as its Text tab asks them, each part scored on its own questions: Score = (accuracy − 1/k) / (1 − 1/k) × 100 with k = 5: 20% right reads 0, every question right reads 100. Below 0 means worse than guessing. The row is the setup the Text tab's Leaderboard shows, the same run on both parts.</li>
         <li><strong>English Reading</strong>: the {bp.count(n_english)} reading questions kept after translation into English (the Reading site's <a href="{esc(site.config["site_url"])}english/">English reading</a> page), 5 options each, the same score with k = 5. A model's row is its first English run of the setup its Turkish row shows (else of another setup of the same row, in the Leaderboard's order); the models run only in English have a row here and none on the Turkish benches.</li>
-        <li><strong>Vision</strong>: the {bp.count(n_vision)} questions that depend on the printed page, asked with the page image alone (the Reading site's Vision tab, condition B), k = each question's number of options. Models that read only text are not on it.</li>
         <li>{"<strong>Logic</strong> and <strong>Math</strong>: the Logic &amp; Math site's two parts, each in a file of its own" if split else "<strong>Logic &amp; Math</strong>: the Logic &amp; Math site's pooled score; its two parts, Logic and Math, show in its place once their files are live"}: the same correction, on its own questions (k = 5), as its file states.</li>
         <li><strong>Backgammon</strong>: 0 = the error rate of a player that picks a random legal move, 100 = no error, as its file states.</li>
         {f'<li><strong>{name}</strong>: {bp.count(GRADING_PAIRS)} pairs of a machine-written English summary, a question and its reference answer, 3 labels each, the same correction with k = 3: one label in three at random reads 0, every pair right reads 100 (<a href="#grading">{name}</a>).</li>' if grading_rows(data) else ""}
@@ -2307,13 +2305,13 @@ def method_page(data: Data, image: str) -> str:
       <h2 id="tied">When we write "tied"</h2>
       <p>No interval bars and no ranges: where two scores are too close to tell apart, the page says <strong>tied</strong>. The rule, the same everywhere on the page:</p>
       <ul>
-        <li>On one bench, two models are tied when their scores differ by less than <strong>100 ÷ √n points</strong>, n being the smaller of their two question counts on that bench (Backgammon: scored decisions; {name}: pairs). On Turkish Reading's {bp.count(n_reading)} questions that is {number(100 / math.sqrt(n_reading), 2)} points; on Turkish Grammar's {bp.count(n_grammar)} {number(100 / math.sqrt(n_grammar), 2)}; on English Reading's {bp.count(n_english)} {number(100 / math.sqrt(n_english), 2)}; on Vision's {bp.count(n_vision)} {number(100 / math.sqrt(n_vision), 2)}; on Reading · Turkish's {bp.count(n_text)}, in the Combined score, {number(100 / math.sqrt(n_text), 2)}{f"; on {name}'s {bp.count(GRADING_PAIRS)} pairs {number(100 / math.sqrt(GRADING_PAIRS), 2)}" if grading_rows(data) else ""}. The margin is about the size of the noise a score on n questions carries, so a smaller bench needs a larger gap.</li>
+        <li>On one bench, two models are tied when their scores differ by less than <strong>100 ÷ √n points</strong>, n being the smaller of their two question counts on that bench (Backgammon: scored decisions; {name}: pairs). On Turkish Reading's {bp.count(n_reading)} questions that is {number(100 / math.sqrt(n_reading), 2)} points; on Turkish Grammar's {bp.count(n_grammar)} {number(100 / math.sqrt(n_grammar), 2)}; on English Reading's {bp.count(n_english)} {number(100 / math.sqrt(n_english), 2)}; on Reading · Turkish's {bp.count(n_text)}, in the Combined score, {number(100 / math.sqrt(n_text), 2)}{f"; on {name}'s {bp.count(GRADING_PAIRS)} pairs {number(100 / math.sqrt(GRADING_PAIRS), 2)}" if grading_rows(data) else ""}. The margin is about the size of the noise a score on n questions carries, so a smaller bench needs a larger gap.</li>
         <li>On the combined score, a mean of three, the three benches' margins add up as noise does: √(m₁² + m₂² + m₃²) ÷ 3. On the {INDEX_LABEL}, a mean of four, the same: √(m₁² + m₂² + m₃² + m₄²) ÷ 4 ({number(math.sqrt(sum(100 ** 2 / n for n in (n_english, *(data.by_key[key]["bench"]["models"][0]["raw"]["questions"] for key in INDEX[1:])))) / 4, 2)} points at the full question counts).</li>
         <li>The ranking marks a bar "tied" when it is within the margin of the bar in view before it; Head to head says "tied" for a bench where the two are within it; each bench's table writes "tied with" the row above. Ties are not chained: A tied with B and B with C does not tie A with C.</li>
         <li>The table under the chart numbers its rows in a Rank column: the place by the score chosen among the models in view, 1, 2, 3 without repeats; models with the same score keep the table's order, which claims no difference. Each bench's table numbers its rows the same way, and "tied with" there marks the margin above. No bench's file carries the all-pairs test the Reading site's Leaderboard draws its tiers from, so there are no tiers here.</li>
       </ul>
       <h2 id="calibration">Calibration error</h2>
-      <p>ECE: the answers sorted into 10 equal-width bins of the chosen option's probability; in each bin the gap between the mean probability and the share right, weighted by the answers in it; shown in points (×100), lower is better {DOWN}. Reading · Turkish's is its Text tab run's, as the Text tab gives it; Turkish Reading's and Turkish Grammar's are the same run's, computed the same way over the part's answers that carry a probability; English Reading's is its first English run's, computed the same way (none for a run without a probability); Vision's the page-image run's; the other benches' as their files give them. On the Combined view the chart uses the mean of the benches' calibration errors: the mean over the benches in Combined (Reading · Turkish, Logic &amp; Math, Backgammon) that give the model one, so a model without one on a bench gets the mean of the other two; a model with fewer than two is left out of that chart.</p>
+      <p>ECE: the answers sorted into 10 equal-width bins of the chosen option's probability; in each bin the gap between the mean probability and the share right, weighted by the answers in it; shown in points (×100), lower is better {DOWN}. Reading · Turkish's is its Text tab run's, as the Text tab gives it; Turkish Reading's and Turkish Grammar's are the same run's, computed the same way over the part's answers that carry a probability; English Reading's is its first English run's, computed the same way (none for a run without a probability); the other benches' as their files give them. On the Combined view the chart uses the mean of the benches' calibration errors: the mean over the benches in Combined (Reading · Turkish, Logic &amp; Math, Backgammon) that give the model one, so a model without one on a bench gets the mean of the other two; a model with fewer than two is left out of that chart.</p>
       <h2 id="latency">Latency</h2>
       <p>One pinned machine for every model: {esc(PINNED)}, one request at a time, Reading · Turkish requests (the Text tab's runs); the median and the 95th percentile (nearest rank) of the time per request, in milliseconds. A run's machine is read from the host its requests went to, not from the hardware text. Models timed elsewhere, on another machine or through an API, read "{NOT_TIMED}".</p>
       <h2 id="filters">Type and size</h2>
@@ -2377,7 +2375,7 @@ def share_page(data: Data, theme: str) -> str:
     body = (f"<h1>{TITLE}: the {min(bp.IMAGE_TOP, len(ranked))} highest {esc(label)} scores</h1>"
             f'<p class="sub">{dict(KINDS)[DEFAULT_TYPE]} · {UNIT}, 100 = perfect · {esc(what)}.</p>'
             f'<div class="chart">{marks}</div><p class="more">Every model on all {len(data.benches)} benches: the {TITLE} '
-            f"page.</p><p class=\"foot\">Reading · Turkish, English and Vision: {data.site.version()} · "
+            f"page.</p><p class=\"foot\">Reading · Turkish and English: {data.site.version()} · "
             f'{esc(data.site.config["all_benches"]["url"].removeprefix("https://").rstrip("/"))}</p>')
     return bp.figure_page(data.site.config["images"]["preview"], {"pad": 40, "title": 40, "sub": 23, "foot": 19}, body,
                           theme, bp.RANKING_STYLE)

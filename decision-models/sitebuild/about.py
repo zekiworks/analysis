@@ -14,7 +14,7 @@ from sitebuild.site import NOTES_ANCHOR, Site, esc, note_anchor, rel
 PATH = "about/"
 TITLE = "About"
 # The order of the pages in Notes on each page; a page not named here follows them in the order it was built.
-NOTES_ORDER = ("", "english/", "turkish-vs-english/", "dont-know/", "web-grounding/", "pws-decisions/", "vision/",
+NOTES_ORDER = ("", "english/", "turkish-vs-english/", "dont-know/", "web-grounding/", "pws-decisions/",
                "topics/", "experiments/", "data/")
 # The summary of the decision models' results, as it stood under Info on the home page: fixed copy, each line checked
 # against results.json by build_site.py (copy_checks, summary_checks). Its links open a tab of the full ranking (All

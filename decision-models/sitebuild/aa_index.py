@@ -2,8 +2,8 @@
 of Artificial Analysis's Decision Index (page_config.json's aa_decision_index: its version, its models in its order and
 the date of the list), in four charts and one table, after the cards of our thread on X in reply to an earlier version
 (aa_decision_index.thread). It
-needs no JavaScript, ranks nothing new and changes no number of the other pages: every value is results.json's or
-vision.json's, as the Text, Page images and Hallucination tabs show it."""
+needs no JavaScript, ranks nothing new and changes no number of the other pages: every value is results.json's, as the
+Text and Hallucination tabs show it. The Page images column left with the Vision tab (Ümit #30781)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import build_page as bp
 from sitebuild import holding_back as hold, names
 from sitebuild.site import (NOT_MEASURED, ROOT, Site, cost_missing, esc, hbars, latency_text, pct, rank_fill, rel,
                             scale_legend)
-from sitebuild.vision import NO_IMAGE, NOT_AVAILABLE, cell, joined
+from sitebuild.vision import cell, joined
 
 PATH = "aa-decision-index/"
 TITLE = "Artificial Analysis's Decision Index models, on our benchmark"
@@ -94,13 +94,10 @@ def build(site: Site) -> dict[str, str]:
     dont_know = site.results["dont_know"]
     option = dont_know["option"]
     held = {model["original_run"]: model for model in dont_know["models"]}
-    vision = site.vision
-    in_vision = {(model["provider"], model["model"]): model for model in vision["models"]}
     prices = {bp.price_key(price): price for price in site.results["prices"]}
     upper_cost = site.config["first_cost_marks"]["upper"]
     upper = lambda run: f"{upper_cost['mark']} " if run.get("cost_upper_bound") else ""  # noqa: E731
     reading_n, grammar_n = (site.runs[0]["groups"][part]["questions"] for part in ("reading", "grammar"))
-    pages_n = vision["subset"]["questions"]
     total = site.total
     pairs.sort(key=lambda pair: (-share(pair[1])[0] / share(pair[1])[1], pair[1]["name"].casefold()))
     href = lambda run: rel(PATH, site.model_path(run))  # noqa: E731
@@ -185,7 +182,7 @@ def build(site: Site) -> dict[str, str]:
                top=4 * latency_quarter, tick=lambda value: f"{round(value, 2):g} s"))
 
     heads = [("Accuracy", f"{total:,} questions; higher is better"), ("Reading", f"{reading_n:,} questions; higher is better"),
-             ("Grammar", f"{grammar_n:,} questions; higher is better"), ("Page images, picture alone", f"{pages_n:,} questions; higher is better"),
+             ("Grammar", f"{grammar_n:,} questions; higher is better"),
              ("Non-hallucination", f"of answers not right, % “{option}” · higher is better"),
              ("Answered", f"not “{option}”: (right + wrong) / {total:,}"),
              ("Error rate", "of its answers: wrong / (right + wrong) · lower is better"),
@@ -196,8 +193,6 @@ def build(site: Site) -> dict[str, str]:
     for name, run in pairs:
         right, questions = share(run)
         parts = [share(run, part) for part in ("reading", "grammar")]
-        entry = in_vision.get((run["provider"], run["model"]))
-        picture = None if entry is None else entry["conditions"].get("B")
         model = held.get(run["run"])
         cost = cost_per_1000(run)
         tip = site.cost_tip(run)
@@ -205,9 +200,6 @@ def build(site: Site) -> dict[str, str]:
         values = [
             f'{pct(right / questions, digits)}<span class="small">{right:,} of {questions:,}</span>',
             *(f'{pct(got / of, digits)}<span class="small">{got:,} of {of:,}</span>' for got, of in parts),
-            (NOT_MEASURED if entry is None else NO_IMAGE if entry["kind"] == "text"
-             else f'<span class="nm">{NOT_AVAILABLE}: {esc((entry.get("missing") or {}).get("B", "no result"))}</span>' if picture is None
-             else f'{pct(picture["accuracy"], digits)}<span class="small">{picture["correct"]:,} of {picture["questions"]:,}</span>'),
             NOT_RUN if model is None else f'{pct(model["non_hallucination"], digits)}<span class="small">{model["dont_know"]:,} “{esc(option)}” of {model["dont_know"] + model["wrong"]:,} not right</span>',
             NOT_RUN if model is None else f'{pct(model["attempt_rate"], digits)}<span class="small">{model["right"] + model["wrong"]:,} of {total:,} answered</span>',
             NOT_RUN if model is None else error(model),
@@ -253,11 +245,11 @@ def build(site: Site) -> dict[str, str]:
     <section class="charts" aria-label="Charts">{charts}</section>
     <section class="card" id="table">
       <h2>Every number, model by model</h2>
-      <p class="note">Ranked by accuracy. Accuracy, reading and grammar: each model's run on the <a href="{rel(PATH, "")}">Text tab</a>, one question per request, on all its questions and on each part. Page images: the <a href="{rel(PATH, "vision/")}">Page images tab</a>, the page's picture alone (condition B). Non-hallucination and attempt rates: the <a href="{rel(PATH, "dont-know/")}">Hallucination tab</a>, each model's first run{" (" + esc(joined(several)) + " have five; that tab gives their range)" if several else ""}. Cost: estimated from list prices and the token use recorded in each run, per 1,000 questions as on the Text tab, and the same times 1,000 for comparison with Artificial Analysis's cost per 1 million tasks.</p>
+      <p class="note">Ranked by accuracy. Accuracy, reading and grammar: each model's run on the <a href="{rel(PATH, "")}">Text tab</a>, one question per request, on all its questions and on each part. Non-hallucination and attempt rates: the <a href="{rel(PATH, "dont-know/")}">Hallucination tab</a>, each model's first run{" (" + esc(joined(several)) + " have five; that tab gives their range)" if several else ""}. Cost: estimated from list prices and the token use recorded in each run, per 1,000 questions as on the Text tab, and the same times 1,000 for comparison with Artificial Analysis's cost per 1 million tasks.</p>
       {table}
       <ul class="note">{"".join(f"<li>{note}</li>" for note in notes)}</ul>
       <p class="note">Artificial Analysis's <a href="{esc(post)}">Decision Index {version}</a>, as its chart of {bp.long_date(config["date"])} shows it, ranks {len(pairs) + len(absent)} decision models by a weighted average of {esc(config["evaluations"])}; each score is {esc(config["scale"])}. {len(pairs)} of them are on our Text tab{pending}. This page gathers our numbers for those {len(pairs)}, from our published results, and opens with our reply charts. It ranks nothing new and changes no number on the other pages.</p>
-      <p class="note">Download: <a href="{rel(PATH, "results.json")}" download>results.json</a> (the Text and Hallucination tabs' numbers) and <a href="{rel(PATH, "vision.json")}" download>vision.json</a> (the Page images tab's).</p>
+      <p class="note">Download: <a href="{rel(PATH, "results.json")}" download>results.json</a> (the Text and Hallucination tabs' numbers).</p>
     </section>"""
     return {PATH: site.page(PATH, TITLE, f"Our numbers for the {len(pairs)} decision models of Artificial Analysis's Decision Index {version} that are on "
-                            "our benchmark: accuracy, reading and grammar, page images, non-hallucination and attempt rates, cost and latency.", body)}
+                            "our benchmark: accuracy, reading and grammar, non-hallucination and attempt rates, cost and latency.", body)}

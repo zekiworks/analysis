@@ -106,13 +106,6 @@ def build(site: Site) -> dict[str, str]:
         (PICKS, rel(PATH, "data/picks.json"),
          "Built from answers.json for the Compare page: each leaderboard setup's outcome on each scored question (right, "
          "wrong or no valid answer), reading and grammar apart, in a fixed order. No question ID, key or pick."),
-        (ROOT / "vision.json", rel(PATH, "vision.json"),
-         "The Page images test: the questions that depend on the printed page, asked as text, as page images and through "
-         "OCR; every number and, question by question in a fixed order without question IDs, each answer's outcome. No "
-         "question text, page image, OCR text, picked letter or option probability."),
-        (ROOT / "vision-repeats.json", rel(PATH, "vision-repeats.json"),
-         "The Page images test's repeat passes, kept outside its table: each pass's run records and outcomes, compared "
-         "with the table's first pass."),
         (ROOT / "english-reading.json", rel(PATH, "english-reading.json"),
          "The record of the English reading and English and Turkish pages: the translator, its two prompts and, in the "
          "order of the book, each reading question's flags and the SHA-256 of its English text. No question text, ID or "

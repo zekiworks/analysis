@@ -644,10 +644,9 @@ def and_list(items: tuple[tuple[str, str], ...]) -> str:
 
 def glance(site: Site) -> str:
     """At a glance, as Artificial Analysis's methodology page opens: the tests in one table, how the site is laid out
-    (the view bar's rows and the top links, from sitebuild/site.py), how the models are asked, and for three tests short items (what it measures, its questions, how it is scored, where the details are);
-    every count from results.json and vision.json. The long sections below are the details."""
+    (the view bar's rows and the top links, from sitebuild/site.py), how the models are asked, and for two tests short items (what it measures, its questions, how it is scored, where the details are);
+    every count from results.json. The long sections below are the details."""
     v = site.values
-    subset = site.vision["subset"]
     dont_know = site.results["dont_know"]
     option = esc(dont_know["option"])
     english = site.results["english_reading"]["questions"]
@@ -661,9 +660,6 @@ def glance(site: Site) -> str:
          "Accuracy in English"),
         ("turkish-vs-english/", "English and Turkish", f"{english:,}", "The same setups on the same reading questions in both languages",
          "The change in accuracy from Turkish to English"),
-        ("vision/", "Page images", f"{subset['questions']:,}",
-         "Questions that point at underlined or numbered words: from the text (A), a picture of the page (B), both (C) or an OCR model's reading (D)",
-         "Accuracy in each condition"),
         ("dont-know/", "Hallucination", f"{dont_know['questions']:,}", f"The Turkish test's questions with a sixth option, “{dont_know['option']}” (I don't know)",
          f"Non-hallucination rate: “{dont_know['option']}” over “{dont_know['option']}” plus wrong answers"),
         ("web-grounding/", "Web grounding", v["questions"], "One model with web search off and on",
@@ -699,12 +695,6 @@ def glance(site: Site) -> str:
 <li><strong>Scoring</strong>: accuracy with its 95% interval; the ranking score and the calibration gap for confidence; cost per 1,000 questions at list prices; median latency per request (<a href="#measures">How we measure</a>).</li>
 <li><strong>Details</strong>: the sections below.</li>
 </ul>
-<h3>Page images</h3>
-<ul>
-<li><strong>Questions</strong>: {subset['questions']:,} of the Turkish test's questions: {subset['by_reason']['underline']:,} at underlined words and {subset['by_reason']['numbered']:,} at numbered words.</li>
-<li><strong>Scoring</strong>: accuracy in each condition over the {subset['questions']:,} questions; two conditions of a model compared with the exact McNemar test on the same questions.</li>
-<li><strong>Details</strong>: <a href="{rel(PATH, 'vision/')}#method">How the benchmark was run</a>, on its page.</li>
-</ul>
 <h3>Hallucination</h3>
 <ul>
 <li><strong>Questions</strong>: the Turkish test's {dont_know['questions']:,} questions, each with “{option}” as option F, never correct, and one added sentence in the instructions.</li>
@@ -729,16 +719,13 @@ def quality_manifests(v: dict[str, Any]) -> str:
             raise SystemExit(f"{path.name}: write the Method note of its findings first")
         count = len(items)
         english = sum(item["in_english_547"] for item in items)
-        pictures = sum(item["in_page_images_subset"] for item in items)
         date = bp.long_date(manifest["date"])
         both = (f"all {bp.in_words(count)} are" if english == count else f"{bp.in_words(english)} of them"
                 f" {'is' if english == 1 else 'are'}") if english else "none is"
-        images = ("none is among the Page images questions" if not pictures
-                  else f"{bp.in_words(pictures)} {'is' if pictures == 1 else 'are'} among the Page images questions")
         out.append(f"""<p>Our quality control of {date} found {bp.in_words(count)} scored
 questions whose stored question points at a passage or dialogue that our copy of the book lost: the passage
 is empty and there is no figure. {both[:1].upper()}{both[1:]} also among the English reading track's kept questions, in the
-English translation of the same item; {images}. We keep every score, denominator and the filter of the
+English translation of the same item. We keep every score, denominator and the filter of the
 {v['method_suspect']} questions marked uncertain as first published, so these questions count in every run as they did;
 this is a limit of the test, disclosed here. The
 <a href="{REPO_URL}/blob/main/decision-models/{path.name}">quality manifest</a> describes them with metadata only.</p>""")
@@ -1257,8 +1244,7 @@ table and its method.</li>
 (not translated): {v['questions']} questions. A setup is one model with one set of settings. We measured four things: how often
 each was right, whether its confidence found the answers worth keeping, whether it answered the same way again, and its
 cost and time.</p>
-<p class="intro">This page covers the Turkish reading and grammar test. Page images and Hallucination explain their own methods on their pages: Page images under
-<a href="{rel(PATH, 'vision/')}#method">How the benchmark was run</a> and Hallucination under
+<p class="intro">This page covers the Turkish reading and grammar test. Hallucination explains its own method on its page, under
 <a href="{rel(PATH, 'dont-know/')}#method">Our method</a>.</p>
 <nav class="toc" aria-label="Sections of this page"><ul>{toc}<li><a href="#references">Sources</a></li></ul></nav>
 </header>

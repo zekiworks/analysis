@@ -10,7 +10,7 @@
    table sorts by. A head of the table sorts by its column (again: the other way); a score column's head picks that
    score for the chart too. The address keeps the choice: ?models=all|chat (the Reading site's form), class=<class>,
    view= (or score=; index = the Decision Index), sort= (Model or Size), order= (the other way), a=, b=, tab=, so Back from a model's page returns to the same
-   view; the earlier ?board=vision opens Vision. ?model=<name> (or its slug or repo) shows that model's page instead.
+   view (the Vision bench left with its tab, Ümit #30781; an old ?board=vision opens the default). ?model=<name> (or its slug or repo) shows that model's page instead.
    "tied" on the chart and in Head to head follows the page's one rule (Methodology #tied): apart only by at least
    100 / sqrt(n) points, n the smaller question count; on the combined score sqrt(sum of the three margins squared) / 3.
    The table's Rank is the place by the score in view among the rows in view, 1, 2, 3 without repeats (rows with the same
@@ -59,7 +59,7 @@
   const types = $$('[data-ab-type]').map(key => key.dataset.abType);
   const classes = $$('[data-ab-class]').map(key => key.dataset.abClass);
   const askedType = (params.get('models') ?? '').replace(/[^a-z]+$/i, '');
-  const askedView = params.get('view') || params.get('score') || (params.get('board') === 'vision' ? 'reading-vision' : DATA.default);
+  const askedView = params.get('view') || params.get('score') || DATA.default;
   const state = {
     type: types.includes(askedType) ? askedType : DATA.type,
     class: classes.includes(params.get('class')) ? params.get('class') : 'all',

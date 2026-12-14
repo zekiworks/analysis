@@ -30,11 +30,10 @@ ISSUE_URL = "https://github.com/zekiworks/analysis/issues/new?template="
 REPO_URL = "https://github.com/zekiworks/analysis"
 esc = html.escape
 
-# The tabs of the top bar on every page, in order: (path inside the site, label). The row starts "Text · Vision" on the
-# three benchmark sites alike (the project lead through Zeki, bus #4039; agreed #4042-#4049): Text is the root index with
-# the Leaderboard, Vision the Page images board (vision/). Questions opens Topics: no page lists the questions themselves
-# (publish_projection.py).
-TABS = (("", "Text"), ("vision/", "Vision"), ("topics/", "Questions"), ("highlights/", "Highlights"),
+# The tabs of the top bar on every page, in order: (path inside the site, label). Text is the root index with the
+# Leaderboard. Questions opens Topics: no page lists the questions themselves (publish_projection.py). Vision, the
+# page-image and OCR runs on the Turkish questions, is off the site (Ümit #30781).
+TABS = (("", "Text"), ("topics/", "Questions"), ("highlights/", "Highlights"),
         ("experiments/", "Experiments"), ("about/", "About"))
 # The tab each other page sits under, by the start of its path; a page under none of them sits under Text (the root
 # index, english/, turkish-vs-english/, english-reading/, models/).
