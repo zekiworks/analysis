@@ -49,6 +49,8 @@ DATA = HOME / "data"
 HARNESS = HOME / "repo"
 RUNS = HOME / "runs/bench"
 OUTPUT = ROOT / "pws-decisions.json"
+# Setups of models taken off the whole site (Ümit #30379: REAX 1.3); their runs stay in --runs-dir, out of the summary.
+WITHDRAWN = frozenset({"reax13"})
 TIMEOUT = 60.0
 PERCENTILE = 0.95  # nearest rank, as the web grounding page and PWS-Decisions' summaries give it
 BOOTSTRAP_RESAMPLES = 10_000
@@ -1185,7 +1187,7 @@ def command_summary(args: argparse.Namespace) -> None:
 
     setups, total_cost, dates, unfinished = [], 0.0, set(), []
     for name, setup in SETUPS.items():
-        if setup.get("dont_know"):
+        if setup.get("dont_know") or name in WITHDRAWN:
             continue
         paths = [run_file(name, number) for number in range(1, args.runs + 1)]
         if not all(path.exists() for path in paths):

@@ -170,7 +170,11 @@ function filtered(){
  const inTrack=rows.filter(r=>r.track===chosen);
  const hideIncomplete=s.section==='Overall Intelligence'&&chosen==='Overall Intelligence'&&!s.showIncomplete;
  const incomplete=s.section==='Overall Intelligence'&&chosen==='Overall Intelligence'?inTrack.filter(r=>r.status!=='Published').length:0;
- return {base,tracks,chosen,rows:hideIncomplete?inTrack.filter(r=>r.status==='Published'):inTrack,total:rows.length,incomplete}
+ // every other tab opens on the 13 index decision models; the other decision models wait behind "Show other decision
+ // models" (Ümit #30463 item 2); chat rows stay as the model-type filter has them
+ const others=s.section!=='Overall Intelligence'&&inTrack.some(r=>r.indexModel)?inTrack.filter(r=>r.modelType==='decision'&&!r.indexModel).length:0;
+ const shown=(hideIncomplete?inTrack.filter(r=>r.status==='Published'):inTrack).filter(r=>!others||s.showOthers||r.modelType!=='decision'||r.indexModel);
+ return {base,tracks,chosen,rows:shown,total:rows.length,incomplete,others}
 }
 const typeTitles={all:'All models',decision:'Decision models',chat:'Chat models',program:'Programs',model:'Bare models',agent:'Agents',unclassified:'Unclassified'};
 const sizeTitles={all:'All classes',tiny:'Tiny',small:'Small',medium:'Medium',large:'Large',efficient:'Efficient',workhorse:'Workhorse',flagship:'Flagship',undisclosed:'Undisclosed',unverified:'Unverified',unclassified:'Unclassified'};
@@ -362,11 +366,12 @@ const subjectMethod={
 const subjectMethodRows=()=>[['What this measures',subjectMethod[s.section]],...Object.entries(sciAbout).filter(([key])=>scienceSubject(key)===s.section)];
 const weightedIndexMethod=[
  ['What this measures','One weighted score per model and setting. Chat and decision models use separate rankings. A setup without all its required evidence has no score.'],
- // the decision models' main score since 13 Dec (Ümit #30309); its reliability from Codex's check (#30313, wording #30315)
- ['Decision models: the main score','Each answer is weighted by the model\u2019s confidence: it scores 50 \u00d7 (1 + c \u2212 (p \u2212 c)\u00b2), where c is 1 for a right answer and 0 otherwise and p is the probability the model gave the option it chose. A sure right answer scores 100, a guess near 50, a sure wrong answer 0. Six parts count, the ones where every model states a probability on every question: Logic 21.94%, Maths 23.61%, Geometry 5.28%, Science 15.83%, Language exams 16.67%, Reading 16.67% (the index weights below, rescaled). Decisions & tools and Graphs hard count in the second view, \u201cRight answers only, eight parts\u201d.'],
- ['Why confidence','Weighting each answer by the model\u2019s confidence makes the index more consistent: split the questions in half at random, and the two halves\u2019 scores agree more closely (a correlation of .94, against .90 for right answers alone). This measures consistency across questions, not repeat runs. Scores are rounded to whole numbers; models that share a letter aren\u2019t separated by a test on the same questions.'],
+ // the decision models' main score since 13 Dec (Ümit #30309), seven parts with the guessing rule (Ümit #30366/#30379);
+ // its reliability from Codex's check on the same seven parts (#30520; six-part figures were #30313)
+ ['Decision models: the main score','Each answer is weighted by the model\u2019s confidence: it scores 50 \u00d7 (1 + c \u2212 (p \u2212 c)\u00b2), where c is 1 for a right answer and 0 otherwise and p is the probability the model gave the option it chose. A sure right answer scores 100, a guess near 50, a sure wrong answer 0. Seven parts count: Logic 16.46%, Maths 17.71%, Geometry 3.96%, Science 11.88%, Language exams 12.50%, Reading 12.50%, Graphs hard 25.00% (the index weights below, rescaled). Decisions & tools drops out for every model, since three of its tool sets give no probability; it counts in the second view, \u201cRight answers only, eight parts\u201d. A part a model can\u2019t take, such as charts for a text-only model, counts as guessing: the score a uniform guess among its options would get, 50 \u00d7 (1 + 1/k\u00b2) for k options on every question (Solon 1.0 on Graphs hard: 52.2), and 0 on the right-answers scale, where guessing is already subtracted. The same rule holds for every model and every part.'],
+ ['Why confidence','Weighting each answer by the model\u2019s confidence makes the index slightly more consistent: split the questions in half at random, keeping each chart image together, and the two halves\u2019 scores agree a little more closely (a mean correlation of .949 over 3,000 splits, against .942 for right answers alone on the same seven parts). This measures consistency across questions, not repeat runs. The decimal is inside the margin; the letters show which gaps hold up. Models that share a letter aren\u2019t separated by a test on the same questions.'],
  // Ümit #30347/#30352, Codex #30323/#30351: what the letters compare, on every tab
- ['Tie letters','Letters compare the 13 decision models in the index, and only them, on every tab where they appear; two models share a letter when a test on the same questions does not separate them, Holm-corrected over the pairs (78 for 13 models). The index letters come from a paired bootstrap over the whole index, each part resampled by its own clusters; the eight-part view has 12 models and 66 pairs, since Solon 1.0 has no chart score. The letters on the other tabs come from exact tests on each table\u2019s own questions: McNemar on right and wrong answers, or the sign-flip test where a row averages several runs. Where no two of the 13 are separated, a table shows one line saying so instead of letters. On mixed tabs letters show when the table is filtered to decision models. Every other row shows its rank, and a shared rank as a range (2\u20136). Letters are on the index views and the thesis tabs now; the other tabs show rank ranges until theirs are added.'],
+ ['Tie letters','Letters compare the 13 decision models in the index, and only them, on every tab where they appear; two models share a letter when a test on the same questions does not separate them, Holm-corrected over the pairs (78 for 13 models). The index letters come from a paired bootstrap over the whole index, each part resampled by its own clusters; each view uses 20,000 draws (seed 30235 for the main view, 30102 for the eight-part view), and Solon 1.0 is scored in both under the guessing rule. The letters on the other tabs come from exact tests on each table\u2019s own questions: McNemar on right and wrong answers, or the sign-flip test where a row averages several runs. Where no two of the 13 are separated, a table shows one line saying so instead of letters. On mixed tabs letters show when the table is filtered to decision models. Every other row shows its rank, and a shared rank as a range (2\u20136). Letters are on the index views, the thesis tabs, Logic, Maths, the language exams, English Reading, Science, Geometry and Answer Check; Graphs, Tool Calling and Finance show rank ranges until theirs are added.'],
  ['Chat models','Chat models give no confidence per answer, so they are scored on right answers across six parts, with their own weights (below), in a view of their own: a separate ranking from the decision models\u2019 main score.'],
  ['Decision model weights','Right answers only, eight parts: Logic 13.17%, Maths 14.17%, Geometry 3.17%, Science 9.50%, Decisions & tools 20%, Language exams 10%, Reading 10%, Graphs hard 20%. Reading is half English Reading and half 666 shuffled harder thesis questions, pooled across steps 1–4 and four subjects, corrected for guessing. Graphs uses only the 356 checked hard multiple-choice questions; the main sample does not count.'],
  ['Chat model weights','Logic 16.46%, Maths 17.71%, Geometry 3.96%, Science 11.88%, English Reading 25%, Decisions & tools 25%. Chat does not use the thesis set. Percentages are rounded.'],
@@ -421,15 +426,16 @@ function resultNote(f){
  const newest=!s.snapshot||s.snapshot===dates[0];
  // the chat view says how chat models are scored: no confidence per answer, so right answers only (Ümit #30352 item 4)
  const chatView=s.section==='Overall Intelligence'&&f?.chosen==='Chat models'?'<div class="notice neutral">'+safe(tr('Chat models give no confidence per answer, so they are scored on right answers across six parts, with their own weights. This is a separate ranking from the decision models\u2019 main score.'))+'</div>':'';
+ const otherRows=f?.others?'<p class="whatLink"><button class="textLink" data-others="1">'+safe(tr(s.showOthers?'Hide other decision models':'Show other decision models'))+' ('+f.others+')</button></p>':'';
  const moreRows=f?.incomplete?'<p class="whatLink"><button class="textLink" data-incomplete="1">'+safe(tr(s.showIncomplete?'Hide incomplete':'Show incomplete'))+' ('+f.incomplete+')</button></p>':'';
- const scored=s.section==='Overall Intelligence'?moreRows+chatView+(newest?'<div class="notice neutral">'+safe(tr('Updated 13 Dec: English runs for every model, and the main index now weights each answer by the model\u2019s confidence.'))+' <a href="/analysis/?snapshot=2026-12-09T1203Z&amp;section=Overall%20Intelligence">'+safe(tr('The 9 Dec version is here.'))+'</a></div>':'')+'<p class="whatLink"><a href="/analysis/overall-intelligence/confidence/">'+safe(tr('Confidence-weighted scores and tie groups →'))+'</a></p>'+'<p class="whatLink"><a href="/analysis/overall-intelligence/by-size/">'+safe(tr('Open models by size, on the new harder sets →'))+'</a></p>':'';
+ const scored=s.section==='Overall Intelligence'?moreRows+chatView+(newest?'<div class="notice neutral">'+safe(tr('Updated 13 Dec: English runs for every model, and the main index now weights each answer by the model\u2019s confidence. A part a model can\u2019t take, such as charts for a text-only model, counts as guessing.'))+' <a href="/analysis/?snapshot=2026-12-09T1203Z&amp;section=Overall%20Intelligence">'+safe(tr('The 9 Dec version is here.'))+'</a></div>':'')+'<p class="whatLink"><a href="/analysis/overall-intelligence/confidence/">'+safe(tr('Confidence-weighted scores and tie groups →'))+'</a></p>'+'<p class="whatLink"><a href="/analysis/overall-intelligence/by-size/">'+safe(tr('Open models by size, on the new harder sets →'))+'</a></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Open latest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
  const from=uniq((f?.rows||[]).map(r=>r.carriedFrom).filter(Boolean));
  // a thesis domain without scores has one compact panel (pendingPanel) holding its status and Method link
  if(pendingOnly(f))return old;
- return what+scored+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
+ return what+otherRows+scored+old+(from.length?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Copied unchanged from an earlier snapshot; its source files were not read again for this one:'))+' '+safe(from.map(dateLabel).join(', '))+'</div>':'')+resultNoteText();
 }
 function pendingOnly(f){return thesisSections.includes(s.section)&&!f?.base.length}
 // Coding, Medicine, Law and Finance before their first scores (audit 30 Nov): no table controls or empty table, one
@@ -676,42 +682,42 @@ function resultSurface(f){
   // a 'Norm. score' that only repeats the share right (Toolbench's Harder set: 66% beside 66) is left out (toolbench #19437)
   const sameNorm=(measure==='Raw accuracy'&&!besideLabel&&s.panel!=='Learning'&&rows.every(r=>!has(r.norm)||!has(r.acc)||Math.abs(r.norm-r.acc*100)<0.05))||(s.panel!=='Learning'&&rows.some(r=>r.indexLabel)&&rows.every(r=>r.indexLabel||!has(r.norm)));
   // the permanent column is the source's rank, ties and all; the active sort is named apart, in the strip above (audit 30 Nov)
-  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:['Published rank¹','Model and setup',measure,...(sameNorm?[]:[s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score']),...(hallCol?['Hallucination']:[]),'Cost','Latency'];
+  // the index views carry tie letters, which say what a shared rank would, so they have no rank column (Ümit #30379 item 4)
+  const noRank=s.section==='Overall Intelligence';
+  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:[...(noRank?[]:['Published rank¹']),'Model and setup',measure,...(sameNorm?[]:[s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score']),...(hallCol?['Hallucination']:[]),'Cost','Latency'];
   const sortKey={Cost:'cost',Latency:'latency'};
   // a missing value: Not run, Not reported (another row of this experiment has the field) or Not applicable (none has)
-  // scores are whole numbers, rounded once from the exact value, like Artificial Analysis; the decimal and the interval are
-  // in the record (Ümit #30309/#30315). A tie-group letter goes beside the main score only (77 A).
-  const whole=v=>fmtNum(Math.round(v)||0,0);
-  const cell=(r,v,key)=>has(v)?'<span class="value">'+safe(key==='acc'||key==='norm'?whole(v):fmtNum(v,1,true))+'</span>':missing(r,f.rows.some(x=>has(x[key])));
+  // scores show one decimal, rounded once from the exact value (Ümit #30616, in place of #30309's whole numbers); the
+  // interval is in the record. A tie-group letter goes beside the main score only (76.6 A).
+  const dec1=v=>fmtNum(v,1,true);
+  const cell=(r,v,key)=>has(v)?'<span class="value">'+safe(key==='acc'||key==='norm'?dec1(v):fmtNum(v,1,true))+'</span>':missing(r,f.rows.some(x=>has(x[key])));
   // letters compare the 13 index decision models only, so they show on a table of decision models (on a mixed tab: its
   // decision-model filter); every other row keeps its rank or rank range (Ümit #30347/#30352)
   const showTie=f.rows.every(r=>r.modelType==='decision');
   const tieTag=r=>showTie&&r.tieGroup?' <span class="tieGroup" title="'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Models that share a letter are not separated by a test on the same questions'))+'">'+safe(r.tieGroup)+'</span>':'';
-  // a rank several rows share shows as the range of places they hold ("2–6"), counted over the whole experiment (Ümit #30309)
-  const tied=new Map();
-  for(const x of data.get(s.snapshot)||[])if(x.section===s.section&&Number.isInteger(x.rank)){const k=x.track+'\u0000'+x.rank;tied.set(k,(tied.get(k)||0)+1)}
-  const rankText=r=>{const n=Number.isInteger(r.rank)?tied.get(r.track+'\u0000'+r.rank)||1:1;return n>1?r.rank+'\u2013'+(r.rank+n-1):String(r.rank)};
+  // a place among the rows shown (a filter or the 13-model default ranks within what it shows; Ümit #30463 item 1), and a
+  // place several rows share as the range they hold ("2–6", Ümit #30309)
+  const ranked=f.rows.filter(x=>Number.isInteger(x.rank));
+  const rankText=r=>{if(!Number.isInteger(r.rank))return String(r.rank);const at=1+ranked.filter(x=>x.rank<r.rank).length,n=ranked.filter(x=>x.rank===r.rank).length;return n>1?at+'\u2013'+(at+n-1):String(at)};
   const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';const cls=['Model and setup','Candidate and setup'].includes(h)?' class="modelCol"':h==='Published rank¹'?' class="rankCol"':'';if(k===null||candidates)return '<th scope="col"'+cls+tip+'>'+safe(h)+'</th>';
    const on=s.sort===k;return '<th scope="col"'+cls+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
   // a table where the 13-model test separates no pair: one line instead of a column of identical letters (Ümit #30359)
-  // where letters show, one line says what they compare; where a filter hides rows, one line says ranks still count them
-  // (Ümit #30379: "7" three times read as the decision models' own places)
+  // where letters show, one line says what they compare (Ümit #30379)
   const note=m=>'<p class="sourceNote">'+safe(s.ui==='tr'?HildeI18n.translate(m):m)+'</p>';
-  const inTrack=(data.get(s.snapshot)||[]).filter(x=>x.section===s.section&&x.track===(f.rows[0]?.track)).length;
   content=(f.rows.some(r=>r.tiesNone)?note('No two of the 13 models are separated by a test on these questions.'):'')
    +(showTie&&f.rows.some(r=>r.tieGroup)?note('Letters compare the 13 index models; other rows have none.'):'')
-   +(f.rows.length<inTrack&&f.rows.some(r=>Number.isInteger(r.rank))?note('Ranks count every model in this experiment, including those the filter hides.'):'')
    +'<div class="tableScroll"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
     const [label,m,u]=metric(r);
     if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
     let main='<td class="checkCol">'+checkbox(r)+'</td>';
-    if(!md)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(rankText(r)):missing(r,true,true))+'</td>';
+    if(!md&&!noRank)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(rankText(r)):missing(r,true,true))+'</td>';
     // no status or coverage text ('3/5 · missing …') inside the table: tap the model for it (Ümit #23451)
-    main+='<td class="modelCol">'+recButton(r)+(r.trackLink?'<button class="textLink sub" data-track-link="'+safe(r.trackLink.track)+'">'+safe(r.trackLink.label)+'</button>':'')+'</td>';
+    // under a name: a link to the view that explains it, or, with no view to open, a plain note (Ümit #30379 item 4)
+    main+='<td class="modelCol">'+recButton(r)+(r.trackLink?(r.trackLink.track?'<button class="textLink sub" data-track-link="'+safe(r.trackLink.track)+'">'+safe(s.ui==='tr'?HildeI18n.translate(r.trackLink.label):r.trackLink.label)+'</button>':'<span class="sub">'+safe(s.ui==='tr'?HildeI18n.translate(r.trackLink.label):r.trackLink.label)+'</span>'):'')+'</td>';
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
-    const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+safe(has(r.norm)?whole(r.norm):'')+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
+    const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+safe(has(r.norm)?dec1(r.norm):'')+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
     if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
-    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):safe((u==='%'||u==='/100')&&!r.lowMetric?whole(m):fmtNum(m,r.lowMetric?.digits??1,true))+(u==='%'?'%':u===' pp'?' points':'')+tieTag(r)+marginTag(r))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
+    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):safe((u==='%'||u==='/100')&&!r.lowMetric?dec1(m):fmtNum(m,r.lowMetric?.digits??1,true))+(u==='%'?'%':u===' pp'?' points':'')+tieTag(r)+marginTag(r))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+usageColumns(r);
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
  }
@@ -776,7 +782,9 @@ function detailsDl(r){
  return '<dl class="detailDl">'+fields.map(([k,v])=>'<dt>'+safe(k)+'</dt><dd>'+safe(v)+'</dd>').join('')+'</dl>'
 }
 function metricGrid(r,full){const entries=metricEntries(r);return '<div class="metricGrid">'+entries.filter(e=>full||has(e.value)||['Cost','Latency'].includes(e.label)).map(e=>'<div class="metricBlock"><div class="metricLabel">'+safe(e.label)+'</div><div class="metricData">'+(has(e.value)?safe(e.value):['Cost','Latency'].includes(e.label)?safe(unavailable(r)):nil)+(e.hint&&has(e.value)?'<span class="sub">'+safe(e.hint)+'</span>':'')+'</div></div>').join('')+'</div>'}
-function earlier(r){return [...records.values()].filter(x=>x.match===r.match&&x.id!==r.id).sort((a,b)=>a.id.localeCompare(b.id))}
+// an older snapshot where two settings shared one record id (Zeki #30372/#30390) cannot say which earlier row is this
+// one's, so its rows sit out of History; their own links still open them
+function earlier(r){return [...records.values()].filter(x=>x.match===r.match&&x.id!==r.id&&!x.sharedId&&!r.sharedId).sort((a,b)=>a.id.localeCompare(b.id))}
 // Record history on demand (audit 30 Nov: opening one record fetched every snapshot, about 16 MB each): the record shows at
 // once; History, when opened, loads the snapshot before the record's, and any other only when the reader picks it.
 // 'Loading history', 'No earlier record' and 'Could not load history' are distinct states.
@@ -1477,6 +1485,7 @@ document.addEventListener('click',e=>{
  if(d.panel){s.panel=d.panel;s.pa=d.anchor||'';s.track='';s.page=1;openView('results');return}
  if(d.newest){s.snapshot=dates[0];s.page=1;render();persist(true);return}
  if(d.incomplete){s.showIncomplete=!s.showIncomplete;s.page=1;render();return}
+ if(d.others){s.showOthers=!s.showOthers;s.page=1;render();return}
  if(d.trackLink){s.track=d.trackLink;s.page=1;render();persist(true);return}
  if(has(d.section)){chooseBench(+d.section);return}
  if(d.ui){
@@ -1535,7 +1544,7 @@ function chooseTheme(theme){
 }
 const loading=new Map();
 function loadSnapshot(day){
- if(!loading.has(day))loading.set(day,(async()=>{const res=await fetch('data/'+day+'.json');if(!res.ok)throw Error(day);const json=await res.json();const views=await fetch('data/views/'+day+'.json');if(views.ok)guides.set(day,await views.json());sourceViews.set(day,json.sourceViews||{});commits.set(day,json.commit);json.rows.forEach(r=>records.set(r.id,languageRow(r)));data.set(day,json.rows)})().catch(e=>{loading.delete(day);throw e})); // a failed load can be tried again
+ if(!loading.has(day))loading.set(day,(async()=>{const res=await fetch('data/'+day+'.json');if(!res.ok)throw Error(day);const json=await res.json();const views=await fetch('data/views/'+day+'.json');if(views.ok)guides.set(day,await views.json());sourceViews.set(day,json.sourceViews||{});commits.set(day,json.commit);{const seen=new Map();json.rows.forEach(r=>seen.set(r.id,(seen.get(r.id)||0)+1));json.rows.forEach(r=>{if(seen.get(r.id)>1)r.sharedId=true;records.set(r.id,languageRow(r))})}data.set(day,json.rows)})().catch(e=>{loading.delete(day);throw e})); // a failed load can be tried again
  return loading.get(day);
 }
 async function init(){

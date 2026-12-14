@@ -611,7 +611,7 @@ python3 -m http.server 8000                                # preview at http://1
       #4245, Ümit #4445): an open model's total, "Open · 27B",
       whole from 10B up ("26B", "276B"), one decimal below ("7.9B", "0.4B"), "2.8T" from 1T up; a mixture of experts
       with a space, a small superscript "MoE" and its active count ("Open · 309B MoE · 15B active", "Open · 753B MoE" where none is
-      stated), the number only for a dense model and for two models run together (REAX 1.3 "Open · 57B", #4269; its details
+      stated), the number only for a dense model and for two models run together (Logits Sigma-1 Duo "Open · 57B", #4269; its details
       box explains), a space and a .5rem gap between the name and the label; the mark takes the focus and a hover,
       focus or tap on it opens the row's details box, which ends "Size class uses the total (276B)."; a closed model
       "Closed · Workhorse" ("(provisional)" after a class from a promotional price only), an open one of undisclosed

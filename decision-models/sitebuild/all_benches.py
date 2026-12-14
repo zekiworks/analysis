@@ -476,6 +476,10 @@ def consistency_file(data: Any) -> None:
         raise ValueError("not in the consistency schema")
 
 
+# models taken off the whole site at Ümit's order (#30379), under every name their rows carry
+WITHDRAWN = re.compile(r"\bkarpo[- ]decision[- ]31b\b|\breax ?1\.?3\b|^reax13$|\bkarpo-decision\b", re.I)
+
+
 def external(site: Site) -> tuple[list[dict[str, Any]], str]:
     """The other sites' benches as page_config.json lists them, one file each, each with its file's bench (or None until
     published) and, for a bench with a metrics address, its metrics file (or None), read now; and the snapshot JSON the
@@ -715,7 +719,10 @@ class Data:
         on its bench the model's model_key (#4277); else, for a row without model_key, when their name keys match
         (name_key). Else it is a model of its own. The model keeps the name of its first row (this site's, then Logic
         & Math's, then Backgammon's)."""
-        rows = [row for row in bench["bench"]["models"] if isinstance(row.get("score_0_100"), (int, float))]
+        # a model taken off the whole site (Ümit #30379: Karpo Decision 31B, REAX 1.3) stays off this page too, even while
+        # a bench's own feed still lists it
+        rows = [row for row in bench["bench"]["models"] if isinstance(row.get("score_0_100"), (int, float))
+                and not WITHDRAWN.search(" ".join(str(row.get(k) or "") for k in ("name", "display_name", "model_key")))]
         # Rows of a setup already on the page first, each to its own setup's model (immutable run identity, Zeki
         # #11697): another setup of the same model, as an RTX PRO 6000 rerun beside its DGX Spark run, then finds that
         # model taken on this bench and stands as its own, whatever the rows' order in the file.

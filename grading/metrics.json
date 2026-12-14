@@ -3,7 +3,7 @@
  "updated": "2026-12-12T10:54:36Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "cdff44bc409c947a709db99d13238cb7f8d5a59b66203c3dd2b0374fc2f23267"
+  "sha256": "1c5d09158cefb71044f5f792475a76231bc31730e3886930fb1d107823beeb31"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -795,33 +795,6 @@
    ]
   },
   {
-   "run": "grading:site-reax-1.3-v1",
-   "model_key": "reax-1.3",
-   "latency_s_median": 0.677,
-   "latency_s_p90": 1.047,
-   "requests_in_flight": 1,
-   "requests_measured": 2069,
-   "api_cost_per_1000_usd_list_price": null,
-   "cost_basis": null,
-   "price_usd_per_million_input": null,
-   "price_source": null,
-   "price_date": null,
-   "gpu_seconds_per_1000": 745.3,
-   "recall_reference": 0.9618,
-   "recall_other": 0.6748,
-   "recall_none": 0.9536,
-   "wrong_answer_recall": 0.6748,
-   "false_alarm_rate": 0.0121,
-   "invalid": 0,
-   "probabilities": true,
-   "decision_score": 92.7661,
-   "chosen_answer_brier": 0.0577,
-   "score_interval_95": [
-    85.04280062011004,
-    88.81258032191366
-   ]
-  },
-  {
    "run": "grading:site-turion-jev-31b-v1",
    "model_key": "turion-jev-31b",
    "latency_s_median": 1.123,
@@ -981,33 +954,6 @@
    "score_interval_95": [
     74.27341148504954,
     79.4019460869323
-   ]
-  },
-  {
-   "run": "grading:site-karpo-decision-31b-v1",
-   "model_key": "karpo-decision-31b",
-   "latency_s_median": 0.216,
-   "latency_s_p90": 0.311,
-   "requests_in_flight": 1,
-   "requests_measured": 2069,
-   "api_cost_per_1000_usd_list_price": null,
-   "cost_basis": null,
-   "price_usd_per_million_input": null,
-   "price_source": null,
-   "price_date": null,
-   "gpu_seconds_per_1000": 230.5,
-   "recall_reference": 0.9798,
-   "recall_other": 0.8085,
-   "recall_none": 0.9298,
-   "wrong_answer_recall": 0.8085,
-   "false_alarm_rate": 0.0167,
-   "invalid": 0,
-   "probabilities": true,
-   "decision_score": 94.1096,
-   "chosen_answer_brier": 0.0511,
-   "score_interval_95": [
-    88.25956925281149,
-    91.61042675776389
    ]
   },
   {
@@ -4412,6 +4358,61 @@
     75.41841523194644,
     79.76670013187726
    ]
+  },
+  {
+   "run": "grading:site-liquid-d1.3-v1",
+   "model_key": "liquid-d1.3",
+   "latency_s_median": 0.224,
+   "latency_s_p90": 0.314,
+   "requests_in_flight": 4,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": 0.0167,
+   "cost_basis": "billed route at API list price",
+   "price_usd_per_million_input": 0.02,
+   "price_source": "https://docs.liquid.ai/lfm/models/d1#models",
+   "price_date": "2026-12-12",
+   "gpu_seconds_per_1000": null,
+   "recall_reference": 0.9639,
+   "recall_other": 0.8693,
+   "recall_none": 0.8672,
+   "wrong_answer_recall": 0.8693,
+   "false_alarm_rate": 0.0408,
+   "invalid": 0,
+   "probabilities": true,
+   "score_interval_95": [
+    84.60982392927374,
+    88.76106032619013
+   ],
+   "decision_score": 92.2148,
+   "chosen_answer_brier": 0.0673
+  },
+  {
+   "run": "grading:site-sciforium-solon-1.0-v1",
+   "model_key": "sciforium-solon-1.0",
+   "latency_s_median": 0.435,
+   "latency_s_p90": 0.465,
+   "requests_in_flight": 1,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": 0.0187,
+   "cost_basis": "billed route at API list price",
+   "price_note": "Sciforium's own pages list no price for Solon 1.0; the rate is the one Artificial Analysis lists for it (read 12 Dec 2026)",
+   "price_usd_per_million_input": 0.021,
+   "price_source": "https://x.com/ArtificialAnlys/status/2131582854975160639",
+   "price_date": "2026-12-12",
+   "gpu_seconds_per_1000": null,
+   "recall_reference": 0.9119,
+   "recall_other": 0.6626,
+   "recall_none": 0.9574,
+   "wrong_answer_recall": 0.6626,
+   "false_alarm_rate": 0.0155,
+   "invalid": 0,
+   "probabilities": true,
+   "score_interval_95": [
+    81.16009768366057,
+    85.60645691724744
+   ],
+   "decision_score": 90.708,
+   "chosen_answer_brier": 0.0756
   }
  ]
 }

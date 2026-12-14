@@ -2,7 +2,7 @@
  "bench": "math",
  "title": "Math",
  "url": "https://zekiworks.github.io/analysis/logic/math/",
- "updated": "2026-12-13T11:26:35Z",
+ "updated": "2026-12-13T11:50:37Z",
  "score": {
   "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
   "hundred": "every one of the 2,163 Math questions right (accuracy 100%)"
@@ -3597,72 +3597,6 @@
    ]
   },
   {
-   "repo": "MachinePulseAI/karpo-decision-31B",
-   "commit": "d69cdd57eab23271cbe65236ca8a00d80d7bb8c7",
-   "model_key": "karpo-decision-31b",
-   "name": "Karpo Decision 31B",
-   "display_name": "Karpo Decision 31B",
-   "tag": "",
-   "class_label": "Open · 31B",
-   "base_model": null,
-   "setup_label": "karpo-decision-31B",
-   "maker": "MachinePulse",
-   "kind": "decision",
-   "params_total": 31.0,
-   "params_active": 31.0,
-   "quantization": "BF16",
-   "score_0_100": 76.94174757281552,
-   "raw": {
-    "metric": "accuracy",
-    "value": 0.8155339805825242,
-    "questions": 2163,
-    "options": 5
-   },
-   "calibration_error": 0.012315314621813527,
-   "improvement_points": null,
-   "runs": [
-    "math:karpo-decision-31b_en",
-    "math:karpo-decision-31b_en_dontknow"
-   ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
-   "gpu_hours": 0.09777777777777778,
-   "gpu_cost_usd": 0.24346666666666666,
-   "settings": [
-    {
-     "repo": "MachinePulseAI/karpo-decision-31B",
-     "commit": "d69cdd57eab23271cbe65236ca8a00d80d7bb8c7",
-     "model_key": "karpo-decision-31b",
-     "name": "Karpo Decision 31B",
-     "display_name": "Karpo Decision 31B",
-     "tag": "",
-     "class_label": "Open · 31B",
-     "base_model": null,
-     "setup_label": "karpo-decision-31B",
-     "maker": "MachinePulse",
-     "kind": "decision",
-     "params_total": 31.0,
-     "params_active": 31.0,
-     "quantization": "BF16",
-     "score_0_100": 76.94174757281552,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.8155339805825242,
-      "questions": 2163,
-      "options": 5
-     },
-     "calibration_error": 0.012315314621813527,
-     "improvement_points": null,
-     "runs": [
-      "math:karpo-decision-31b_en",
-      "math:karpo-decision-31b_en_dontknow"
-     ],
-     "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB)",
-     "gpu_hours": 0.09777777777777778,
-     "gpu_cost_usd": 0.24346666666666666
-    }
-   ]
-  },
-  {
    "repo": null,
    "commit": null,
    "model_key": "liquid-d1.3-ultra",
@@ -3791,72 +3725,6 @@
      "notes": "hosted API (the maker's service)",
      "gpu_hours": null,
      "gpu_cost_usd": null
-    }
-   ]
-  },
-  {
-   "repo": "decisionmodels/REAX-1.3",
-   "commit": "fa4bf7ee3bb56a8bc421dad090631be1c5845c2d",
-   "model_key": "reax-1.3",
-   "name": "REAX 1.3",
-   "display_name": "REAX 1.3",
-   "tag": "",
-   "class_label": "Open · 57B",
-   "base_model": null,
-   "setup_label": "REAX 1.3",
-   "maker": "REAX",
-   "kind": "decision",
-   "params_total": 57.36,
-   "params_active": 57.36,
-   "quantization": "FP8",
-   "score_0_100": 72.49190938511326,
-   "raw": {
-    "metric": "accuracy",
-    "value": 0.7799352750809061,
-    "questions": 2163,
-    "options": 5
-   },
-   "calibration_error": 0.07101455985854778,
-   "improvement_points": null,
-   "runs": [
-    "math:reax13_en",
-    "math:reax13_en_dontknow"
-   ],
-   "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); weights byte-identical to decisionmodels/REAX-1.3 at this commit; served by the REAX engine (github.com/reaxlabs/reax-engine ff8f595)",
-   "gpu_hours": 0.12333333333333334,
-   "gpu_cost_usd": 0.30710000000000004,
-   "settings": [
-    {
-     "repo": "decisionmodels/REAX-1.3",
-     "commit": "fa4bf7ee3bb56a8bc421dad090631be1c5845c2d",
-     "model_key": "reax-1.3",
-     "name": "REAX 1.3",
-     "display_name": "REAX 1.3",
-     "tag": "",
-     "class_label": "Open · 57B",
-     "base_model": null,
-     "setup_label": "REAX 1.3",
-     "maker": "REAX",
-     "kind": "decision",
-     "params_total": 57.36,
-     "params_active": 57.36,
-     "quantization": "FP8",
-     "score_0_100": 72.49190938511326,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.7799352750809061,
-      "questions": 2163,
-      "options": 5
-     },
-     "calibration_error": 0.07101455985854778,
-     "improvement_points": null,
-     "runs": [
-      "math:reax13_en",
-      "math:reax13_en_dontknow"
-     ],
-     "notes": "on our NVIDIA RTX PRO 6000 Blackwell (96 GB); weights byte-identical to decisionmodels/REAX-1.3 at this commit; served by the REAX engine (github.com/reaxlabs/reax-engine ff8f595)",
-     "gpu_hours": 0.12333333333333334,
-     "gpu_cost_usd": 0.30710000000000004
     }
    ]
   },

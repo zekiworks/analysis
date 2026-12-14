@@ -88,6 +88,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     "open-jev": {"access": "Open-Jev server, self-hosted", "scoring": True, "billing": "local"},
     "perplexity": {"access": "Perplexity Decisions API", "scoring": True, "billing": "api"},
     "liquid": {"access": "Liquid AI decisions API", "scoring": True, "billing": "api"},
+    "sciforium": {"access": "Sciforium serverless API", "scoring": True, "billing": "api"},
     "fastino": {"access": "Fastino System One API", "scoring": True, "billing": "api"},
     "celeris": {"access": "Celeris System One API", "scoring": True, "billing": "api"},
     "subq": {"access": "SubQ Decisions API (public preview)", "scoring": True, "billing": "api"},
@@ -857,6 +858,12 @@ MODELS: dict[str, dict[str, Any]] = {
     "d1.2": {"name": "Liquid d1.2"},
     "d1.2-ultra": {"name": "Liquid d1.2-ultra"},
     "d1.3-ultra": {"name": "Liquid d1.3-ultra"},
+    # the two index models added to English Reading from their stored English runs (Ümit #30489, Codex #30526/#30528)
+    "d1.3": {"name": "Liquid d1.3"},
+    "/deployments/serverless/Sciforium/Solon-1.0": {
+        "name": "Solon 1.0",
+        "note": "Sciforium's decision model, called through Sciforium's serverless API under its deployment path.",
+    },
     # Google's decision model (launched 11 November 2026) through its own Decisions API.
     "gemini-decision-1": {
         "name": "Gemini Decision 1",
@@ -1141,6 +1148,9 @@ SIZES: dict[str, dict[str, Any]] = {
     "d1.2-ultra": {"total": None, "sources": ["https://www.liquid.ai/blog/d1-2"], "read": "2026-11-16"},
     # d1.3-ultra (release date 23 November 2026, served on the Liquid API from 30 November): hosted only, no size stated;
     # Liquid's model list (GET https://api.liquid.ai/decisions/v1/models) names it, no blog post yet.
+    # d1.3 (released 12 December 2026, Liquid API) and Solon 1.0 (Sciforium's API): hosted, no size stated.
+    "d1.3": {"total": None, "sources": ["https://api.liquid.ai/decisions/v1/models"], "read": "2026-12-12"},
+    "/deployments/serverless/Sciforium/Solon-1.0": {"total": None, "sources": ["https://www.sciforium.ai"], "read": "2026-12-12"},
     "d1.3-ultra": {"total": None, "sources": ["https://api.liquid.ai/decisions/v1/models",
                                              "https://artificialanalysis.ai/decision-models/d1-3-ultra"], "read": "2026-11-30"},
     "subq-snap-preview": {"total": None, "sources": ["https://docs.subq.ai/using-the-api/models/"], "read": READ},
@@ -1813,7 +1823,18 @@ HELD_RUNS: dict[int, str] = {
        for run in (1312, 1314, 1319, 1326, 1327, 1328, 1329, 1330, 1331, 1497, 1498, 1499, 1500, 1501)},
     **{run: "KnowLine-31B-Gen1.5 on the RTX server, off the site at Ümit's order (#21875, #21878, #21879, #21881); "
             "results kept" for run in (1397, 1398, 1401, 1402, 1590, 1591, 1592, 1593, 1594)},
+    # Karpo Decision 31B and REAX 1.3 taken off the whole site at Ümit's order (#30379); results kept
+    **{run: "REAX 1.3, off the site at Ümit's order (#30379); results kept"
+       for run in (826, 827, 828, 829, 830, 831, 832, 833, 982, 983, 989, 990)},
+    **{run: "Karpo Decision 31B, off the site at Ümit's order (#30379); results kept"
+       for run in (1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1163, 1469, 1470, 1471, 1472, 1473)},
 }
+# d1.3's and Solon 1.0's English Reading runs (1710, 1711) on the 547 kept questions: their drivers gave them rerun tags
+# (en-reading-d1-3, en-reading-solon-1-0) so they ran fresh; they enter `english_reading` like any English run, not the
+# hosted GLiDE rerun (Ümit #30489, Codex #30526/#30528).
+ENGLISH_TAGGED_RUNS = frozenset({1710, 1711})
+# Every run of a model taken off the whole site (Ümit #30379): out of every section, the English and repeat-check runs too.
+WITHDRAWN_RUNS = frozenset(run for run, note in HELD_RUNS.items() if "(#30379)" in note)
 # Notes on single runs, after their model's note.
 RUN_NOTES: dict[int, str] = {
     276: "It stopped after 1,792 answers when the service reported the model at capacity, and was resumed for the other "
@@ -2911,14 +2932,10 @@ OPTION_WORD_NOT_RUN: dict[tuple[str, str, str | None], str] = {
         ("laya", "laya-multilingual"), ("d1-server", "LiquidAI/d1-2B"), ("metask", "metask-jev-4b-policy-mix"),
         ("strands", "strands-decider-2b"), ("winnow", "winnow-12b"), ("clef", "clef"), ("onejev", "OmniJev/OneJev-27B"),
         ("open-jev", "open-jev-27b-v1.1"), ("pplx-decider", "pplx-decider-flash-v1.2"))},
-    ("reax", "reax13", None): "added to the Hallucination tab on 6 November 2026 (run on our GPU), after the option-word "
-    "check; not asked with “I don't know” yet.",
     ("pplx-decider", "pplx-decider-flash-v1.3", None): "added to the Hallucination tab on 14 November 2026 (run on our GPU; "
     "Ümit #7470), after the option-word check; not asked with “I don't know” yet.",
     ("pplx-decider", "pplx-decider-v1.3", None): "added to the Hallucination tab on 14 November 2026 (run on our GPU; "
     "Ümit #7470), after the option-word check; not asked with “I don't know” yet.",
-    ("karpo", "karpo-decision", None): "added to the Hallucination tab on 15 November 2026 (run on our GPU; Ümit #7616), "
-    "after the option-word check; not asked with “I don't know” yet.",
     **{(provider, model, None): "added to the Hallucination tab on 15 November 2026 (run on our GPU; Ümit #7616, #8157), "
        "after the option-word check; not asked with “I don't know” yet." for provider, model in (
         ("copernicus", "Copernicus-31B"), ("knowline", "PelaAI/KnowLine-9B-Gen1"), ("pplx-decider", "jev-latest"),
@@ -5327,7 +5344,8 @@ def export_answers(document: dict[str, Any], data: dict[str, Any], dont_know_sec
     mixed = sorted(run for run in listed | rerun_runs if by_id[run].get("dont_know_word"))
     if mixed or any(by_id[run].get("dont_know_word") != "english" or not by_id[run].get("dont_know") for run in word_runs):
         raise ValueError(f"runs {mixed or sorted(word_runs)}: the option-word runs and the others are mixed up")
-    mixed = sorted(run for run in listed | word_runs if by_id[run].get("rerun") is not None)
+    # d1.3 and Solon's English Reading runs carry their drivers' rerun tags (ENGLISH_TAGGED_RUNS); they stay English runs.
+    mixed = sorted(run for run in (listed - ENGLISH_TAGGED_RUNS) | word_runs if by_id[run].get("rerun") is not None)
     if mixed or any(by_id[run].get("rerun") is None for run in rerun_runs):
         raise ValueError(f"runs {mixed or sorted(rerun_runs)}: the fresh runs and the others are mixed up")
     mixed = sorted(run for run in others | set(dont_know_sets) | set(turkish_idk_sets) if by_id[run].get("english"))
@@ -5473,9 +5491,11 @@ def main() -> int:
         seed_config = seed_runs_config()
         seed_held = seed_held_runs(seed_config, by_run, held)
         words = [record for record in records if record.get("dont_know_word")]
-        reruns = [record for record in records if record.get("rerun") is not None]
-        kept = [record for record in records if not record.get("dont_know_word") and record.get("rerun") is None
-                and record["run_id"] not in grounding and record["run_id"] not in held and record["run_id"] not in seed_held]
+        reruns = [record for record in records if record.get("rerun") is not None and record["run_id"] not in ENGLISH_TAGGED_RUNS]
+        kept = [record for record in records if not record.get("dont_know_word")
+                and (record.get("rerun") is None or record["run_id"] in ENGLISH_TAGGED_RUNS)
+                and record["run_id"] not in grounding and record["run_id"] not in held and record["run_id"] not in seed_held
+                and record["run_id"] not in WITHDRAWN_RUNS]
         data = export(
             [record for record in kept if not record.get("dont_know") and not record.get("english")],
             without_held(json.loads(analysis.group(1)), by_run, held) if analysis else {},
