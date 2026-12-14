@@ -260,3 +260,12 @@ tr.selectedRow td.modelCol{background:#f4f3f4}html[data-theme=dark] tr.selectedR
 .usageCell .linkish{background:none;border:0;padding:0;color:var(--violet);text-decoration:underline;text-underline-offset:2px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
 /* a decision score's 95% sampling margin beside it (Ümit #23385) */
 .value .margin{font-size:11px;color:var(--dim);font-weight:400;white-space:nowrap}
+/* Overall Intelligence page views (Models by size, Tiny models, Without a GPU; Ümit #30857): headers wrap, model names stay on one line */
+.sizePages .pageTable th{white-space:normal}
+.sizePages .pageTable td:first-child{white-space:nowrap}
+/* Without a GPU (Ümit #30857): its cells short enough to stay on one line at desktop width */
+.cpuTables .pageTable td{white-space:nowrap}
+.cpuTables .pageTable td,.cpuTables .pageTable th{padding:5px 6px}
+/* the snapshot box: room for the whole date with UTC at every width (Ümit #30875) */
+.guideSide select{padding-left:6px;padding-right:20px}
+@media(max-width:1000px){.guideSide{padding:14px 10px}.guideSide select{font-size:11px}}

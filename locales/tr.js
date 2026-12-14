@@ -36,3 +36,8 @@ Object.assign(window.hildeTurkish, {"Overall Intelligence": "Genel Zekâ"});
 Object.assign(window.hildeTurkish, {"Language exams": "Dil sınavları", "English": "İngilizce", "French": "Fransızca", "German": "Almanca", "English: spot the broken questions": "İngilizce: hatalı soruları bul", "French: spot the broken questions": "Fransızca: hatalı soruları bul", "German: spot the broken questions": "Almanca: hatalı soruları bul"});
 // Overall Intelligence: a view where no row has every part (codex #23427)
 Object.assign(window.hildeTurkish, {"No row here has every part yet, so none has a score; each shows which parts it has.": "Buradaki hiçbir satırda henüz bütün bölümler yok, bu yüzden hiçbirinin puanı yok; her satır hangi bölümleri olduğunu gösteriyor."});
+// Overall Intelligence page views (Ümit #30798/#30857)
+Object.assign(window.hildeTurkish, {"Models by size": "Boyuta göre modeller", "Tiny models": "Çok küçük modeller", "Without a GPU": "GPU olmadan", "Tiny models on harder Science": "Daha zor fen sorularında çok küçük modeller", "Open models by size, on the new harder sets →": "Açık modeller boyuta göre, yeni zor setlerde →"});
+Object.assign(window.hildeTurkish, {"9 Dec version": "9 Aralık sürümü"});
+// the index views (Ümit #30861)
+Object.assign(window.hildeTurkish, {"Right answers only, eight parts": "Yalnızca doğru cevaplar, sekiz bölüm", "Text parts only (six parts)": "Yalnızca metin bölümleri (altı bölüm)"});

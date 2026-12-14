@@ -41,8 +41,8 @@ RUN_FIELDS = ("choice", "correct", "score", "probabilities")
 # Of answers.json's question columns only the key audit's status stays (null, verified, suspect, excluded), in question
 # order: it tells which questions are scored. The IDs, topics, pages, printed numbers, keys and passages go.
 QUESTION_COLUMNS_KEPT = ("status",)
-# A book locator or key beside a question ID, in vision.json's and english-reading.json's per-question entries, and the
-# crop file named after the question's ID.
+# A book locator or key beside a question ID, in english-reading.json's per-question entries, and a crop file named
+# after the question's ID.
 LOCATORS = ("page", "number", "unit", "topic", "test", "passage", "key", "file")
 # A question's ID under its own name: the key goes wherever it stands.
 ID_FIELDS = ("question_id", "question_ids", "qid", "qids")
@@ -56,7 +56,9 @@ MIN_FINGERPRINT = 20
 # Keys whose integers are run ids, not question IDs (the two ranges overlap).
 RUN_KEY = re.compile(r"(^|_)runs?$|^run_id$|repeat_set$|compared_runs$|^repeat_check$")
 # Pages and scripts whose purpose is each question's answers; the build no longer writes them or links to them.
-DROPPED = ("question", "questions", "disagreements", "question.js", "questions.js")
+DROPPED = ("question", "questions", "disagreements", "question.js", "questions.js",
+           # the Vision tab's data, off the public site with the tab; the build still reads them here (Ümit #30781, #30853)
+           "vision.json", "vision-repeats.json")
 
 
 def outcome(choice: Any, correct: Any, dont_know: bool, where: str) -> str:
@@ -114,17 +116,6 @@ def project_answers(doc: dict[str, Any], name: str, removed: Counter) -> dict[st
     return out
 
 
-def answer_map_outcome(answers: dict[str, Any], order: list[str], where: str, removed: Counter) -> str:
-    """vision.json's answers of one cell, {question ID: [pick, option probabilities, grade]}, as an outcome string in
-    the subset's order."""
-    unknown = set(answers) - set(order)
-    if unknown:
-        raise SystemExit(f"{where}: questions outside the subset: {sorted(unknown, key=int)[:5]}")
-    removed["answers{question id: [pick, probabilities, grade]}"] += 1
-    return "".join(outcome(answers[qid][0], answers[qid][2], False, f"{where}, question {qid}") if qid in answers else "."
-                   for qid in order)
-
-
 def strip_locators(item: Any, removed: Counter, path: str = "") -> Any:
     """Every dict that names a question_id loses LOCATORS."""
     if isinstance(item, dict):
@@ -139,39 +130,6 @@ def strip_locators(item: Any, removed: Counter, path: str = "") -> Any:
     if isinstance(item, list):
         return [strip_locators(value, removed, path + "[]") for value in item]
     return item
-
-
-def subset_order(ids: list[int]) -> list[str]:
-    if ids != sorted(ids):
-        raise SystemExit("vision.json: subset.question_ids is not in ascending order")
-    return [str(qid) for qid in ids]
-
-
-def project_vision(doc: dict[str, Any], name: str, removed: Counter) -> dict[str, Any]:
-    """vision.json: each cell's answers, and the engine check's, as outcome strings in the subset's (ascending) question
-    order; the subset's question IDs and per-question reasons go (their counts stay); locators beside a question_id
-    go."""
-    order = subset_order(doc["subset"]["question_ids"])
-    doc = strip_locators(doc, removed)
-    subset = doc["subset"]
-    for key in ("question_ids", "reasons"):
-        subset.pop(key)
-        removed[f"subset.{key}"] += 1
-    doc["answers"] = {cell: answer_map_outcome(answers, order, f"{name} {cell}", removed)
-                      for cell, answers in doc["answers"].items()}
-    for check in doc["engine_checks"]:
-        check["answers"] = answer_map_outcome(check["answers"], order, f"{name} engine check {check['name']}", removed)
-    return doc
-
-
-def project_vision_repeats(doc: dict[str, Any], name: str, removed: Counter, order: list[str]) -> dict[str, Any]:
-    """vision-repeats.json: each pass's answers as an outcome string, in vision.json's subset order."""
-    doc = strip_locators(doc, removed)
-    for cell in doc["cells"]:
-        for passed in cell["passes"]:
-            passed["answers"] = answer_map_outcome(passed["answers"], order, f"{name} {cell['name']} pass {passed['pass']}",
-                                                   removed)
-    return doc
 
 
 def project_english_reading(doc: dict[str, Any], name: str, removed: Counter) -> dict[str, Any]:
@@ -336,11 +294,6 @@ def projections(root: Path) -> dict[str, Callable[[dict[str, Any], Counter], dic
         out[ANSWERS] = lambda doc, removed: project_answers(doc, ANSWERS, removed)
         for name in json.loads(answers.read_bytes()).get("files", {}):
             out[name] = lambda doc, removed, name=name: project_answers(doc, name, removed)
-    if (root / "vision.json").exists():
-        out["vision.json"] = lambda doc, removed: project_vision(doc, "vision.json", removed)
-        if (root / "vision-repeats.json").exists():
-            order = subset_order(json.loads((root / "vision.json").read_bytes())["subset"]["question_ids"])
-            out["vision-repeats.json"] = lambda doc, removed: project_vision_repeats(doc, "vision-repeats.json", removed, order)
     if (root / "english-reading.json").exists():
         out["english-reading.json"] = lambda doc, removed: project_english_reading(doc, "english-reading.json", removed)
     return out

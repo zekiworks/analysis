@@ -585,7 +585,7 @@ MODELS: dict[str, dict[str, Any]] = {
     "drex-v2.0": {
         "name": "Drex 2.0",
         "note": "Nace.AI's hosted Drex 2.0 (drex-v2.0, released 6 October 2026), built on Qwen3.6-35B-A3B. It reads text "
-        "only, so it is not on the Page images tab. Nace's API gives its option probabilities rounded to 4 decimal places, "
+        "only. Nace's API gives its option probabilities rounded to 4 decimal places, "
         "so they sum to 1 only within that rounding; the check before its runs allowed for it.",
     },
     # It ran on one RTX PRO 6000 Blackwell (96 GB).
@@ -621,7 +621,7 @@ MODELS: dict[str, dict[str, Any]] = {
         "Qwen3.5-9B that also reads images. It ran on our hardware through its model card's loader (qev's DecisionEngine from "
         "OneJev at 81ce62f with the checkpoint's serve.patch, as the card's setup.sh installs it) behind our HTTP server "
         "(servers/baselabs_server.py), one request at a time. That runtime reads images only through an engine the patch "
-        "leaves without the attention the model was trained with, so it is not on the Page images tab. The card mentions a "
+        "leaves without the attention the model was trained with, so it was asked as text only. The card mentions a "
         "trained \"I don't know\" option, but its answers have no such output, and our questions offer five options. "
         "Probabilities rounded to 6 decimals by the model's own loader. They sum to 1 only within that rounding, and the "
         "check before its runs allowed for it. Its card lists English only.",
@@ -633,7 +633,7 @@ MODELS: dict[str, dict[str, Any]] = {
         "Qwen3.5-27B that also reads images. It ran on our hardware through its model card's loader (qev's DecisionEngine from "
         "OneJev at 81ce62f with the checkpoint's serve.patch, as the card's setup.sh installs it) behind our HTTP server "
         "(servers/baselabs_server.py), one request at a time. That runtime reads images only through an engine the patch "
-        "leaves without the attention the model was trained with, so it is not on the Page images tab. The card mentions a "
+        "leaves without the attention the model was trained with, so it was asked as text only. The card mentions a "
         "trained \"I don't know\" option, but its answers have no such output, and our questions offer five options. "
         "Probabilities rounded to 6 decimals by the model's own loader. They sum to 1 only within that rounding, and the "
         "check before its runs allowed for it. Its card lists English only.",
@@ -645,7 +645,7 @@ MODELS: dict[str, dict[str, Any]] = {
         "Gemma 4 31B (a full fine-tune of the language model, the vision encoder frozen) that also reads images. It ran on "
         "our hardware through Base Labs' own decision server for it (attention without the causal mask, the checkpoint's "
         "slot readout, BF16), one request at a time. Our runner's "
-        "Base Labs route sends text only, so it is not on the Page images tab. The card mentions a trained \"I don't "
+        "Base Labs route sends text only. The card mentions a trained \"I don't "
         "know\" option; our questions offer five options, and its \"I don't know\" runs offer a sixth. Probabilities "
         "rounded to 6 decimals by the model's own server. They sum to 1 only within that rounding, and the check before "
         "its runs allowed for it. Its card lists English only.",
@@ -817,8 +817,8 @@ MODELS: dict[str, dict[str, Any]] = {
         "Qwen3.5-2B (a full fine-tune of the language model, the vision encoder frozen). It ran on our hardware (one DGX "
         "Spark), one request at a time, through its model card's loader (qev's DecisionEngine from OneJev at 81ce62f with "
         "the checkpoint's serve.patch, as the card's setup.sh installs it; the same files as elephant-1's and "
-        "mammoth-1's) behind our HTTP server (servers/baselabs_server.py). That loader reads text only, so it is not on "
-        "the Page images tab. The card mentions a trained \"I don't know\" option, but its answers have no such output. "
+        "mammoth-1's) behind our HTTP server (servers/baselabs_server.py). That loader reads text only. "
+        "The card mentions a trained \"I don't know\" option, but its answers have no such output. "
         "Probabilities rounded to 6 decimals by the model's own loader; they sum to 1 only within that rounding. Its card "
         "lists English only.",
         "hardware": f"1 × {SPARK}; BF16",
@@ -827,7 +827,7 @@ MODELS: dict[str, dict[str, Any]] = {
     "celeris-1-decision": {"name": "Celeris-1 Decision"},
     "celeris-1.1-decision": {"name": "Celeris-1.1 Decision"},
     "subq-snap-preview": {"name": "SubQ Snap Preview"},
-    # SubQ's subq-snap-1.1 through its Decisions API, in public preview; it also reads images (Page images tab). Its
+    # SubQ's subq-snap-1.1 through its Decisions API, in public preview; it also reads images. Its
     # option probabilities arrive as 32-bit floats.
     "subq-snap-1.1": {
         "name": "SubQ Snap 1.1",
