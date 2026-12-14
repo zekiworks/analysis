@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-12T22:32:06+00:00",
+ "updated": "2026-12-14T00:53:02+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -447,6 +447,139 @@
      }
     }
    }
+  },
+  {
+   "name": "Drex Max v2",
+   "tag": "API · decision",
+   "kind": "decision",
+   "model": "drex-max-v2",
+   "route": "Nace.AI's API (every reply names drex-max-v2); 1 question per request",
+   "sets": {
+    "english": {
+     "run": 4412,
+     "date": "2026-12-13",
+     "questions": 3316,
+     "right": 3236,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.37,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 354,
+      "output_tokens_per_problem": 166,
+      "cost_per_1000_usd": 0.0141,
+      "cost_basis": "https://console.nace.ai/docs/drex/reference/pricing: reported tokens × maker list API price"
+     }
+    },
+    "french": {
+     "run": 4413,
+     "date": "2026-12-13",
+     "questions": 3749,
+     "right": 3660,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.37,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 428,
+      "output_tokens_per_problem": 166,
+      "cost_per_1000_usd": 0.0171,
+      "cost_basis": "https://console.nace.ai/docs/drex/reference/pricing: reported tokens × maker list API price"
+     }
+    },
+    "german": {
+     "run": 4414,
+     "date": "2026-12-13",
+     "questions": 3932,
+     "right": 3875,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.45,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 362,
+      "output_tokens_per_problem": 167,
+      "cost_per_1000_usd": 0.0145,
+      "cost_basis": "https://console.nace.ai/docs/drex/reference/pricing: reported tokens × maker list API price"
+     }
+    },
+    "english_broken": {
+     "run": 4415,
+     "date": "2026-12-13",
+     "questions": 3084,
+     "right": 2471,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1818,
+     "broken": 1180,
+     "broken_caught": 653,
+     "flawed_on_intact": 52,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.44,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 368,
+      "output_tokens_per_problem": 190,
+      "cost_per_1000_usd": 0.0147,
+      "cost_basis": "https://console.nace.ai/docs/drex/reference/pricing: reported tokens × maker list API price"
+     }
+    },
+    "french_broken": {
+     "run": 4416,
+     "date": "2026-12-13",
+     "questions": 3471,
+     "right": 2798,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1898,
+     "broken": 1498,
+     "broken_caught": 900,
+     "flawed_on_intact": 28,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.45,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 443,
+      "output_tokens_per_problem": 190,
+      "cost_per_1000_usd": 0.0177,
+      "cost_basis": "https://console.nace.ai/docs/drex/reference/pricing: reported tokens × maker list API price"
+     }
+    },
+    "german_broken": {
+     "run": 4417,
+     "date": "2026-12-13",
+     "questions": 3673,
+     "right": 3077,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2015,
+     "broken": 1600,
+     "broken_caught": 1062,
+     "flawed_on_intact": 30,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.45,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 381,
+      "output_tokens_per_problem": 191,
+      "cost_per_1000_usd": 0.0152,
+      "cost_basis": "https://console.nace.ai/docs/drex/reference/pricing: reported tokens × maker list API price"
+     }
+    }
+   },
+   "maker_like": "Drex Max v1.2"
   },
   {
    "name": "GLiDE v1.2",

@@ -23212,12 +23212,12 @@
   "grading": {
    "url": "https://zekiworks.github.io/analysis/grading/bench-scores.json",
    "published": true,
-   "seen": "2026-12-13",
+   "seen": "2026-12-14",
    "file": {
     "bench": "grading",
     "title": "Answer Check · does the text give this answer?",
     "url": "https://zekiworks.github.io/analysis/grading/",
-    "updated": "2026-12-13T13:15:19Z",
+    "updated": "2026-12-14T00:45:09Z",
     "score": {
      "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
      "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -24004,6 +24004,34 @@
        "grading:d1-ultra-v1"
       ],
       "notes": "Liquid AI decisions API (api.liquid.ai); one question per request, 8 requests at a time (latency not comparable across different concurrency)",
+      "gpu_hours": null,
+      "gpu_cost_usd": null
+     },
+     {
+      "name": "Drex Max v2",
+      "display_name": "Drex Max v2",
+      "tag": "",
+      "model_key": "drex-max-v2",
+      "maker": "Nace.AI",
+      "kind": "decision",
+      "repo": null,
+      "commit": null,
+      "params_total": null,
+      "params_active": null,
+      "quantization": null,
+      "score_0_100": 84.70275495408409,
+      "raw": {
+       "metric": "accuracy",
+       "value": 0.8980183663605606,
+       "questions": 2069,
+       "options": 3
+      },
+      "calibration_error": 0.03138942248321219,
+      "improvement_points": null,
+      "runs": [
+       "grading:site-drex-max-v2-v1"
+      ],
+      "notes": "Nace.AI decisions API (console.nace.ai, model drex-max-v2); every reply named drex-max-v2; sent with Nace's Zero Retention mode on for our key; 11 of the 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the API's reported choice; one question per request, 2 requests at a time (latency not comparable across different concurrency)",
       "gpu_hours": null,
       "gpu_cost_usd": null
      },
@@ -28553,18 +28581,18 @@
      }
     ]
    },
-   "sha256": "1c5d09158cefb71044f5f792475a76231bc31730e3886930fb1d107823beeb31"
+   "sha256": "b854337c4953fac642a01b3c702193b4eb1176183831ad1e44164135c090d446"
   },
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
    "published": true,
-   "seen": "2026-12-13",
+   "seen": "2026-12-14",
    "file": {
     "bench": "grading",
     "updated": "2026-12-12T10:54:36Z",
     "feed": {
      "file": "bench-scores.json",
-     "sha256": "1c5d09158cefb71044f5f792475a76231bc31730e3886930fb1d107823beeb31"
+     "sha256": "b854337c4953fac642a01b3c702193b4eb1176183831ad1e44164135c090d446"
     },
     "cohort_pairs": 2069,
     "label_pairs": {
@@ -32974,19 +33002,46 @@
       ],
       "decision_score": 90.708,
       "chosen_answer_brier": 0.0756
+     },
+     {
+      "run": "grading:site-drex-max-v2-v1",
+      "model_key": "drex-max-v2",
+      "latency_s_median": 0.443,
+      "latency_s_p90": 1.656,
+      "requests_in_flight": 2,
+      "requests_measured": 2069,
+      "api_cost_per_1000_usd_list_price": 0.0364,
+      "cost_basis": "billed route at API list price",
+      "price_usd_per_million_input": 0.04,
+      "price_source": "https://console.nace.ai/docs/drex/reference/pricing",
+      "price_date": "2026-12-14",
+      "gpu_seconds_per_1000": null,
+      "recall_reference": 0.966,
+      "recall_other": 0.6565,
+      "recall_none": 0.9173,
+      "wrong_answer_recall": 0.6565,
+      "false_alarm_rate": 0.0103,
+      "invalid": 0,
+      "probabilities": true,
+      "score_interval_95": [
+       82.49511718750001,
+       86.83178028445316
+      ],
+      "decision_score": 91.241,
+      "chosen_answer_brier": 0.0732
      }
     ]
    },
-   "sha256": "0e15079aff25490deeda20b92a08ee25eab2a2fdd717dcff09170040c247f65a"
+   "sha256": "094ff80b19e79543240318c1874e8a85185e8355ec05dee123921b20e1314006"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",
    "published": true,
-   "seen": "2026-12-13",
+   "seen": "2026-12-14",
    "file": {
     "bench": "Answer Check",
     "cohort": "no-code",
-    "feed_sha256": "1c5d09158cefb71044f5f792475a76231bc31730e3886930fb1d107823beeb31",
+    "feed_sha256": "b854337c4953fac642a01b3c702193b4eb1176183831ad1e44164135c090d446",
     "report_sha256": [
      "6304ad676e6f10d0ca06e6cc01450f23518330af615eb9a1a9d94fa2ee18b5da",
      "a78dea5689a16aa97999d2015a3e5d8bfd2d50928107f2024bce5a6d5938bad9",
@@ -33639,7 +33694,7 @@
      }
     ]
    },
-   "sha256": "a3794b19d240042f1ca2bd6c47152836ac498a7946a8022c4b27db97b48268f0"
+   "sha256": "fbaa2ac09bf65fcdbec4087dce383be5c4525951036604eead2bcac4c6db44a1"
   }
  }
 }

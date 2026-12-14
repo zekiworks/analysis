@@ -565,6 +565,13 @@ MODELS: dict[str, dict[str, Any]] = {
         "since retiring drex-max-v1.1 on 25 November, and publishes no weights or size for it. Cost at Nace's $0.06 per "
         "million input tokens, its Drex Max list price (no separate v1.2 rate is listed).",
     },
+    # Nace.AI's hosted Drex Max v2, asked by its own id (Ümit #30563/#30629); every reply names drex-max-v2.
+    "drex-max-v2": {
+        "name": "Drex Max v2",
+        "note": "Nace.AI's hosted Drex Max v2 (drex-max-v2, released 11 December 2026), asked by its own id on 13 December "
+        "2026; every reply names drex-max-v2. Nace publishes no weights or size for it. Cost at Nace's listed $0.04 per "
+        "million input tokens.",
+    },
     # It ran on one RTX PRO 6000 Blackwell (96 GB).
     "drex-max-v1": {
         "name": "Drex Max v1",
@@ -1125,6 +1132,9 @@ SIZES: dict[str, dict[str, Any]] = {
                                                  "https://console.nace.ai/docs/drex/guides/drex-max"], "read": READ},
     # Hosted Drex Max v1.2, which Nace serves since retiring v1.1 on 25 Nov (zeki #21435); no size published either.
     "drex-max-v1.2": {"total": None, "sources": ["https://console.nace.ai/docs/drex/reference/models"], "read": "2026-12-02"},
+    # Hosted Drex Max v2 (11 Dec 2026); no size published.
+    "drex-max-v2": {"total": None, "sources": ["https://console.nace.ai/docs/drex/reference/models",
+                                               "https://console.nace.ai/docs/drex/reference/pricing"], "read": "2026-12-13"},
     # Fastino's hosted GLiDE as it answered on 6 October 2026. Fastino's post of 5 November gives 26.09B for the GLiDE 27B
     # its API serves now; the hosted model answered differently from the open v1.2 checkpoint before (the note under
     # MODELS), so that figure is not this run's.
@@ -1832,7 +1842,7 @@ HELD_RUNS: dict[int, str] = {
 # d1.3's and Solon 1.0's English Reading runs (1710, 1711) on the 547 kept questions: their drivers gave them rerun tags
 # (en-reading-d1-3, en-reading-solon-1-0) so they ran fresh; they enter `english_reading` like any English run, not the
 # hosted GLiDE rerun (Ümit #30489, Codex #30526/#30528).
-ENGLISH_TAGGED_RUNS = frozenset({1710, 1711})
+ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629)
 # Every run of a model taken off the whole site (Ümit #30379): out of every section, the English and repeat-check runs too.
 WITHDRAWN_RUNS = frozenset(run for run, note in HELD_RUNS.items() if "(#30379)" in note)
 # Notes on single runs, after their model's note.

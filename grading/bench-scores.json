@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-13T13:15:19Z",
+ "updated": "2026-12-14T00:45:09Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -789,6 +789,34 @@
     "grading:d1-ultra-v1"
    ],
    "notes": "Liquid AI decisions API (api.liquid.ai); one question per request, 8 requests at a time (latency not comparable across different concurrency)",
+   "gpu_hours": null,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "Drex Max v2",
+   "display_name": "Drex Max v2",
+   "tag": "",
+   "model_key": "drex-max-v2",
+   "maker": "Nace.AI",
+   "kind": "decision",
+   "repo": null,
+   "commit": null,
+   "params_total": null,
+   "params_active": null,
+   "quantization": null,
+   "score_0_100": 84.70275495408409,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.8980183663605606,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.03138942248321219,
+   "improvement_points": null,
+   "runs": [
+    "grading:site-drex-max-v2-v1"
+   ],
+   "notes": "Nace.AI decisions API (console.nace.ai, model drex-max-v2); every reply named drex-max-v2; sent with Nace's Zero Retention mode on for our key; 11 of the 2,069 replies tie at the top probability, and the recorded answer is the first tied option in option order, which is also the API's reported choice; one question per request, 2 requests at a time (latency not comparable across different concurrency)",
    "gpu_hours": null,
    "gpu_cost_usd": null
   },

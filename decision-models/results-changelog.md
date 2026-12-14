@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 20b67b25 (14 December 2026)
+
+- Drex Max v2 (Nace.AI's hosted model, released 11 December, asked for by its own id; every reply names drex-max-v2) joins English reading from its stored English run (run 1712, one question per request): 487 of the 547 kept questions right (89.0%), against 490 (89.6%) for Drex Max v1.2. It has no Turkish Text run.
+
 ## Results 2e2c1329 (13 December 2026)
 
 - Karpo Decision 31B and REAX 1.3 withdrawn: every run of both is off the Reading report and its pages (Turkish Text, English, both "I don't know" tabs, Stability and repeat checks, PWS-Decisions, the consistency table and the Turkish-support list); results kept. The All benches page leaves them out too, but its copy of the other sites' files (benches.json) still holds Backgammon's REAX 1.3 row until that site drops it. The report's paired tests and tie letters are recomputed without them.

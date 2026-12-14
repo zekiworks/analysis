@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "2e2c1329",
-  "updated": "2026-12-13T13:29:54Z",
+  "results_version": "20b67b25",
+  "updated": "2026-12-14T00:33:21Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -470035,6 +470035,95 @@
           "brier": 0.06635074250793983,
           "n": 547,
           "run": 1711
+        }
+      },
+      {
+        "name": "Drex Max v2",
+        "model": "drex-max-v2",
+        "provider": "nace",
+        "reasoning": null,
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1712,
+        "runs": [
+          1712
+        ],
+        "dates": [
+          "2026-12-13"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://console.nace.ai/docs/drex/reference/models",
+          "https://console.nace.ai/docs/drex/reference/pricing"
+        ],
+        "parameters_read": "2026-12-13",
+        "group": "decision",
+        "access": "Nace.AI System One API",
+        "billing": "api",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": "Nace.AI's hosted Drex Max v2 (drex-max-v2, released 11 December 2026), asked by its own id on 13 December 2026; every reply names drex-max-v2. Nace publishes no weights or size for it. Cost at Nace's listed $0.04 per million input tokens.",
+        "cost": {
+          "english": {
+            "usd": 0.008526,
+            "per_1000": 0.015586837294332724,
+            "basis": "api",
+            "billing": "api",
+            "tokens": {
+              "input_tokens": 213150,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 90296
+            },
+            "requests": 547,
+            "price": {
+              "basis": "Nace.AI's list price",
+              "source": "https://console.nace.ai/docs/drex/reference/pricing",
+              "date": "2026-12-13",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 0.04,
+                "cached_input_tokens": 0.04,
+                "cache_write_input_tokens": 0.04,
+                "cache_write_1h_input_tokens": 0.04,
+                "output_tokens": 0.0
+              },
+              "text": "$0.04 input, output free per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 0.3703332750010304,
+            "p90_request_seconds": 0.4479273197706789,
+            "concurrency": 4,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 487,
+          "wrong": 60,
+          "invalid": 0,
+          "accuracy": 0.8903107861060329
+        },
+        "decision_score": {
+          "score": 90.98811960628373,
+          "accuracy": 0.8903107861060329,
+          "brier": 0.07054839398035824,
+          "n": 547,
+          "run": 1712
         }
       },
       {
