@@ -655,6 +655,14 @@ PRICES: dict[tuple[str, str], Price] = {
         "OpenRouter's price for DeepSeek's own endpoint", "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017", "2026-10-28",
         0.15, 0.60, cached_input=0.003,
     ),
+    # DeepSeek-V4.1-Flash 1214 (Ümit #30980, Can's spend clearance via #31004): its one OpenRouter endpoint is DeepSeek's
+    # own (models API, read 14 December 2026). The rate doubles on weekdays 01:00-04:00 and 06:00-10:00 UTC; our runs are
+    # sent outside those hours, and the spend ledger settles each request at OpenRouter's reported usage.cost.
+    ("openrouter-chat", "deepseek/deepseek-v4.1-flash-1214"): Price(
+        "OpenRouter's price for DeepSeek's own endpoint", "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214", "2026-12-14",
+        0.15, 0.60, cached_input=0.003,
+        change="doubles (0.30 / 1.20 / 0.006) on weekdays 01:00-04:00 and 06:00-10:00 UTC",
+    ),
     # MiniMax-M3.1-Flash at OpenRouter's price for MiniMax's own endpoint (minimax; its endpoints API, read 8 November
     # 2026): its regular rate; the endpoint lists half of it (0.075 input, 0.30 output, 0.0075 cached input) from 15:00
     # to 01:00 UTC.
