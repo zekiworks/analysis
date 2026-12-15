@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-14T22:22:15+00:00",
+ "updated": "2026-12-15T10:05:23+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -728,6 +728,84 @@
       "gpu_cost_per_1000_usd": 0.084,
       "gpu_cost_basis": "GPU time from the run's start to its last answer × $2.49 per GPU-hour ÷ problems (not an invoice)"
      }
+    }
+   }
+  },
+  {
+   "name": "GLiDE v1.3",
+   "tag": "27B, open weights, recurrent depth on",
+   "kind": "decision",
+   "model": "glide-27b",
+   "route": "our GPU (RTX PRO 6000), the maker's own server; timed on a shared GPU, not shown; 1 question per request",
+   "sets": {
+    "english": {
+     "run": 4520,
+     "date": "2026-12-15",
+     "questions": 3316,
+     "right": 3240,
+     "no_letter": 0,
+     "per_request": 1
+    },
+    "french": {
+     "run": 4521,
+     "date": "2026-12-15",
+     "questions": 3749,
+     "right": 3673,
+     "no_letter": 0,
+     "per_request": 1
+    },
+    "german": {
+     "run": 4522,
+     "date": "2026-12-15",
+     "questions": 3932,
+     "right": 3879,
+     "no_letter": 0,
+     "per_request": 1
+    },
+    "english_broken": {
+     "run": 4523,
+     "date": "2026-12-15",
+     "questions": 3084,
+     "right": 2584,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1828,
+     "broken": 1180,
+     "broken_caught": 756,
+     "flawed_on_intact": 44,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0
+    },
+    "french_broken": {
+     "run": 4524,
+     "date": "2026-12-15",
+     "questions": 3471,
+     "right": 2893,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1907,
+     "broken": 1498,
+     "broken_caught": 986,
+     "flawed_on_intact": 25,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0
+    },
+    "german_broken": {
+     "run": 4525,
+     "date": "2026-12-15",
+     "questions": 3673,
+     "right": 3162,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2016,
+     "broken": 1600,
+     "broken_caught": 1146,
+     "flawed_on_intact": 33,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0
     }
    }
   },

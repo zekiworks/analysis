@@ -41,3 +41,5 @@ Object.assign(window.hildeTurkish, {"Models by size": "Boyuta göre modeller", "
 Object.assign(window.hildeTurkish, {"9 Dec version": "9 Aralık sürümü"});
 // the index views (Ümit #30861)
 Object.assign(window.hildeTurkish, {"Right answers only, eight parts": "Yalnızca doğru cevaplar, sekiz bölüm", "Text parts only (six parts)": "Yalnızca metin bölümleri (altı bölüm)"});
+// the record header shows the row's own date; the snapshot moves to the details (Ümit #31315)
+Object.assign(window.hildeTurkish, {"Snapshot and record": "Kesit ve kayıt"});

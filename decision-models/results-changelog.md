@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 5ea8d357 (15 December 2026)
+
+- GLiDE 27B (open) is now named GLiDE v1.3 (fastino/GLiDE-27B at 4d32743a, recurrent depth on, as Fastino ships it), the name the other benches use. It gains a third English reading row: run 1714 on 15 December, one RTX PRO 6000 with nothing else on the card, one question per request: 494 of the 547 kept questions right (90.3%), median 0.165 s a question, cost at Fastino's list price for GLiDE ($0.04 per million input tokens, output free, read 15 December): $0.0145 per 1,000 questions. This run is the one the Overall Intelligence index scores. The DGX Spark run (901, 497 right) and the earlier RTX PRO 6000 run (1391, 494 right) stay as labelled rows without a tie letter; no other number changes.
+
 ## Results ca1a9d6b (14 December 2026)
 
 - Drex Max v1.2's cost is now Nace.AI's current list price, $0.04 per million input tokens (its pricing page, read 14 December), the same as Drex Max v2; it was $0.06, the rate nace.ai/drex gave for the Drex Max family. Its English reading cost per 1,000 questions falls by a third; no score, interval, letter or other model's figure changes.

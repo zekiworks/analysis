@@ -35,7 +35,7 @@
   "cohorts": {
     "decision": {
       "source": "overall-intelligence/decision-five-part.json",
-      "source_sha256": "0cd17413e1109f684921b45fdcb0a56464974c1f2f5ebab7a7e4eeb23165ea24",
+      "source_sha256": "ee8972d791d2f2ac91db56066f49051b35d1b7c82d99511909879df945de657d",
       "weights": {
         "Logic": 0.13166666666666665,
         "Maths": 0.14166666666666666,
@@ -95,7 +95,7 @@
             "Finance C whole-task pass rate, each run (%)": "89.6 / 89.6 / 89.6"
           },
           "finance_source": "finance-choice:GLiDE v1.2|gpu",
-          "group": "AB",
+          "group": "ABC",
           "ci95": [
             62.62458594141948,
             66.05670205270867
@@ -122,7 +122,7 @@
             "Finance C whole-task pass rate, each run (%)": "87.5 / 87.5 / 87.5"
           },
           "finance_source": "finance-choice:Drex Max v1.2|api",
-          "group": "ABC",
+          "group": "ABCD",
           "ci95": [
             62.32514697196647,
             65.79888621256933
@@ -150,7 +150,7 @@
             "Tool choice (0–100)": 88.39378886083186
           },
           "finance_source": "finance-choice:Bison 31B|gpu",
-          "group": "BCD",
+          "group": "BCDE",
           "ci95": [
             61.502118354358004,
             64.97661334937824
@@ -177,7 +177,7 @@
             "Finance C whole-task pass rate, each run (%)": "87.5 / 87.5 / 87.5"
           },
           "finance_source": "finance-choice:Gemini Decision 1|api",
-          "group": "BCD",
+          "group": "CDE",
           "ci95": [
             60.90610881047126,
             64.36730587071489
@@ -204,7 +204,7 @@
             "Finance C whole-task pass rate, each run (%)": "92.4 / 92.4 / 92.4"
           },
           "finance_source": "finance-choice:Liquid d1.2-ultra|api",
-          "group": "CDE",
+          "group": "DEF",
           "ci95": [
             59.85499390326657,
             63.40637401578386
@@ -231,7 +231,7 @@
             "Finance C whole-task pass rate, each run (%)": "86.1 / 86.1 / 86.1"
           },
           "finance_source": "finance-choice:Microsoft-Decision-1.1|api",
-          "group": "EF",
+          "group": "FG",
           "ci95": [
             56.70790187627637,
             60.36511618080865
@@ -258,7 +258,7 @@
             "Finance C whole-task pass rate, each run (%)": "79.9 / 81.9 / 84.7"
           },
           "finance_source": "finance-choice:Liquid d1.2|api",
-          "group": "FG",
+          "group": "GH",
           "ci95": [
             56.55202098486941,
             60.25672785127216
@@ -285,7 +285,7 @@
             "Finance C whole-task pass rate, each run (%)": "78.5 / 79.2 / 77.1"
           },
           "finance_source": "finance-choice:Jev 1.14|api",
-          "group": "FG",
+          "group": "GH",
           "ci95": [
             56.18431351146659,
             59.81308430921659
@@ -312,7 +312,7 @@
             "Finance C whole-task pass rate, each run (%)": "88.2 / 88.2 / 88.2"
           },
           "finance_source": "finance-choice:Celeris 1.1|api",
-          "group": "GH",
+          "group": "HI",
           "ci95": [
             53.383667742861526,
             57.06070206242831
@@ -340,7 +340,7 @@
             "Finance C whole-task pass rate, each run (%)": "94.4 / 94.4 / 94.4"
           },
           "finance_source": "tool-calling/finance-choice.json (Toolbench #27422)",
-          "group": "DEF",
+          "group": "EFG",
           "ci95": [
             59.36803778525668,
             62.874471107815324
@@ -368,7 +368,7 @@
             "Finance C whole-task pass rate, each run (%)": "84.7 / 84.7 / 84.7"
           },
           "finance_source": "tool-calling/finance-choice.json (Toolbench #30069)",
-          "group": "BCD",
+          "group": "ABCDE",
           "ci95": [
             62.05649463594378,
             65.59843189838512
@@ -399,7 +399,7 @@
           "guessed": {
             "chart-reading": "text-only: charts scored as guessing"
           },
-          "group": "H",
+          "group": "I",
           "ci95": [
             51.354190942161694,
             54.01514559874769
@@ -427,10 +427,38 @@
             "Finance C whole-task pass rate, each run (%)": "87.5 / 87.5 / 87.5"
           },
           "finance_source": "Toolbench #30645, unpublished",
-          "group": "AB",
+          "group": "ABC",
           "ci95": [
             62.61720803757572,
             66.0892276952545
+          ]
+        },
+        "glide-27b": {
+          "before": null,
+          "index": 65.94233815469187,
+          "parts": {
+            "Logic": 38.816788807461684,
+            "Maths": 57.87554560659215,
+            "Geometry": 20.789473684210527,
+            "Science": 39.734335839599,
+            "decision-reliability-tools": 86.66009328177864,
+            "chart-reading": 69.89551974499734,
+            "language-exams": 92.86200776448783,
+            "reading": 76.02006714209638
+          },
+          "display_name": "GLiDE v1.3",
+          "details": {
+            "English Reading (0–100)": 87.88848263254111,
+            "Shuffled harder thesis (correct out of 666)": 475,
+            "Shuffled harder thesis (0–100, chance-corrected)": 64.15165165165165,
+            "Finance C, harder (0–100)": 86.8,
+            "Finance C whole-task pass rate, each run (%)": "86.8 / 86.8 / 86.8"
+          },
+          "finance_source": "tool-calling/finance-choice.json (Toolbench #31281)",
+          "group": "AB",
+          "ci95": [
+            64.24621209404482,
+            67.70694187000912
           ]
         }
       },
@@ -445,7 +473,7 @@
           "chart-reading": 0.25
         },
         "draws": 20000,
-        "pairs": 91,
+        "pairs": 105,
         "parts_word": "seven",
         "rows": {
           "liquid-d1.3-ultra": {
@@ -455,7 +483,7 @@
               76.7576323367392,
               78.86453357078656
             ],
-            "group": "A",
+            "group": "AB",
             "parts": {
               "language-exams": 96.67127937212446,
               "Science": 63.149622682954856,
@@ -473,7 +501,7 @@
               75.23928253671927,
               77.26341325464018
             ],
-            "group": "AB",
+            "group": "BD",
             "parts": {
               "language-exams": 96.12728030142809,
               "Science": 63.94833164496882,
@@ -491,7 +519,7 @@
               74.9485196478602,
               77.02737732117491
             ],
-            "group": "B",
+            "group": "D",
             "parts": {
               "language-exams": 95.79319281651466,
               "Science": 62.72710048620707,
@@ -509,7 +537,7 @@
               74.84620323827446,
               76.87394822022416
             ],
-            "group": "BC",
+            "group": "CDE",
             "parts": {
               "language-exams": 96.58447513647793,
               "Science": 61.659510579812725,
@@ -527,7 +555,7 @@
               75.26777223363148,
               77.12446935053079
             ],
-            "group": "AB",
+            "group": "ABCD",
             "parts": {
               "language-exams": 97.09522791830365,
               "Science": 60.7342861030066,
@@ -545,7 +573,7 @@
               74.02224367576483,
               75.97285199177293
             ],
-            "group": "BCD",
+            "group": "DEF",
             "parts": {
               "language-exams": 96.22294582812808,
               "Science": 61.54722054107961,
@@ -563,7 +591,7 @@
               73.35985471840338,
               75.23689265510323
             ],
-            "group": "CDE",
+            "group": "EFG",
             "parts": {
               "language-exams": 95.79668209579214,
               "Science": 59.03233571433494,
@@ -581,7 +609,7 @@
               72.30259806603607,
               74.08583755303614
             ],
-            "group": "E",
+            "group": "G",
             "parts": {
               "language-exams": 94.69794008345181,
               "Science": 57.98190990059519,
@@ -599,7 +627,7 @@
               72.50733165315116,
               74.45438822596206
             ],
-            "group": "E",
+            "group": "G",
             "parts": {
               "language-exams": 94.37398439485975,
               "Science": 59.032612314713425,
@@ -617,7 +645,7 @@
               72.65690009723996,
               74.65158386186067
             ],
-            "group": "DE",
+            "group": "FG",
             "parts": {
               "language-exams": 94.77718870552732,
               "Science": 57.30855316552249,
@@ -635,7 +663,7 @@
               69.4443769681034,
               71.71231214475817
             ],
-            "group": "F",
+            "group": "H",
             "parts": {
               "language-exams": 93.11280606349081,
               "Science": 51.1400843249428,
@@ -653,7 +681,7 @@
               75.10663635042674,
               77.15052367084901
             ],
-            "group": "AB",
+            "group": "ABCD",
             "parts": {
               "language-exams": 95.51846679056052,
               "Science": 64.30110552423898,
@@ -671,7 +699,7 @@
               69.63312407077639,
               71.16271186793426
             ],
-            "group": "F",
+            "group": "H",
             "parts": {
               "language-exams": 97.69950714202722,
               "Science": 60.621530254250196,
@@ -692,7 +720,7 @@
               75.15122143555394,
               77.23664488487061
             ],
-            "group": "AB",
+            "group": "ABCD",
             "parts": {
               "language-exams": 96.12148867120752,
               "Science": 64.5369910658837,
@@ -702,10 +730,28 @@
               "Logic": 64.96148100321466,
               "chart-reading": 80.30383970842986
             }
+          },
+          "glide-27b": {
+            "display_name": "GLiDE v1.3",
+            "index": 77.36219875619477,
+            "ci95": [
+              76.32375160019235,
+              78.37900146735828
+            ],
+            "group": "AC",
+            "parts": {
+              "language-exams": 96.65790281371468,
+              "Science": 65.30929028198443,
+              "Geometry": 56.5721425752925,
+              "Maths": 75.47742574405356,
+              "reading": 86.09741757971146,
+              "Logic": 66.23355510622778,
+              "chart-reading": 81.02503235606417
+            }
           }
         },
         "note": "Each answer scores 50 × (1 + c − (p − c)²): c is 1 for a right answer and 0 otherwise, p the probability the model gave the option it chose. A sure right answer scores 100, a guess near 50, a sure wrong answer 0. A part is the mean over its questions; the seven parts are combined with the index weights, rescaled to sum to 1. Decisions & tools is not in this score (three of its tool sets give no probability); it counts in “Right answers only, eight parts”. A part a model cannot take, such as charts for a text-only model, counts as guessing: the score a uniform guess among its options would get, 50 × (1 + 1/k²) for k options, on every question of that part (Solon 1.0 on Graphs hard: 52.2). The same rule holds for every model and part.",
-        "groups_note": "Models that share a letter are not separated: every pair of the 14 is tested on the same questions (paired bootstrap over each part’s own clusters, 20,000 draws, seed 30235), Holm-corrected over all 91 pairs.",
+        "groups_note": "Models that share a letter are not separated: every pair of the 15 is tested on the same questions (paired bootstrap over each part’s own clusters, 20,000 draws, seed 30235), Holm-corrected over all 105 pairs.",
         "source": "aa_joint_30235.py (stored answers only)"
       },
       "confidence_text": {
@@ -718,7 +764,7 @@
           "Logic": 0.21944444444444444
         },
         "draws": 20000,
-        "pairs": 91,
+        "pairs": 105,
         "parts_word": "six",
         "rows": {
           "liquid-d1.3-ultra": {
@@ -745,7 +791,7 @@
               73.87415854209769,
               75.641071336181
             ],
-            "group": "C",
+            "group": "E",
             "parts": {
               "language-exams": 96.12728030142809,
               "Science": 63.94833164496882,
@@ -762,7 +808,7 @@
               73.43627895577686,
               75.31030060683617
             ],
-            "group": "C",
+            "group": "E",
             "parts": {
               "language-exams": 95.79319281651466,
               "Science": 62.72710048620707,
@@ -779,7 +825,7 @@
               73.9305363609677,
               75.60369636172992
             ],
-            "group": "C",
+            "group": "DE",
             "parts": {
               "language-exams": 96.58447513647793,
               "Science": 61.659510579812725,
@@ -796,7 +842,7 @@
               73.18214436399285,
               74.8472950922083
             ],
-            "group": "CD",
+            "group": "EF",
             "parts": {
               "language-exams": 97.09522791830365,
               "Science": 60.7342861030066,
@@ -813,7 +859,7 @@
               73.23536628132926,
               74.84098585338931
             ],
-            "group": "CD",
+            "group": "EF",
             "parts": {
               "language-exams": 96.22294582812808,
               "Science": 61.54722054107961,
@@ -830,7 +876,7 @@
               72.14816762965742,
               73.58987420967593
             ],
-            "group": "DE",
+            "group": "FG",
             "parts": {
               "language-exams": 95.79668209579214,
               "Science": 59.03233571433494,
@@ -847,7 +893,7 @@
               71.88977358047597,
               73.21532373936299
             ],
-            "group": "E",
+            "group": "G",
             "parts": {
               "language-exams": 94.69794008345181,
               "Science": 57.98190990059519,
@@ -864,7 +910,7 @@
               71.62282429860494,
               73.15824537699471
             ],
-            "group": "E",
+            "group": "G",
             "parts": {
               "language-exams": 94.37398439485975,
               "Science": 59.032612314713425,
@@ -881,7 +927,7 @@
               70.96952350662106,
               72.64548395587529
             ],
-            "group": "E",
+            "group": "G",
             "parts": {
               "language-exams": 94.77718870552732,
               "Science": 57.30855316552249,
@@ -898,7 +944,7 @@
               68.45806972321752,
               70.46006912391265
             ],
-            "group": "F",
+            "group": "H",
             "parts": {
               "language-exams": 93.11280606349081,
               "Science": 51.1400843249428,
@@ -915,7 +961,7 @@
               73.88214723675854,
               75.73082904564251
             ],
-            "group": "BC",
+            "group": "BCDE",
             "parts": {
               "language-exams": 95.51846679056052,
               "Science": 64.30110552423898,
@@ -932,7 +978,7 @@
               75.45530498044322,
               77.48603101444868
             ],
-            "group": "AB",
+            "group": "ABC",
             "parts": {
               "language-exams": 97.69950714202722,
               "Science": 60.621530254250196,
@@ -949,7 +995,7 @@
               73.92272560142058,
               75.7475703938744
             ],
-            "group": "BC",
+            "group": "CE",
             "parts": {
               "language-exams": 96.12148867120752,
               "Science": 64.5369910658837,
@@ -958,14 +1004,31 @@
               "reading": 84.46445668947712,
               "Logic": 64.96148100321466
             }
+          },
+          "glide-27b": {
+            "display_name": "GLiDE v1.3",
+            "index": 76.14125422290496,
+            "ci95": [
+              75.2569991350432,
+              77.032281597619
+            ],
+            "group": "ABD",
+            "parts": {
+              "language-exams": 96.65790281371468,
+              "Science": 65.30929028198443,
+              "Geometry": 56.5721425752925,
+              "Maths": 75.47742574405356,
+              "reading": 86.09741757971146,
+              "Logic": 66.23355510622778
+            }
           }
         },
         "note": "Each answer scores 50 × (1 + c − (p − c)²): c is 1 for a right answer and 0 otherwise, p the probability the model gave the option it chose. A sure right answer scores 100, a guess near 50, a sure wrong answer 0. A part is the mean over its questions; the six parts are combined with the index weights, rescaled to sum to 1. Decisions & tools (three of its tool sets give no probability) and Graphs hard (charts, which a text-only model cannot read) are not in this score.",
-        "groups_note": "Models that share a letter are not separated: every pair of the 14 is tested on the same questions (paired bootstrap over each part’s own clusters, 20,000 draws, seed 30235), Holm-corrected over all 91 pairs.",
+        "groups_note": "Models that share a letter are not separated: every pair of the 15 is tested on the same questions (paired bootstrap over each part’s own clusters, 20,000 draws, seed 30235), Holm-corrected over all 105 pairs.",
         "source": "aa_joint_30235.py (stored answers only)"
       },
-      "groups_note": "Models that share a letter are not separated: every pair of the 14 is tested on the same questions (paired bootstrap over each part’s own clusters, 20,000 draws, seed 30102), Holm-corrected over all 91 pairs. A part a model cannot take counts as guessing, 0 on this scale (Solon 1.0 on Graphs hard).",
-      "instructions": "All parts from runs with English instructions (Ümit #30107): the language exams and the shuffled harder thesis questions from their English-instruction runs; the other parts were English already."
+      "groups_note": "Models that share a letter are not separated: every pair of the 15 is tested on the same questions (paired bootstrap over each part’s own clusters, 20,000 draws, seed 30102), Holm-corrected over all 105 pairs. A part a model cannot take counts as guessing, 0 on this scale (Solon 1.0 on Graphs hard).",
+      "instructions": "All parts from runs with English instructions: the language exams and the shuffled harder thesis questions from their English-instruction runs; the other parts were English already."
     },
     "chat": {
       "source": "overall-intelligence/chat.json",
@@ -1138,8 +1201,19 @@
     }
   ],
   "leading_gaps": {
-    "source": "index_paired_30102.py: same questions, each part resampled by its own clusters, 20,000 draws, Holm over all 91 pairs",
+    "source": "index_paired_30102.py: same questions, each part resampled by its own clusters, 20,000 draws, Holm over all 105 pairs",
     "full": [
+      {
+        "a": "Liquid d1.3-ultra",
+        "b": "GLiDE v1.3",
+        "gap": 0.8651576602056537,
+        "ci95": [
+          -1.0597237191709936,
+          2.824415757335379
+        ],
+        "p": 0.376181190940453,
+        "holm_p": 1.0
+      },
       {
         "a": "Liquid d1.3-ultra",
         "b": "Drex Max v2",
@@ -1149,7 +1223,7 @@
           4.403875057650319
         ],
         "p": 0.009499525023748812,
-        "holm_p": 0.2659867006649667
+        "holm_p": 0.303984800759962
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1160,7 +1234,7 @@
           4.535207878581826
         ],
         "p": 0.01319934003299835,
-        "holm_p": 0.3563821808909554
+        "holm_p": 0.39598020098995046
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1171,7 +1245,7 @@
           4.76103562543915
         ],
         "p": 0.005299735013249337,
-        "holm_p": 0.1695915204239788
+        "holm_p": 0.19609019549022547
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1182,7 +1256,7 @@
           4.865551130319811
         ],
         "p": 0.0012999350032498376,
-        "holm_p": 0.04809759512024399
+        "holm_p": 0.055897205139743014
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1193,7 +1267,7 @@
           5.598223819673672
         ],
         "p": 0.0002999850007499625,
-        "holm_p": 0.01319934003299835
+        "holm_p": 0.015299235038248087
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1204,7 +1278,7 @@
           6.182878791829082
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1215,7 +1289,7 @@
           7.096739003326909
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1226,7 +1300,7 @@
           7.691550324144714
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1237,7 +1311,7 @@
           10.42112912776012
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1248,7 +1322,7 @@
           10.370369227104264
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1259,7 +1333,7 @@
           10.88529812878763
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1270,7 +1344,7 @@
           13.721401898080886
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3-ultra",
@@ -1281,7 +1355,150 @@
           16.13031273782794
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Drex Max v2",
+        "gap": 1.6300953018845235,
+        "ci95": [
+          0.22993939197048868,
+          3.0188412407965637
+        ],
+        "p": 0.021098945052747363,
+        "holm_p": 0.5485725713714314
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "GLiDE v1.2",
+        "gap": 1.6694341420600978,
+        "ci95": [
+          0.43301852072399233,
+          2.8505496130465855
+        ],
+        "p": 0.007099645017749113,
+        "holm_p": 0.25558722063896805
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Drex Max v1.2",
+        "gap": 1.8964493348477447,
+        "ci95": [
+          0.4154765351438032,
+          3.398505079482247
+        ],
+        "p": 0.01239938003099845,
+        "holm_p": 0.38438078096095196
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Liquid d1.3",
+        "gap": 2.1337455895901343,
+        "ci95": [
+          0.27634169460278546,
+          4.028814101879043
+        ],
+        "p": 0.025098745062746862,
+        "holm_p": 0.6274686265686715
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Bison 31B",
+        "gap": 2.7659130669022005,
+        "ci95": [
+          0.8086238685402893,
+          4.648876708132361
+        ],
+        "p": 0.0050997450127493625,
+        "holm_p": 0.1937903104844758
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Gemini Decision 1",
+        "gap": 3.315714122425341,
+        "ci95": [
+          1.2939074195332558,
+          5.304500197698633
+        ],
+        "p": 0.0006999650017499125,
+        "holm_p": 0.034298285085745714
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Liquid d1.2-ultra",
+        "gap": 4.374816809877331,
+        "ci95": [
+          2.6493493267745247,
+          6.03338696118704
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "SubQ Snap 1.3",
+        "gap": 4.85455780794495,
+        "ci95": [
+          3.113089719709201,
+          6.519320008812783
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Microsoft-Decision-1.1",
+        "gap": 7.418985860031604,
+        "ci95": [
+          5.4278143633406195,
+          9.45255916688457
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Liquid d1.2",
+        "gap": 7.539034083960729,
+        "ci95": [
+          5.5459760261594635,
+          9.50542220435251
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Jev 1.14",
+        "gap": 7.984079634721766,
+        "ci95": [
+          6.021877452910197,
+          9.939740486419959
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Celeris-1.1 Decision",
+        "gap": 10.729672853318249,
+        "ci95": [
+          8.721589116351964,
+          12.78441662079333
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
+      },
+      {
+        "a": "GLiDE v1.3",
+        "b": "Solon 1.0",
+        "gap": 13.295309488412862,
+        "ci95": [
+          11.364853649562768,
+          15.19940978852684
+        ],
+        "p": 9.99950002499875e-05,
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v2",
@@ -1347,7 +1564,7 @@
           4.360246659072323
         ],
         "p": 0.000999950002499875,
-        "holm_p": 0.039998000099995
+        "holm_p": 0.045997700114994246
       },
       {
         "a": "Drex Max v2",
@@ -1358,7 +1575,7 @@
           4.7623820170672815
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v2",
@@ -1369,7 +1586,7 @@
           7.846651753284503
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v2",
@@ -1380,7 +1597,7 @@
           7.882330867558548
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v2",
@@ -1391,7 +1608,7 @@
           8.328286879248601
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v2",
@@ -1402,7 +1619,7 @@
           11.107081989436695
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v2",
@@ -1413,7 +1630,7 @@
           13.538140296512562
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "GLiDE v1.2",
@@ -1468,7 +1685,7 @@
           4.332320028131088
         ],
         "p": 0.0010999450027498626,
-        "holm_p": 0.04179791010449478
+        "holm_p": 0.048397580120993954
       },
       {
         "a": "GLiDE v1.2",
@@ -1479,7 +1696,7 @@
           4.86881448700035
         ],
         "p": 0.000199990000499975,
-        "holm_p": 0.009399530023498824
+        "holm_p": 0.01079946002699865
       },
       {
         "a": "GLiDE v1.2",
@@ -1490,7 +1707,7 @@
           7.843381571564962
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "GLiDE v1.2",
@@ -1501,7 +1718,7 @@
           7.901911542641592
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "GLiDE v1.2",
@@ -1512,7 +1729,7 @@
           8.325457874683474
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "GLiDE v1.2",
@@ -1523,7 +1740,7 @@
           11.1443974178577
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "GLiDE v1.2",
@@ -1534,7 +1751,7 @@
           13.498383701648857
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v1.2",
@@ -1578,7 +1795,7 @@
           4.0771496297452545
         ],
         "p": 0.003799810009499525,
-        "holm_p": 0.12539373031348433
+        "holm_p": 0.1481925903704815
       },
       {
         "a": "Drex Max v1.2",
@@ -1589,7 +1806,7 @@
           4.563959298288231
         ],
         "p": 0.0006999650017499125,
-        "holm_p": 0.029398530073496323
+        "holm_p": 0.034298285085745714
       },
       {
         "a": "Drex Max v1.2",
@@ -1600,7 +1817,7 @@
           7.550101535541151
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v1.2",
@@ -1611,7 +1828,7 @@
           7.620326038939149
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v1.2",
@@ -1622,7 +1839,7 @@
           8.057163010668749
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v1.2",
@@ -1633,7 +1850,7 @@
           10.814222294964443
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Drex Max v1.2",
@@ -1644,7 +1861,7 @@
           13.227370785142856
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3",
@@ -1677,7 +1894,7 @@
           4.020525069337001
         ],
         "p": 0.0175991200439978,
-        "holm_p": 0.42237888105594723
+        "holm_p": 0.47517624118794066
       },
       {
         "a": "Liquid d1.3",
@@ -1688,7 +1905,7 @@
           4.635105417166554
         ],
         "p": 0.008699565021748913,
-        "holm_p": 0.25228738563071845
+        "holm_p": 0.2870856457177141
       },
       {
         "a": "Liquid d1.3",
@@ -1699,7 +1916,7 @@
           7.317513633136395
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3",
@@ -1710,7 +1927,7 @@
           7.248878152973066
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3",
@@ -1721,7 +1938,7 @@
           7.941210338152528
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3",
@@ -1732,7 +1949,7 @@
           10.593666875704402
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.3",
@@ -1743,7 +1960,7 @@
           13.093901508036703
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Bison 31B",
@@ -1776,7 +1993,7 @@
           4.119141669920174
         ],
         "p": 0.04279786010699465,
-        "holm_p": 0.9843507824608769
+        "holm_p": 1.0
       },
       {
         "a": "Bison 31B",
@@ -1787,7 +2004,7 @@
           6.708156099068764
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Bison 31B",
@@ -1798,7 +2015,7 @@
           6.9148068331443415
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Bison 31B",
@@ -1809,7 +2026,7 @@
           7.34796930553824
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Bison 31B",
@@ -1820,7 +2037,7 @@
           10.142054451590194
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Bison 31B",
@@ -1831,7 +2048,7 @@
           12.448776951917054
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Gemini Decision 1",
@@ -1864,7 +2081,7 @@
           6.089754242883202
         ],
         "p": 0.000199990000499975,
-        "holm_p": 0.009399530023498824
+        "holm_p": 0.01079946002699865
       },
       {
         "a": "Gemini Decision 1",
@@ -1875,7 +2092,7 @@
           6.2271066129910695
         ],
         "p": 0.000199990000499975,
-        "holm_p": 0.009399530023498824
+        "holm_p": 0.01079946002699865
       },
       {
         "a": "Gemini Decision 1",
@@ -1886,7 +2103,7 @@
           6.691174495098455
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Gemini Decision 1",
@@ -1897,7 +2114,7 @@
           9.487754468135572
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Gemini Decision 1",
@@ -1908,7 +2125,7 @@
           11.875244377707915
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.2-ultra",
@@ -1930,7 +2147,7 @@
           5.111433303922758
         ],
         "p": 0.00359982000899955,
-        "holm_p": 0.12239388030598469
+        "holm_p": 0.143992800359982
       },
       {
         "a": "Liquid d1.2-ultra",
@@ -1941,7 +2158,7 @@
           5.065044924708407
         ],
         "p": 0.000999950002499875,
-        "holm_p": 0.039998000099995
+        "holm_p": 0.045997700114994246
       },
       {
         "a": "Liquid d1.2-ultra",
@@ -1952,7 +2169,7 @@
           5.67191111952078
         ],
         "p": 0.0006999650017499125,
-        "holm_p": 0.029398530073496323
+        "holm_p": 0.034298285085745714
       },
       {
         "a": "Liquid d1.2-ultra",
@@ -1963,7 +2180,7 @@
           8.39513051792026
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.2-ultra",
@@ -1974,7 +2191,7 @@
           10.89192673705075
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "SubQ Snap 1.3",
@@ -1985,7 +2202,7 @@
           4.694875292106881
         ],
         "p": 0.015099245037748113,
-        "holm_p": 0.3774811259437028
+        "holm_p": 0.4227788610569472
       },
       {
         "a": "SubQ Snap 1.3",
@@ -1996,7 +2213,7 @@
           4.740196368969022
         ],
         "p": 0.008299585020748963,
-        "holm_p": 0.2489875506224689
+        "holm_p": 0.28218589070546474
       },
       {
         "a": "SubQ Snap 1.3",
@@ -2007,7 +2224,7 @@
           5.169805201676417
         ],
         "p": 0.0022998850057497125,
-        "holm_p": 0.08279586020698965
+        "holm_p": 0.09659517024148792
       },
       {
         "a": "SubQ Snap 1.3",
@@ -2018,7 +2235,7 @@
           7.963661419008566
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "SubQ Snap 1.3",
@@ -2029,7 +2246,7 @@
           10.433126593174322
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Microsoft-Decision-1.1",
@@ -2062,7 +2279,7 @@
           5.093797832229164
         ],
         "p": 0.00039998000099995,
-        "holm_p": 0.01719914004299785
+        "holm_p": 0.0199990000499975
       },
       {
         "a": "Microsoft-Decision-1.1",
@@ -2073,7 +2290,7 @@
           7.807720008514877
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Liquid d1.2",
@@ -2095,7 +2312,7 @@
           5.2808409133221135
         ],
         "p": 0.0031998400079996,
-        "holm_p": 0.111994400279986
+        "holm_p": 0.1311934403279836
       },
       {
         "a": "Liquid d1.2",
@@ -2106,7 +2323,7 @@
           7.832611103393973
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Jev 1.14",
@@ -2117,7 +2334,7 @@
           4.7907123220281065
         ],
         "p": 0.007299635018249088,
-        "holm_p": 0.2262886855657217
+        "holm_p": 0.25558722063896805
       },
       {
         "a": "Jev 1.14",
@@ -2128,7 +2345,7 @@
           7.351953488331055
         ],
         "p": 9.99950002499875e-05,
-        "holm_p": 0.009099545022748862
+        "holm_p": 0.010499475026248687
       },
       {
         "a": "Celeris-1.1 Decision",
@@ -2139,7 +2356,7 @@
           4.570051632102125
         ],
         "p": 0.014499275036248187,
-        "holm_p": 0.3769811509424529
+        "holm_p": 0.42047897605119744
       }
     ]
   },

@@ -13111,11 +13111,75 @@
   },
   {
    "model": "glide-27b",
-   "name": "GLiDE 27B",
-   "tag": "decision",
+   "name": "GLiDE v1.3",
+   "tag": "27B, open weights, recurrent depth on",
    "kind": "decision",
-   "route": "on our GPU (logic's load, RTX PRO 6000), Fastino's own server; one question per request",
+   "route": "on our GPU (RTX PRO 6000), Fastino's own server; one question per request; the three pilot sets of 15 Dec were timed on a shared GPU, not shown",
    "sets": {
+    "textbook_en": {
+     "run": 4530,
+     "date": "2026-12-15",
+     "questions": 50,
+     "right": 29,
+     "no_letter": 0
+    },
+    "tubitak_en": {
+     "run": 4531,
+     "date": "2026-12-15",
+     "questions": 32,
+     "right": 11,
+     "no_letter": 0
+    },
+    "broken_en": {
+     "run": 4532,
+     "date": "2026-12-15",
+     "questions": 92,
+     "right": 35,
+     "no_letter": 0,
+     "intact": 50,
+     "intact_right": 23,
+     "broken": 42,
+     "broken_caught": 12,
+     "flawed_on_intact": 10
+    },
+    "textbook_maths_en": {
+     "run": 4530,
+     "date": "2026-12-15",
+     "questions": 25,
+     "right": 18,
+     "no_letter": 0
+    },
+    "textbook_physics_en": {
+     "run": 4530,
+     "date": "2026-12-15",
+     "questions": 25,
+     "right": 11,
+     "no_letter": 0
+    },
+    "broken_maths_en": {
+     "run": 4532,
+     "date": "2026-12-15",
+     "questions": 46,
+     "right": 21,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 15,
+     "broken": 21,
+     "broken_caught": 6,
+     "flawed_on_intact": 4
+    },
+    "broken_physics_en": {
+     "run": 4532,
+     "date": "2026-12-15",
+     "questions": 46,
+     "right": 14,
+     "no_letter": 0,
+     "intact": 25,
+     "intact_right": 8,
+     "broken": 21,
+     "broken_caught": 6,
+     "flawed_on_intact": 6
+    },
     "math_en": {
      "run": 1212,
      "fix_runs": [],

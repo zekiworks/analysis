@@ -1724,6 +1724,8 @@ RTX_OF: dict[str, str] = {
     "sthanika-ai/Sieve-31B-v3-rtx": "sthanika-ai/Sieve-31B-v3",
     "PelaAI/KnowLine-31B-Gen1.5-rtx": "PelaAI/KnowLine-31B-Gen1.5",
     "turion-ai/turion-jev-31b-rtx": "turion-ai/turion-jev-31b",
+    # GLiDE v1.3's English reading once more on one RTX PRO 6000, nothing else on the card (Ümit #31301)
+    "glide-27b-rtx-clean": "glide-27b",
 }
 SETUP_OF.update(RTX_OF)
 # The frontier chat models through toolbench's direct subscription adapter (provider 'copilot' in the runner; our
@@ -1739,6 +1741,17 @@ for _setup, _base in RTX_OF.items():
         "note": MODELS[_base].get("note", "").replace("(one DGX Spark)", "(one RTX PRO 6000)")
         + " This row: its English reading again on one RTX PRO 6000 (Ümit #11585); the other row is its DGX Spark run.",
         "hardware": MODELS[_base]["hardware"].replace(f"1 × {SPARK}", f"1 × {GPU}")})
+# GLiDE v1.3 (fastino/GLiDE-27B@4d32743a, Fastino's v1.3; Ümit #31287) has three English reading rows: the DGX Spark run,
+# the first RTX PRO 6000 run (17 November) and the run on a card with nothing else on it, which the Overall Intelligence
+# index scores (Ümit #31301)
+_GLIDE_RTX = MODELS["glide-27b"].get("note", "").replace("(one DGX Spark)", "(one RTX PRO 6000)")
+MODELS["glide-27b-rtx"]["note"] = (_GLIDE_RTX + " This row: its English reading on one RTX PRO 6000 on 17 November 2026 "
+                                   "(Ümit #11585); its other rows are the DGX Spark run and the run on a card with "
+                                   "nothing else on it, which the Overall Intelligence index scores.")
+MODELS["glide-27b-rtx-clean"]["note"] = (_GLIDE_RTX + " This row: its English reading on one RTX PRO 6000 with nothing "
+                                         "else on the card, 15 December 2026, the run the Overall Intelligence index "
+                                         "scores (Ümit #31301); its other rows are the DGX Spark run and the 17 November "
+                                         "RTX PRO 6000 run.")
 # The variant a Perplexity mode adds to a setup's name in tables and charts.
 MODE_VARIANTS = {"web_grounding": "with web"}
 
@@ -1842,7 +1855,7 @@ HELD_RUNS: dict[int, str] = {
 # d1.3's and Solon 1.0's English Reading runs (1710, 1711) on the 547 kept questions: their drivers gave them rerun tags
 # (en-reading-d1-3, en-reading-solon-1-0) so they ran fresh; they enter `english_reading` like any English run, not the
 # hosted GLiDE rerun (Ümit #30489, Codex #30526/#30528).
-ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629)
+ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712, 1714})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629); GLiDE v1.3 on a card to itself (#31301)
 # Every run of a model taken off the whole site (Ümit #30379): out of every section, the English and repeat-check runs too.
 WITHDRAWN_RUNS = frozenset(run for run, note in HELD_RUNS.items() if "(#30379)" in note)
 # Notes on single runs, after their model's note.

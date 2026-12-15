@@ -3,7 +3,7 @@
  "updated": "2026-12-12T10:54:36Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "b854337c4953fac642a01b3c702193b4eb1176183831ad1e44164135c090d446"
+  "sha256": "140f15ab3f1497996bed0f1149780b921496a0a7b72d0c46700bb00eb3c78d6a"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -716,8 +716,8 @@
   {
    "run": "grading:site-glide-27b-v1",
    "model_key": "glide-27b",
-   "latency_s_median": 1.035,
-   "latency_s_p90": 1.951,
+   "latency_s_median": 0.341,
+   "latency_s_p90": 0.526,
    "requests_in_flight": 1,
    "requests_measured": 2069,
    "api_cost_per_1000_usd_list_price": null,
@@ -725,20 +725,20 @@
    "price_usd_per_million_input": null,
    "price_source": null,
    "price_date": null,
-   "gpu_seconds_per_1000": 1204.8,
+   "gpu_seconds_per_1000": 390.3,
    "recall_reference": 0.9713,
-   "recall_other": 0.7477,
+   "recall_other": 0.7447,
    "recall_none": 0.8972,
-   "wrong_answer_recall": 0.7477,
+   "wrong_answer_recall": 0.7447,
    "false_alarm_rate": 0.0149,
    "invalid": 0,
    "probabilities": true,
-   "decision_score": 92.0723,
-   "chosen_answer_brier": 0.0658,
    "score_interval_95": [
-    83.91607554723879,
-    88.1188666702381
-   ]
+    83.847193093423,
+    88.06156732663442
+   ],
+   "decision_score": 92.0497,
+   "chosen_answer_brier": 0.0657
   },
   {
    "run": "grading:site-sieve-31b-v3-v1",
@@ -4441,6 +4441,33 @@
    ],
    "decision_score": 91.241,
    "chosen_answer_brier": 0.0732
+  },
+  {
+   "run": "grading:site-glide-27b-spark-v1",
+   "model_key": "glide-27b-spark",
+   "latency_s_median": 1.035,
+   "latency_s_p90": 1.951,
+   "requests_in_flight": 1,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": null,
+   "cost_basis": null,
+   "price_usd_per_million_input": null,
+   "price_source": null,
+   "price_date": null,
+   "gpu_seconds_per_1000": 1204.8,
+   "recall_reference": 0.9713,
+   "recall_other": 0.7477,
+   "recall_none": 0.8972,
+   "wrong_answer_recall": 0.7477,
+   "false_alarm_rate": 0.0149,
+   "invalid": 0,
+   "probabilities": true,
+   "score_interval_95": [
+    83.91607554723879,
+    88.1188666702381
+   ],
+   "decision_score": 92.0723,
+   "chosen_answer_brier": 0.0658
   }
  ]
 }

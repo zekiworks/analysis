@@ -4,7 +4,7 @@
    "bench": "reading-text",
    "title": "Reading · Turkish",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-14T23:37:57Z",
+   "updated": "2026-12-15T12:10:46Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 2,198 Turkish reading and grammar questions right (accuracy 100%)"
@@ -933,7 +933,7 @@
     {
      "repo": "fastino/GLiDE-27B",
      "commit": "4d32743",
-     "name": "GLiDE 27B",
+     "name": "GLiDE v1.3",
      "tag": "DGX Spark",
      "model_key": "glide-27b",
      "maker": "Fastino",
@@ -3187,7 +3187,7 @@
    "bench": "turkish-reading",
    "title": "Turkish Reading",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-14T23:37:57Z",
+   "updated": "2026-12-15T12:10:46Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 656 Turkish reading questions (units 1 to 6) right (accuracy 100%)"
@@ -3985,7 +3985,7 @@
     {
      "repo": "fastino/GLiDE-27B",
      "commit": "4d32743",
-     "name": "GLiDE 27B",
+     "name": "GLiDE v1.3",
      "tag": "DGX Spark",
      "model_key": "glide-27b",
      "maker": "Fastino",
@@ -6370,7 +6370,7 @@
    "bench": "turkish-grammar",
    "title": "Turkish Grammar",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-14T23:37:57Z",
+   "updated": "2026-12-15T12:10:46Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 1,542 Turkish grammar questions (units 7 to 20) right (accuracy 100%)"
@@ -7299,7 +7299,7 @@
     {
      "repo": "fastino/GLiDE-27B",
      "commit": "4d32743",
-     "name": "GLiDE 27B",
+     "name": "GLiDE v1.3",
      "tag": "DGX Spark",
      "model_key": "glide-27b",
      "maker": "Fastino",
@@ -9553,7 +9553,7 @@
    "bench": "reading-english",
    "title": "Reading · English",
    "url": "https://zekiworks.github.io/analysis/decision-models/english/",
-   "updated": "2026-12-14T23:37:57Z",
+   "updated": "2026-12-15T12:10:46Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 547 kept reading questions, translated into English, right (accuracy 100%)"
@@ -10387,7 +10387,7 @@
     {
      "repo": "fastino/GLiDE-27B",
      "commit": "4d32743",
-     "name": "GLiDE 27B",
+     "name": "GLiDE v1.3",
      "tag": "DGX Spark",
      "model_key": "glide-27b",
      "maker": "Fastino",
@@ -10591,8 +10591,8 @@
     {
      "repo": "fastino/GLiDE-27B",
      "commit": "4d32743",
-     "name": "GLiDE 27B",
-     "tag": "RTX PRO 6000",
+     "name": "GLiDE v1.3",
+     "tag": "RTX PRO 6000, 17 Nov run",
      "model_key": "glide-27b",
      "maker": "Fastino",
      "kind": "decision",
@@ -10610,6 +10610,31 @@
      "improvement_points": null,
      "runs": [
       "english:1391"
+     ],
+     "notes": "GLiDE server (Fastino's release code), self-hosted; the kept reading questions in English"
+    },
+    {
+     "repo": "fastino/GLiDE-27B",
+     "commit": "4d32743",
+     "name": "GLiDE v1.3",
+     "tag": "RTX PRO 6000, card to itself",
+     "model_key": "glide-27b",
+     "maker": "Fastino",
+     "kind": "decision",
+     "params_total": 26.09,
+     "params_active": 26.09,
+     "quantization": "BF16",
+     "score_0_100": 87.88848263254113,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.903107861060329,
+      "questions": 547,
+      "options": 5
+     },
+     "calibration_error": 0.018655850146860498,
+     "improvement_points": null,
+     "runs": [
+      "english:1714"
      ],
      "notes": "GLiDE server (Fastino's release code), self-hosted; the kept reading questions in English"
     },

@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-14T00:45:09Z",
+ "updated": "2026-12-15T11:13:06Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -457,10 +457,10 @@
    "gpu_cost_usd": null
   },
   {
-   "name": "GLiDE 27B",
-   "display_name": "GLiDE 27B",
-   "tag": "",
-   "model_key": "glide-27b",
+   "name": "GLiDE v1.3",
+   "display_name": "GLiDE v1.3",
+   "tag": "27B, open weights, recurrent depth on · DGX Spark, earlier run",
+   "model_key": "glide-27b-spark",
    "maker": "Fastino",
    "kind": "decision",
    "repo": "fastino/GLiDE-27B",
@@ -478,10 +478,38 @@
    "calibration_error": 0.03608106551078754,
    "improvement_points": null,
    "runs": [
+    "grading:site-glide-27b-spark-v1"
+   ],
+   "notes": "fastino/GLiDE-27B@4d32743a, GLiDE server (glide.server), BF16, GLIDE_MAX_BATCH=1, recurrent depth on as shipped, on one DGX Spark (ours), self-hosted; the earlier run, kept beside the RTX PRO 6000 rerun that is this model's scored row; one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 2 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
+   "gpu_hours": 0.6924089500718801,
+   "gpu_cost_usd": null
+  },
+  {
+   "name": "GLiDE v1.3",
+   "display_name": "GLiDE v1.3",
+   "tag": "27B, open weights, recurrent depth on",
+   "model_key": "glide-27b",
+   "maker": "Fastino",
+   "kind": "decision",
+   "repo": "fastino/GLiDE-27B",
+   "commit": "4d32743ae96b74f0116f050d37742bbd43c04e7d",
+   "params_total": 27.0,
+   "params_active": 27.0,
+   "quantization": "BF16",
+   "score_0_100": 86.00773320444658,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.9067182213629773,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.03567128314177764,
+   "improvement_points": null,
+   "runs": [
     "grading:site-glide-27b-v1"
    ],
-   "notes": "fastino/GLiDE-27B@4d32743a, GLiDE server (glide.server), BF16, GLIDE_MAX_BATCH=1, on one DGX Spark (ours) as for its published runs, self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency); before the run, 2 published-cohort pairs were sent in test requests whose outputs were not kept, so their scored rows come from a later request",
-   "gpu_hours": 0.6924089500718801,
+   "notes": "fastino/GLiDE-27B@4d32743a, GLiDE server (glide.server), BF16, GLIDE_MAX_BATCH=1, recurrent depth on as shipped, on one RTX PRO 6000 (ours) with nothing else on the card, self-hosted; one question per request, 1 request at a time (latency not comparable across different concurrency)",
+   "gpu_hours": 0.22430247862911343,
    "gpu_cost_usd": null
   },
   {

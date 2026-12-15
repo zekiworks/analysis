@@ -615,7 +615,7 @@ def gemma_lead(site: Site, snap: bp.Snapshot) -> tuple[str, str]:
     """What we found says Gemma 4 31B, a chat model, scored higher than every decision model on Reading and on Grammar
     except the ones it names, which scored higher than Gemma on both, and that its confidence matched its hit rate less
     closely than the best decision models' did; a decision model with exactly Gemma's right answers on a part is named as
-    tied there (GLiDE 27B on Reading, 10 November 2026), and one that scored higher on one part only is named with that
+    tied there (GLiDE v1.3 on Reading, 10 November 2026), and one that scored higher on one part only is named with that
     part (bison-1 on Reading, 28 November 2026). Returns those decision models' short names and tags (Site.plain) and the
     clause of ties and one-part leads ("" without either); the build stops when a part no longer holds."""
     decision = [run for run in snap.runs if snap.decision_model(run)]

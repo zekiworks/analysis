@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "ca1a9d6b",
-  "updated": "2026-12-14T23:37:57Z",
+  "results_version": "5ea8d357",
+  "updated": "2026-12-15T12:10:46Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -469806,7 +469806,7 @@
         "billing": "local",
         "hardware": "1 × RTX PRO 6000 Blackwell (96 GB); BF16",
         "english_where": "RTX PRO 6000",
-        "note": "Fastino's released GLiDE 27B (fastino/GLiDE-27B at 4d32743, 5 November 2026), a modified Qwen3.8-27B whose layers 24 to 47 run twice (recurrent depth, its decision_config.json), run on our hardware through the server it ships. The same repository's earlier checkpoint, kept at its tag glide-v1.2, is the Fastino GLiDE v1.2 row. This row: its English reading again on one RTX PRO 6000 (Ümit #11585); the other row is its DGX Spark run.",
+        "note": "Fastino's released GLiDE 27B (fastino/GLiDE-27B at 4d32743, 5 November 2026), a modified Qwen3.8-27B whose layers 24 to 47 run twice (recurrent depth, its decision_config.json), run on our hardware through the server it ships. The same repository's earlier checkpoint, kept at its tag glide-v1.2, is the Fastino GLiDE v1.2 row. This row: its English reading on one RTX PRO 6000 on 17 November 2026 (Ümit #11585); its other rows are the DGX Spark run and the run on a card with nothing else on it, which the Overall Intelligence index scores.",
         "cost": {
           "english": {
             "usd": 0.05858910804312316,
@@ -469859,6 +469859,96 @@
           "brier": 0.06125043277740621,
           "n": 547,
           "run": 1391
+        }
+      },
+      {
+        "name": "GLiDE 27B (open)",
+        "model": "glide-27b-rtx-clean",
+        "provider": "glide",
+        "reasoning": null,
+        "variant": "local",
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1714,
+        "runs": [
+          1714
+        ],
+        "dates": [
+          "2026-12-15"
+        ],
+        "parameters": 26086635760,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": "language model (no LM head) + 0.46B vision encoder + 255-way readout",
+        "parameters_source": [
+          "counted from the checkpoint's safetensors, fastino/GLiDE-27B@4d32743",
+          "https://huggingface.co/fastino/GLiDE-27B"
+        ],
+        "parameters_read": "2026-11-10",
+        "setup_of": "glide-27b",
+        "group": "decision",
+        "access": "GLiDE server (Fastino's release code), self-hosted",
+        "billing": "local",
+        "hardware": "1 × RTX PRO 6000 Blackwell (96 GB); BF16",
+        "english_where": "RTX PRO 6000",
+        "note": "Fastino's released GLiDE 27B (fastino/GLiDE-27B at 4d32743, 5 November 2026), a modified Qwen3.8-27B whose layers 24 to 47 run twice (recurrent depth, its decision_config.json), run on our hardware through the server it ships. The same repository's earlier checkpoint, kept at its tag glide-v1.2, is the Fastino GLiDE v1.2 row. This row: its English reading on one RTX PRO 6000 with nothing else on the card, 15 December 2026, the run the Overall Intelligence index scores (Ümit #31301); its other rows are the DGX Spark run and the 17 November RTX PRO 6000 run.",
+        "cost": {
+          "english": {
+            "usd": 0.00795712,
+            "per_1000": 0.014546837294332723,
+            "basis": "maker",
+            "billing": "local",
+            "tokens": {
+              "input_tokens": 198928,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 0
+            },
+            "requests": 547,
+            "price": {
+              "basis": "Fastino's list price for GLiDE",
+              "source": "https://docs.fastino.ai/pricing",
+              "date": "2026-12-15",
+              "change": null,
+              "applies_to": "maker",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 0.04,
+                "cached_input_tokens": 0.04,
+                "cache_write_input_tokens": 0.04,
+                "cache_write_1h_input_tokens": 0.04,
+                "output_tokens": 0.0
+              },
+              "text": "$0.04 input, output free per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 0.1651456420077011,
+            "p90_request_seconds": 0.21002022938337178,
+            "concurrency": 1,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 494,
+          "wrong": 53,
+          "invalid": 0,
+          "accuracy": 0.903107861060329
+        },
+        "decision_score": {
+          "score": 92.09287141414615,
+          "accuracy": 0.903107861060329,
+          "brier": 0.06125043277740621,
+          "n": 547,
+          "run": 1714
         }
       },
       {

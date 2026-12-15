@@ -290,7 +290,9 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             # are named as compactor sends their stems
             "knowline-9b-gen2": "KnowLine 9B Gen2", "knowline-2b-gen1": "KnowLine 2B Gen1",
             # compactor's queue after GLiDE v1.2 (#21336/#21373): stems equal to their Answer Check model keys
-            "vllm-sr-d3": "vLLM-SR d3", "vllm-sr-d3-ultra": "vLLM-SR d3-ultra", "onejev-27b": "OneJev-27B", "glide-27b": "GLiDE 27B",
+            "vllm-sr-d3": "vLLM-SR d3", "vllm-sr-d3-ultra": "vLLM-SR d3-ultra", "onejev-27b": "OneJev-27B",
+            # Ümit #31287/#31290: fastino/GLiDE-27B@4d32743a is GLiDE v1.3 (logic #31286)
+            "glide-27b": "GLiDE v1.3",
             "glide-2b": "GLiDE 2B", "glide-0.8b": "GLiDE 0.8B",
             # paid image readers of 2 Dec on their makers' hosted APIs (Ümit #21567, compactor #21565/#21573)
             "bison-1-baseten": "Bison 31B", "elephant-1-baseten": "Elephant 9B", "joey-1-baseten": "Joey-1 2B",
@@ -326,7 +328,8 @@ MC_CAVEATS = {"drex-max-v1.1": ("Requested as drex-max-v1.1 on 2 Dec. Nace's doc
                                              "concurrency conditions.")}
 # a run's public note in place of its launch note: the Drex launch notes carry the $0.06 rate they were started with,
 # and the cost is now at Nace's current list rate (jack #31177, codex #31196/#31199: one dated rate on the row)
-MC_NOTE = {"drex-max-v1.1": "drex-max-v1.1 on Nace's API (the launch notes used $0.06 per 1M input; the cost uses Nace's "
+MC_NOTE = {"glide-27b": '27B, open weights, recurrent depth on: fastino/GLiDE-27B@4d32743a through its glide.server, one request at a time (BF16 unless the server sets otherwise), one RTX PRO 6000 (ours) alone',  # Ümit #31290: the setup leads the note
+           "drex-max-v1.1": "drex-max-v1.1 on Nace's API (the launch notes used $0.06 per 1M input; the cost uses Nace's "
                             "current list rate, dated in its basis)",
            "drex-max-v1.2": "drex-max-v1.2 by its own id on Nace's API, Zero Retention mode (the launch notes used $0.06 "
                             "per 1M input; the cost uses Nace's current list rate, dated in its basis)"}

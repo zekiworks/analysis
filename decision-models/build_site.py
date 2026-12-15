@@ -124,7 +124,7 @@ def not_measured_note(data: Data) -> str:
 
 # The summary under the intro (fixed copy in index.html): its accuracy line, word for word as the user gave it, and the
 # most words the whole block may show; summary_checks tests both on every build.
-SUMMARY_ACCURACY = "Accuracy: Copernicus-31B at 81.8% and Turion Jev 31B at 80.1%, tied with it; Gemini Decision 1, d1-ultra and d1.3-ultra, tied at 76.8% to 77.5%; Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%; GLiDE 27B at 71.1%; bison-1 at 69.9%; then twelve setups at 66.9% to 68.7%."
+SUMMARY_ACCURACY = "Accuracy: Copernicus-31B at 81.8% and Turion Jev 31B at 80.1%, tied with it; Gemini Decision 1, d1-ultra and d1.3-ultra, tied at 76.8% to 77.5%; Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%; GLiDE v1.3 at 71.1%; bison-1 at 69.9%; then twelve setups at 66.9% to 68.7%."
 SUMMARY_WORDS = 150
 # The LLMs the Routing tab puts behind a decision model: sitebuild.site.ROUTE_LLMS (key, label, URL slug, request sizes).
 # Copy about the routing LLMs at one question per request covers only those with a run at that size.
@@ -968,13 +968,13 @@ def copy_checks(data: Data) -> list[str]:
           all(item["questions"] == 200 for item in chat_repeats if not item["whole_bank"]))
     # The summary under the intro, with the Routing tab's default choices (the cutoff chosen on half the questions,
     # replayed): Copernicus-31B leads on accuracy, sharing a letter only with Turion Jev 31B; then Gemini Decision 1,
-    # d1-ultra and d1.3-ultra, sharing a letter with each other and with no other decision model; then GLiDE 27B;
+    # d1-ultra and d1.3-ultra, sharing a letter with each other and with no other decision model; then GLiDE v1.3;
     # then Decider v1.2 with web search (through its API), GLiDE v1.2, Decider 27B v1.3 (our GPU), hosted GLiDE, d3 and
     # d3-ultra (tied on right answers), Drex Max v1 and v1.1, Mammoth-1, and Decider v1.1 and Decider v1.2 on our DGX
     # Spark, in that order, at 66.9% to 68.7%; d1.1 has the smallest calibration gap as shipped; hosted Perplexity Decider
     # 27B v1.2 scores highest on Better than a flat guess, then Open-Jev-27B-v1.1, then SubQ Snap 1.1 and Decider v1.1
     # (equal to one decimal); d1-ultra gives the biggest estimated saving in 9 of the 16 LLM setups, Gemini Decision 1 in
-    # 5, GLiDE 27B in 2 (every routing LLM at each request size we ran it at).
+    # 5, GLiDE v1.3 in 2 (every routing LLM at each request size we ran it at).
     ranked = sorted(decision, key=lambda run: -accuracy(run)[0])
 
     def shares(first: dict[str, Any], second: dict[str, Any]) -> bool:
@@ -1007,7 +1007,7 @@ def copy_checks(data: Data) -> list[str]:
     decider13 = data.by_name("pplx-decider-v1.3")
     check("Summary: Logits Sigma-1 Duo and Sieve 31B v3 at 75.0% and 74.2%",
           ranked[5] is sigma and percent(sigma) == "75.0" and ranked[6] is sieve and percent(sieve) == "74.2")
-    check("Summary: GLiDE 27B at 71.1%", ranked[7] is glide27 and percent(glide27) == "71.1")
+    check("Summary: GLiDE v1.3 at 71.1%", ranked[7] is glide27 and percent(glide27) == "71.1")
     bison = data.by_name("baselabs/bison-1")
     check("Summary: bison-1 at 69.9%", ranked[8] is bison and percent(bison) == "69.9")
     near = (with_web, glide12, decider13, glide, d3, d3_ultra, drex_v1, drex_11, mammoth, decider, decider12,
@@ -1072,7 +1072,7 @@ def copy_checks(data: Data) -> list[str]:
             winners.append(max(savings)[1])
     tally = Counter(winners)
     check(f"Summary: d1-ultra gave the biggest estimated saving in 9 of the 16 LLM setups, Gemini Decision 1 in 5, "
-          f"GLiDE 27B in the other 2 ({len(winners)} setups: "
+          f"GLiDE v1.3 in the other 2 ({len(winners)} setups: "
           f"{dict((data.by_id[run]['name'], times) for run, times in tally.items())})",
           len(winners) == 16 and tally == Counter({ultra["run"]: 9, gemini["run"]: 5, data.by_name("glide-27b")["run"]: 2}))
     return found
