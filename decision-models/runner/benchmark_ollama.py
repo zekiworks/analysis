@@ -226,6 +226,12 @@ SYSTEM_ONE = {
     "meragpt": SystemOneService(
         "meraGPT", "https://meragpt.com", key_vars=("MERAGPT_API_KEY",), key_required=True, request_id_header="x-request-id"
     ),
+    # Sciforium's Solon decision models (Sciforium/Solon-1.0, Sciforium/Solon-1.0-Flash) through its System One endpoint
+    # (api.sciforium.com/v1/systemone; sciforium.ai/models/solon-1-0, read 12 December 2026), which takes the same request
+    # at the default path and returns the same answers. Text input only. Prepaid credits; 60 requests per minute per key.
+    "sciforium": SystemOneService(
+        "Sciforium", "https://api.sciforium.com", key_vars=("SCIFORIUM_API_KEY",), key_required=True
+    ),
     # OpenRouter's System One route (openrouter.ai/api/v1/systemone) for the decision models it lists, which takes the
     # same request and returns the same answers. A request names the model with its vendor prefix
     # (microsoft/microsoft-decision-1, inception/mercury-decide, google/gemini-decision-1): a bare name is read as
@@ -426,6 +432,11 @@ PRICES: dict[tuple[str, str], Price] = {
     ("glide", "glide-v1.2"): Price(
         "Fastino's list price for the same model", "https://docs.fastino.ai/pricing", "2026-10-22", 0.04, applies_to="maker"
     ),
+    # GLiDE v1.3 (fastino/GLiDE-27B@4d32743a, recurrent depth on) on one RTX PRO 6000 with nothing else on the card, its
+    # English reading as v1.3's index run (Ümit #31301: at Fastino's list rate, like v1.2; input only, output free)
+    ("glide", "glide-27b-rtx-clean"): Price(
+        "Fastino's list price for GLiDE", "https://docs.fastino.ai/pricing", "2026-12-15", 0.04, applies_to="maker"
+    ),
     # Output tokens are free; cached input costs the same as input.
     ("celeris", "celeris-1-decision"): Price(
         "Celeris's decision model price", "https://docs.celeris.ai/pricing", "2026-10-10", 0.04
@@ -449,6 +460,9 @@ PRICES: dict[tuple[str, str], Price] = {
     # SubQ Snap 1.2, which SubQ's API has served since 11 November 2026 (for the old names too; its release notes); its list
     # price as logic read it on docs.subq.ai/using-the-api/models on 18 November 2026 (logic #11849): input only, output free.
     ("subq", "subq-snap-1.2"): Price("SubQ's list price", "https://docs.subq.ai/using-the-api/models/", "2026-11-18", 0.04),
+    ("subq", "subq-snap-1.3"): Price(
+        "SubQ's text Decisions API list price", "https://docs.subq.ai/using-the-api/release-notes/", "2026-12-04", 0.04
+    ),
     # Nothing is generated, so output is never billed (meragpt.com/docs/models).
     ("meragpt", "decider-1"): Price("meraGPT's Decider 1 price", "https://meragpt.com/docs/models", "2026-10-19", 0.04),
     # Nace.AI's Drex Max (nace.ai/drex, read 30 October 2026): $0.06 per 1M input tokens list, and $0.03 during the launch
@@ -464,10 +478,16 @@ PRICES: dict[tuple[str, str], Price] = {
         "https://nace.ai/drex", "2026-10-30", 0.06,
     ),
     # drex-max-v1.2: what Nace serves since retiring drex-max-v1.1 on 25 Nov (every reply names it, zeki #21435); asked
-    # by its own id from 2 Dec (Ümit #22094). Nace lists no separate rate, so the drex-max family's $0.06 applies.
+    # by its own id from 2 Dec (Ümit #22094). Nace's pricing page now lists it at $0.04 per 1M input tokens, the same as
+    # drex-max-v2 (read 14 Dec 2026; Ümit #31170); until then we used the drex-max family's $0.06 from nace.ai/drex (read
+    # 2 Dec).
     ("nace", "drex-max-v1.2"): Price(
-        "Nace.AI's list price for its Drex Max models (no separate rate listed for v1.2)",
-        "https://nace.ai/drex", "2026-12-02", 0.06,
+        "Nace.AI's list price", "https://console.nace.ai/docs/drex/reference/pricing", "2026-12-14", 0.04,
+    ),
+    # drex-max-v2: Nace's Drex Max v2 (released 11 December 2026; drex-latest points to it), asked by its own id
+    # (Ümit #30563). console.nace.ai/docs/drex/reference/pricing lists $0.04 per 1M input tokens, output not billed.
+    ("nace", "drex-max-v2"): Price(
+        "Nace.AI's list price", "https://console.nace.ai/docs/drex/reference/pricing", "2026-12-13", 0.04,
     ),
     # Nace.AI's Drex 2.0 (drex-v2.0, released 6 October 2026; console.nace.ai/docs/drex/reference/models and pricing,
     # read 30 October 2026): $0.06 per 1M input tokens, output not billed; text only (images need Drex Max).
@@ -496,6 +516,18 @@ PRICES: dict[tuple[str, str], Price] = {
     # Liquid bills input tokens only.
     ("liquid", "d1.3-ultra"): Price("Artificial Analysis's listed d1.3-ultra price (Liquid's own pricing page does not list it yet)",
                                     "https://artificialanalysis.ai/decision-models/d1-3-ultra", "2026-11-30", 0.042),
+    # d1.3, released 12 December 2026 on the Liquid API (Ümit #29272/#29291): Liquid's model table lists $0.02 per
+    # million input tokens, input tokens only billed, 65,536 input tokens per question (docs updated 11 Dec 2026).
+    ("liquid", "d1.3"): Price("Liquid AI's d1.3 price", "https://docs.liquid.ai/lfm/models/d1#models", "2026-12-12", 0.02),
+    # Solon 1.0 (Ümit #29344-#29348): Sciforium's own pages list no price yet; Artificial Analysis lists $0.021 per
+    # million input tokens (its Decision Index post, 12 December 2026). The probe's billed cost checks it before a run.
+    # Sciforium names a model by its deployment: "/deployments/serverless/<model>" (its API refuses the bare ID).
+    ("sciforium", "/deployments/serverless/Sciforium/Solon-1.0"): Price(
+        "Artificial Analysis's listed Solon 1.0 price (Sciforium's pages do not list it yet)",
+        "https://x.com/ArtificialAnlys/status/2131582854975160639",
+        "2026-12-12",
+        0.021,
+    ),
     # Microsoft-Decision-1 and Inception's Mercury Decide (its paid listing, not inception/mercury-decide:free) via
     # OpenRouter: input tokens only; the one output token each answer reports is not charged.
     ("openrouter", "microsoft/microsoft-decision-1"): Price(
@@ -629,6 +661,14 @@ PRICES: dict[tuple[str, str], Price] = {
         "OpenRouter's price for DeepSeek's own endpoint", "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017", "2026-10-28",
         0.15, 0.60, cached_input=0.003,
     ),
+    # DeepSeek-V4.1-Flash 1214 (Ümit #30980, Can's spend clearance via #31004): its one OpenRouter endpoint is DeepSeek's
+    # own (models API, read 14 December 2026). The rate doubles on weekdays 01:00-04:00 and 06:00-10:00 UTC; our runs are
+    # sent outside those hours, and the spend ledger settles each request at OpenRouter's reported usage.cost.
+    ("openrouter-chat", "deepseek/deepseek-v4.1-flash-1214"): Price(
+        "OpenRouter's price for DeepSeek's own endpoint", "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214", "2026-12-14",
+        0.15, 0.60, cached_input=0.003,
+        change="doubles (0.30 / 1.20 / 0.006) on weekdays 01:00-04:00 and 06:00-10:00 UTC",
+    ),
     # MiniMax-M3.1-Flash at OpenRouter's price for MiniMax's own endpoint (minimax; its endpoints API, read 8 November
     # 2026): its regular rate; the endpoint lists half of it (0.075 input, 0.30 output, 0.0075 cached input) from 15:00
     # to 01:00 UTC.
@@ -681,6 +721,13 @@ PRICES: dict[tuple[str, str], Price] = {
     ("openrouter-chat", "meta/muse-ember"): Price(
         "OpenRouter's price for Meta's own endpoint", "https://openrouter.ai/meta/muse-ember", "2026-11-10",
         0.10, 0.50, cached_input=0.004,
+    ),
+    # Muse Ember 1.1's free variant, $0 in and out through Meta's free period, which ends 16 December 2026 08:59 Zurich
+    # (Ümit #28293/#28330; Codex #28301). At this price every request's worst case is $0, so a reply that reports any
+    # cost halts the run's spending ledger before the next request is sent (SpendGuard.settle).
+    ("openrouter-chat", "meta/muse-ember-1.1:free"): Price(
+        "OpenRouter's free variant: $0 input and output", "https://openrouter.ai/meta/muse-ember-1.1:free", "2026-12-09",
+        0.0, 0.0,
     ),
     # Ümit's small-model set (#23489): OpenRouter's price for the endpoint each run pins (its endpoints API, read 4
     # December 2026). None is served by its maker there; Ling-3.2-air has only Featherless (fp8), the other two
@@ -1293,6 +1340,14 @@ ENGLISH_DONT_KNOW_REWORDED_PROMPTS = {
 ENGLISH_DONT_KNOW_REWORDED_PROMPT_VERSION = hashlib.sha256(
     json.dumps(ENGLISH_DONT_KNOW_REWORDED_PROMPTS, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 ).hexdigest()[:12]
+# English instructions that name no question language (--neutral-instructions; Ümit #28080, logic #27970): for questions
+# in another language asked under English instructions (the French and German exam questions), where "this English
+# multiple-choice question" would be wrong. Everything else as the English reading prompts; its own prompt version.
+ENGLISH_NEUTRAL_INSTRUCTIONS = JEV_INSTRUCTIONS.replace("Turkish ", "")
+ENGLISH_NEUTRAL_PROMPTS = {**ENGLISH_PROMPTS, "system_one_instructions": ENGLISH_NEUTRAL_INSTRUCTIONS}
+ENGLISH_NEUTRAL_PROMPT_VERSION = hashlib.sha256(
+    json.dumps(ENGLISH_NEUTRAL_PROMPTS, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+).hexdigest()[:12]
 
 
 @dataclass(frozen=True)
@@ -1381,7 +1436,7 @@ ENGLISH_DONT_KNOW_CHAT_PROMPT_VERSION = hashlib.sha256(
 # the instruction, a blank line and the question as the other runs in its language show it (question.prompt), with no
 # system prompt and no answer schema. The instructions are word for word those of logic's run_eval.py, so a small model
 # sees one instruction on both sites; {letters} lists the question's own letters, the last after the word in
-# "last_letter_word". The reply's last ANSWER or CEVAP line gives the letter (PLAIN_ANSWER). PLAIN_PROMPT_VERSIONS
+# "last_letter_word". The reply's last valid answer marker gives the letter (plain_answer). PLAIN_PROMPT_VERSIONS
 # identify each variant, computed as PROMPT_VERSION is.
 PLAIN_ENGLISH_INSTRUCTION = (
     "Solve the following multiple-choice question. On the last line of your reply write only 'ANSWER: X' (X = {letters})."
@@ -1409,6 +1464,17 @@ PLAIN_PROMPT_VERSIONS = {
     for variant, prompts in PLAIN_PROMPTS.items()
 }
 PLAIN_ANSWER = re.compile(r"(?:ANSWER|CEVAP)\s*[:：]\s*\**\s*\(?([A-F])\b", re.IGNORECASE)
+# A final answer may also be written \boxed{X} (Ümit #27917/#27921; Zeki's Method #27922), e.g. \boxed{B}, \boxed{(B)},
+# \boxed{\text{B}}; only a box holding the letter alone counts, so \boxed{B. 6} is not an answer.
+BOXED_ANSWER = re.compile(r"\\boxed\s*\{\s*(?:\\text(?:bf)?\s*\{\s*)?\(?([A-F])\)?\s*\}", re.IGNORECASE)
+# A reply with no valid marker whose last non-empty line is one option letter alone counts too (Ümit #29427, 12 December
+# 2026), e.g. "F", "**F**", "(F)", "F."; a line holding anything else (a word, an option's text, two letters) is not an
+# answer. Upper case only, so a stray "a" is never read as option A.
+BARE_LETTER_LINE = re.compile(r"^[\s*_`(\[]*([A-F])[\s*_`)\].]*$")
+# The answer reader's version: the hash of its three patterns and its rule, stored with every re-read answer.
+PLAIN_READER_VERSION = hashlib.sha256(json.dumps(
+    [PLAIN_ANSWER.pattern, BOXED_ANSWER.pattern, BARE_LETTER_LINE.pattern,
+     "last valid marker; else a bare letter alone on the last non-empty line; a cut-off reply has none"]).encode()).hexdigest()[:12]
 
 
 def plain_variant(english: bool, dont_know: bool) -> str:
@@ -1428,10 +1494,11 @@ def chat_prompts(english: bool, dont_know: bool) -> ChatPrompts:
     return DONT_KNOW_CHAT if dont_know else TURKISH_CHAT
 
 
-def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_word: str | None) -> str:
+def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_word: str | None,
+                       neutral: bool = False) -> str:
     """The prompt version a run records: of the plain answer line (vllm-plain), the decision models' prompts (System One
     providers and vllm-yes-no) or the chat models', in English (--english) or Turkish, with or without "I don't know"
-    (and its option word)."""
+    (and its option word); a decision run's English instructions naming no language (`neutral`) have their own."""
     if provider == "vllm-plain":
         return PLAIN_PROMPT_VERSIONS[plain_variant(english, dont_know)]
     decision = provider in DECISION_PROVIDERS
@@ -1440,6 +1507,8 @@ def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_
             return ENGLISH_DONT_KNOW_REWORDED_PROMPT_VERSION
         if dont_know:
             return ENGLISH_DONT_KNOW_PROMPT_VERSION if decision else ENGLISH_DONT_KNOW_CHAT_PROMPT_VERSION
+        if neutral:
+            return ENGLISH_NEUTRAL_PROMPT_VERSION
         return ENGLISH_PROMPT_VERSION if decision else ENGLISH_CHAT_PROMPT_VERSION
     if dont_know_word == "english":
         return DONT_KNOW_WORD_PROMPT_VERSION
@@ -1468,7 +1537,10 @@ ANTIGRAVITY_THINKING = ("low", "medium", "high")
 ANTIGRAVITY_MAX_OUTPUT_TOKENS = 65536
 # OpenRouter's chat completions, each run pinned to one provider endpoint (--openrouter-order) without fallbacks.
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
-OPENROUTER_EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
+# "default" sends no reasoning_effort: the model's API default (Ümit #28330: Muse Ember 1.1 at its default effort).
+OPENROUTER_EFFORTS = ("default", "none", "minimal", "low", "medium", "high", "xhigh", "max")
+# OpenRouter's error code word when an account has used its free-model requests for the UTC day.
+FREE_DAILY_LIMIT = "free-models-per-day"
 # The output cap of an OpenRouter chat request (--openrouter-max-tokens), reasoning included: 32,768 unless a run asks
 # for more, as MiMo V2.6 Flash's do (its Turkish smoke batch spent all 32,768 on reasoning, run 835).
 OPENROUTER_MAX_TOKENS = 32768
@@ -1491,6 +1563,17 @@ SUBQ_CHAT_MAX_TOKENS = 32768
 # charged and the ledger is halted, so nothing more is sent from that share (a corrected price needs a new ledger whose
 # cap is what is left of the share). Stored answers are never asked again, so a resumed run or the retained answers of
 # a first (calibration) run count once, in the ledger.
+# Text Decisions APIs that report no usage.cost but their billed input total, under these maker-specific fields: a
+# request is settled at that count times the list price, not at its whole worst case (the 26719 runner, Zeki-reviewed;
+# ported for Ümit #28080's capped English reruns).
+DECISION_INPUT_USAGE = {
+    "gemini-decisions": "total_input_tokens",
+    "jev": "input_tokens",
+    "liquid": "input_tokens",
+    "nace": "input_tokens",
+    "sciforium": "input_tokens",
+    "subq": "input_tokens",
+}
 SPEND_INPUT_MARGIN = 1024
 
 
@@ -1501,6 +1584,11 @@ class UncertainRetry(RuntimeError):
 
 class SpendCapReached(RuntimeError):
     """A request was not sent: its worst case would take spending past the cap, or the ledger is halted."""
+
+
+class FreeDailyLimitReached(SpendCapReached):
+    """OpenRouter refused a :free model's request: the account's free requests for the UTC day are used up. Not retried;
+    the run stops as at its spending cap (in-flight replies stored, resumable) and is resumed after 00:00 UTC."""
 
 
 def money(value: Any) -> float | None:
@@ -1516,7 +1604,7 @@ class SpendGuard:
     file lock (processes) and a mutex (threads), each line flushed to disk before the request is sent. Every line read
     back is checked: a cut line (a crash while writing) is left behind on its own line and never joined to the next."""
 
-    def __init__(self, ledger: Path, cap_usd: float, price: Price) -> None:
+    def __init__(self, ledger: Path, cap_usd: float, price: Price, *, decision_input: str | None = None) -> None:
         if money(cap_usd) is None or cap_usd <= 0:
             raise ValueError(f"a spending cap must be a finite amount above 0, not {cap_usd!r}")
         for name, rate in price.rates().items():
@@ -1525,8 +1613,12 @@ class SpendGuard:
         if money(price.per_request) is None:
             raise ValueError(f"the price's per-request charge must be a finite amount of at least 0")
         self.ledger, self.cap, self.price = ledger, float(cap_usd), price
+        if decision_input is not None and (price.output or price.applies_to != "billed"):
+            raise ValueError("billed decision input accounting requires an input-only billed price")
+        self.decision_input = decision_input
         self._mutex = threading.Lock()
         self._tag = threading.local()
+        self._reset()
         with self._locked() as lines:
             caps = [line["usd"] for line in lines if line.get("t") == "cap"]
             if caps and not (money(caps[0]) is not None and math.isclose(caps[0], self.cap, rel_tol=0, abs_tol=1e-9)):
@@ -1537,7 +1629,8 @@ class SpendGuard:
 
     def bound(self, request_bytes: int, max_tokens: int) -> float:
         """A request's worst-case cost in USD (see SPEND_INPUT_MARGIN)."""
-        bound = ((request_bytes + SPEND_INPUT_MARGIN) * self.price.input + max_tokens * self.price.output) / 1_000_000 \
+        input_bound = request_bytes + SPEND_INPUT_MARGIN + self.price.extra_input_per_request
+        bound = (input_bound * self.price.input + max_tokens * self.price.output) / 1_000_000 \
             + self.price.per_request
         if money(bound) is None:
             raise ValueError(f"a request's worst case must be a finite amount of at least 0, not {bound!r}")
@@ -1577,11 +1670,13 @@ class SpendGuard:
     def reserve(self, request_bytes: int, max_tokens: int) -> tuple[str, float]:
         """Reserve a request's worst case, or raise SpendCapReached without sending it."""
         bound = self.bound(request_bytes, max_tokens)
-        with self._locked() as lines:
-            stop = self.halted(lines)
+        with self._locked():
+            stop = self._stop
             if stop is not None:
                 raise SpendCapReached(f"{self.ledger} is halted ({stop}); nothing more is sent from this share")
-            exposure = self.exposure(lines)
+            if self._invalid is not None:
+                raise ValueError(self._invalid)
+            exposure = self._total
             if exposure + bound > self.cap:
                 raise SpendCapReached(f"spending cap ${self.cap:.2f} reached ({self.ledger}): ${exposure:.4f} spent or in "
                                       f"flight, the next request's worst case ${bound:.4f}; nothing more is sent")
@@ -1593,31 +1688,36 @@ class SpendGuard:
         return ticket, bound
 
     def settle(self, ticket: tuple[str, float], result: Any) -> None:
-        """Settle a reservation at the reply's reported usage.cost when it is a finite amount of at least 0, else (no
-        reply, no or invalid cost) at its whole worst case. A cost above the worst case is kept, and that settlement halts
-        the ledger (halted)."""
+        """Settle a reservation at the reply's reported usage.cost when it is a finite amount of at least 0; else, for a
+        text Decisions API in DECISION_INPUT_USAGE, at its reported billed input count times the price; else (no reply,
+        no or invalid usage) at its whole worst case. A charge above the worst case is kept, and that settlement halts the
+        ledger (halted)."""
         ticket_id, bound = ticket
         usage = result.get("usage") if isinstance(result, dict) else None
         raw = usage.get("cost") if isinstance(usage, dict) else None
         reported = money(raw)
-        charged = bound if reported is None else reported
+        tokens = usage.get(self.decision_input) if self.decision_input and isinstance(usage, dict) and raw is None else None
+        billed_input = tokens if type(tokens) is int and tokens > 0 else None
+        charged = reported
+        if charged is None and billed_input is not None:
+            charged = self.price.cost({"input_tokens": billed_input}, requests=1)
+        if charged is None:
+            charged = bound
         with self._locked():
             self._append({"t": "settle", "id": ticket_id, "charged": charged,
                           "reported": reported if reported is not None else (None if raw is None else repr(raw)),
-                          "at": time.time()})
-        if reported is not None and reported > bound:
-            print(f"error: a request cost ${reported:.6f}, above its worst case ${bound:.6f}: the price is wrong; "
+                          "billed_input_tokens": billed_input, "at": time.time()})
+        if charged > bound:
+            print(f"error: a request cost ${charged:.6f}, above its worst case ${bound:.6f}: the price is wrong; "
                   "this ledger sends nothing more", file=sys.stderr)
 
     def empty_state(self, key: str) -> tuple[Any | None, bool, Any | None]:
         """A request's first, empty reply held for its once-more ask (hold_empty); whether a reservation for that ask is
         on disk (so it may have gone out); and that ask's reply once it came back (empty_done), kept so that a request
         resumed before its answers were stored replays it rather than asking again (Zeki #9996, #10033, #10111 R4)."""
-        with self._locked() as lines:
+        with self._locked():
             held, asked, second = None, False, None
-            for line in lines:
-                if line.get("key") != key and line.get("empty_key") != key:
-                    continue
+            for line in self._by_key.get(key, ()):
                 kind = line.get("t")
                 if kind == "empty_first":
                     held, asked, second = line.get("reply"), False, None
@@ -1697,14 +1797,61 @@ class SpendGuard:
             handle.flush()
             os.fsync(handle.fileno())
 
+    def _reset(self) -> None:
+        """Forget what has been read of the ledger (a new process, or the file replaced): the next read starts over."""
+        self._lines: list[dict[str, Any]] = []
+        self._pos, self._file = 0, None
+        self._bounds: dict[str, float | None] = {}
+        self._reserves: dict[str, int] = {}
+        self._settled: dict[str, float] = {}
+        self._by_key: dict[str, list[dict[str, Any]]] = {}
+        self._total, self._stop, self._invalid = 0.0, None, None
+
+    def _take(self, line: dict[str, Any]) -> None:
+        """Add one ledger line to what has been read: the same exposure and halt as exposure() and halted() over every
+        line, kept as running totals, and each empty-reply key's lines in order (empty_state)."""
+        self._lines.append(line)
+        kind, ticket = line.get("t"), line.get("id")
+        if kind == "reserve":
+            bound = money(line.get("bound"))
+            self._bounds[ticket] = bound
+            self._reserves[ticket] = self._reserves.get(ticket, 0) + 1
+            if bound is None:
+                self._invalid = f"a reservation in the ledger has no valid worst case: {line!r}"
+            else:
+                self._total += self._settled.get(ticket, bound)
+        elif kind == "settle":
+            charged = money(line.get("charged"))
+            if charged is not None:
+                old = self._settled.get(ticket)
+                new = max(old if old is not None else 0.0, float(charged))
+                bound = self._bounds.get(ticket)
+                if ticket in self._reserves and bound is not None:
+                    self._total += self._reserves[ticket] * (new - (old if old is not None else bound))
+                self._settled[ticket] = new
+                if bound is not None and charged > bound and self._stop is None:
+                    self._stop = (f"a request cost ${charged:.6f}, above its worst case ${bound:.6f}: the price is wrong; a "
+                                  "corrected price needs a new ledger with the share's remaining cap")
+        for key in {line.get("key"), line.get("empty_key")} - {None}:
+            self._by_key.setdefault(key, []).append(line)
+
     @contextlib.contextmanager
     def _locked(self):
+        """The ledger's lines under its exclusive lock. Only what other writers appended since the last read is read and
+        parsed (the whole file once per process, or again if the file was replaced), so a request costs the same at the
+        ledger's millionth line as at its first; exposure and halt are kept as running totals (_take)."""
         with self._mutex, open(self.ledger.with_name(self.ledger.name + ".lock"), "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             try:
-                lines = []
                 if self.ledger.exists():
-                    data = self.ledger.read_bytes()
+                    stat = self.ledger.stat()
+                    if self._file != (stat.st_dev, stat.st_ino) or stat.st_size < self._pos:
+                        self._reset()
+                        self._file = (stat.st_dev, stat.st_ino)
+                    with self.ledger.open("rb") as handle:
+                        handle.seek(self._pos)
+                        data = handle.read()
+                    self._pos += len(data)
                     if data and not data.endswith(b"\n"):
                         # a line cut by a crash: end it here, so that it stays unreadable on its own line and the
                         # next record is never joined to it (Zeki #9996 R2)
@@ -1712,6 +1859,7 @@ class SpendGuard:
                             handle.write(b"\n")
                             handle.flush()
                             os.fsync(handle.fileno())
+                        self._pos += 1
                     for raw in data.decode("utf-8", errors="replace").splitlines():
                         try:
                             line = json.loads(raw, parse_constant=lambda name: None)
@@ -1720,8 +1868,8 @@ class SpendGuard:
                             # was never followed by its request (requests are sent only after the line is on disk)
                             continue
                         if isinstance(line, dict):
-                            lines.append(line)
-                yield lines
+                            self._take(line)
+                yield self._lines
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
@@ -1883,6 +2031,13 @@ def parse_args() -> argparse.Namespace:
         choices=("web_grounding",),
         help="With --provider perplexity: the Decisions API request's `mode`; web_grounding runs a Perplexity web search "
         "for each question and adds its results to the state as evidence (default: none, the state alone)",
+    )
+    parser.add_argument(
+        "--neutral-instructions",
+        action="store_true",
+        help="with --english on a decision provider: instructions that name no question language ('this multiple-choice "
+        "question'), for questions in another language asked under English instructions (French, German); its own prompt "
+        "version and run",
     )
     parser.add_argument(
         "--vllm-url",
@@ -2054,6 +2209,15 @@ def parse_args() -> argparse.Namespace:
         "run it cannot re-ask",
     )
     parser.add_argument(
+        "--reread",
+        type=int,
+        nargs="+",
+        metavar="RUN",
+        help="re-read every stored reply of finished vllm-plain runs RUN... in --database under the current answer rule "
+        "(plain_answer: the last valid marker counts, a cut-off reply has no answer); change only the answers it reads "
+        "differently, keep the old ones in the record under \"reread\", print the counts per run and exit; nothing is asked",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="with --rescue: ask and write nothing; print what it would read and re-ask",
@@ -2150,12 +2314,20 @@ def parse_args() -> argparse.Namespace:
     )
     args = parser.parse_args()
     if (args.model is None and not args.refresh_report and args.export_answers is None and args.check_probabilities is None
-            and args.rescue is None):
+            and args.rescue is None and args.reread is None):
         parser.error("the model argument is required")
-    if args.dry_run and args.rescue is None:
-        parser.error("--dry-run needs --rescue")
+    if args.dry_run and args.rescue is None and args.reread is None:
+        parser.error("--dry-run needs --rescue or --reread")
     if args.again and args.rescue is None:
         parser.error("--again needs --rescue")
+    asks = (args.model is not None and not args.refresh_report and args.export_answers is None
+            and args.check_probabilities is None and args.rescue is None and args.reread is None)
+    if asks and args.english is None:
+        # Every run asks in English (Ümit, 9 December 2026): without an --english file the runner would send its Turkish
+        # instructions ('Seçenekler:', 'CEVAP: X'), which English-native banks were asked with by mistake until then.
+        # Each English-native bank has a companion --english file and --questions list (logic's english_companions.py).
+        parser.error("every run asks in English: give --english and --questions (for an English-native bank, its English "
+                     "companion files); the Turkish instructions are no longer used")
     for name in ("limit", "sample", "num_ctx"):
         value = getattr(args, name)
         if value is not None and value < 1:
@@ -2200,6 +2372,8 @@ def parse_args() -> argparse.Namespace:
         parser.error(f"--provider {args.provider} sends one question per request; use --batch-size 1")
     if args.dont_know and args.provider == "vllm-yes-no":
         parser.error("--dont-know is not supported by --provider vllm-yes-no")
+    if args.neutral_instructions and (args.english is None or args.provider not in SYSTEM_ONE_PROVIDERS or args.dont_know):
+        parser.error("--neutral-instructions needs --english, a System One provider and no --dont-know")
     if args.request_params is not None:
         if args.provider != "vllm-plain":
             parser.error("--request-params is only supported by --provider vllm-plain")
@@ -2213,8 +2387,8 @@ def parse_args() -> argparse.Namespace:
         if unknown:
             parser.error(f"--request-params: {', '.join(unknown)} not allowed (allowed: {', '.join(PLAIN_REQUEST_PARAMS)})")
         args.request_params = params
-    elif (args.provider == "vllm-plain" and args.rescue is None and not args.refresh_report and args.export_answers is None
-          and args.check_probabilities is None):
+    elif (args.provider == "vllm-plain" and args.rescue is None and args.reread is None and not args.refresh_report
+          and args.export_answers is None and args.check_probabilities is None):
         parser.error("--provider vllm-plain needs --request-params")
     if args.provider == "vllm-plain" and args.seed is not None:
         parser.error("--provider vllm-plain sends only --request-params: set seed there, not with --seed")
@@ -2759,21 +2933,53 @@ def current_bank(dataset: str, search_dir: str) -> tuple[str, dict[int, dict[str
             continue
         bank = sqlite3.connect(f"file:{candidate}?mode=ro", uri=True)
         try:
-            statuses = bank.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='question_status'").fetchone()
-            query = (
-                "SELECT q.id, q.printed_number, q.passage_id, q.answer, s.status FROM questions q "
-                "LEFT JOIN question_status s ON s.question_id = q.id"
-                if statuses
-                else "SELECT id, printed_number, passage_id, answer, NULL FROM questions"
-            )
+            old_layout = bank.execute("SELECT 1 FROM pragma_table_info('questions') WHERE name = 'id'").fetchone()
+            if old_layout:
+                statuses = bank.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='question_status'"
+                ).fetchone()
+                query = (
+                    "SELECT q.id, q.printed_number, q.passage_id, q.answer, s.status FROM questions q "
+                    "LEFT JOIN question_status s ON s.question_id = q.id"
+                    if statuses
+                    else "SELECT id, printed_number, passage_id, answer, NULL FROM questions"
+                )
+                rows = list(bank.execute(query))
+            else:  # a newer bank: the benchmark_questions view, without passage IDs and maybe without statuses
+                status = (
+                    "status"
+                    if bank.execute("SELECT 1 FROM pragma_table_info('benchmark_questions') WHERE name = 'status'").fetchone()
+                    else "NULL"
+                )
+                rows = [
+                    (question, number, bank_passage(number, passage), key, state if state in REVIEW_STATUSES else None)
+                    for question, number, passage, key, state in bank.execute(
+                        f"SELECT question_id, question_number, passage_text, answer, {status} FROM benchmark_questions"
+                    )
+                ]
             questions = {
                 int(question): {"number": number, "passage": passage, "key": key, "status": status}
-                for question, number, passage, key, status in bank.execute(query)
+                for question, number, passage, key, status in rows
             }
         finally:
             bank.close()
         return file_sha256(candidate), questions
     return None
+
+
+# The review statuses the report acts on (regrade, answer_groups); a newer bank's own `status` column otherwise holds
+# its extraction state ('ok'), which is not a review.
+REVIEW_STATUSES = ("excluded", "suspect")
+
+
+def bank_passage(number: str | None, text: str | None) -> str | None:
+    """A newer bank's passage cluster (logic #27874/#27876): a short hash of the passage text when there is one, else
+    the original question a rewrite came from ('lm-aker-test-12-1-step2' -> 'lm-aker-test-12-1'), so that the step
+    versions of one original resample together when banks are pooled; None (the question itself) without either."""
+    if text and text.strip():
+        return "text " + hashlib.sha256(text.encode()).hexdigest()[:12]
+    original = re.sub(r"-step\d+$", "", number or "")
+    return f"original {original}" if number and original != number else None
 
 
 def passage_clusters(dataset: str, search_dir: str) -> dict[int, str]:
@@ -3114,6 +3320,7 @@ def start_run(
     rerun: str | None = None,
     perplexity_mode: str | None = None,
     request_params: str | None = None,
+    neutral: bool = False,
 ) -> RunIdentity:
     """Create or resume the run of these settings. `seed` is None only for a vllm-plain run that sends none;
     `request_params` is a vllm-plain run's --request-params as sorted compact JSON (plain_params_text)."""
@@ -3158,6 +3365,9 @@ def start_run(
     if perplexity_mode is not None:
         # A grounded run never resumes one answered from the state alone, nor the other way round.
         identity_config["perplexity_mode"] = perplexity_mode
+    if neutral:
+        # English instructions naming no question language: another prompt, another run.
+        identity_config["neutral_instructions"] = True
     if request_params is not None:
         # vllm-plain: other request settings are another run.
         identity_config["request_params"] = request_params
@@ -3168,7 +3378,7 @@ def start_run(
     )
     run_key = hashlib.sha256(identity.encode()).hexdigest()
     now = utc_now()
-    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word)
+    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word, neutral)
     existing = connection.execute("SELECT prompt_version FROM runs WHERE run_key=?", (run_key,)).fetchone()
     if existing is not None and not restart and existing["prompt_version"] not in (None, prompt_version):
         raise ValueError(
@@ -4499,7 +4709,7 @@ def ask_openrouter_chat(
         ],
         "temperature": 1.0,
         "max_tokens": max_tokens,
-        "reasoning_effort": effort,
+        **({} if effort == "default" else {"reasoning_effort": effort}),
     }
     if json_object:
         payload["response_format"] = {"type": "json_object"}
@@ -4680,10 +4890,16 @@ def post_json(
                 write_verbose(verbose_log, f"RAW RESPONSE HTTP {response.status}", raw_response)
             break
         except HTTPError as exc:
-            if ticket is not None:
-                guard.settle(ticket, None)
             detail = exc.read().decode("utf-8", errors="replace")
+            if ticket is not None:
+                # Nace.AI bills only successful requests (console.nace.ai/docs/drex/reference/pricing: errors are not
+                # billed); its rate-limit refusal settles at nothing, not at the request's worst case (Ümit #30563 run:
+                # 2,659 refusals had taken $0.27 of a $0.50 cap that real billing had $0.23 of).
+                unbilled = exc.code == 429 and service == "Nace.AI" and "rate_limit_error" in detail
+                guard.settle(ticket, {"usage": {"cost": 0}} if unbilled else None)
             write_verbose(verbose_log, f"RAW RESPONSE HTTP {exc.code}", detail)
+            if exc.code == 429 and FREE_DAILY_LIMIT in detail:
+                raise FreeDailyLimitReached(f"{service}: the free-model daily limit is used up: {detail}") from exc
             if exc.code not in JEV_RETRY_STATUSES or attempt == JEV_MAX_RETRIES:
                 raise RuntimeError(f"{service} returned HTTP {exc.code}: {detail}") from exc
             failure, delay = f"HTTP {exc.code}", jev_retry_delay(exc.headers, attempt)
@@ -4972,10 +5188,15 @@ def ask_jev(
     images: tuple[Path, ...] = (),
     instructions: str = JEV_INSTRUCTIONS,
     mode: str | None = None,
+    *,
+    guard: SpendGuard | None = None,
 ) -> tuple[str | None, str]:
     """Ask one System One `choice` question; requests carry no key when `api_key` is None. `images` go with the
     question's text (see add_images); without them the request is text only. `mode` is the request's `mode` field
-    (Perplexity's "web_grounding"); without it the request has none."""
+    (Perplexity's "web_grounding"); without it the request has none. Under a spending cap (`guard`) each request is
+    reserved before it is sent and settled after (post_json); a capped request is text only, with unbilled output."""
+    if guard is not None and (images or guard.price.output):
+        raise ValueError("a capped decision request must be text only, with unbilled output")
     labels = [option.label for option in question.options]
     # Open-Jev and Laya serve one checkpoint and take no model field, so their model argument is only
     # the report label.
@@ -5014,7 +5235,7 @@ def ask_jev(
     if images:
         add_images(service, payload, headers, images)
     result, response_headers = post_json(
-        base_url.rstrip("/") + service.path, payload, headers, timeout, verbose_log, service.name
+        base_url.rstrip("/") + service.path, payload, headers, timeout, verbose_log, service.name, guard
     )
     if service.request_id_header:
         request_id = response_headers.get(service.request_id_header)
@@ -5240,26 +5461,39 @@ def plain_prompt(question: Question, english: bool, dont_know: bool) -> str:
     return prompts["plain_user_message"].format(instruction=instruction, question=question.prompt)
 
 
-def plain_line_letter(result: Any) -> str | None:
-    """The letter of the last answer line (PLAIN_ANSWER) in a chat completions response's first choice's
-    message.content, upper-cased, or None without one. Reasoning the response carries apart from the content is never
-    searched."""
+def plain_line_letters(result: Any) -> list[str]:
+    """The letters every answer marker names in a chat completions response's first choice's message.content, upper-cased
+    and in the order they appear: ANSWER or CEVAP lines (PLAIN_ANSWER) and \\boxed{X} (BOXED_ANSWER). Reasoning the
+    response carries apart from the content is never searched."""
+    try:
+        content = result["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        return []
+    if not isinstance(content, str):
+        return []
+    found = [(match.start(), match.group(1).upper()) for pattern in (PLAIN_ANSWER, BOXED_ANSWER)
+             for match in pattern.finditer(content)]
+    return [letter for _, letter in sorted(found)]
+
+
+def plain_answer(result: Any, labels: list[str]) -> str | None:
+    """A vllm-plain reply's answer: the letter of its last valid answer marker, one naming one of `labels`, the question's
+    options (Ümit #27921, Zeki's Method #27922: a model may correct itself); with no valid marker, an option letter
+    standing alone on the content's last non-empty line (BARE_LETTER_LINE, Ümit #29427); None when the reply was cut off
+    at the output limit (finish_reason "length"), even with a marker, and otherwise. Until 9 December 2026 the last
+    ANSWER or CEVAP line decided and \\boxed{X} was not read; until 12 December 2026 a bare last-line letter was not read."""
+    if finish_reason(result) == CUT_FINISH_REASON:
+        return None
+    valid = [letter for letter in plain_line_letters(result) if letter in labels]
+    if valid:
+        return valid[-1]
     try:
         content = result["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
         return None
-    found = PLAIN_ANSWER.findall(content) if isinstance(content, str) else []
-    return found[-1].upper() if found else None
-
-
-def plain_answer(result: Any, labels: list[str]) -> str | None:
-    """A vllm-plain reply's answer: the last answer line's letter (plain_line_letter) when it is one of `labels`, the
-    question's options; None when the reply was cut off at the output limit (finish_reason "length"), even with a
-    letter, and when it has no answer line or another letter."""
-    if finish_reason(result) == CUT_FINISH_REASON:
-        return None
-    letter = plain_line_letter(result)
-    return letter if letter in labels else None
+    lines = [line for line in content.splitlines() if line.strip()] if isinstance(content, str) else []
+    bare = BARE_LETTER_LINE.match(lines[-1]) if lines else None
+    return bare.group(1) if bare and bare.group(1) in labels else None
 
 
 def ask_vllm_plain(
@@ -5558,18 +5792,25 @@ def rescue_settings(run: sqlite3.Row, timeout: float, re_ask: bool = True) -> tu
     """ask_batch's settings to ask a request of a finished run again, and its thinking, from what the run's row
     records: provider, model, endpoint with its settings, seed, request settings (vllm-plain), reasoning, language and
     "I don't know". A ValueError naming the reason for a run --rescue cannot re-ask: a provider outside
-    RESCUE_PROVIDERS, or, when it would re-ask (`re_ask`), a run whose prompt version is not the one this runner sends."""
+    RESCUE_PROVIDERS, or, when it would re-ask (`re_ask`), a run asked with the Turkish instructions (every run is asked
+    in English since 9 December 2026, Ümit #27917; reading its stored replies still works) or whose prompt version is
+    not the one this runner sends."""
     provider = run["provider"]
     if provider not in RESCUE_PROVIDERS:
         raise ValueError(f"run {run['id']}: --rescue cannot re-ask provider {provider!r} (only {', '.join(RESCUE_PROVIDERS)})")
     english, dont_know = run["english"] is not None, bool(run["dont_know"])
-    version = run_prompt_version(provider, english, dont_know, run["dont_know_word"])
+    if re_ask and not english:
+        raise ValueError(f"run {run['id']}: cannot re-ask its replies: it was asked with the Turkish instructions, and runs "
+                         "are asked only in English now")
+    neutral = run["prompt_version"] == ENGLISH_NEUTRAL_PROMPT_VERSION
+    version = run_prompt_version(provider, english, dont_know, run["dont_know_word"], neutral)
     if re_ask and run["prompt_version"] != version:
         raise ValueError(f"run {run['id']}: cannot re-ask its empty replies: asked with prompt version "
                          f"{run['prompt_version']}, but this runner sends {version}")
     settings = argparse.Namespace(
         provider=provider, model=run["model"], timeout=timeout, seed=run["seed"],
         english=Path(run["english"]) if english else None, dont_know=dont_know, dont_know_word=run["dont_know_word"] or "turkish",
+        neutral_instructions=neutral,
     )
     if provider == "openrouter-chat":
         vars(settings).update(openrouter_pin(run["ollama_url"]), openrouter_reasoning=run["thinking_mode"])
@@ -5624,9 +5865,9 @@ def invalid_kind(provider: str, shape: str, record: dict[str, Any], number: int,
     if finish_reason(reply) == CUT_FINISH_REASON:
         return "cut off"
     if provider == "vllm-plain":
-        letter = plain_line_letter(reply)
-    else:
-        _, letter, _ = answer_entries(reply_text(reply) or "", number, shape)
+        named = plain_line_letters(reply)
+        return "letter not allowed" if named and not set(named) & set(letters) else "unreadable"
+    _, letter, _ = answer_entries(reply_text(reply) or "", number, shape)
     return "letter not allowed" if letter is not None and letter not in letters else "unreadable"
 
 
@@ -5843,9 +6084,58 @@ def rescue_runs(
     return [line for run_id in run_ids for line in rescue_run(connection, run_id, timeout, concurrency, dry_run, again=again)]
 
 
+def reread_plain_run(connection: sqlite3.Connection, run_id: int, dry_run: bool) -> list[str]:
+    """--reread: read every stored reply of finished vllm-plain run `run_id` again with plain_answer, the current answer
+    rule (Ümit #27921, Zeki's Method #27922: the last valid ANSWER/CEVAP line or \\boxed{X} counts; a reply cut off at
+    its output limit has no answer), and change the answers it reads differently. Nothing is asked. Each changed
+    answer's record keeps the old one under "reread" (the runner's commit, the time, the answer before); the request's
+    reply itself is never touched. Returns the counts, to print; with `dry_run` nothing is written."""
+    run = connection.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"run {run_id}: not in the database")
+    if run["status"] == "running":
+        raise ValueError(f"run {run_id}: still running")
+    if run["provider"] != "vllm-plain":
+        raise ValueError(f"run {run_id}: --reread reads vllm-plain replies only, not {run['provider']!r}")
+    changed = []
+    for row in connection.execute("SELECT * FROM answers WHERE run_id=? ORDER BY ordinal", (run_id,)).fetchall():
+        record = json.loads(row["raw_response"])
+        question = stored_question(row)
+        letter = plain_answer(record.get("response"), [option.label for option in question.options])
+        if question.original_label(letter) != row["predicted_answer"]:
+            changed.append((row, question, letter, record))
+    counts = {"no answer -> answer": 0, "answer -> other answer": 0, "answer -> no answer": 0}
+    for row, _, letter, _ in changed:
+        counts["no answer -> answer" if row["predicted_answer"] is None
+               else "answer -> no answer" if letter is None else "answer -> other answer"] += 1
+    right = sum(int(letter is not None and letter == question.answer) - (row["correct"] or 0)
+                for row, question, letter, _ in changed)
+    lines = [f"Run {run_id} (vllm-plain, {run['model']}){' [dry run: nothing written]' if dry_run else ''}: "
+             f"{len(changed)} answers read differently ({', '.join(f'{k} {v}' for k, v in counts.items() if v) or 'none'}); "
+             f"right {right:+d}"]
+    if dry_run or not changed:
+        return lines
+    harness, now = harness_commit(), utc_now()
+    with connection:
+        for row, question, letter, record in changed:
+            key = str(question.question_id)
+            entry = record.setdefault("answers", {}).setdefault(key, {})
+            record["reread"] = {"harness_commit": harness, "at": now, "answer_before": entry.get("answer"),
+                                "reader": PLAIN_READER_VERSION}
+            entry["answer"] = letter
+            connection.execute(
+                "UPDATE answers SET predicted_answer=?,correct=?,raw_response=? WHERE run_id=? AND ordinal=?",
+                (question.original_label(letter), int(letter is not None and letter == question.answer),
+                 json.dumps(record, ensure_ascii=False, separators=(",", ":")), run_id, row["ordinal"]),
+            )
+    return lines
+
+
 def decision_instructions(args: argparse.Namespace) -> str:
     """The instructions the decision-model requests carry (System One `choice` and Open-Jev's yes/no prompt)."""
     if args.english is not None:
+        if getattr(args, "neutral_instructions", False):
+            return ENGLISH_NEUTRAL_INSTRUCTIONS
         if args.dont_know and getattr(args, "dont_know_word", None) == "reworded":
             return ENGLISH_DONT_KNOW_REWORDED_INSTRUCTIONS
         return ENGLISH_DONT_KNOW_INSTRUCTIONS if args.dont_know else ENGLISH_INSTRUCTIONS
@@ -5869,6 +6159,7 @@ def ask_batch(
         prediction, raw_response = ask_jev(
             SYSTEM_ONE[args.provider], args.jev_url, args.jev_api_key, args.model, questions[0], args.timeout, verbose_log,
             instructions=decision_instructions(args), mode=args.perplexity_mode,
+            guard=SPEND_GUARD if getattr(args, "spend_cap_usd", None) is not None else None,
         )
         return [prediction], raw_response
     if args.provider == "vllm-yes-no":
@@ -8168,11 +8459,16 @@ def main() -> int:
     global SPEND_GUARD
     args = parse_args()
     if args.spend_cap_usd is not None:
+        # Only these routes pass their requests through the guard (post_json/post_chat): any other would go out uncapped.
+        if args.provider not in (*SYSTEM_ONE_PROVIDERS, "openrouter-chat", "subq-chat"):
+            print(f"error: --spend-cap-usd is not supported by --provider {args.provider}", file=sys.stderr)
+            return 2
         price = PRICES.get((args.provider, args.model))
         if price is None:
             print(f"error: no list price for {args.provider} {args.model}: a capped run needs one in PRICES", file=sys.stderr)
             return 2
-        SPEND_GUARD = SpendGuard(args.spend_ledger.resolve(), args.spend_cap_usd, price)
+        SPEND_GUARD = SpendGuard(args.spend_ledger.resolve(), args.spend_cap_usd, price,
+                                 decision_input=DECISION_INPUT_USAGE.get(args.provider))
     result_connection: sqlite3.Connection | None = None
     identity: RunIdentity | None = None
     verbose_log: TextIO | None = None
@@ -8197,6 +8493,18 @@ def main() -> int:
                 print(line, flush=True)
             if not args.dry_run:
                 print(f"Updated {args.database}; refresh the report (--refresh-report) to recompute the rescued runs' metrics")
+            return 0
+        if args.reread is not None:
+            result_connection = (sqlite3.connect(f"file:{result_path}?mode=ro", uri=True) if args.dry_run
+                                 else open_result_database(result_path))
+            result_connection.row_factory = sqlite3.Row
+            lines = [reread_plain_run(result_connection, run_id, True) for run_id in args.reread]  # every run checked first
+            if not args.dry_run:
+                lines = [reread_plain_run(result_connection, run_id, False) for run_id in args.reread]
+            for line in (line for run_lines in lines for line in run_lines):
+                print(line, flush=True)
+            if not args.dry_run:
+                print(f"Updated {args.database}; refresh the report (--refresh-report) to recompute the re-read runs' metrics")
             return 0
         if args.export_answers is not None:
             result_connection = open_result_database(result_path)
@@ -8335,6 +8643,7 @@ def main() -> int:
             rerun=args.rerun,
             perplexity_mode=args.perplexity_mode,
             request_params=plain_params_text(args.request_params) if args.provider == "vllm-plain" else None,
+            neutral=args.neutral_instructions,
         )
         if args.log_verbose:
             verbose_log, log_path = open_verbose_log(args.model)
