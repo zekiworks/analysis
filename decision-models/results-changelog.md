@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results ca1a9d6b (14 December 2026)
+
+- Drex Max v1.2's cost is now Nace.AI's current list price, $0.04 per million input tokens (its pricing page, read 14 December), the same as Drex Max v2; it was $0.06, the rate nace.ai/drex gave for the Drex Max family. Its English reading cost per 1,000 questions falls by a third; no score, interval, letter or other model's figure changes.
+
 ## Results cf32a49a (14 December 2026)
 
 - The Vision tab (the page-image and OCR runs on the Turkish questions) is off the site, with every link to it: the top menu, the model pages' Vision section, the method summary, the Highlights card, the Page images column of the Artificial Analysis comparison, the Vision area of the repeat checks, the in-progress table's Page images column and the All benches page's Vision bench. Its data files (vision.json, vision-repeats.json) are out of the public repository too, and five model notes no longer name the tab ("it reads text only"); no other number changes.

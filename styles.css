@@ -269,3 +269,5 @@ tr.selectedRow td.modelCol{background:#f4f3f4}html[data-theme=dark] tr.selectedR
 /* the snapshot box: room for the whole date with UTC at every width (Ümit #30875) */
 .guideSide select{padding-left:6px;padding-right:20px}
 @media(max-width:1000px){.guideSide{padding:14px 10px}.guideSide select{font-size:11px}}
+/* the 4-bit file column (quantization, size, source) takes two lines so the table with its score column fits at desktop width (Ümit #30857) */
+.cpuTables .pageTable td:nth-child(8){white-space:normal;min-width:17ch}

@@ -306,10 +306,15 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             # Ümit #21852/#21853: the AA list; KnowLine 31B Gen2/Gen1.5 are off the site (Ümit #21881), so not named here
             "gpt-6-luna": "GPT-6 Luna", "celeris-1.1-decision": "Celeris-1.1 Decision",
             # Ümit #27193/#27336 (8 Dec): SubQ's native API, the exact id required on every reply (compactor #27212)
-            "subq-snap-1.3": "SubQ Snap 1.3"}
+            "subq-snap-1.3": "SubQ Snap 1.3",
+            # Ümit #30629 (14 Dec): Drex Max v2 by its exact id, every reply names it (compactor #30636)
+            "drex-max-v2": "Drex Max v2",
+            # the same version requested by its own id on 12 Dec (compactor #29978, Ümit #29925): every reply names
+            # drex-max-v1.2; on the hard set it replaces the 2 Dec alias run (MC_SUPERSEDED), same choice on every chart
+            "drex-max-v1.2": "Drex Max v1.2"}
 # the API decision runs of 2 Dec kept no reply 'model' field, so the served version is not recorded (compactor #21442)
-MC_CAVEATS = {"drex-max-v1.1": ("Requested on 2 Dec through drex-max-v1.1, an alias Nace retired on 25 Nov and forwards "
-                                "to v1.2, so v1.2 answered; the replies do not name the model."),
+MC_CAVEATS = {"drex-max-v1.1": ("Requested as drex-max-v1.1 on 2 Dec. Nace's documented routing points to v1.2, "
+                                "but the replies did not identify the model."),  # codex #31199
               **{stem: "The served model version was not recorded for this API run."
                  for stem in ("liquid-d1.2", "liquid-d1.2-ultra", "subq-snap-1.2")},
               # one set only, keyed (set, stem): the hard run continued one at a time after a provider error
@@ -319,6 +324,15 @@ MC_CAVEATS = {"drex-max-v1.1": ("Requested on 2 Dec through drex-max-v1.1, an al
                                              "recorded answer was replaced; whether the provider finished work on the "
                                              "failed request is unknown. Latency is not shown because it mixes two "
                                              "concurrency conditions.")}
+# a run's public note in place of its launch note: the Drex launch notes carry the $0.06 rate they were started with,
+# and the cost is now at Nace's current list rate (jack #31177, codex #31196/#31199: one dated rate on the row)
+MC_NOTE = {"drex-max-v1.1": "drex-max-v1.1 on Nace's API (the launch notes used $0.06 per 1M input; the cost uses Nace's "
+                            "current list rate, dated in its basis)",
+           "drex-max-v1.2": "drex-max-v1.2 by its own id on Nace's API, Zero Retention mode (the launch notes used $0.06 "
+                            "per 1M input; the cost uses Nace's current list rate, dated in its basis)"}
+# a run left out of one set because a later run of the same version replaces it there (Ümit #31195 / codex #31196:
+# the Graphs hard row rests on the 12 Dec run requested as drex-max-v1.2, whose replies name it)
+MC_SUPERSEDED = {("mc-hard", "drex-max-v1.1")}
 # rows whose latency is withheld (their caveat says why)
 MC_NO_LATENCY = {("mc-hard", "subq-snap-1.3")}
 # rows added after Ümit #21852 whose per-question outcomes stay private (grading #27444): the public row has none
@@ -329,7 +343,15 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                  "liquid-d1.2": (0.02, "Liquid's API list price ($0.02 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "liquid-d1.2-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "subq-snap-1.2": (0.04, "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026)", "SubQ's API"),
-                 "drex-max-v1.1": (0.06, "Nace's list price ($0.06 per 1M input tokens, input-priced)", "Nace's API"),
+                 # Ümit #31170, jack #31177: both Drex versions at Nace's current list rate, dated; the 2 Dec run-day
+                 # rate is not on record (the $0.06 used before was an older rate from nace.ai/drex)
+                 "drex-max-v1.1": (0.04, "Nace's list price ($0.04 per 1M input tokens, output free; "
+                                   "console.nace.ai/docs/drex/reference/pricing, read 14 Dec 2026; run on 2 Dec, run-day "
+                                   "rate not on record)", "Nace's API"),
+                 "drex-max-v1.2": (0.04, "Nace's list price ($0.04 per 1M input tokens, output free; "
+                                   "console.nace.ai/docs/drex/reference/pricing, read 14 Dec 2026)", "Nace's API"),
+                 "drex-max-v2": (0.04, "Nace's list price ($0.04 per 1M input tokens, output free; "
+                                 "console.nace.ai/docs/drex/reference/pricing, read 14 Dec 2026)", "Nace's API"),
                  "bison-1-baseten": (0.10, "Base Labs' list price on Baseten ($0.10 per 1M input tokens)", "Base Labs on Baseten"),
                  "elephant-1-baseten": (0.035, "Base Labs' list price on Baseten ($0.035 per 1M input tokens)", "Base Labs on Baseten"),
                  "jev-1.14.0": (0.042, "TypeSafe's list price ($0.042 per 1M input tokens, output free)", "TypeSafe's API"),
@@ -365,6 +387,8 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
         for score_file in sorted((evals / release).glob("*.score.json")):
             stem = score_file.name.removesuffix(".score.json")
             base = stem.removesuffix("-noimage")
+            if (set_name, base) in MC_SUPERSEDED:
+                continue
             if base not in MC_NAMES:
                 raise SystemExit(f"no display name for {stem}")
             score = json.loads(score_file.read_text())
@@ -390,7 +414,7 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
                         "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers) - refused,
                         "total": len(keys), "share": right / len(keys), "cut_off": None,
                         "latency_median_s": None if (set_name, base) in MC_NO_LATENCY else score.get("latency_median_s"),
-                        "answer_type": None, "note": meta.get("note"),
+                        "answer_type": None, "note": MC_NOTE.get(stem, meta.get("note")),
                         "params": None, "rescored_from_full_run": False, "calibration": score.get("calibration"),
                         "hallucination": ({"event": score["hallucination_rate"]["event"],
                                            **share_of(score["hallucination_rate"]["value"]),

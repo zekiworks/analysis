@@ -1369,7 +1369,7 @@
     },
     {
       "a_brier": 0.0551,
-      "a_cost_usd": 0.0368,
+      "a_cost_usd": 0.0246,
       "a_ds": [
         93.96,
         93.96,
@@ -1388,7 +1388,7 @@
         94.4
       ],
       "a_list_cost_usd": null,
-      "a_median_ms": 443.7,
+      "a_median_ms": 458.5,
       "a_strict": [
         93.4,
         93.4,
@@ -1408,7 +1408,7 @@
         ]
       },
       "b_brier": 0.0155,
-      "b_cost_usd": 0.1054,
+      "b_cost_usd": 0.0702,
       "b_ds": [
         94.22,
         94.22,
@@ -1422,7 +1422,7 @@
       ],
       "b_input_tokens": 1756198,
       "b_list_cost_usd": null,
-      "b_median_ms": 452.3,
+      "b_median_ms": 430.7,
       "b_steps": [
         97.6,
         97.6,
@@ -1448,7 +1448,7 @@
       ],
       "class": null,
       "hb_brier": 0.0207,
-      "hb_cost_usd": 0.0633,
+      "hb_cost_usd": 0.0422,
       "hb_ds": [
         90.27,
         90.27,
@@ -1489,10 +1489,14 @@
       "kind": "decision",
       "list_price": null,
       "model": "Drex Max v1.2",
-      "note": "Finance C was rerun on 8 Dec. The request set drex-max-v1.2 and every stored reply names drex-max-v1.2. A and B were not rerun: those journals requested drex-max-v1.1 and every stored reply names drex-max-v1.1. The earlier note had that backwards. Repeat 1 hit HTTP 429 on 48 steps; those steps were retried and answered.",
+      "note": "Finance C was rerun on 8 Dec. The request set drex-max-v1.2 and every reply names drex-max-v1.2. A and B were rerun on 15 Dec, requested as drex-max-v1.2, and every reply names drex-max-v1.2. These replace the November runs, which had been requested as drex-max-v1.1. Scores are unchanged. Repriced 14 Dec at Nace's current $0.04 per million input tokens; the pricing page still lists $0.04 on 15 Dec. Run dates, last answered request: Tool choice 2026-12-02T20:12:14Z. Finance A 2026-12-15T08:14:14Z, B 2026-12-15T08:44:36Z, C 2026-12-08T18:10:16Z. The updated field is B's date, the newest part.",
       "params_b": null,
       "route": "api",
-      "setting": null
+      "setting": null,
+      "updated": "2026-12-15T08:44:36Z",
+      "a_updated": "2026-12-15T08:14:14Z",
+      "b_updated": "2026-12-15T08:44:36Z",
+      "hb_updated": "2026-12-08T18:10:16Z"
     },
     {
       "a_brier": 0.1045,
@@ -4569,97 +4573,6 @@
       "model": "Perplexity Decider 27B v1.3",
       "note": null,
       "params_b": 27,
-      "route": "gpu",
-      "setting": null
-    },
-    {
-      "a_brier": 0.0433,
-      "a_cost_usd": 0.1364,
-      "a_ds": [
-        94.68,
-        94.68,
-        94.68
-      ],
-      "a_ece": 0.0318,
-      "a_hall": [
-        4.5,
-        4.5,
-        4.5
-      ],
-      "a_input_tokens": 674966,
-      "a_lenient": [
-        94.4,
-        94.4,
-        94.4
-      ],
-      "a_list_cost_usd": null,
-      "a_median_ms": 498.7,
-      "a_strict": [
-        93.7,
-        93.7,
-        93.7
-      ],
-      "a_sure99": null,
-      "b_brier": 0.0075,
-      "b_cost_usd": 0.3865,
-      "b_ds": [
-        97.46,
-        97.46,
-        97.46
-      ],
-      "b_ece": 0.0026,
-      "b_hall": [
-        1.3,
-        1.3,
-        1.3
-      ],
-      "b_input_tokens": 1906013,
-      "b_list_cost_usd": null,
-      "b_median_ms": 466.5,
-      "b_steps": [
-        99.1,
-        99.1,
-        99.1
-      ],
-      "b_sure99": null,
-      "b_tasks": [
-        97.2,
-        97.2,
-        97.2
-      ],
-      "class": "medium",
-      "hb_brier": 0.0046,
-      "hb_cost_usd": 0.2309,
-      "hb_ds": [
-        98.14,
-        98.14,
-        98.14
-      ],
-      "hb_ece": 0.013,
-      "hb_hall": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "hb_input_tokens": 1149922,
-      "hb_list_cost_usd": null,
-      "hb_median_ms": 512.5,
-      "hb_steps": [
-        99.7,
-        99.7,
-        99.7
-      ],
-      "hb_sure99": null,
-      "hb_tasks": [
-        98.6,
-        98.6,
-        98.6
-      ],
-      "kind": "decision",
-      "list_price": null,
-      "model": "Karpo Decision 31B",
-      "note": null,
-      "params_b": 31,
       "route": "gpu",
       "setting": null
     },
