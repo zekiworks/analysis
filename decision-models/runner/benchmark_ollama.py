@@ -433,9 +433,11 @@ PRICES: dict[tuple[str, str], Price] = {
         "Fastino's list price for the same model", "https://docs.fastino.ai/pricing", "2026-10-22", 0.04, applies_to="maker"
     ),
     # GLiDE v1.3 (fastino/GLiDE-27B@4d32743a, recurrent depth on) on one RTX PRO 6000 with nothing else on the card, its
-    # English reading as v1.3's index run (Ümit #31301: at Fastino's list rate, like v1.2; input only, output free)
+    # English reading as v1.3's index run (Ümit #31301: at Fastino's list rate, like v1.2; input only, output free). The
+    # list prices hosted 27B fastino/GLiDE without naming a version, so the label says equivalent (Codex #31623)
     ("glide", "glide-27b-rtx-clean"): Price(
-        "Fastino's list price for GLiDE", "https://docs.fastino.ai/pricing", "2026-12-15", 0.04, applies_to="maker"
+        "Fastino's hosted GLiDE list-price equivalent", "https://docs.fastino.ai/pricing", "2026-12-15", 0.04,
+        applies_to="maker"
     ),
     # Output tokens are free; cached input costs the same as input.
     ("celeris", "celeris-1-decision"): Price(
