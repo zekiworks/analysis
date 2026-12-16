@@ -513,11 +513,11 @@ PRICES: dict[tuple[str, str], Price] = {
     # output free.
     ("liquid", "d1.2"): Price("Liquid AI's d1.2 price", "https://www.liquid.ai/blog/d1-2", "2026-11-16", 0.02),
     ("liquid", "d1.2-ultra"): Price("Liquid AI's d1.2-ultra price", "https://www.liquid.ai/blog/d1-2", "2026-11-16", 0.042),
-    # d1.3-ultra, on the Liquid API from 30 November 2026 (release date 23 November): Liquid's pricing page does not list
-    # it yet (checked 30 Nov); Artificial Analysis lists $0.042 per million input tokens, the same as d1.2-ultra, and
-    # Liquid bills input tokens only.
-    ("liquid", "d1.3-ultra"): Price("Artificial Analysis's listed d1.3-ultra price (Liquid's own pricing page does not list it yet)",
-                                    "https://artificialanalysis.ai/decision-models/d1-3-ultra", "2026-11-30", 0.042),
+    # d1.3-ultra, on the Liquid API from 30 November 2026 (release date 23 November): Liquid now lists its own price on
+    # OpenRouter, Liquid as the provider: $0.042 per million input tokens, output free (read 16 Dec; Ümit #32275). Until
+    # then the site used Artificial Analysis's listing, the same rate, so no cost changes.
+    ("liquid", "d1.3-ultra"): Price("Liquid AI's d1.3-ultra price (its OpenRouter listing)",
+                                    "https://openrouter.ai/liquid/d1.3-ultra", "2026-12-16", 0.042),
     # d1.3, released 12 December 2026 on the Liquid API (Ümit #29272/#29291): Liquid's model table lists $0.02 per
     # million input tokens, input tokens only billed, 65,536 input tokens per question (docs updated 11 Dec 2026).
     ("liquid", "d1.3"): Price("Liquid AI's d1.3 price", "https://docs.liquid.ai/lfm/models/d1#models", "2026-12-12", 0.02),
