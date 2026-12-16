@@ -549,6 +549,13 @@ PRICES: dict[tuple[str, str], Price] = {
         "OpenRouter's Gemini Decision 1 price (Google AI Studio endpoint)", "https://openrouter.ai/google/gemini-decision-1",
         "2026-11-11", 0.10
     ),
+    # Gemini Decision 2 via OpenRouter pinned to Google Vertex with zero data retention (Codex #31823): $0.10 per 1M input
+    # tokens on Google's paid tier, output free (Google's Decision 2 pricing, read 16 December 2026; the 28,815 paid
+    # receipts settle at that rate, Codex #31824).
+    ("openrouter", "google/gemini-decision-2"): Price(
+        "Google's Gemini Decision 2 price (paid tier, via OpenRouter's Vertex endpoint)",
+        "https://aistudio.google.com/docs/pricing#gemini-decision-2", "2026-12-16", 0.10
+    ),
     # No cache or output charges.
     ("openai-decisions", "gpt-6-luna"): Price(
         "OpenAI's Decisions API price",
