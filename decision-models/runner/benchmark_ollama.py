@@ -519,8 +519,10 @@ PRICES: dict[tuple[str, str], Price] = {
     ("liquid", "d1.3-ultra"): Price("Liquid AI's d1.3-ultra price (its OpenRouter listing)",
                                     "https://openrouter.ai/liquid/d1.3-ultra", "2026-12-16", 0.042),
     # d1.3, released 12 December 2026 on the Liquid API (Ümit #29272/#29291): Liquid's model table lists $0.02 per
-    # million input tokens, input tokens only billed, 65,536 input tokens per question (docs updated 11 Dec 2026).
-    ("liquid", "d1.3"): Price("Liquid AI's d1.3 price", "https://docs.liquid.ai/lfm/models/d1#models", "2026-12-12", 0.02),
+    # million input tokens, input tokens only billed, 65,536 input tokens per question (docs updated 11 Dec 2026). Since
+    # 16 Dec cited as its OpenRouter listing, Liquid as the provider, the same $0.02 (Ümit #32285, like d1.3-ultra).
+    ("liquid", "d1.3"): Price("Liquid AI's d1.3 price (its OpenRouter listing)", "https://openrouter.ai/liquid/d1.3",
+                              "2026-12-16", 0.02),
     # Solon 1.0 (Ümit #29344-#29348): Sciforium's own pages list no price yet; Artificial Analysis lists $0.021 per
     # million input tokens (its Decision Index post, 12 December 2026). The probe's billed cost checks it before a run.
     # Sciforium names a model by its deployment: "/deployments/serverless/<model>" (its API refuses the bare ID).
