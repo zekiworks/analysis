@@ -271,3 +271,7 @@ tr.selectedRow td.modelCol{background:#f4f3f4}html[data-theme=dark] tr.selectedR
 @media(max-width:1000px){.guideSide{padding:14px 10px}.guideSide select{font-size:11px}}
 /* the 4-bit file column (quantization, size, source) takes two lines so the table with its score column fits at desktop width (Ümit #30857) */
 .cpuTables .pageTable td:nth-child(8){white-space:normal;min-width:17ch}
+
+/* Keep the index score and its tie letters on one shared baseline. */
+.measure:has(> .wideBar) > .value{flex:0 0 12ch;width:12ch}
+.measure > .miniBar.wideBar{flex-shrink:0}
