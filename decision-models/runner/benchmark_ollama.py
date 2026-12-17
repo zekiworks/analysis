@@ -405,6 +405,12 @@ PRICES: dict[tuple[str, str], Price] = {
     ),
     # Jev 1.14.0, released 14 October 2026; TypeSafe's model list gives it the same price as 1.13.0.
     ("jev", "jev-1.14.0"): Price("TypeSafe's System One price", "https://docs.typesafe.ai/models", "2026-10-16", 0.042),
+    # Jev 1.16.0, released 16 December 2026: $0.042 standard, half price through 31 December 2026 (UTC) (Ümit #33114).
+    ("jev", "jev-1.16.0"): Price(
+        "TypeSafe's introductory Jev 1.16 price (50% off its standard $0.042 through 31 December 2026)",
+        "https://docs.typesafe.ai/models", "2026-12-17", 0.021,
+        change="TypeSafe's standard $0.042 per 1M input tokens from 1 January 2027 00:00 UTC",
+    ),
     # $0.04 on 4 October 2026, the day of the run (the pricing page as archived that day and the next); $0.02 by 8 October.
     ("perplexity", "pplx-decider-v1-27b"): Price(
         "Perplexity's Decisions API price",
