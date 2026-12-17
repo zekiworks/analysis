@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "dcee14c7",
-  "updated": "2026-12-16T16:15:06Z",
+  "results_version": "d10258f7",
+  "updated": "2026-12-17T14:43:14Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -469387,6 +469387,95 @@
           "wrong": 30,
           "invalid": 0,
           "accuracy": 0.9451553930530164
+        }
+      },
+      {
+        "name": "Gemini Decision 2",
+        "model": "google/gemini-decision-2",
+        "provider": "openrouter",
+        "reasoning": null,
+        "variant": "via OpenRouter",
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1715,
+        "runs": [
+          1715
+        ],
+        "dates": [
+          "2026-12-16"
+        ],
+        "parameters": null,
+        "active_parameters": null,
+        "effective_parameters": null,
+        "parameters_scope": null,
+        "parameters_source": [
+          "https://aistudio.google.com/docs/pricing#gemini-decision-2",
+          "https://openrouter.ai/google/gemini-decision-2"
+        ],
+        "parameters_read": "2026-12-16",
+        "group": "decision",
+        "access": "OpenRouter decisions API, Google Vertex endpoint (zero data retention)",
+        "billing": "api",
+        "hardware": null,
+        "english_where": "hosted API",
+        "note": "Google's decision model, Decision 1's successor, called through OpenRouter's System One route pinned to Google Vertex with zero data retention, on Google's paid tier; every reply names gemini-decision-2-20261215. It returns a probability for each option and bills input tokens only.",
+        "cost": {
+          "english": {
+            "usd": 0.0208764,
+            "per_1000": 0.03816526508226691,
+            "basis": "api",
+            "billing": "api",
+            "tokens": {
+              "input_tokens": 208764,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 0
+            },
+            "requests": 547,
+            "price": {
+              "basis": "Google's Gemini Decision 2 price (paid tier, via OpenRouter's Vertex endpoint)",
+              "source": "https://aistudio.google.com/docs/pricing#gemini-decision-2",
+              "date": "2026-12-16",
+              "change": null,
+              "applies_to": "billed",
+              "extra_input_per_request": 0,
+              "per_request": 0.0,
+              "rates": {
+                "input_tokens": 0.1,
+                "cached_input_tokens": 0.1,
+                "cache_write_input_tokens": 0.1,
+                "cache_write_1h_input_tokens": 0.1,
+                "output_tokens": 0.0
+              },
+              "text": "$0.10 input, output free per 1M tokens"
+            },
+            "upper_bound": false
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 0.17732936900574714,
+            "p90_request_seconds": 0.19796887983102351,
+            "concurrency": 5,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 516,
+          "wrong": 31,
+          "invalid": 0,
+          "accuracy": 0.943327239488117
+        },
+        "decision_score": {
+          "score": 94.8445176750164,
+          "accuracy": 0.943327239488117,
+          "brier": 0.046436885987788855,
+          "n": 547,
+          "run": 1715
         }
       },
       {

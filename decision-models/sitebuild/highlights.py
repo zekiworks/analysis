@@ -49,20 +49,30 @@ def best_decision(site: Site) -> str:
     finding(against["reference_run"] in tested, "the test's reference is an English decision model run")
     top = tested[against["reference_run"]]
     run = setup_run(site, top)
-    finding(english_value(top) == max(english_value(model) for model in decision),
-            f"{site.plain(run)} has the most English right answers of the decision models")
+    paired = {against["reference_run"], *(model["run"] for model in against["models"])}
+    finding(english_value(top) == max(english_value(model) for key, model in tested.items() if key in paired),
+            f"{site.plain(run)} has the most English right answers of the decision models in the paired test")
     close = [model for model in against["models"] if model["p_holm"] >= SIGNIFICANT]
     behind = [model for model in against["models"] if model["p_holm"] < SIGNIFICANT
               and model["reference_only_right"] > model["other_only_right"]]
     finding(len(close) + len(behind) == len(against["models"]) and close,
             f"no decision model ahead of {site.plain(run)}, and some too close to call")
     named = ", ".join(site.shown(setup_run(site, tested[model["run"]])) for model in close)
-    return card(f"{site.plain(run)} gets the most English reading questions right of the decision models",
-                [f"{site.shown(run)} answered {top['english']['right']:,} of the {questions:,} questions right "
-                 f"({pct(top['english']['accuracy'])}).",
-                 f"Against each of the {len(against['models'])} other decision models in the paired test (Holm-adjusted): "
+    test_line = (f"Against each of the {len(against['models'])} other decision models in the paired test (Holm-adjusted): "
                  f"{len(close)} {'is' if len(close) == 1 else 'are'} too close to call ({named}); the other {len(behind)} "
-                 "got fewer right."],
+                 "got fewer right.")
+    said = lambda model: (f"{site.shown(setup_run(site, model))} answered {model['english']['right']:,} of the "  # noqa: E731
+                          f"{questions:,} questions right ({pct(model['english']['accuracy'])})")
+    # an English-only decision model (no Text tab run, so outside the paired test) can lead (Gemini Decision 2, Ümit #32735)
+    ahead = [model for model in decision if english_value(model) > english_value(top)]
+    if not ahead:
+        return card(f"{site.plain(run)} gets the most English reading questions right of the decision models",
+                    [said(top) + ".", test_line],
+                    "turkish-vs-english/#against-reference", f"Each decision model against {site.plain(run)}")
+    lead = setup_run(site, ahead[0])
+    return card(f"{site.plain(lead)} gets the most English reading questions right of the decision models",
+                [said(ahead[0]) + ". It has no Text tab run, so the paired test leaves it out.",
+                 f"Among the decision models in the paired test, {said(top)}. " + test_line],
                 "turkish-vs-english/#against-reference", f"Each decision model against {site.plain(run)}")
 
 

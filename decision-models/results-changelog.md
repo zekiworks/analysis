@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results d10258f7 (17 December 2026)
+
+- Gemini Decision 2 (Google, released 15 December) gets its own English reading row: run 1715, 516 of 547 kept questions right, one question per request through OpenRouter's route pinned to Google Vertex (zero data retention, Google's paid tier), every reply naming gemini-decision-2-20261215. Its cost uses Google's paid-tier price, $0.10 per million input tokens, output free, read 16 December.
+
 ## Results dcee14c7 (16 December 2026)
 
 - Liquid d1.3-ultra's costs now cite Liquid's own price: its OpenRouter listing, Liquid as the provider, $0.042 per million input tokens, output free, read 16 December. It replaces Artificial Analysis's listing, which the site used while Liquid's pricing page did not list the model. The rate is the same, so no cost, score, interval or letter changes; its English reading cost stays $0.0140 per 1,000 questions.
