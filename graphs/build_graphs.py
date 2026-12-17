@@ -298,6 +298,7 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "bison-1-baseten": "Bison 31B", "elephant-1-baseten": "Elephant 9B", "joey-1-baseten": "Joey-1 2B",
             "jev-1.14.0": "Jev 1.14",
             "microsoft-decision-1.1": "Microsoft-Decision-1.1", "gemini-decision-1": "Gemini Decision 1",
+            "gemini-decision-2": "Gemini Decision 2",  # jack #32736: v2 release
             # small image readers on our GPU, images on (compactor #21656; Ümit #21652/#21660)
             "startlux-2b": "StartLux-Decision-v1.1-2B-Instant", "startlux-4b": "StartLux-Decision-v1.1-4B-Instant",
             "startlux-9b": "StartLux-Decision-v1.1-9B-Instant",
@@ -342,7 +343,7 @@ MC_NO_LATENCY = {("mc-hard", "subq-snap-1.3")}
 MC_PRIVATE_OUTCOMES = {"subq-snap-1.3"}
 # decision models run through their maker's API: priced at the list price on the input tokens each request reported
 # (output is free on these decision APIs) (compactor #20092, #21333): price per 1M input, its source, the maker's API
-MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
+MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid AI's d1.3-ultra price (its OpenRouter listing), 16 Dec 2026 ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "liquid-d1.2": (0.02, "Liquid's API list price ($0.02 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "liquid-d1.2-ultra": (0.042, "Liquid's API list price ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "subq-snap-1.2": (0.04, "SubQ's list price ($0.04 per 1M input tokens, output free; docs.subq.ai, read 12 Nov 2026)", "SubQ's API"),
@@ -360,6 +361,9 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid's API list price ($0.042 p
                  "jev-1.14.0": (0.042, "TypeSafe's list price ($0.042 per 1M input tokens, output free)", "TypeSafe's API"),
                  "microsoft-decision-1.1": (0.042, "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free)", "OpenRouter (Azure)"),
                  "gemini-decision-1": (0.10, "Google's list price ($0.10 per 1M input tokens, output free)", "Google's Decisions API"),
+                 # jack #32655/#32736: Google's paid-tier price; the run went through OpenRouter pinned to Google Vertex
+                 "gemini-decision-2": (0.10, "Google's list price ($0.10 per 1M input tokens, output free; read 16 Dec 2026)",
+                                       "OpenRouter's Google Vertex route, zero retention"),
                  # no published per-token rate: Baseten's Joey-1 page lists none and the API returns no charge, so the
                  # cost is not established (compactor #21666), never borrowed from Elephant's rate
                  "joey-1-baseten": (None, "Not established: Base Labs publishes no per-token price for Joey-1 on Baseten, "

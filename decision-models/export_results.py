@@ -894,6 +894,16 @@ MODELS: dict[str, dict[str, Any]] = {
         "Studio. It returns a probability for each option and bills input tokens only.",
         "access": "OpenRouter decisions API, Google AI Studio endpoint",
     },
+    # Its successor (Google, 15 December 2026), run on every index part by Codex (Ümit #31822) through OpenRouter pinned to
+    # Google Vertex with zero data retention, data collection denied and fallbacks off; its English reading run is
+    # copied into this database as run 1715 (Ümit #32137).
+    "google/gemini-decision-2": {
+        "name": "Gemini Decision 2",
+        "note": "Google's decision model, Decision 1's successor, called through OpenRouter's System One route pinned to "
+        "Google Vertex with zero data retention, on Google's paid tier; every reply names gemini-decision-2-20261215. It "
+        "returns a probability for each option and bills input tokens only.",
+        "access": "OpenRouter decisions API, Google Vertex endpoint (zero data retention)",
+    },
     "inception/mercury-decide": {
         "name": "Inception Mercury Decide",
         "note": "Inception's decision model, called through OpenRouter's System One route (paid listing). It returns a "
@@ -1120,6 +1130,9 @@ SIZES: dict[str, dict[str, Any]] = {
     "gemini-decision-1": {"total": None, "sources": [
         "https://aistudio.google.com/docs/models/gemini-decision-1",
         "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/"], "read": "2026-11-11"},
+    "google/gemini-decision-2": {"total": None, "sources": [
+        "https://aistudio.google.com/docs/pricing#gemini-decision-2", "https://openrouter.ai/google/gemini-decision-2"],
+        "read": "2026-12-16"},
     "google/gemini-decision-1": {"total": None, "sources": [
         "https://aistudio.google.com/docs/models/gemini-decision-1", "https://openrouter.ai/google/gemini-decision-1",
         "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/"], "read": "2026-11-11"},
@@ -1855,7 +1868,7 @@ HELD_RUNS: dict[int, str] = {
 # d1.3's and Solon 1.0's English Reading runs (1710, 1711) on the 547 kept questions: their drivers gave them rerun tags
 # (en-reading-d1-3, en-reading-solon-1-0) so they ran fresh; they enter `english_reading` like any English run, not the
 # hosted GLiDE rerun (Ümit #30489, Codex #30526/#30528).
-ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712, 1714})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629); GLiDE v1.3 on a card to itself (#31301)
+ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712, 1714, 1715})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629); GLiDE v1.3 on a card to itself (#31301); Gemini Decision 2 (#32137)
 # Every run of a model taken off the whole site (Ümit #30379): out of every section, the English and repeat-check runs too.
 WITHDRAWN_RUNS = frozenset(run for run, note in HELD_RUNS.items() if "(#30379)" in note)
 # Notes on single runs, after their model's note.

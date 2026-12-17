@@ -2,7 +2,7 @@
  "bench": "grading",
  "title": "Answer Check · does the text give this answer?",
  "url": "https://zekiworks.github.io/analysis/grading/",
- "updated": "2026-12-15T11:13:06Z",
+ "updated": "2026-12-17T13:47:05Z",
  "score": {
   "zero": "uniform chance: one of the three labels at random on every pair (accuracy 1/3)",
   "hundred": "every one of the 2,069 pairs labelled right (accuracy 100%)"
@@ -1499,6 +1499,34 @@
     }
    ],
    "invalid_rate_mean": 0.0043499275012083135
+  },
+  {
+   "name": "Gemini Decision 2",
+   "display_name": "Gemini Decision 2",
+   "tag": "",
+   "model_key": "gemini-decision-2",
+   "maker": "Google",
+   "kind": "decision",
+   "repo": null,
+   "commit": null,
+   "params_total": null,
+   "params_active": null,
+   "quantization": null,
+   "score_0_100": 81.15031416143064,
+   "raw": {
+    "metric": "accuracy",
+    "value": 0.874335427742871,
+    "questions": 2069,
+    "options": 3
+   },
+   "calibration_error": 0.02744518067713965,
+   "improvement_points": null,
+   "runs": [
+    "grading:gemini-2-v1"
+   ],
+   "notes": "OpenRouter pinned to Google Vertex (zero data retention, data collection denied, no fallbacks), model google/gemini-decision-2; one question per request, 8 requests at a time (latency not comparable across different concurrency)",
+   "gpu_hours": null,
+   "gpu_cost_usd": null
   },
   {
    "name": "Dexy-Decision-9B-V2",

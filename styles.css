@@ -275,3 +275,44 @@ tr.selectedRow td.modelCol{background:#f4f3f4}html[data-theme=dark] tr.selectedR
 /* Keep the index score and its tie letters on one shared baseline. */
 .measure:has(> .wideBar) > .value{flex:0 0 12ch;width:12ch}
 .measure > .miniBar.wideBar{flex-shrink:0}
+/* v2 index 32772 */
+
+@media(max-width:760px){
+ .tableScroll table.indexScores{min-width:0;table-layout:fixed;width:100%}
+ .indexScores :is(th,td){padding:9px 4px;white-space:normal;overflow-wrap:anywhere}
+ .indexScores th.checkCol{width:31px}
+ .indexScores th:last-child{width:32px}
+ .indexScores th:nth-child(3){width:clamp(106px,32vw,190px)}
+ .indexScores .sortHead{white-space:normal}
+ .indexScores .rowName,.indexScores .modelLabel{max-width:100%;white-space:normal}
+ .indexScores .modelText{min-width:0;overflow-wrap:anywhere}
+ .indexScores .measure{flex-direction:column;align-items:stretch;gap:6px}
+ .indexScores .measure:has(> .wideBar) > .value{flex:none;width:100%}
+ .indexScores .measure > .miniBar.wideBar{width:100%;height:8px}
+}
+.measure:has(> .wideBar) > .value{flex:0 0 12ch;width:12ch}
+.measure > .miniBar.wideBar{flex-shrink:0}
+.passCost{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v2parts{margin:12px 0;border:1px solid currentColor;border-radius:9px;padding:10px 12px}
+.v2parts summary{font-weight:600;cursor:pointer;padding:5px;white-space:normal}
+.v2parts details{border-top:1px solid #8885;padding:4px 0}
+.v2parts table{min-width:0;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.v2parts :is(th,td){white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px 4px}
+.v2parts :is(th,td):nth-child(2){width:45%}
+@media(max-width:760px){
+.indexScores .measure:has(> .wideBar) > .value{flex:none;width:100%}
+.indexScores:has(.passCost) th:nth-child(4){width:65px}
+.indexScores:has(.passCost) th:nth-child(3){width:clamp(79px,25vw,170px)}
+.indexScores:has(.passCost) th.checkCol{width:26px}
+.indexScores:has(.passCost) th:last-child{width:29px}
+.indexScores .passCost{font-size:12px}
+.v2parts{padding:8px}
+.v2parts table{font-size:12px}
+.v2parts :is(th,td):nth-child(2){width:37%}
+.v2parts th{font-size:10px;letter-spacing:0}
+}
+@media(max-width:760px){
+.indexScores .checkCol{padding-left:3px!important;text-align:center}
+.indexScores .checkCol input{margin:0}
+.indexScores .rowDetails{padding:0;width:22px}
+}

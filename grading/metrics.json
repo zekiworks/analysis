@@ -3,7 +3,7 @@
  "updated": "2026-12-12T10:54:36Z",
  "feed": {
   "file": "bench-scores.json",
-  "sha256": "140f15ab3f1497996bed0f1149780b921496a0a7b72d0c46700bb00eb3c78d6a"
+  "sha256": "52ffd8a41b0d8b9d092ab37228310bceabba0d714602bd9a779b054bb343f545"
  },
  "cohort_pairs": 2069,
  "label_pairs": {
@@ -84,6 +84,33 @@
     74.55028310650128,
     79.50219619326502
    ]
+  },
+  {
+   "run": "grading:gemini-2-v1",
+   "model_key": "gemini-decision-2",
+   "latency_s_median": 0.198,
+   "latency_s_p90": 0.289,
+   "requests_in_flight": 8,
+   "requests_measured": 2069,
+   "api_cost_per_1000_usd_list_price": 0.0914,
+   "cost_basis": "billed route at API list price",
+   "price_usd_per_million_input": 0.1,
+   "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "price_date": "2026-12-16",
+   "gpu_seconds_per_1000": null,
+   "recall_reference": 0.8737,
+   "recall_other": 0.6049,
+   "recall_none": 0.9862,
+   "wrong_answer_recall": 0.6049,
+   "false_alarm_rate": 0.0264,
+   "invalid": 0,
+   "probabilities": true,
+   "score_interval_95": [
+    78.77836793819412,
+    83.44791823176385
+   ],
+   "decision_score": 89.1189,
+   "chosen_answer_brier": 0.092
   },
   {
    "run": "grading:site-liquid-d1-v1",
@@ -201,11 +228,12 @@
    "latency_s_p90": 0.521,
    "requests_in_flight": 8,
    "requests_measured": 2069,
-   "api_cost_per_1000_usd_list_price": null,
-   "cost_basis": "provider-reported charge",
-   "price_usd_per_million_input": null,
-   "price_source": null,
-   "price_date": null,
+   "api_cost_per_1000_usd_list_price": 0.0351,
+   "cost_basis": "billed route at API list price",
+   "price_note": "Liquid AI's d1.3-ultra price (its OpenRouter listing), 16 Dec 2026: $0.042 per 1M input tokens, output free; the run (1 Dec) was charged at that rate",
+   "price_usd_per_million_input": 0.042,
+   "price_source": "https://openrouter.ai/liquid/d1.3-ultra",
+   "price_date": "2026-12-16",
    "gpu_seconds_per_1000": null,
    "recall_reference": 0.9257,
    "recall_other": 0.8754,
@@ -214,14 +242,12 @@
    "false_alarm_rate": 0.0431,
    "invalid": 0,
    "probabilities": true,
-   "decision_score": 92.4613,
-   "chosen_answer_brier": 0.0686,
-   "api_charge_per_1000_usd_provider_reported": 0.0351,
-   "price_note": "Liquid's pricing page does not list d1.3-ultra (checked 1 Dec 2026), so no list price is on record; this is the charge Liquid's API reported on each of the run's 2,069 replies (usage.cost; $0.072668 in all for 1,730,186 input tokens), per 1,000 pairs. A provider-reported charge, not a list price or an invoice",
    "score_interval_95": [
     85.7107116543706,
     89.52497628182526
-   ]
+   ],
+   "decision_score": 92.4613,
+   "chosen_answer_brier": 0.0686
   },
   {
    "run": "grading:site-fastino-glide-v1",
@@ -4368,9 +4394,10 @@
    "requests_measured": 2069,
    "api_cost_per_1000_usd_list_price": 0.0167,
    "cost_basis": "billed route at API list price",
+   "price_note": "Liquid AI's d1.3 price (its OpenRouter listing), 16 Dec 2026: $0.02 per 1M input tokens, output free; the run (12 Dec) was billed at that rate",
    "price_usd_per_million_input": 0.02,
-   "price_source": "https://docs.liquid.ai/lfm/models/d1#models",
-   "price_date": "2026-12-12",
+   "price_source": "https://openrouter.ai/liquid/d1.3",
+   "price_date": "2026-12-16",
    "gpu_seconds_per_1000": null,
    "recall_reference": 0.9639,
    "recall_other": 0.8693,

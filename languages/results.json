@@ -1,6 +1,6 @@
 {
  "about": "Turkish national foreign-language exam questions (the official English, French and German booklets), five options and the official answer key; the 'spot the broken questions' versions add a sixth option F, 'None of the options is correct', and in about half the questions the right option is swapped for a wrong one from another question of the same type, so F is right. Every swapped copy was judged blind by GPT-6.2 Astra and Gemini 4 Neon, Claude Opus 5.5 deciding where they disagreed; a copy where an original option could still be right, or whose swapped-in option a judge found right, was dropped. Questions with figures are left out. This file holds aggregates only.",
- "updated": "2026-12-15T10:05:23+00:00",
+ "updated": "2026-12-17T13:36:25+00:00",
  "sets": {
   "english": {
    "title": "English",
@@ -942,6 +942,138 @@
    }
   },
   {
+   "name": "Gemini Decision 2",
+   "tag": "API · decision",
+   "kind": "decision",
+   "model": "google/gemini-decision-2",
+   "route": "OpenRouter's route pinned to Google Vertex (zero data retention, paid tier); 1 question per request",
+   "sets": {
+    "english": {
+     "run": 4605,
+     "date": "2026-12-16",
+     "questions": 3316,
+     "right": 3279,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.18,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 344,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0344,
+      "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision-2: reported tokens × maker list API price"
+     }
+    },
+    "french": {
+     "run": 4606,
+     "date": "2026-12-16",
+     "questions": 3749,
+     "right": 3698,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.18,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 421,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0421,
+      "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision-2: reported tokens × maker list API price"
+     }
+    },
+    "german": {
+     "run": 4607,
+     "date": "2026-12-16",
+     "questions": 3932,
+     "right": 3911,
+     "no_letter": 0,
+     "per_request": 1,
+     "timing": {
+      "median_s_per_problem": 0.2,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 351,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0351,
+      "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision-2: reported tokens × maker list API price"
+     }
+    },
+    "english_broken": {
+     "run": 4608,
+     "date": "2026-12-16",
+     "questions": 3084,
+     "right": 2764,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1904,
+     "intact_right": 1837,
+     "broken": 1180,
+     "broken_caught": 927,
+     "flawed_on_intact": 51,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 360,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.036,
+      "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision-2: reported tokens × maker list API price"
+     }
+    },
+    "french_broken": {
+     "run": 4609,
+     "date": "2026-12-16",
+     "questions": 3471,
+     "right": 3154,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 1973,
+     "intact_right": 1911,
+     "broken": 1498,
+     "broken_caught": 1243,
+     "flawed_on_intact": 36,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.24,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 437,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0437,
+      "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision-2: reported tokens × maker list API price"
+     }
+    },
+    "german_broken": {
+     "run": 4610,
+     "date": "2026-12-16",
+     "questions": 3673,
+     "right": 3439,
+     "no_letter": 0,
+     "per_request": 1,
+     "intact": 2073,
+     "intact_right": 2038,
+     "broken": 1600,
+     "broken_caught": 1401,
+     "flawed_on_intact": 23,
+     "no_letter_intact": 0,
+     "no_letter_broken": 0,
+     "timing": {
+      "median_s_per_problem": 0.19,
+      "problems_per_request": 1,
+      "in_flight": 1,
+      "input_tokens_per_problem": 371,
+      "output_tokens_per_problem": 0,
+      "cost_per_1000_usd": 0.0371,
+      "cost_basis": "https://aistudio.google.com/docs/pricing#gemini-decision-2: reported tokens × maker list API price"
+     }
+    }
+   }
+  },
+  {
    "name": "Jev 1.14",
    "tag": "API · decision",
    "kind": "decision",
@@ -1358,7 +1490,7 @@
       "input_tokens_per_problem": 294,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0059,
-      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3: reported tokens × maker list API price"
      }
     },
     "french": {
@@ -1375,7 +1507,7 @@
       "input_tokens_per_problem": 374,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0075,
-      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3: reported tokens × maker list API price"
      }
     },
     "german": {
@@ -1392,7 +1524,7 @@
       "input_tokens_per_problem": 313,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0063,
-      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3: reported tokens × maker list API price"
      }
     },
     "english_broken": {
@@ -1416,7 +1548,7 @@
       "input_tokens_per_problem": 304,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0061,
-      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3: reported tokens × maker list API price"
      }
     },
     "french_broken": {
@@ -1440,7 +1572,7 @@
       "input_tokens_per_problem": 384,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0077,
-      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3: reported tokens × maker list API price"
      }
     },
     "german_broken": {
@@ -1464,7 +1596,7 @@
       "input_tokens_per_problem": 327,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0065,
-      "cost_basis": "https://docs.liquid.ai/lfm/models/d1#models: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3: reported tokens × maker list API price"
      }
     }
    }
@@ -1490,7 +1622,7 @@
       "input_tokens_per_problem": 294,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0124,
-      "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3-ultra: reported tokens × maker list API price"
      }
     },
     "french": {
@@ -1507,7 +1639,7 @@
       "input_tokens_per_problem": 374,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0157,
-      "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3-ultra: reported tokens × maker list API price"
      }
     },
     "german": {
@@ -1524,7 +1656,7 @@
       "input_tokens_per_problem": 313,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0132,
-      "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3-ultra: reported tokens × maker list API price"
      }
     },
     "english_broken": {
@@ -1548,7 +1680,7 @@
       "input_tokens_per_problem": 304,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0127,
-      "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3-ultra: reported tokens × maker list API price"
      }
     },
     "french_broken": {
@@ -1572,7 +1704,7 @@
       "input_tokens_per_problem": 384,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0161,
-      "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3-ultra: reported tokens × maker list API price"
      }
     },
     "german_broken": {
@@ -1596,7 +1728,7 @@
       "input_tokens_per_problem": 327,
       "output_tokens_per_problem": 0,
       "cost_per_1000_usd": 0.0137,
-      "cost_basis": "https://artificialanalysis.ai/decision-models/d1-3-ultra: reported tokens × maker list API price"
+      "cost_basis": "https://openrouter.ai/liquid/d1.3-ultra: reported tokens × maker list API price"
      }
     }
    }

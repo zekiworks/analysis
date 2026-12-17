@@ -4,12 +4,12 @@
   "logic": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-logic.json",
    "published": true,
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "file": {
     "bench": "logic",
     "title": "Logic",
     "url": "https://zekiworks.github.io/analysis/logic/logic/",
-    "updated": "2026-12-15T13:04:20Z",
+    "updated": "2026-12-16T15:45:28Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 1,125 Logic questions right (accuracy 100%)"
@@ -9492,17 +9492,17 @@
      }
     ]
    },
-   "sha256": "75c188707c3866c7958bfd09c9125f4a9b9fb60362410cb4f32ff454e909d678"
+   "sha256": "33e8604085ff87b6e9c4ff351cbe2bbc83c2ed4764b9906a95f4cde071ee9b8e"
   },
   "math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores-math.json",
    "published": true,
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "file": {
     "bench": "math",
     "title": "Math",
     "url": "https://zekiworks.github.io/analysis/logic/math/",
-    "updated": "2026-12-15T13:04:20Z",
+    "updated": "2026-12-16T15:45:28Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 2,163 Math questions right (accuracy 100%)"
@@ -18912,17 +18912,17 @@
      }
     ]
    },
-   "sha256": "b2bd1c621a78c7efd64fac3a0bc5e76c7be90cf3dbbf64ca5ffe605fbcbd461e"
+   "sha256": "8490f2388cd985996e7c44a552ef421162ccdc32d424f5562c93f3c8a9a2b3d8"
   },
   "logic-math": {
    "url": "https://zekiworks.github.io/analysis/logic/bench-scores.json",
    "published": true,
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "file": {
     "bench": "logic-math",
     "title": "Logic & Math",
     "url": "https://zekiworks.github.io/analysis/logic/",
-    "updated": "2026-12-15T13:04:20Z",
+    "updated": "2026-12-16T15:45:28Z",
     "score": {
      "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
      "hundred": "every one of the 3,288 Logic and Math questions right (accuracy 100%)"
@@ -23202,7 +23202,7 @@
      }
     ]
    },
-   "sha256": "585be3333d9fdf8437c0b15eafb78f40dee19162854ae00aeb20a64bb1641767"
+   "sha256": "6c194f2c43a13d6a4f0b92b916c0be4ca454e7538638636db9b64fea7bcd0701"
   },
   "backgammon": {
    "url": "https://zekiworks.github.io/analysis/backgammon/bench-scores.json",
@@ -30102,7 +30102,7 @@
   "grading-metrics": {
    "url": "https://zekiworks.github.io/analysis/grading/metrics.json",
    "published": true,
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "file": {
     "bench": "grading",
     "updated": "2026-12-12T10:54:36Z",
@@ -30306,11 +30306,12 @@
       "latency_s_p90": 0.521,
       "requests_in_flight": 8,
       "requests_measured": 2069,
-      "api_cost_per_1000_usd_list_price": null,
-      "cost_basis": "provider-reported charge",
-      "price_usd_per_million_input": null,
-      "price_source": null,
-      "price_date": null,
+      "api_cost_per_1000_usd_list_price": 0.0351,
+      "cost_basis": "billed route at API list price",
+      "price_note": "Liquid AI's d1.3-ultra price (its OpenRouter listing), 16 Dec 2026: $0.042 per 1M input tokens, output free; the run (1 Dec) was charged at that rate",
+      "price_usd_per_million_input": 0.042,
+      "price_source": "https://openrouter.ai/liquid/d1.3-ultra",
+      "price_date": "2026-12-16",
       "gpu_seconds_per_1000": null,
       "recall_reference": 0.9257,
       "recall_other": 0.8754,
@@ -30319,14 +30320,12 @@
       "false_alarm_rate": 0.0431,
       "invalid": 0,
       "probabilities": true,
-      "decision_score": 92.4613,
-      "chosen_answer_brier": 0.0686,
-      "api_charge_per_1000_usd_provider_reported": 0.0351,
-      "price_note": "Liquid's pricing page does not list d1.3-ultra (checked 1 Dec 2026), so no list price is on record; this is the charge Liquid's API reported on each of the run's 2,069 replies (usage.cost; $0.072668 in all for 1,730,186 input tokens), per 1,000 pairs. A provider-reported charge, not a list price or an invoice",
       "score_interval_95": [
        85.7107116543706,
        89.52497628182526
-      ]
+      ],
+      "decision_score": 92.4613,
+      "chosen_answer_brier": 0.0686
      },
      {
       "run": "grading:site-fastino-glide-v1",
@@ -34473,9 +34472,10 @@
       "requests_measured": 2069,
       "api_cost_per_1000_usd_list_price": 0.0167,
       "cost_basis": "billed route at API list price",
+      "price_note": "Liquid AI's d1.3 price (its OpenRouter listing), 16 Dec 2026: $0.02 per 1M input tokens, output free; the run (12 Dec) was billed at that rate",
       "price_usd_per_million_input": 0.02,
-      "price_source": "https://docs.liquid.ai/lfm/models/d1#models",
-      "price_date": "2026-12-12",
+      "price_source": "https://openrouter.ai/liquid/d1.3",
+      "price_date": "2026-12-16",
       "gpu_seconds_per_1000": null,
       "recall_reference": 0.9639,
       "recall_other": 0.8693,
@@ -34576,7 +34576,7 @@
      }
     ]
    },
-   "sha256": "65cd5f2a2a68f1a2ff18b13c986aa9c9ea3b77ad9522552a337bf0c7ca6c13f4"
+   "sha256": "662d1e491e477989794967e8c5c72007dde7c93ea05758609f02c554a136e707"
   },
   "grading-consistency": {
    "url": "https://zekiworks.github.io/analysis/grading/consistency.json",

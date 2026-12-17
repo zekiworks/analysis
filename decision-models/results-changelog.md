@@ -2,6 +2,12 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results dcee14c7 (16 December 2026)
+
+- Liquid d1.3-ultra's costs now cite Liquid's own price: its OpenRouter listing, Liquid as the provider, $0.042 per million input tokens, output free, read 16 December. It replaces Artificial Analysis's listing, which the site used while Liquid's pricing page did not list the model. The rate is the same, so no cost, score, interval or letter changes; its English reading cost stays $0.0140 per 1,000 questions.
+- Liquid d1.3's costs now cite the same source, its OpenRouter listing at $0.02 per million input tokens, output free, read 16 December, in place of Liquid's model table of 12 December. Same rate, so nothing else changes.
+- GLiDE v1.3's run 1714 price label now reads "Fastino's hosted GLiDE list-price equivalent": Fastino's list prices its hosted 27B GLiDE without naming a version, and run 1714 ran the open weights on our card. The rate and figures are unchanged.
+
 ## Results 5ea8d357 (15 December 2026)
 
 - GLiDE 27B (open) is now named GLiDE v1.3 (fastino/GLiDE-27B at 4d32743a, recurrent depth on, as Fastino ships it), the name the other benches use. It gains a third English reading row: run 1714 on 15 December, one RTX PRO 6000 with nothing else on the card, one question per request: 494 of the 547 kept questions right (90.3%), median 0.165 s a question, cost at Fastino's list price for GLiDE ($0.04 per million input tokens, output free, read 15 December): $0.0145 per 1,000 questions. This run is the one the Overall Intelligence index scores. The DGX Spark run (901, 497 right) and the earlier RTX PRO 6000 run (1391, 494 right) stay as labelled rows without a tie letter; no other number changes.
