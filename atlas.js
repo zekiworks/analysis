@@ -847,7 +847,7 @@ function detailsDl(r){
  if(r.components)fields.push(['Published components',Object.entries(r.components).map(([key,v])=>key+' '+(v?fmtNum(v[0],2)+' / 100 · n='+fmtNum(v[1]):'no record')).join(' | ')]);
  return '<dl class="detailDl">'+fields.map(([k,v])=>'<dt>'+safe(k)+'</dt><dd>'+safe(v)+'</dd>').join('')+'</dl>'
 }
-function metricGrid(r,full){const entries=metricEntries(r);return '<div class="metricGrid">'+entries.filter(e=>full||has(e.value)||['Cost','Latency'].includes(e.label)).map(e=>'<div class="metricBlock"><div class="metricLabel">'+safe(e.label)+'</div><div class="metricData">'+(has(e.value)?safe(e.value):['Cost','Latency'].includes(e.label)?safe(unavailable(r)):nil)+(e.hint&&has(e.value)?'<span class="sub">'+safe(e.hint)+'</span>':'')+'</div></div>').join('')+'</div>'}
+function metricGrid(r,full){const entries=metricEntries(r);return '<div class="metricGrid">'+entries.filter(e=>full||has(e.value)||['Cost','Latency'].includes(e.label)).map(e=>'<div class="metricBlock"><div class="metricLabel">'+safe(e.label)+'</div><div class="metricData">'+(has(e.value)?safe(e.value):textOnlyGraph(r)?'<span class="nil" aria-label="No chart run">—</span>':['Cost','Latency'].includes(e.label)?safe(unavailable(r)):nil)+(e.hint&&has(e.value)?'<span class="sub">'+safe(e.hint)+'</span>':'')+'</div></div>').join('')+'</div>'}
 // an older snapshot where two settings shared one record id (Zeki #30372/#30390) cannot say which earlier row is this
 // one's, so its rows sit out of History; their own links still open them
 function earlier(r){return [...records.values()].filter(x=>x.match===r.match&&x.id!==r.id&&!x.sharedId&&!r.sharedId).sort((a,b)=>a.id.localeCompare(b.id))}
