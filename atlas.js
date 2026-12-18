@@ -137,17 +137,24 @@ function ext(href,label){return '<a href="'+safe(href)+'" target="_blank" rel="n
 function snap(r){return r.id.split(':')[0]}
 // every snapshot's commit comes from data/index.json at start (init), so no link waits for a snapshot file (audit 30 Nov:
 // 411 of 412 revision links ended in /tree/undefined)
-function fileURL(r,path=r.file){return repo+commits.get(snap(r))+'/'+path}
+const v2Snapshots=new Map();
+function fileURL(r,path=r.file){
+ const v2=v2Snapshots.get(snap(r));
+ if(v2&&path==='overall-intelligence/index-v2.json')return new URL(v2.scores,location.href).href;
+ return repo+commits.get(snap(r))+'/'+path
+}
 function revisionURL(day){return 'https://github.com/zekiworks/analysis/tree/'+commits.get(day)}
 // a bench with the Atlas's own Method tab (Graphs, Science, the thesis domains) links there, not to the Atlas home page
 // or a raw JSON file (audit 30 Nov)
 function benchPage(section){return ownMethods[section]?location.pathname+'?v=2&ui='+s.ui+'&section='+encodeURIComponent(section)+'&panel=Method':originSite+pages[sections.indexOf(section)]}
-function sourcePage(r){return ownMethods[r.section]?benchPage(r.section):originSite+(r.page||pages[sections.indexOf(r.section)])}
+function sourcePage(r){return ownMethods[r.section]?benchPage(r.section)+'&snapshot='+encodeURIComponent(snap(r)):originSite+(r.page||pages[sections.indexOf(r.section)])}
 const consoleURL='https://hilde-benchmark-atlas.richbud5.chatgpt.site/?view=console';
 // the entrance line under the title: the public data index and the snapshot file shown, and the research console
 function entryLinks(){
  // the 9 Dec version for readers of the pinned thread, in place of the results page's notice (Ümit #30768)
- return '<a href="data/index.json" target="_blank" rel="noopener">Data</a>'+(s.snapshot?' <span class="entrySub">(<a href="data/'+safe(s.snapshot)+'.json" target="_blank" rel="noopener">this snapshot</a>)</span>':'')+'<span class="entryDot" aria-hidden="true">·</span><a href="/analysis/?snapshot=2026-12-09T1203Z&amp;section=Overall%20Intelligence">9 Dec version</a><span class="entryDot" aria-hidden="true">·</span>'+ext(consoleURL,'Research console');
+ const dot='<span class="entryDot" aria-hidden="true">·</span>';
+ const launch=s.section==='Overall Intelligence'?'<a href="?v=2&amp;ui='+safe(s.ui)+'&amp;snapshot=2026-12-17T1530Z&amp;section=Overall%20Intelligence">17 Dec launch</a>'+dot:'';
+ return '<a href="data/index.json" target="_blank" rel="noopener">Data</a>'+(s.snapshot?' <span class="entrySub">(<a href="data/'+safe(s.snapshot)+'.json" target="_blank" rel="noopener">this snapshot</a>)</span>':'')+dot+launch+'<a href="?snapshot=2026-12-09T1203Z&amp;section=Overall%20Intelligence">9 Dec version</a>'+dot+ext(consoleURL,'Research console');
 }
 function renderNav(){
  document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===s.view);b.setAttribute('aria-pressed',b.dataset.view===s.view)});
@@ -410,10 +417,12 @@ const thesisMethods={
  Finance:thesisMethod({name:'Finance',docs:'finance documents',n:112,writers:'Opus 50, Neon 35, Astra 27',steps:[62,39,29,15],removed:[23,15],opusBoth:7,models:'ten',
   kept:['62 of 112 rewrites (Sol 19, Opus 18, Neon 13, Astra 12)','39 of 62 (Astra 12, Opus 11, Sol 10, Neon 6)','29 of 39 (Sol 9, Astra 9, Opus 8, Neon 3)','15 of 29 (Sol 6, Opus 3, Astra 3, Neon 3)'],
   orig:'112 of 112',drop1:'5 to 14 (8 to 23 percentage points)',drop2:'4 to 9',drop3:'8 to 15',drop4:'3 to 8'})};
+const v2Rows=()=>(data.get(s.snapshot)||[]).filter(r=>r.v2Parts);
+const pairCount=n=>n*(n-1)/2;
 function partTables(){
- const models=(data.get(s.snapshot)||[]).filter(r=>r.v2Parts);
+ const models=v2Rows();
  if(!models.length)return '';
- return '<details class="v2parts"><summary>Compare all 18 models on the 12 v2 parts</summary><p>Choose a part to see its ranking. Ranks use unrounded scores. Letters compare 153 pairs within each part. A shared letter means the test did not separate the two models.</p>'+
+ return '<details class="v2parts"><summary>Compare all '+models.length+' models on the 12 v2 parts</summary><p>Choose a part to see its ranking. Ranks use unrounded scores. Letters compare '+pairCount(models.length)+' pairs within each part. A shared letter means the test did not separate the two models.</p>'+
  Object.keys(models[0].v2Parts).map(part=>{
   const list=models.slice().sort((a,b)=>a.v2Parts[part].rank-b.v2Parts[part].rank);
   return '<details><summary>'+safe(part)+'</summary>'+(part==='Charts'?'<p>Solon 1.0 is text-only and receives guessing credit.</p>':'')+'<table><thead><tr><th>Rank</th><th>Model</th><th>Score</th><th>Letters</th></tr></thead><tbody>'+list.map(r=>{
@@ -423,7 +432,25 @@ function partTables(){
 }
 const hasV2Index=()=>(data.get(s.snapshot)||[]).some(r=>r.section==='Overall Intelligence'&&r.track==='V1 · All parts');
 const newMethod=[["Decision models", "Each correct answer earns 50 × (2 − (p − 1)²) and each wrong answer earns 50 × (1 − p²), where p is confidence in the chosen answer. Consistency uses the rate described below."], ["What changed after the first look", "16 December 2026. Before computing V2 we gave Charts 20% (4324e26e6d). After seeing the first results we lowered it to 15% (b87a7659c8) because a single 356-question chart bank had outsized influence. After reviewing that nine-part index we reconsidered tools. The earlier index had excluded the whole group over missing probabilities. We committed a conditional rule before computing V2 with tools (d9c08b1f24). We required a probability for every chosen answer on all three sets for all 18 models. All three sets qualified, so we restored their combined 20% and scaled the nine shares by 0.8. Charts now counts for 12%. The alternatives remain available for comparison."], ["V2 with tools", "Language exams 8.500%, Science 8.075%, Geometry 2.692%, Maths 12.042%, Reading 8.500%, Logic 11.192%, Charts 12.000%, Code tracing 8.500%, Consistency 8.500%, Answer Check 8.000%, Tool choice 6.000%, Finance C 6.000%. We use exact shares before rounding."], ["How tools are scored", "Answer Check averages 2,069 pairs across 1,387 passages. Tool choice averages 11,442 keyed choices across 6,627 requests. Finance C averages the confidence scores for 638 steps in each of three repeats, grouped by 72 roots. We resample passages, requests and Finance C roots respectively (20,000 shared draws, seed 31972), keeping related records together."], ["Letters and cost of one pass", "Letters compare all 18 models across 153 pairs in each view. Two models that share a letter are within each other’s margin of error, in a test on the same questions.\nCost of one pass uses list prices and stored input tokens. It includes both orders for the shuffle test and one pass through Finance C.\n* Usage is missing for 7 Tool choice requests each for Gemini Decision 1 and 2, and 11 Charts requests each for Jev and Microsoft.\n† Decider’s cost is estimated from GPU time at $2.49 per hour.\nSolon can’t read charts, so its cost has no chart requests."], ["Answer Check reference labels", "Five independent judges checked our Answer Check reference labels: at least three of five judges agree with the reference on 1,936 of the 2,069 pairs, disagree on 114 and give no majority on 19. Restricting Answer Check to those 1,936 pairs raises every model’s v2 score by 0.12 to 0.21 points. The four Liquid models’ V2 scores rise by 0.13 points on average, compared with 0.18 for the other 14 models. The only change in order is at second and third: GLiDE v1.3 moves just ahead of Liquid d1.3-ultra (79.58 vs 79.52), and the two still share a letter. The scores and weights above use all 2,069 pairs."], ["Missing answers", "A refusal, unsupported item or absent choice earns 50 × (1 + 1/k²) for k offered choices in each confidence score. We check stored replies for missing probabilities on answered items. Right answers counts missing choices as wrong. Consistency keeps its original eligibility rule."], ["Gemini and seven BFCL requests", "Our question IDs did not fit Google’s required format, so we could not deliver seven BFCL requests to either Gemini model. We scored all 21 affected binary choices as guesses (62.5 each). Compared with omitting them, this lowered each Gemini’s V2 score by less than 0.01 points."], ["Right answers only", "The eight parts use the earlier right-answer scoring. Decisions & tools comprises Answer Check (8% overall), Tool choice (6%) and Finance C task pass rate (6%). The 18 models are compared separately, using 20,000 paired draws with seed 30102."], ["V2 without tools · Nine parts", "Language exams 10.63%, Science 10.09%, Geometry 3.36%, Maths 15.05%, Reading 10.63%, Logic 13.99%, Charts 15.00%, Code tracing 10.63%, Consistency 10.63%."], ["Reading and exams", "V2 scores a thesis as correct only if all its answers are right. Its confidence is the product of their probabilities. The mixed language exams count equally across English, French and German."], ["Consistency", "Half comes from 666 reading questions and half from 600 code questions. Each half measures the share answered correctly in both orders among questions answered correctly in at least one order."], ["V1 · Seven parts", "Language exams 12.50%, Science 11.88%, Geometry 3.96%, Maths 17.71%, Reading 12.50%, Logic 16.46%, Charts 25.00%."], ["Text parts only", "Each version drops Charts and scales its remaining weights to sum to 100%. On the full views, a text-only model gets the guessing score of 50 × (1 + 1/k²) on a chart with k choices."], ["Letters and intervals", "Each view compares 18 models on matched questions with 20,000 paired bootstrap draws. The 95% intervals use percentiles. Two models share a letter if the test does not separate them after Holm correction over 153 pairs in that view. Seeds are 30235 for V1 and 31734 for V2. V2 resamples related reading and code outcomes together using 3173401 and 3173402."]].concat(weightedIndexMethod.filter(x=>['Chat models','Chat model weights'].includes(x[0])));
-const ownMethods={'Overall Intelligence':()=>hasV2Index()?newMethod:hasSubjectSplit()?weightedIndexMethod:[['What this measures',trackAbout['Overall Intelligence']]],Graphs:()=>graphsMethod,Science:()=>hasSubjectSplit()?subjectMethodRows():scienceMethod(),...Object.fromEntries(subjectTabs.map(t=>[t,subjectMethodRows])),...Object.fromEntries(thesisSections.map(t=>[t,()=>thesisMethods[t]||[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
+function v2Method(){
+ const v=v2Snapshots.get(s.snapshot);
+ if(!v)return newMethod;
+ const count=v2Rows().length,pairs=pairCount(count),price=v.price;
+ const range=`${v.low.toFixed(2)}–${v.high.toFixed(2)} points`;
+ if(!price)return newMethod.map(([title,text])=>[title,text.replace('0.12 to 0.21 points',range).replace('18 models across 153 pairs',`${count} models across ${pairs} pairs`)]);
+ const notes={
+  'Letters and cost of one pass':`Each V2 view compares ${count} models across ${pairs} pairs. V1 and Right answers only retain the 18 launch models and 153 pairs. Two models that share a letter are within each other’s margin of error, in a test on the same questions.
+Cost of one pass uses list prices and stored input tokens. It includes both orders for the shuffle test and one pass through Finance C.
+Jev 1.16 costs $${price.usdPerMillion} per million input tokens through 31 Dec 2026 UTC. From 1 Jan 2027 the price is $${price.regularUsdPerMillion} per million, or $${price.regularPassUSD.toFixed(2)} for one pass.
+* Usage is missing for 7 Tool choice requests each for Gemini Decision 1 and 2, and 11 Charts requests each for Jev 1.14, Jev 1.16 and Microsoft.
+† Decider’s cost is estimated from GPU time at $2.49 per hour.
+Solon can’t read charts, so its cost has no chart requests.`,
+  'Answer Check reference labels':`Five independent judges checked our Answer Check reference labels: at least three of five judges agree with the reference on 1,936 of the 2,069 pairs, disagree on 114 and give no majority on 19. Restricting Answer Check to those 1,936 pairs raises every model’s V2 score by ${range}. The four Liquid models’ V2 scores rise by ${v.liquid.toFixed(2)} points on average, compared with ${v.others.toFixed(2)} for the other ${count-4} models. The only change in order is at second and third: GLiDE v1.3 moves just ahead of Liquid d1.3-ultra (79.58 vs 79.52), and the two still share a letter. The scores and weights above use all 2,069 pairs.`,
+  'Letters and intervals':`We compare matched questions using 20,000 paired bootstrap draws. The 95% intervals use percentiles. Two models share a letter if the test does not separate them after Holm correction over all pairs in that view (${pairs} for V2, 153 for V1 and Right answers only). Seeds are 30235 for V1 and 31734 for V2. V2 resamples related reading and code outcomes together using 3173401 and 3173402.`
+ };
+ return newMethod.map(([title,text])=>[title,notes[title]??text]);
+}
+const ownMethods={'Overall Intelligence':()=>hasV2Index()?v2Method():hasSubjectSplit()?weightedIndexMethod:[['What this measures',trackAbout['Overall Intelligence']]],Graphs:()=>graphsMethod,Science:()=>hasSubjectSplit()?subjectMethodRows():scienceMethod(),...Object.fromEntries(subjectTabs.map(t=>[t,subjectMethodRows])),...Object.fromEntries(thesisSections.map(t=>[t,()=>thesisMethods[t]||[['What this measures',pendingSections[t][1]],['Status','Validation in progress: '+pendingSections[t][0]]]]))};
 const methodExtras={
  // the national exams' language questions, shown in the Languages tab: their description, moved here from the results
  // page (Ümit #30768)
@@ -451,8 +478,9 @@ function resultNote(f){
  // what changed and how chat models are scored are on the Method page (Ümit #30768: no write-ups on results pages)
  const otherRows=f?.others?'<p class="whatLink"><button class="textLink" data-others="1">'+safe(tr(s.showOthers?'Hide other decision models':'Show other decision models'))+' ('+f.others+')</button></p>':'';
  const moreRows=f?.incomplete?'<p class="whatLink"><button class="textLink" data-incomplete="1">'+safe(tr(s.showIncomplete?'Hide incomplete':'Show incomplete'))+' ('+f.incomplete+')</button></p>':'';
- const legacyNote=hasV2Index()&&s.section==='Overall Intelligence'&&f?.chosen==='Right answers only, eight parts'?'<p class="sourceNote">This view covers all 18 models.</p>':'';
- const scored=s.section==='Overall Intelligence'?legacyNote+moreRows+(hasV2Index()?'<p class="whatLink"><a href="overall-intelligence/index-v2.json">Download scores and paired tests →</a></p>':'')+'<p class="whatLink"><button class="textLink" data-panel="Models by size">'+safe(tr('Open models by size, on the new harder sets →'))+'</button></p>':'';
+ const v2=v2Snapshots.get(s.snapshot);
+ const legacyNote=hasV2Index()&&s.section==='Overall Intelligence'&&(f?.chosen==='Right answers only, eight parts'||(v2?.price&&f?.chosen?.startsWith('V1 ·')))?'<p class="sourceNote">This view covers the 18 launch models.</p>':'';
+ const scored=s.section==='Overall Intelligence'?legacyNote+moreRows+(hasV2Index()?'<p class="whatLink"><a href="'+safe(v2?.scores||'overall-intelligence/index-v2.json')+'">Download scores and paired tests →</a></p>':'')+'<p class="whatLink"><button class="textLink" data-panel="Models by size">'+safe(tr('Open models by size, on the new harder sets →'))+'</button></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Open latest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
@@ -731,9 +759,10 @@ function resultSurface(f){
   // where letters show, one line says what they compare (Ümit #30379)
   const note=m=>'<p class="sourceNote">'+safe(s.ui==='tr'?HildeI18n.translate(m):m)+'</p>';
   const oiV2=hasV2Index()&&s.section==='Overall Intelligence'&&["Overall Intelligence", "V2 · Text parts only", "V1 · All parts", "V1 · Text parts only", "V2 without tools · All parts", "V2 without tools · Text parts only", "Right answers only, eight parts"].includes(f.chosen);
-  content=(f.rows.some(r=>r.tiesNone)?note('No two of the 15 v1 index models are separated on these questions. The v2 part letters across 18 models are on the Overall Intelligence page.'):'')
+  const v2PartNote=v2Snapshots.has(s.snapshot)?' The v2 part letters across '+v2Rows().length+' models are on the Overall Intelligence page.':'';
+  content=(f.rows.some(r=>r.tiesNone)?note('No two of the 15 v1 index models are separated on these questions.'+v2PartNote):'')
    // the v2 index views keep one short line under the table; the letters and cost notes are in Method (Ümit #32843)
-   +(showTie&&!oiV2&&f.rows.some(r=>r.tieGroup)?note('Letters here compare the 15 v1 index models. The v2 part letters across 18 models are on the Overall Intelligence page.'):'')
+   +(showTie&&!oiV2&&f.rows.some(r=>r.tieGroup)?note('Letters here compare the 15 v1 index models.'+v2PartNote):'')
    +(showPass?partTables():'')
    +'<div class="tableScroll"><table'+(hideUsage?' class="indexScores"':'')+'><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
     const [label,m,u]=metric(r);
@@ -1585,6 +1614,7 @@ async function init(){
  const index=await (await fetch('data/index.json',{cache:'no-cache'})).json();
  dates.push(index.defaultSnapshot,...index.snapshots.map(x=>x.version).filter(v=>v!==index.defaultSnapshot));
  for(const x of index.snapshots)if(x.commit)commits.set(x.version,x.commit);
+ for(const x of index.snapshots)if(x.v2)v2Snapshots.set(x.version,x.v2);
  s=fromURL(); // again, now that the snapshot list is known (a link's snapshot and picks are checked against it)
  // The shown snapshot (and those a shared link's picks name) first, the rest after the first render: each is ~4 MB.
  const wanted=uniq([s.snapshot,...[...s.ids,s.detail].filter(Boolean).map(id=>id.split(':')[0])].filter(v=>dates.includes(v)));
