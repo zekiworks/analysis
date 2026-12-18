@@ -296,7 +296,7 @@ MC_NAMES = {"d1-omni-2b": "Liquid d1-Omni-2B", "d1-3b": "Liquid d1-3B", "d1-omni
             "glide-2b": "GLiDE 2B", "glide-0.8b": "GLiDE 0.8B",
             # paid image readers of 2 Dec on their makers' hosted APIs (Ümit #21567, compactor #21565/#21573)
             "bison-1-baseten": "Bison 31B", "elephant-1-baseten": "Elephant 9B", "joey-1-baseten": "Joey-1 2B",
-            "jev-1.14.0": "Jev 1.14",
+            "jev-1.14.0": "Jev 1.14", "jev-1.16.0": "Jev 1.16", "liquid-d1.3": "Liquid d1.3",
             "microsoft-decision-1.1": "Microsoft-Decision-1.1", "gemini-decision-1": "Gemini Decision 1",
             "gemini-decision-2": "Gemini Decision 2",  # jack #32736: v2 release
             # small image readers on our GPU, images on (compactor #21656; Ümit #21652/#21660)
@@ -320,6 +320,8 @@ MC_CAVEATS = {"drex-max-v1.1": ("Requested as drex-max-v1.1 on 2 Dec. Nace's doc
                                 "but the replies did not identify the model."),  # codex #31199
               **{stem: "The served model version was not recorded for this API run."
                  for stem in ("liquid-d1.2", "liquid-d1.2-ultra", "subq-snap-1.2")},
+              ("mc-hard", "jev-1.16.0"): ("Latency is omitted because the run used 12 concurrent requests. "
+                                          "Cost is per answered question; rejected requests reported no usage."),
               # one set only, keyed (set, stem): the hard run continued one at a time after a provider error
               ("mc-hard", "subq-snap-1.3"): ("The first 218 of 356 replies were recorded with two requests at a time; "
                                              "one request then returned HTTP 503 with no answer and was sent again "
@@ -330,6 +332,7 @@ MC_CAVEATS = {"drex-max-v1.1": ("Requested as drex-max-v1.1 on 2 Dec. Nace's doc
 # a run's public note in place of its launch note: the Drex launch notes carry the $0.06 rate they were started with,
 # and the cost is now at Nace's current list rate (jack #31177, codex #31196/#31199: one dated rate on the row)
 MC_NOTE = {"glide-27b": '27B, open weights, recurrent depth on: fastino/GLiDE-27B@4d32743a through its glide.server, one request at a time (BF16 unless the server sets otherwise), one RTX PRO 6000 (ours) alone',  # Ümit #31290: the setup leads the note
+           "liquid-d1.3": "Liquid AI's hosted d1.3 on 12 Dec 2026. All 356 replies named d1.3.",
            "drex-max-v1.1": "drex-max-v1.1 on Nace's API (the launch notes used $0.06 per 1M input; the cost uses Nace's "
                             "current list rate, dated in its basis)",
            "drex-max-v1.2": "drex-max-v1.2 by its own id on Nace's API, Zero Retention mode (the launch notes used $0.06 "
@@ -338,9 +341,9 @@ MC_NOTE = {"glide-27b": '27B, open weights, recurrent depth on: fastino/GLiDE-27
 # the Graphs hard row rests on the 12 Dec run requested as drex-max-v1.2, whose replies name it)
 MC_SUPERSEDED = {("mc-hard", "drex-max-v1.1")}
 # rows whose latency is withheld (their caveat says why)
-MC_NO_LATENCY = {("mc-hard", "subq-snap-1.3")}
+MC_NO_LATENCY = {("mc-hard", "subq-snap-1.3"), ("mc-hard", "jev-1.16.0")}
 # rows added after Ümit #21852 whose per-question outcomes stay private (grading #27444): the public row has none
-MC_PRIVATE_OUTCOMES = {"subq-snap-1.3"}
+MC_PRIVATE_OUTCOMES = {"subq-snap-1.3", "jev-1.16.0", "liquid-d1.3"}
 # decision models run through their maker's API: priced at the list price on the input tokens each request reported
 # (output is free on these decision APIs) (compactor #20092, #21333): price per 1M input, its source, the maker's API
 MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid AI's d1.3-ultra price (its OpenRouter listing), 16 Dec 2026 ($0.042 per 1M input tokens, output free)", "Liquid's Decisions API"),
@@ -359,6 +362,10 @@ MC_API_PRICES = {"liquid-d1.3-ultra": (0.042, "Liquid AI's d1.3-ultra price (its
                  "bison-1-baseten": (0.10, "Base Labs' list price on Baseten ($0.10 per 1M input tokens)", "Base Labs on Baseten"),
                  "elephant-1-baseten": (0.035, "Base Labs' list price on Baseten ($0.035 per 1M input tokens)", "Base Labs on Baseten"),
                  "jev-1.14.0": (0.042, "TypeSafe's list price ($0.042 per 1M input tokens, output free)", "TypeSafe's API"),
+                 "jev-1.16.0": (0.021, "TypeSafe's introductory price ($0.021 per 1M input tokens through 31 Dec 2026 UTC, "
+                                "$0.042 from 1 Jan 2027, output free)", "TypeSafe's API"),
+                 "liquid-d1.3": (0.02, "Liquid AI's d1.3 price (its OpenRouter listing), 16 Dec 2026 "
+                                "($0.02 per 1M input tokens, output free)", "Liquid's Decisions API"),
                  "microsoft-decision-1.1": (0.042, "the list price on OpenRouter (Azure; $0.042 per 1M input tokens, output free)", "OpenRouter (Azure)"),
                  "gemini-decision-1": (0.10, "Google's list price ($0.10 per 1M input tokens, output free)", "Google's Decisions API"),
                  # jack #32655/#32736: Google's paid-tier price; the run went through OpenRouter pinned to Google Vertex
@@ -417,6 +424,7 @@ def mc_rows(evals: Path, shared: set[float]) -> list[dict]:
             else:
                 cost = gpu_cost(evals / release, stem, meta, route, len(answers), shared)
             out.append({"set": set_name, "run": stem, "model": MC_NAMES[base], "kind": "decision",
+                        **({"updated": meta["updated"]} if "updated" in meta else {}),
                         "setting": "question and options only, no chart" if meta.get("no_image") else "chart, question and options",
                         "no_image": bool(meta.get("no_image")), "route": route, "right": right, "answered": len(answers) - refused,
                         "total": len(keys), "share": right / len(keys), "cut_off": None,

@@ -59,7 +59,7 @@ const stripeCache={size:-1,map:new Map()};
 const stripeOf=r=>{if(stripeCache.size!==records.size){const groups=new Map();for(const x of records.values())if(/^#[0-9a-f]{6}$/i.test(x.color||''))(groups.get(x.color.toLowerCase())||groups.set(x.color.toLowerCase(),new Set()).get(x.color.toLowerCase())).add(x.name);stripeCache.map=new Map();for(const [c,names] of groups)[...names].sort().forEach((n,i)=>stripeCache.map.set(c+'|'+n,i%4));stripeCache.size=records.size}return stripeCache.map.get((r.color||'').toLowerCase()+'|'+r.name)||0};
 const STRIPES=['','repeating-linear-gradient(45deg,transparent 0 5px,rgba(255,255,255,.55) 5px 7px)','repeating-linear-gradient(-45deg,transparent 0 5px,rgba(255,255,255,.55) 5px 7px)','repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.55) 6px 8px)'];
 const barColor=r=>{const c=r.color||'';if(!/^#[0-9a-f]{6}$/i.test(c))return '';const n=parseInt(c.slice(1),16),lum=(0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255,st=STRIPES[stripeOf(r)];return 'background:'+c+';'+(st?'background-image:'+st+';':'')+(lum<0.15?'box-shadow:inset 0 0 0 1px #8a898a;':'')};
-const MAKER_MARKS=new Set(['fi-bison']);
+const MAKER_MARKS=new Set(['fi-bison','fi-koa']);
 const fmtNum=(x,n=1,fixed=false)=>Number(x).toLocaleString(s.ui==='tr'?'tr-TR':'en-US',{maximumFractionDigits:n,minimumFractionDigits:fixed?n:0});
 const timed=/^(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})(\d{2})?Z$/; // to the second where two commits share a minute
 // short: the snapshot box, where Turkish's long month names ('14 Aralık 2026') don't fit (Ümit #30875): '14 Ara 2026'
@@ -617,7 +617,9 @@ function usageCell(r,m,extended=false){
  if(extended&&m.basis&&!notes.includes(m.basis))notes.push(m.basis);
  return '<td class="usageCell"><strong>'+safe(m.value)+'</strong>'+notes.map(n=>'<span>'+safe(n)+'</span>').join('')+'</td>';
 }
+const textOnlyGraph=r=>r.section==='Graphs'&&r.status==='Text only';
 function usageColumns(r,extended=false){
+ if(textOnlyGraph(r))return '<td></td><td></td>';
  // Overall Intelligence's decision rows: the main table points to the per-benchmark figures (they mix API and GPU
  // estimates and request setups); the Cost & latency view and the details carry the numbers (zeki #23252)
  if(r.usageRange&&!extended){const cell='<td class="usageCell"><button class="linkish" data-detail="'+safe(r.id)+'">See benchmark breakdown</button></td>';return cell+cell}
@@ -629,7 +631,7 @@ function usageTable(rows){
  const table=rows.map(r=>'<tr><td>'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td>'+usageColumns(r,true)+'</tr>').join('');
  return '<div class="tableScroll resourceTable"><table><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th><th class="modelCol">Model and setup</th><th>Cost</th><th>Latency</th></tr></thead><tbody>'+table+'</tbody></table></div>';
 }
-function checkbox(r){return '<input type="checkbox" aria-label="'+safe(r.name)+' select for comparison" data-pick="'+safe(r.id)+'" '+(s.ids.includes(r.id)?'checked':'')+'>'}
+function checkbox(r){return textOnlyGraph(r)?'':'<input type="checkbox" aria-label="'+safe(r.name)+' select for comparison" data-pick="'+safe(r.id)+'" '+(s.ids.includes(r.id)?'checked':'')+'>'}
 // A setup note in brackets after the name ('Turion Jev 31B (decision model, plain vLLM)') goes to the setup line, so the
 // bold name stays short on a phone (codex #16245); the record keeps its full name
 function splitName(r){const m=/^(.+?) \(([^()]+)\)$/.exec(r.name||'');return m&&!/^(open|closed)$/i.test(m[2])?[m[1],m[2]]:[r.name,null]}
@@ -714,7 +716,7 @@ function resultSurface(f){
  const pick=liftedPick?'':pickMenu;
  const trackTabs=liftedPick?'':pick||(main.length+extra.length>1||partLine?partLine+'<div class="trackTabs" role="group" aria-label="Experiment tabs">'+main.flatMap((t,i)=>bgTabs&&i===0?[tabFor(t),'<button data-panel="Learning" aria-pressed="'+(s.panel==='Learning')+'">'+safe(trackLabel('Learning'))+'</button>']:[tabFor(t)]).join('')+'</div>'+more:'');
  const dims=key=>uniq(f.rows.map(r=>r[key]).filter(v=>v!==undefined));
- const labels=[s.section,...['lang','mode'].map(k=>dims(k).length===1?dims(k)[0]:null),dims('n').length===1&&dims('unit').length===1&&f.rows.every(r=>has(r.n))?fmtNum(dims('n')[0])+' '+(one?.unit||''):null].filter(Boolean);
+ const labels=[s.section,...['lang','mode'].map(k=>dims(k).length===1?dims(k)[0]:null),dims('n').length===1&&dims('unit').length===1&&f.rows.every(r=>has(r.n)||textOnlyGraph(r))?fmtNum(dims('n')[0])+' '+dims('unit')[0]:null].filter(Boolean);
  const radio=(layout,label,icon)=>'<button aria-pressed="'+(s.layout===layout)+'" class="'+(s.layout===layout?'active':'')+'" data-layout="'+layout+'">'+ic(icon)+label+'</button>';
  let content='';
  const roster=s.section==='Toolbench'&&rows.some(r=>r.track==='Candidate setups'); // the pre-run roster's own table
@@ -724,7 +726,9 @@ function resultSurface(f){
   const primary=metric(one);
   const signed=primary[2]===' pp';
   const scale=signed?Math.max(1,...f.rows.map(r=>Math.abs(metric(r)[1]||0))):primary[2]===' PR'?Math.max(1,...f.rows.map(r=>Number(r.err)||0)):100;
-  content='<p class="smallnote chartHint">'+safe(measure)+' · '+(primary[2]===' PR'?'lower is better':'published scale')+'</p>'+rows.map(r=>{const [label,v,u]=metric(r);const width=v===null||label!==measure?0:Math.min(signed?50:100,Math.abs(v)/scale*(signed?50:100));const pos=signed?(v<0?'right:50%;':'left:50%;'):'';return '<div class="chartRow"><div>'+recButton(r)+'</div><div class="miniBar '+(signed?'signedBar':'')+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+pos+barColor(r)+'width:'+width+'%"></span></div><span class="value">'+(v===null?nil:val(v,1)+safe(u===' pp'?' points':u)+marginTag(r))+'</span>'+checkbox(r)+'</div>'}).join('')
+  content='<p class="smallnote chartHint">'+safe(measure)+' · '+(primary[2]===' PR'?'lower is better':'published scale')+'</p>'+rows.map(r=>{
+   if(textOnlyGraph(r))return '<div class="chartRow"><div>'+recButton(r)+'</div></div>';
+   const [label,v,u]=metric(r);const width=v===null||label!==measure?0:Math.min(signed?50:100,Math.abs(v)/scale*(signed?50:100));const pos=signed?(v<0?'right:50%;':'left:50%;'):'';return '<div class="chartRow"><div>'+recButton(r)+'</div><div class="miniBar '+(signed?'signedBar':'')+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+pos+barColor(r)+'width:'+width+'%"></span></div><span class="value">'+(v===null?nil:val(v,1)+safe(u===' pp'?' points':u)+marginTag(r))+'</span>'+checkbox(r)+'</div>'}).join('')
  }else{
   const md=s.layout==='metrics';
   const candidates=roster;
@@ -768,13 +772,14 @@ function resultSurface(f){
     const [label,m,u]=metric(r);
     if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
     let main='<td class="checkCol">'+checkbox(r)+'</td>';
-    if(!md&&!noRank)main+='<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(rankText(r)):missing(r,true,true))+'</td>';
+    if(!md&&!noRank)main+=textOnlyGraph(r)?'<td class="rankCol"></td>':'<td class="rankCol" title="Published rank or statistical tier">'+(has(r.rank)?safe(rankText(r)):missing(r,true,true))+'</td>';
     // no status or coverage text ('3/5 · missing …') inside the table: tap the model for it (Ümit #23451)
     // under a name: a link to the view that explains it, or, with no view to open, a plain note (Ümit #30379 item 4)
     main+='<td class="modelCol">'+recButton(r)+(r.trackLink?(r.trackLink.track?'<button class="textLink sub" data-track-link="'+safe(r.trackLink.track)+'">'+safe(s.ui==='tr'?HildeI18n.translate(r.trackLink.label):r.trackLink.label)+'</button>':'<span class="sub">'+safe(s.ui==='tr'?HildeI18n.translate(r.trackLink.label):r.trackLink.label)+'</span>'):'')+'</td>';
     // beside a headline score: the share right, with the calibration error under it (Ümit #19137)
     const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+safe(has(r.norm)?dec1(r.norm):'')+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
-    if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
+    if(textOnlyGraph(r))main+='<td colspan="'+(heads.length-(md?1:2))+'"></td>';
+    else if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
     else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):safe((u==='%'||u==='/100')&&!r.lowMetric?dec1(m):fmtNum(m,r.lowMetric?.digits??1,true))+(u==='%'?'%':u===' pp'?' points':'')+tieTag(r)+marginTag(r))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+(showPass?'<td class="passCost">'+(r.v2Pass?'$'+r.v2Pass.usd.toFixed(2)+(r.v2Pass.gpu?' †':r.v2Pass.missing?' *':''):'—')+'</td>':hideUsage?'':usageColumns(r));
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
@@ -876,7 +881,7 @@ document.addEventListener('toggle',e=>{
 function showDetail(r,open=true){
  s.detail=r.id;persist();
  const body=$('.dialogBody'),kept=!open&&body.querySelector('details.modelPageBox')?.open,history=!open&&body.querySelector('details.historyBox')?.open; // a redraw keeps an opened setup page and history open
- body.innerHTML='<div class="drawerHead"><div><span class="eyelabel">'+safe(r.section)+'</span><h2>'+branded(r,safe(r.name))+'</h2></div><button class="square" data-act="close" aria-label="Close">'+ic('close')+'</button></div><div class="tagLine">'+statusTag(r)+'<span class="pill">'+safe(r.lang)+'</span><span class="pill">'+safe(r.mode)+'</span></div><p class="drawerMeta">'+[r.track,r.setup||r.tag].filter(Boolean).map(safe).join(' / ')+(has(r.date)?' / <span>'+safe(r.when||'Experiment date')+'</span> '+safe(runDay(r.date)):'')+'</p>'+metricGrid(r,false)+detailsDl(r)+sourceLinks(r)+historyBox(r,history)+'<div class="modalFooter"><button class="primary" data-toggle-detail="'+r.id+'">'+ic('compare')+(s.ids.includes(r.id)?'Remove from selection':'Add to comparison')+'</button><button class="outline" data-act="share">'+ic('link')+' Copy record link</button></div>';
+ body.innerHTML='<div class="drawerHead"><div><span class="eyelabel">'+safe(r.section)+'</span><h2>'+branded(r,safe(r.name))+'</h2></div><button class="square" data-act="close" aria-label="Close">'+ic('close')+'</button></div><div class="tagLine">'+statusTag(r)+'<span class="pill">'+safe(r.lang)+'</span><span class="pill">'+safe(r.mode)+'</span></div><p class="drawerMeta">'+[r.track,r.setup||r.tag].filter(Boolean).map(safe).join(' / ')+(has(r.date)?' / <span>'+safe(r.when||'Experiment date')+'</span> '+safe(runDay(r.date)):'')+'</p>'+metricGrid(r,false)+detailsDl(r)+sourceLinks(r)+(textOnlyGraph(r)?'':historyBox(r,history))+'<div class="modalFooter">'+(textOnlyGraph(r)?'':'<button class="primary" data-toggle-detail="'+r.id+'">'+ic('compare')+(s.ids.includes(r.id)?'Remove from selection':'Add to comparison')+'</button>')+'<button class="outline" data-act="share">'+ic('link')+' Copy record link</button></div>';
  body.querySelector('.modalFooter')?.insertAdjacentHTML('afterbegin',decEntry(r));
  body.querySelector('.modalFooter')?.insertAdjacentHTML('beforebegin',modelPageBox(r));
  if(kept){const d=body.querySelector('details.modelPageBox');if(d)d.open=true}
@@ -1619,7 +1624,7 @@ async function init(){
  // The shown snapshot (and those a shared link's picks name) first, the rest after the first render: each is ~4 MB.
  const wanted=uniq([s.snapshot,...[...s.ids,s.detail].filter(Boolean).map(id=>id.split(':')[0])].filter(v=>dates.includes(v)));
  await Promise.all(wanted.map(loadSnapshot));
- s.ids=s.ids.filter(id=>records.has(id));if(!records.has(s.detail))s.detail='';render();persist();if(s.detail)showDetail(records.get(s.detail));
+ s.ids=s.ids.filter(id=>records.has(id)&&!textOnlyGraph(records.get(id)));if(!records.has(s.detail))s.detail='';render();persist();if(s.detail)showDetail(records.get(s.detail));
  // The others load only when wanted: a snapshot chosen in the list (render) or one a record's History opens.
  }catch{$('#workspace').innerHTML='<div class="panel empty"><strong>Source snapshots could not be loaded.</strong><p>Check your connection and try again.</p><button class="outline" id="retry">Reload</button></div>';HildeI18n.localize($('#workspace'),s.ui);$('#retry').onclick=()=>location.reload()}
 }
