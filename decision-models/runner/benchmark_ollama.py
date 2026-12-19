@@ -564,6 +564,12 @@ PRICES: dict[tuple[str, str], Price] = {
         "Google's Gemini Decision 2 price (paid tier, via OpenRouter's Vertex endpoint)",
         "https://aistudio.google.com/docs/pricing#gemini-decision-2", "2026-12-16", 0.10
     ),
+    # Salesforce's Koa Decisions (Preview), asked by Codex through the preview API (Ümit #33443/#33592): free during the
+    # preview with rate limits (Artificial Analysis lists $0 per million tasks; the replies carry no charge field).
+    ("salesforce", "koa-decisions"): Price(
+        "Free during Salesforce's Koa Decisions preview", "https://artificialanalysis.ai/decision-models/koa-decisions",
+        "2026-12-18", 0.0
+    ),
     # No cache or output charges.
     ("openai-decisions", "gpt-6-luna"): Price(
         "OpenAI's Decisions API price",
