@@ -1373,6 +1373,17 @@ ENGLISH_NEUTRAL_PROMPT_VERSION = hashlib.sha256(
 ).hexdigest()[:12]
 
 
+def given_prompt_version(instructions: str | None, as_given: bool) -> str:
+    """The prompt version of a decision run asked with its own instructions (--instructions) and/or with each English
+    body sent as the whole state (--state-as-given): a frozen bank's own request text (the decision BugBench, Codex
+    #34772), so each run records exactly what it sent."""
+    prompts = {**ENGLISH_PROMPTS, "system_one_instructions": instructions or ENGLISH_INSTRUCTIONS,
+               "state": "as given" if as_given else "composed"}
+    return hashlib.sha256(
+        json.dumps(prompts, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:12]
+
+
 @dataclass(frozen=True)
 class ChatPrompts:
     """The prompts of a chat provider's request: the system prompts and instructions of PROMPTS, and how each question
@@ -1518,13 +1529,16 @@ def chat_prompts(english: bool, dont_know: bool) -> ChatPrompts:
 
 
 def run_prompt_version(provider: str, english: bool, dont_know: bool, dont_know_word: str | None,
-                       neutral: bool = False) -> str:
+                       neutral: bool = False, instructions: str | None = None, as_given: bool = False) -> str:
     """The prompt version a run records: of the plain answer line (vllm-plain), the decision models' prompts (System One
     providers and vllm-yes-no) or the chat models', in English (--english) or Turkish, with or without "I don't know"
-    (and its option word); a decision run's English instructions naming no language (`neutral`) have their own."""
+    (and its option word); a decision run's English instructions naming no language (`neutral`) have their own, and so
+    does one with its own instructions or states sent as given (given_prompt_version)."""
     if provider == "vllm-plain":
         return PLAIN_PROMPT_VERSIONS[plain_variant(english, dont_know)]
     decision = provider in DECISION_PROVIDERS
+    if english and (instructions is not None or as_given):
+        return given_prompt_version(instructions, as_given)
     if english:
         if dont_know and dont_know_word == "reworded":
             return ENGLISH_DONT_KNOW_REWORDED_PROMPT_VERSION
@@ -2071,6 +2085,18 @@ def parse_args() -> argparse.Namespace:
         "version and run",
     )
     parser.add_argument(
+        "--instructions",
+        metavar="TEXT",
+        help="with --english on a System One provider: the `choice` question's instructions, sent as given instead of the "
+        "runner's (a frozen bank's own wording, e.g. the decision BugBench); its own prompt version and run",
+    )
+    parser.add_argument(
+        "--state-as-given",
+        action="store_true",
+        help="with --english on a System One provider: each English body is the whole state, sent byte for byte, with no "
+        "options appended (they go only in the question's criteria); its own prompt version and run",
+    )
+    parser.add_argument(
         "--vllm-url",
         default=DEFAULT_VLLM_URL,
         help=f"vLLM server base URL for --provider {', '.join(VLLM_PROVIDERS)} (default: {DEFAULT_VLLM_URL})",
@@ -2416,6 +2442,13 @@ def parse_args() -> argparse.Namespace:
         parser.error("--dont-know is not supported by --provider vllm-yes-no")
     if args.neutral_instructions and (args.english is None or args.provider not in SYSTEM_ONE_PROVIDERS or args.dont_know):
         parser.error("--neutral-instructions needs --english, a System One provider and no --dont-know")
+    if (args.instructions is not None or args.state_as_given) and (
+            args.english is None or args.provider not in SYSTEM_ONE_PROVIDERS or args.dont_know
+            or args.neutral_instructions or args.shuffle_options is not None):
+        parser.error("--instructions and --state-as-given need --english and a System One provider, without --dont-know, "
+                     "--neutral-instructions or --shuffle-options")
+    if args.instructions is not None and not args.instructions.strip():
+        parser.error("--instructions cannot be empty")
     if args.request_params is not None:
         if args.provider != "vllm-plain":
             parser.error("--request-params is only supported by --provider vllm-plain")
@@ -2912,7 +2945,7 @@ def load_questions(
 
 
 def english_selection(selection: Selection, path: Path, dont_know: bool = False,
-                      dont_know_text: str = ENGLISH_DONT_KNOW_OPTION) -> Selection:
+                      dont_know_text: str = ENGLISH_DONT_KNOW_OPTION, as_given: bool = False) -> Selection:
     """The selection with each question in its English translation from `path` (--english), a JSONL file of objects
     {"question_id": int, "english": {"body": str, "options": {letter: str}}}: the English options under the bank's
     letters, in the bank's order, and a prompt composed as compose_prompt composes one, the English body (everything
@@ -2920,7 +2953,8 @@ def english_selection(selection: Selection, path: Path, dont_know: bool = False,
     translation with the same option letters as the bank and no empty text. With `dont_know` (a selection loaded with
     it), each question's last option, DONT_KNOW_OPTION, becomes `dont_know_text` under the same letter. A question shown
     with its options shuffled or relettered (original_labels) gets each option's English text by its bank letter, in the
-    order and under the letters it is shown with."""
+    order and under the letters it is shown with. With `as_given` (--state-as-given) the prompt is the body exactly as
+    written, with nothing added or stripped."""
     translations: dict[int, dict[str, Any]] = {}
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -2955,6 +2989,9 @@ def english_selection(selection: Selection, path: Path, dont_know: bool = False,
             raise ValueError(f"{path}: question {question.question_id} has an empty English text")
         if dont_know:
             options = (*options, Option(question.options[-1].label, dont_know_text))
+        if as_given:
+            questions.append(replace(question, prompt=str(english["body"]), options=options))
+            continue
         choices = "\n".join(f"{option.label}. {option.text}" for option in options)
         questions.append(replace(question, prompt=f"{body}\n\n{ENGLISH_OPTIONS_HEADING}{choices}", options=options))
     return replace(selection, questions=tuple(questions))
@@ -3363,6 +3400,8 @@ def start_run(
     perplexity_mode: str | None = None,
     request_params: str | None = None,
     neutral: bool = False,
+    instructions: str | None = None,
+    as_given: bool = False,
 ) -> RunIdentity:
     """Create or resume the run of these settings. `seed` is None only for a vllm-plain run that sends none;
     `request_params` is a vllm-plain run's --request-params as sorted compact JSON (plain_params_text)."""
@@ -3410,6 +3449,10 @@ def start_run(
     if neutral:
         # English instructions naming no question language: another prompt, another run.
         identity_config["neutral_instructions"] = True
+    if instructions is not None:
+        identity_config["instructions"] = instructions
+    if as_given:
+        identity_config["state_as_given"] = True
     if request_params is not None:
         # vllm-plain: other request settings are another run.
         identity_config["request_params"] = request_params
@@ -3420,7 +3463,8 @@ def start_run(
     )
     run_key = hashlib.sha256(identity.encode()).hexdigest()
     now = utc_now()
-    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word, neutral)
+    prompt_version = run_prompt_version(provider, english is not None, bool(dont_know), dont_know_word, neutral,
+                                        instructions, as_given)
     existing = connection.execute("SELECT prompt_version FROM runs WHERE run_key=?", (run_key,)).fetchone()
     if existing is not None and not restart and existing["prompt_version"] not in (None, prompt_version):
         raise ValueError(
@@ -6178,6 +6222,8 @@ def reread_plain_run(connection: sqlite3.Connection, run_id: int, dry_run: bool)
 
 def decision_instructions(args: argparse.Namespace) -> str:
     """The instructions the decision-model requests carry (System One `choice` and Open-Jev's yes/no prompt)."""
+    if getattr(args, "instructions", None) is not None:
+        return args.instructions
     if args.english is not None:
         if getattr(args, "neutral_instructions", False):
             return ENGLISH_NEUTRAL_INSTRUCTIONS
@@ -8488,7 +8534,9 @@ def run_record(
         "english": None if args.english is None else {
             "translations_sha256": args.english_sha256,
             "questions": len(selection.questions),
-            "prompt_version": run_prompt_version(args.provider, True, bool(args.dont_know), None),
+            "prompt_version": run_prompt_version(args.provider, True, bool(args.dont_know), None,
+                                                 instructions=getattr(args, "instructions", None),
+                                                 as_given=getattr(args, "state_as_given", False)),
         },
     }
 
@@ -8660,7 +8708,8 @@ def main() -> int:
         args.english_sha256 = None
         if args.english is not None:
             args.english_sha256 = file_sha256(args.english)
-            selection = english_selection(selection, args.english, args.dont_know, dont_know_option(True, args.dont_know_word))
+            selection = english_selection(selection, args.english, args.dont_know, dont_know_option(True, args.dont_know_word),
+                                          args.state_as_given)
         print(
             f"Extraction validation: source={selection.source_total}, "
             f"filtered={selection.filtered_total}, eligible={selection.eligible_total}, "
@@ -8691,6 +8740,8 @@ def main() -> int:
             perplexity_mode=args.perplexity_mode,
             request_params=plain_params_text(args.request_params) if args.provider == "vllm-plain" else None,
             neutral=args.neutral_instructions,
+            instructions=args.instructions,
+            as_given=args.state_as_given,
         )
         if args.log_verbose:
             verbose_log, log_path = open_verbose_log(args.model)

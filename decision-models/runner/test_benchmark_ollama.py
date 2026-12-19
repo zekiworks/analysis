@@ -1123,6 +1123,33 @@ class EnglishTests(unittest.TestCase):
             )
         self.assertEqual(english.eligible_total, selection.eligible_total)
 
+    def test_a_state_as_given_is_sent_byte_for_byte_with_its_own_instructions(self) -> None:
+        # The decision BugBench (Codex #34772): each frozen state goes out unchanged, options only in the criteria, under
+        # the bank's own instructions, recorded as its own prompt version.
+        import benchmark_ollama as b
+        path = self.bank()
+        selection = load_questions(path, None, None, None, 0, question_ids=frozenset({1}))
+        body = "Bug report\n\nPatch A:\n+  x\n\nPatch B:\n+  y\n"
+        given = english_selection(selection, self.translations(path.parent, [self.record(1, body=body)]), as_given=True)
+        question = given.questions[0]
+        self.assertEqual(question.prompt, body)
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "subq", *ENGLISH,
+                                     "--instructions", "Which patch fixes it?", "--state-as-given"]):
+            args = parse_args()
+        sent = {}
+        with mock.patch.object(b, "post_json", side_effect=lambda url, payload, *rest: (sent.update(payload) or
+                                                                                         ({"answers": {"answer": {"type": "choice", "choice": "A"}}}, {}))):
+            b.ask_jev(b.SYSTEM_ONE["subq"], "http://host", "key", "m", question, 30, None,
+                      instructions=decision_instructions(args))
+        self.assertEqual(sent["state"], body)
+        self.assertEqual(sent["questions"]["answer"]["instructions"], "Which patch fixes it?")
+        self.assertEqual(list(sent["questions"]["answer"]["criteria"]), [option.label for option in question.options])
+        self.assertNotIn(run_prompt_version("subq", True, False, None, instructions="Which patch fixes it?", as_given=True),
+                         {run_prompt_version("subq", True, False, None), run_prompt_version("subq", True, False, None, neutral=True)})
+        with mock.patch("sys.argv", ["benchmark_ollama.py", "m", "--provider", "subq", *ENGLISH, "--state-as-given",
+                                     "--dont-know"]), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            parse_args()
+
     def test_other_letters_a_missing_translation_or_an_empty_text_stop_the_run(self) -> None:
         path = self.bank()
         selection = load_questions(path, None, None, None, 0, question_ids=frozenset({1, 2}))
