@@ -219,6 +219,16 @@ class FreeRouteTests(unittest.TestCase):
         self.assertNotIsInstance(caught.exception, b.FreeDailyLimitReached)
         self.assertEqual(opened.call_count, b.JEV_MAX_RETRIES + 1)
 
+    def test_with_stop_on_429_a_usage_limit_stops_without_a_retry(self) -> None:
+        import benchmark_ollama as b
+        url = "http://bridge.test/v1/chat/completions"
+        limit = HTTPError(url, 429, "Too Many Requests", {}, io.BytesIO(b'{"error":"usage limit"}'))
+        with mock.patch("benchmark_ollama.STOP_ON_429", True), \
+                mock.patch("benchmark_ollama.JEV_OPENER.open", side_effect=limit) as opened, \
+                self.assertRaises(b.SubscriptionLimitReached):
+            b.post_json(url, {"model": "m"}, {}, 30, None, "copilot")
+        self.assertEqual(opened.call_count, 1)
+
     def test_default_effort_sends_no_reasoning_effort(self) -> None:
         import benchmark_ollama as b
         question = Question(1, "1. Unit", "1", "Unit", "Section", "Test", "1", "1", "Stem",
@@ -950,7 +960,7 @@ class ChatDontKnowTests(unittest.TestCase):
             xai_reasoning="low", antigravity_thinking="low", openrouter_reasoning="low", openrouter_order="p",
             openrouter_require_parameters=True, openrouter_json_object=False, openrouter_max_tokens=32768,
             openrouter_answer_layout=False, vllm_url="http://localhost", agbench_url="http://localhost",
-            agbench_answer_layout=False,
+            agbench_answer_layout=False, agbench_max_tokens=32768,
             ollama_url="http://localhost", num_ctx=None,
         )
         with mock.patch("benchmark_ollama.post_json", side_effect=post), \
@@ -2017,6 +2027,7 @@ class AgbenchTests(unittest.TestCase):
         args = argparse.Namespace(
             provider="agbench", model="gemini-4-carbon", timeout=1, english=None, dont_know=False,
             agbench_url="http://bridge.test/v1/chat/completions", agbench_answer_layout=answer_layout,
+            agbench_max_tokens=32768,
         )
         environment = {"AGBENCH_KEY": key} if key else {}
         with mock.patch("benchmark_ollama.post_json", side_effect=post), \

@@ -1614,6 +1614,12 @@ class FreeDailyLimitReached(SpendCapReached):
     the run stops as at its spending cap (in-flight replies stored, resumable) and is resumed after 00:00 UTC."""
 
 
+class SubscriptionLimitReached(SpendCapReached):
+    """With --stop-on-429, a subscription bridge answered HTTP 429: its usage window is used up (Logic's Claude bridge,
+    #34539). Not retried; the run stops as at its spending cap (in-flight replies stored, resumable) and is resumed in
+    the next window."""
+
+
 def money(value: Any) -> float | None:
     """A finite amount of at least 0 as a float, else None (negative, NaN, infinite, not a number, a bool)."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -1900,6 +1906,8 @@ class SpendGuard:
 # The guard of this process's paid requests (main sets it from --spend-cap-usd and --spend-ledger); ask_openrouter_chat
 # sends nothing without one.
 SPEND_GUARD: SpendGuard | None = None
+# --stop-on-429 (main sets it): an HTTP 429 from the endpoint stops the run instead of being retried
+STOP_ON_429 = False
 # Can's Antigravity subscription bridge (agbench): an OpenAI-compatible chat endpoint serving Gemini 4 Carbon at high
 # thinking with the Antigravity app's own context; it accepts but ignores temperature and max_tokens.
 AGBENCH_URL = "http://192.168.1.120:8899/v1/chat/completions"
@@ -2187,6 +2195,17 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="with --provider agbench, as --openrouter-answer-layout: no answer schema, the answer layout paragraph "
         "ends the user message (a prompt difference) and each answer is read strictly in that layout",
+    )
+    parser.add_argument(
+        "--agbench-max-tokens",
+        type=int,
+        default=AGBENCH_MAX_TOKENS,
+        help=f"with --provider agbench or copilot, the request's max_tokens (default: {AGBENCH_MAX_TOKENS})",
+    )
+    parser.add_argument(
+        "--stop-on-429",
+        action="store_true",
+        help="an HTTP 429 (a subscription's usage limit) stops the run, resumable, instead of being retried",
     )
     parser.add_argument(
         "--unit",
@@ -4780,11 +4799,12 @@ def read_chat_reply(
 def ask_agbench(
     url: str, model: str, batch: list[Question], timeout: float, verbose_log: TextIO | None,
     prompts: ChatPrompts = TURKISH_CHAT, answer_layout: bool = False, retry_empty: bool = True,
-    reasoning_effort: str | None = None, label: str = "agbench",
+    reasoning_effort: str | None = None, label: str = "agbench", max_tokens: int = AGBENCH_MAX_TOKENS,
 ) -> tuple[list[str | None], str]:
     """Answer a batch with a stated 0-1 confidence per question through Can's Antigravity subscription bridge
     (agbench), an OpenAI-compatible chat endpoint: the prompt, system prompt and schema of the other chat providers,
-    temperature 1.0 and max_tokens AGBENCH_MAX_TOKENS (the bridge ignores both), none of OpenRouter's fields. With
+    temperature 1.0 and max_tokens (default AGBENCH_MAX_TOKENS; Can's bridges ignore both, Logic's Claude bridge caps
+    replies at 49,152 whatever is sent, #34539), none of OpenRouter's fields. With
     answer_layout, no response format and the answer layout paragraph ends the user message, as in
     ask_openrouter_chat. A bearer token only when AGBENCH_KEY is set. Empty and broken replies as ask_openrouter_chat's.
     Can's Copilot bridge (label "copilot") takes the same request plus reasoning_effort."""
@@ -4798,7 +4818,7 @@ def ask_agbench(
             {"role": "user", "content": user},
         ],
         "temperature": 1.0,
-        "max_tokens": AGBENCH_MAX_TOKENS,
+        "max_tokens": max_tokens,
     }
     if reasoning_effort is not None:
         payload["reasoning_effort"] = reasoning_effort
@@ -4923,6 +4943,8 @@ def post_json(
             write_verbose(verbose_log, f"RAW RESPONSE HTTP {exc.code}", detail)
             if exc.code == 429 and FREE_DAILY_LIMIT in detail:
                 raise FreeDailyLimitReached(f"{service}: the free-model daily limit is used up: {detail}") from exc
+            if exc.code == 429 and STOP_ON_429:
+                raise SubscriptionLimitReached(f"{service}: usage limit (HTTP 429), stopping: {detail[:300]}") from exc
             if exc.code not in JEV_RETRY_STATUSES or attempt == JEV_MAX_RETRIES:
                 raise RuntimeError(f"{service} returned HTTP {exc.code}: {detail}") from exc
             failure, delay = f"HTTP {exc.code}", jev_retry_delay(exc.headers, attempt)
@@ -6233,6 +6255,7 @@ def ask_batch(
         return ask_agbench(
             args.agbench_url, args.model, questions, args.timeout, verbose_log, prompts, args.agbench_answer_layout,
             retry_empty, args.copilot_reasoning if args.provider == "copilot" else None, args.provider,
+            args.agbench_max_tokens,
         )
     return ask_ollama(
         args.ollama_url, args.model, questions, args.timeout, args.seed, thinking, args.num_ctx, verbose_log, prompts
@@ -8479,8 +8502,9 @@ def require_server_url(url: str, flag: str) -> str:
 
 
 def main() -> int:
-    global SPEND_GUARD
+    global SPEND_GUARD, STOP_ON_429
     args = parse_args()
+    STOP_ON_429 = args.stop_on_429
     if args.spend_cap_usd is not None:
         # Only these routes pass their requests through the guard (post_json/post_chat): any other would go out uncapped.
         if args.provider not in (*SYSTEM_ONE_PROVIDERS, "openrouter-chat", "subq-chat"):
