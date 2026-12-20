@@ -2350,6 +2350,12 @@ def parse_args() -> argparse.Namespace:
         "no flag. Repeats are reported as run-to-run variation, not in the main tables",
     )
     parser.add_argument(
+        "--bank",
+        metavar="NAME",
+        help="the bank's set name (its bank_info 'benchmark' row, e.g. fc_v3_en): the run refuses a bank file of another "
+        "name, binds the run to NAME and stores no answer unless its run is bound to NAME (Toolbench #36328/#36332)",
+    )
+    parser.add_argument(
         "--rerun",
         metavar="TAG",
         help="run a configuration afresh under TAG, in a run of its own: never resumes the configuration's earlier "
@@ -3126,7 +3132,7 @@ def export_answers(path: Path, report: Path, connection: sqlite3.Connection) -> 
             },
         )
         run = connection.execute(
-            "SELECT seed, harness_commit, prompt_version FROM runs WHERE run_key=?", (result["run_key"],)
+            "SELECT seed, harness_commit, prompt_version, bank FROM runs WHERE run_key=?", (result["run_key"],)
         ).fetchone()
         answers = {}
         for row in graded_answers(connection, result["run_key"], result["dataset"], report.parent, keep_excluded=True):
@@ -3145,6 +3151,8 @@ def export_answers(path: Path, report: Path, connection: sqlite3.Connection) -> 
                 "score": score,
                 "probabilities": None if probabilities is None else {label: float(p) for label, p in probabilities.items()},
                 "request_seconds": None if row["request_seconds"] is None else round(float(row["request_seconds"]), 3),
+                # The set the run is bound to (--bank); None for runs started without one.
+                "bank": run["bank"],
             }
         dataset["runs"].append(
             {
@@ -3161,6 +3169,7 @@ def export_answers(path: Path, report: Path, connection: sqlite3.Connection) -> 
                 # The code and the prompts behind the run (harness_commit, PROMPT_VERSION); None for runs from before both.
                 "harness_commit": run["harness_commit"],
                 "prompt_version": run["prompt_version"],
+                "bank": run["bank"],
                 "shuffle_options": result.get("shuffle_options"),
                 "replace_key_text": result.get("replace_key_text"),
                 "repeat": result.get("repeat"),
@@ -3325,6 +3334,8 @@ def open_result_database(path: Path) -> sqlite3.Connection:
         ("runs", "perplexity_mode", "TEXT"),
         # --request-params (--provider vllm-plain): the request settings sent, as sorted compact JSON, else NULL.
         ("runs", "request_params", "TEXT"),
+        # --bank: the set name the run is bound to (bank_info 'benchmark'); answers are stored only under it.
+        ("runs", "bank", "TEXT"),
     ):
         columns = {str(row["name"]) for row in connection.execute(f"PRAGMA table_info({table})")}
         if column not in columns:
@@ -3402,9 +3413,16 @@ def start_run(
     neutral: bool = False,
     instructions: str | None = None,
     as_given: bool = False,
+    bank: str | None = None,
 ) -> RunIdentity:
     """Create or resume the run of these settings. `seed` is None only for a vllm-plain run that sends none;
-    `request_params` is a vllm-plain run's --request-params as sorted compact JSON (plain_params_text)."""
+    `request_params` is a vllm-plain run's --request-params as sorted compact JSON (plain_params_text).
+    `bank` (--bank) must be the bank file's own set name; the run is bound to it, and a run bound to another name is
+    refused. Not part of the run's identity: binding an unbound run of the same file and settings resumes it."""
+    if bank is not None:
+        named = bank_name(data_path)
+        if not bank or named != bank:
+            raise BankMismatch(f"--bank {bank!r}, but {data_path} is the set {named!r}")
     dataset_hash = file_sha256(data_path)
     selection_text = "\n".join(str(question.question_id) for question in selection.questions)
     selection_hash = hashlib.sha256(selection_text.encode()).hexdigest()
@@ -3539,6 +3557,11 @@ def start_run(
         if row is None:
             raise RuntimeError("could not create benchmark run")
         run_id = int(row["id"])
+        if bank is not None:
+            connection.execute("UPDATE runs SET bank=? WHERE id=? AND bank IS NULL", (bank, run_id))
+            bound = connection.execute("SELECT bank FROM runs WHERE id=?", (run_id,)).fetchone()["bank"]
+            if bound != bank:
+                raise BankMismatch(f"run {run_id} is bound to the set {bound!r}, not {bank!r}")
         if restart:
             connection.execute("DELETE FROM answers WHERE run_id=?", (run_id,))
             connection.execute(
@@ -3550,6 +3573,21 @@ def start_run(
             "UPDATE runs SET status='running',updated_at=? WHERE id=?", (now, run_id)
         )
     return RunIdentity(run_id, run_key, dataset_hash, selection_hash)
+
+
+class BankMismatch(RuntimeError):
+    """A run's answers would be stored under another set than the one it was started for (Toolbench #36328/#36332):
+    three banks share question IDs 1-1,000, so the set name, not the ID, keeps them apart. Nothing is stored."""
+
+
+def bank_name(data_path: Path) -> str | None:
+    """The bank file's own set name: its bank_info 'benchmark' row, None when it has none."""
+    with contextlib.closing(sqlite3.connect(f"file:{data_path}?mode=ro", uri=True)) as bank:
+        try:
+            row = bank.execute("SELECT value FROM bank_info WHERE key='benchmark'").fetchone()
+        except sqlite3.OperationalError:
+            return None
+    return None if row is None else str(row[0])
 
 
 def mark_run(connection: sqlite3.Connection, run_id: int, status: str) -> None:
@@ -5709,10 +5747,17 @@ def store_answers(
     elapsed: float,
     request_seconds: float,
     retry: bool = False,
+    bank: str | None = None,
 ) -> None:
     """Store each answer under the question bank's letters, with the options as shown to the model.
     elapsed is the batch's share of the run's request time; request_seconds its own request's duration. A retry
-    (--retry-cut) replaces answers already counted, so it adds its time to the run but no questions."""
+    (--retry-cut) replaces answers already counted, so it adds its time to the run but no questions.
+    With `bank` (--bank) nothing is stored unless the run is bound to that nonempty set name (BankMismatch)."""
+    if bank is not None:
+        bound = connection.execute("SELECT bank FROM runs WHERE id=?", (run_id,)).fetchone()
+        if not bank or bound is None or bound["bank"] != bank:
+            raise BankMismatch(f"run {run_id} is bound to {None if bound is None else bound['bank']!r}, not {bank!r}: "
+                               "answers not stored")
     now = utc_now()
     records = [
         (
@@ -5817,6 +5862,7 @@ def retry_cut_requests(
         store_answers(
             connection, identity.run_id, batch, predictions,
             json.dumps(record, ensure_ascii=False, separators=(",", ":")), elapsed, finished - started, retry=True,
+            bank=args.bank,
         )
         answered = sum(prediction is not None for prediction in predictions)
         print(f"  ordinals {batch[0][0]}-{batch[-1][0]}: {answered} of {len(batch)} answered on the retry", flush=True)
@@ -6379,7 +6425,8 @@ def evaluate(
             for batch, predictions, raw_response, started, finished, pending in sorted(replies, key=lambda item: item[4]):
                 elapsed = max(finished - max(started, covered_until), 0.0)
                 covered_until = max(covered_until, finished)
-                store_answers(connection, identity.run_id, batch, predictions, raw_response, elapsed, finished - started)
+                store_answers(connection, identity.run_id, batch, predictions, raw_response, elapsed, finished - started,
+                              bank=args.bank)
                 if pending:
                     SPEND_GUARD.acknowledge(pending)  # stored: the empty-reply protocol of these requests is closed
                 evaluation = [
@@ -8759,6 +8806,7 @@ def main() -> int:
             neutral=args.neutral_instructions,
             instructions=args.instructions,
             as_given=args.state_as_given,
+            bank=args.bank,
         )
         if args.log_verbose:
             verbose_log, log_path = open_verbose_log(args.model)

@@ -1,3 +1,4 @@
+import contextlib
 import argparse
 import copy
 import hashlib
@@ -18,6 +19,7 @@ from unittest import mock
 from urllib.error import HTTPError
 
 from benchmark_ollama import (
+    BankMismatch,
     CHAT_DONT_KNOW_SENTENCE,
     DONT_KNOW_CHAT,
     DONT_KNOW_CHAT_PROMPT_VERSION,
@@ -763,6 +765,60 @@ class ReplaceKeyTextTests(unittest.TestCase):
             self.assertEqual([o for o in shown if o.label != "C"], [o for o in original if o.label != "C"])
             self.assertEqual(replace_key_text(original, "C", 1, question_id), (shown, twin))
         self.assertEqual(twins, {"A", "B", "D", "E"})
+
+
+class BankBindingTests(unittest.TestCase):
+    """Three banks share question IDs 1-1,000 (Toolbench #36328/#36332): with --bank, an answer is stored only under a run
+    bound to that set name, and a bank file of another name is refused before anything is asked."""
+
+    def named_bank(self, name: str) -> Path:
+        path = DontKnowTests.bank(self)
+        with contextlib.closing(sqlite3.connect(path)) as connection, connection:
+            connection.execute("CREATE TABLE bank_info (key TEXT, value TEXT)")
+            connection.execute("INSERT INTO bank_info VALUES ('benchmark', ?)", (name,))
+        return path
+
+    def start(self, connection: sqlite3.Connection, path: Path, bank: str | None):
+        selection = load_questions(path, None, None, None, 0)
+        with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
+            identity = start_run(connection, selection, "m", path, "subq", "http://localhost", 0, 1, False, None, False,
+                                 None, None, False, None, False, bank=bank)
+        return selection, identity
+
+    def stored(self, connection: sqlite3.Connection, run_id: int) -> int:
+        return connection.execute("SELECT COUNT(*) FROM answers WHERE run_id=?", (run_id,)).fetchone()[0]
+
+    def test_an_answer_is_stored_only_under_the_set_its_run_is_bound_to(self) -> None:
+        path = self.named_bank("fc_v3_en")
+        connection = open_result_database(path.parent / "results.sqlite")
+        self.addCleanup(connection.close)
+        selection, identity = self.start(connection, path, "fc_v3_en")
+        question = selection.questions[0]
+        raw = json.dumps({"response": {"answers": {"answer": {"choice": "B"}}}})
+        for wrong in ("dmc_v3f_en", ""):
+            with self.assertRaises(BankMismatch):
+                store_answers(connection, identity.run_id, [(0, question)], ["B"], raw, 0.1, 0.1, bank=wrong)
+        self.assertEqual(self.stored(connection, identity.run_id), 0)
+        store_answers(connection, identity.run_id, [(0, question)], ["B"], raw, 0.1, 0.1, bank="fc_v3_en")
+        self.assertEqual(self.stored(connection, identity.run_id), 1)
+        # A run started without --bank is unbound: a bank-checked store refuses it.
+        other = self.named_bank("dmc_v3f_en")
+        _, unbound = self.start(connection, other, None)
+        with self.assertRaises(BankMismatch):
+            store_answers(connection, unbound.run_id, [(0, question)], ["B"], raw, 0.1, 0.1, bank="dmc_v3f_en")
+        self.assertEqual(self.stored(connection, unbound.run_id), 0)
+
+    def test_a_bank_file_of_another_name_or_none_is_refused_before_a_run_starts(self) -> None:
+        path = self.named_bank("dmc_v3f_en")
+        connection = open_result_database(path.parent / "results.sqlite")
+        self.addCleanup(connection.close)
+        for wrong in ("fc_v3_en", ""):
+            with self.assertRaises(BankMismatch):
+                self.start(connection, path, wrong)
+        unnamed = DontKnowTests.bank(self)
+        with self.assertRaises(BankMismatch):
+            self.start(connection, unnamed, "fc_v3_en")
+        self.assertEqual(connection.execute("SELECT COUNT(*) FROM runs").fetchone()[0], 0)
 
 
 class DontKnowTests(unittest.TestCase):
