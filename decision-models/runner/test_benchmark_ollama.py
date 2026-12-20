@@ -1150,6 +1150,27 @@ class EnglishTests(unittest.TestCase):
                                      "--dont-know"]), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             parse_args()
 
+    def test_a_reply_from_another_model_is_never_stored_as_the_requested_models_answer(self) -> None:
+        # Nace.AI answered requests for drex-max-v1.2 with drex-max-v2 (Jack #35969): the run must stop, not store it.
+        import benchmark_ollama as b
+        reply = {"answers": {"answer": {"type": "choice", "choice": "A"}}}
+        for requested, reported, accepted in (("drex-max-v1.2", "drex-max-v2", False),
+                                              ("drex-max-v2", "drex-max-v2", True),
+                                              ("google/gemini-decision-2", "google/gemini-decision-2-20261215", True),
+                                              ("google/gemini-decision-2", "google/gemini-decision-3", False),
+                                              ("/deployments/serverless/Sciforium/Solon-1.0", "Sciforium/Solon-1.0", True)):
+            with self.subTest(requested=requested, reported=reported), \
+                    mock.patch.object(b, "post_json", return_value=({**reply, "model": reported}, {})):
+                if accepted:
+                    self.assertEqual(b.ask_jev(b.SYSTEM_ONE["nace"], "http://host", "key", requested, question(1), 30,
+                                               None)[0], "A")
+                else:
+                    with self.assertRaises(b.ModelSwitched):
+                        b.ask_jev(b.SYSTEM_ONE["nace"], "http://host", "key", requested, question(1), 30, None)
+        with mock.patch.object(b, "post_json", return_value=(reply, {})):
+            self.assertEqual(b.ask_jev(b.SYSTEM_ONE["nace"], "http://host", "key", "drex-max-v1.2", question(1), 30,
+                                       None)[0], "A")
+
     def test_other_letters_a_missing_translation_or_an_empty_text_stop_the_run(self) -> None:
         path = self.bank()
         selection = load_questions(path, None, None, None, 0, question_ids=frozenset({1, 2}))

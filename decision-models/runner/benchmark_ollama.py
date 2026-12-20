@@ -5266,6 +5266,20 @@ def add_images(service: SystemOneService, payload: dict[str, Any], headers: dict
         raise ValueError(f"{service.name} takes no images")
 
 
+class ModelSwitched(RuntimeError):
+    """A System One reply reports a different model than the one asked for: Nace.AI answered requests for drex-max-v1.2
+    with drex-max-v2 from 19 December 2026 (Jack #35969). Such a reply is not the requested model's answer, so it is
+    never stored as one; the run stops and the model stays pending."""
+
+
+def same_model(requested: str, reported: str) -> bool:
+    """Whether a reply's reported model is the requested one: the same name, the name a deployment path ends in
+    (Sciforium reports Sciforium/Solon-1.0 for /deployments/serverless/Sciforium/Solon-1.0), or the requested name with
+    a dated snapshot suffix (OpenRouter reports google/gemini-decision-2-20261215 for google/gemini-decision-2)."""
+    return (reported == requested or requested.endswith("/" + reported)
+            or re.fullmatch(re.escape(requested) + r"-\d{8}", reported) is not None)
+
+
 def ask_jev(
     service: SystemOneService,
     base_url: str,
@@ -5335,6 +5349,9 @@ def ask_jev(
         ensure_ascii=False,
         separators=(",", ":"),
     )
+    reported = result.get("model") if isinstance(result, dict) else None
+    if service.model_field and isinstance(reported, str) and not same_model(model, reported):
+        raise ModelSwitched(f"{service.name} answered a request for {model} with {reported}")
     answer = system_one_answer(result)
     if answer.get("type") == "refusal":
         print(f"warning: {service.name} refused question {question.question_id}", file=sys.stderr)
