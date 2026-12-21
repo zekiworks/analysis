@@ -8631,6 +8631,9 @@ def main() -> int:
     result_connection: sqlite3.Connection | None = None
     identity: RunIdentity | None = None
     verbose_log: TextIO | None = None
+    # Once every answer is stored the run is complete; an error writing the report afterwards must not relabel it
+    # "failed" (Ümit #37364: 3,457 runs with every answer stored were labelled failed, 19 Nov-9 Dec).
+    completed = False
     try:
         data_path = args.data.resolve()
         result_path = args.database.resolve()
@@ -8829,6 +8832,7 @@ def main() -> int:
             retry_cut_requests(selection, result_connection, identity, args, thinking, verbose_log)
             _, correct, invalid, categories = score(result_connection, identity.run_id)
         mark_run(result_connection, identity.run_id, "completed")
+        completed = True
         update_report(
             args.output.resolve(),
             result_path,
@@ -8849,7 +8853,7 @@ def main() -> int:
             print(f"\nInterrupted after {evaluated} stored answers; rerun the same command to resume.", file=sys.stderr)
         return 130
     except (OSError, RuntimeError, ValueError, sqlite3.Error) as exc:
-        if result_connection is not None and identity is not None:
+        if result_connection is not None and identity is not None and not completed:
             mark_run(result_connection, identity.run_id, "failed")
         print(f"error: {exc}", file=sys.stderr)
         return 1
