@@ -178,7 +178,7 @@ function filtered(){
  const q=s.model.trim().toLocaleLowerCase('en-US');
  const rows=base.filter(r=>(s.models==='all'||(r.modelType||'unclassified')===s.models)&&(s.size==='all'||(r.modelClass||'unclassified')===s.size)&&(!s.language||r.lang===s.language)&&(!s.mode||r.mode===s.mode)&&(!s.status||r.status===s.status)&&(!q||[r.name,r.tag,r.setup,r.ref].join(' ').toLocaleLowerCase('en-US').includes(q)));
  const tracks=uniq(base.map(r=>r.track));
- const chosen=tracks.includes(s.track)?s.track:tracks.includes(initialTracks[sections.indexOf(s.section)])?initialTracks[sections.indexOf(s.section)]:tracks[0]||'';
+ const first=firstTrack(sections.indexOf(s.section)),chosen=tracks.includes(s.track)?s.track:tracks.includes(first)?first:tracks[0]||'';
  // the index's main view opens on its scored rows; incomplete entries wait behind "Show incomplete" (Ümit #30359)
  const inTrack=rows.filter(r=>r.track===chosen);
  const hideIncomplete=s.section==='Overall Intelligence'&&chosen==='Overall Intelligence'&&!s.showIncomplete;
@@ -422,6 +422,7 @@ const thesisMethods={
 const v3Tracks=['V3 · All parts','V3 · Text parts only'];
 const v3File='overall-intelligence/index-v3.json';
 const hasV3Index=()=>data.get(s.snapshot)?.some(r=>r.v3Parts);
+const firstTrack=index=>index===0&&hasV3Index()?v3Tracks[0]:initialTracks[index]; // what a section opens on, also from its Results tab and after a reset
 const v3Method=()=>hasV3Index()?[...decisionMethodV3,...v2Method()]:v2Method();
 function v3PartTables(track){
  const models=data.get(s.snapshot).filter(r=>r.v3Parts);
@@ -1595,7 +1596,7 @@ async function copy(t){
  const el=document.createElement('textarea');el.value=t;($('#modal').open?$('.dialogBody'):document.body).append(el);el.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok){el.remove();toast('Copied.')}else{el.setAttribute('aria-label','Text to copy');toast('Text selected. Use your device’s copy command.')}
  }
 }
-function chooseBench(index){s.panel='Results';s.pa='';s.section=sections[index];s.track=index===0&&hasV3Index()?v3Tracks[0]:initialTracks[index];s.models='all';s.size='all';s.page=1;openView('results')} // a type or class chosen on another bench need not exist here
+function chooseBench(index){s.panel='Results';s.pa='';s.section=sections[index];s.track=firstTrack(index);s.models='all';s.size='all';s.page=1;openView('results')} // a type or class chosen on another bench need not exist here
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
@@ -1625,7 +1626,7 @@ document.addEventListener('click',e=>{
  if(d.act==='version'){persist();copy(versionURL());return}
  if(d.act==='filters'){filtersOpen=!filtersOpen;b.setAttribute('aria-expanded',filtersOpen);b.closest('.filterArea')?.classList.toggle('open',filtersOpen);return}
  if(d.clear){for(const k of d.clear==='all'?Object.keys(filterNames):[d.clear])s[k]='';s.page=1;render();persist(true);setTimeout(()=>($('.filterChips .chip')||$('#resultsHeading'))?.focus({preventScroll:true}));return}
- if(d.act==='reset'){const keep={ui:s.ui,ids:s.ids,section:s.section,view:s.view,panel:s.panel};Object.assign(s,blank(),keep);s.track=initialTracks[sections.indexOf(s.section)];render();persist(true);return}
+ if(d.act==='reset'){const keep={ui:s.ui,ids:s.ids,snapshot:s.snapshot,section:s.section,view:s.view,panel:s.panel};Object.assign(s,blank(),keep);s.track=firstTrack(sections.indexOf(s.section));render();persist(true);return}
  if(d.act==='close'){closeModal();return}
  if(b.id==='sourcesBtn'){sourceDialog();return}
  if(d.detail){const r=records.get(d.detail);if(r)showDetail(r);return}
