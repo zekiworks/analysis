@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "results_version": "d10258f7",
-  "updated": "2026-12-17T14:43:14Z",
+  "results_version": "56bf0f9e",
+  "updated": "2026-12-23T12:21:06Z",
   "sure_threshold": 0.99,
   "dataset": {
     "name": "questions-v2.sqlite",
@@ -471119,7 +471119,8 @@
           "wrong": 128,
           "invalid": 1,
           "accuracy": 0.7641681901279708
-        }
+        },
+        "superseded_by": 1716
       },
       {
         "name": "Qwen3.5-2B",
@@ -471350,6 +471351,84 @@
           "wrong": 140,
           "invalid": 0,
           "accuracy": 0.7440585009140768
+        }
+      },
+      {
+        "name": "Gemma 4 E2B",
+        "model": "gemma-4-e2b-it-tools",
+        "provider": "vllm-plain",
+        "reasoning": "on",
+        "variant": null,
+        "questions_per_request": 1,
+        "perplexity_mode": null,
+        "run": 1716,
+        "runs": [
+          1716
+        ],
+        "dates": [
+          "2026-12-16"
+        ],
+        "parameters": 5123178016,
+        "active_parameters": null,
+        "effective_parameters": 2300000000,
+        "parameters_scope": "language model with per-layer embeddings + vision and audio encoders; effective size as Google states it",
+        "parameters_source": [
+          "counted from the checkpoint's safetensors, google/gemma-4-E2B-it@4adf157",
+          "https://huggingface.co/google/gemma-4-E2B-it"
+        ],
+        "parameters_read": "2026-11-09",
+        "setup_of": "gemma-4-e2b-it",
+        "group": "chat",
+        "access": "our GPU (logic's server, vLLM v0.30.0 BF16, revision google/gemma-4-E2B-it@4adf157), one question per request, plain answer line ANSWER: X (no answer schema); sampling seed 0, temperature 1.0, top_k 64, top_p 0.95, thinking on; output cap 32,768",
+        "billing": "local",
+        "hardware": "1 × DGX Spark, GB10 (128 GB unified memory); BF16",
+        "english_where": "DGX Spark",
+        "note": "Google's recommended sampling (temperature 1.0, top_p 0.95, top_k 64). It replaces an earlier run at temperature 0, which had 418 of 547 right.",
+        "cost": {
+          "english": {
+            "usd": 0.9694301794780148,
+            "per_1000": 1.7722672385338478,
+            "basis": "gpu",
+            "billing": "local",
+            "tokens": {
+              "input_tokens": 152853,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "cache_write_1h_input_tokens": 0,
+              "output_tokens": 477254
+            },
+            "requests": 547,
+            "price": {
+              "basis": "DGX Spark (GB10) GPU time × $2.49/GPU-hour, rental equivalent, not an invoice (the run's request time on the one GB10; other loads on the same Spark at the time not deducted)",
+              "source": "https://www.runpod.io/pricing",
+              "date": "2026-11-05",
+              "change": null,
+              "applies_to": "gpu",
+              "gpu": "DGX Spark (GB10)",
+              "gpus": 1,
+              "usd_per_gpu_hour": 2.49,
+              "text": "$2.49 per GPU-hour, 1 GPU (the DGX Spark's GB10), for the run's request time"
+            },
+            "upper_bound": false,
+            "request_seconds": 1401.585801654961
+          }
+        },
+        "cost_note": {
+          "english": null
+        },
+        "latency": {
+          "english": {
+            "median_request_seconds": 16.808542460901663,
+            "p90_request_seconds": 34.435437836218625,
+            "concurrency": 8,
+            "questions_per_request": 1
+          }
+        },
+        "english": {
+          "right": 406,
+          "wrong": 139,
+          "invalid": 2,
+          "accuracy": 0.7422303473491774
         }
       },
       {

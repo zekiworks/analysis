@@ -2,6 +2,10 @@
 
 What changed in each results version that went live (`results_version` in `results.json`), newest first. It starts with results 0eb1e828, the release that added Liquid d1-2B; earlier versions are in the repository's history.
 
+## Results 56bf0f9e (23 December 2026)
+
+- Gemma 4 E2B with thinking on now shows its run with Google's recommended sampling (temperature 1.0, top_p 0.95, top_k 64): run 1716, 406 of the 547 kept English reading questions right (74.2%), on one DGX Spark. It replaces run 1349 at temperature 0 (418 right, 76.4%), which stays only as the comparison for the "I don't know" run made at the same setting. No other model's score changes.
+
 ## Results d10258f7 (17 December 2026)
 
 - Gemini Decision 2 (Google, released 15 December) gets its own English reading row: run 1715, 516 of 547 kept questions right, one question per request through OpenRouter's route pinned to Google Vertex (zero data retention, Google's paid tier), every reply naming gemini-decision-2-20261215. Its cost uses Google's paid-tier price, $0.10 per million input tokens, output free, read 16 December.

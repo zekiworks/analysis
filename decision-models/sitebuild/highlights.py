@@ -11,7 +11,7 @@ from typing import Any
 
 import build_page as bp
 
-from sitebuild.english_reading import (SIGNIFICANT, english_members, english_only, english_value, idk_key, setup_key,
+from sitebuild.english_reading import (SIGNIFICANT, english_members, english_only, english_value, every_english_only, idk_key, setup_key,
                                        setup_run)
 from sitebuild.site import Site, billions, esc, pct, rel
 
@@ -35,7 +35,7 @@ def card(heading: str, lines: list[str], href: str, link: str) -> str:
 def setups(site: Site) -> dict[int, dict[str, Any]]:
     """Every English reading entry (english_reading.models and english_only) by setup_key."""
     data = site.results["english_reading"]
-    return {setup_key(model): model for model in [*data["models"], *english_only(data)]}
+    return {setup_key(model): model for model in [*data["models"], *every_english_only(data)]}
 
 
 def best_decision(site: Site) -> str:
@@ -163,13 +163,13 @@ def kinds_holding_back(site: Site) -> str:
 def small_english(site: Site) -> str:
     """The best small open-weights chat model run on our GPU in English only, against every English setup."""
     data = site.results["english_reading"]
-    small = [model for model in data["english_only"] if model["group"] == "chat" and model["billing"] == "local"
+    small = [model for model in english_only(data) if model["group"] == "chat" and model["billing"] == "local"
              and model["parameters"] is not None and model["parameters"] <= site.small_max]
     finding(bool(small), "a small open-weights chat model run in English only")
     best = max(small, key=english_value)
     finding(not best.get("seeds"), f"{site.plain(setup_run(site, best))}'s card counts one run, not a three-seed setup")
     finding((best["hardware"] or "").startswith("1 × "), f"{site.plain(setup_run(site, best))} ran on one GPU")
-    everyone = data["models"] + data["english_only"]
+    everyone = data["models"] + english_only(data)
     above = sum(english_value(model) > english_value(best) for model in everyone)
     top = max(round(english_value(model) * data["questions"]) for model in everyone)
     questions = data["questions"]

@@ -128,6 +128,12 @@ def english_only(data: dict[str, Any]) -> list[dict[str, Any]]:
     dont_know, the models with English "I don't know" runs and no Turkish run with “Bilmiyorum” on the kept questions (a
     decision model with its reason, a chat model's run still running, or an English-only setup with text_run null and
     reading_run its English-only entry's first run), so in no paired test or Holm family."""
+    return [model for model in every_english_only(data) if not model.get("superseded_by")]
+
+
+def every_english_only(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """english_only with the setups another run of the same model replaces (`superseded_by`): they are on no page, but an
+    "I don't know" run made at their settings still names them as its reading_run."""
     return data.get("english_only") or []
 
 
@@ -263,7 +269,7 @@ def idk_key(model: dict[str, Any]) -> int:
 def setup_families(site: Site) -> dict[int, dict[str, str]]:
     """Each English reading entry's model family by setup_key: Site.families for the Text tab runs, run_families
     (model_families) for the English-only setups."""
-    return {**site.families, **run_families(english_only(site.results["english_reading"]))}
+    return {**site.families, **run_families(every_english_only(site.results["english_reading"]))}
 
 
 def setup_icon(site: Site, model: dict[str, Any]) -> str:
@@ -1300,13 +1306,13 @@ def check_dont_know(site: Site, data: dict[str, Any], idk: dict[str, Any]) -> No
     paired_runs = {model["text_run"] for model in idk["models"]}
     for model in idk["models"] + english_only(idk) + turkish_only(idk):
         run = site.by_id.get(model["text_run"]) if model["text_run"] is not None else \
-            next((entry for entry in english_only(data) if entry["run"] == model.get("reading_run")), None)
+            next((entry for entry in every_english_only(data) if entry["run"] == model.get("reading_run")), None)
         if run is None or model.get("group") != ("decision" if site.decision(run) else "chat"):
             problems.append(f"{model['name']}: its group is not its setup's")
     for model in english_only(idk):
         name, counts = model["name"], model["english"]
         other = compared.get(model["text_run"]) if model["text_run"] is not None else \
-            next((entry for entry in english_only(data) if entry["run"] == model.get("reading_run")), None)
+            next((entry for entry in every_english_only(data) if entry["run"] == model.get("reading_run")), None)
         if other is None or name != other["name"] or model["provider"] != other["provider"] or model["model"] != other["model"]:
             problems.append(f"{name}: English only, but not the model of an accuracy comparison entry or English-only "
                             f"setup (Text tab run {model['text_run']}, English run {model.get('reading_run')})")
@@ -1347,7 +1353,7 @@ def idk_run(site: Site, model: dict[str, Any]) -> dict[str, Any]:
     """An english_reading.dont_know entry's setup as a run: its Text tab run, or its English-only setup (setup_run)."""
     if model["text_run"] is not None:
         return site.by_id[model["text_run"]]
-    only = {entry["run"]: entry for entry in english_only(site.results["english_reading"])}
+    only = {entry["run"]: entry for entry in every_english_only(site.results["english_reading"])}
     return setup_run(site, only[model["reading_run"]])
 
 

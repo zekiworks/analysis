@@ -1725,6 +1725,7 @@ SETUP_OF: dict[str, str] = {
     "qwen3.5-2b-nothink": "qwen3.5-2b",
     "raon-1-nano-nothink": "raon-1-nano",
     "gemma-4-e2b-it-think-32k": "gemma-4-e2b-it",
+    "gemma-4-e2b-it-tools": "gemma-4-e2b-it",  # thinking on at Google's sampling, run 1716 on a DGX Spark (Ümit #32179/#39582)
     "gemma-4-e4b-it-think-32k": "gemma-4-e4b-it",
     "gemma-4-12b-it-think-32k": "gemma-4-12b-it",
 }
@@ -1765,6 +1766,7 @@ MODELS["glide-27b-rtx-clean"]["note"] = (_GLIDE_RTX + " This row: its English re
                                          "else on the card, 15 December 2026, the run the Overall Intelligence index "
                                          "scores (Ümit #31301); its other rows are the DGX Spark run and the 17 November "
                                          "RTX PRO 6000 run.")
+MODELS["gemma-4-e2b-it-tools"]["hardware"] = f"1 × {SPARK}; BF16"
 # The variant a Perplexity mode adds to a setup's name in tables and charts.
 MODE_VARIANTS = {"web_grounding": "with web"}
 
@@ -1868,11 +1870,16 @@ HELD_RUNS: dict[int, str] = {
 # d1.3's and Solon 1.0's English Reading runs (1710, 1711) on the 547 kept questions: their drivers gave them rerun tags
 # (en-reading-d1-3, en-reading-solon-1-0) so they ran fresh; they enter `english_reading` like any English run, not the
 # hosted GLiDE rerun (Ümit #30489, Codex #30526/#30528).
-ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712, 1714, 1715})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629); GLiDE v1.3 on a card to itself (#31301); Gemini Decision 2 (#32137)
+ENGLISH_TAGGED_RUNS = frozenset({1710, 1711, 1712, 1714, 1715, 1716})  # d1.3, Solon 1.0, Drex Max v2 (Ümit #30629); GLiDE v1.3 on a card to itself (#31301); Gemini Decision 2 (#32137); Gemma 4 E2B at Google's sampling (#39582)
+# English reading runs another run of the same model replaces on every page (old run -> new run). The old run's entry stays in
+# results.json with `superseded_by`, only for the "I don't know" run made at its settings (Ümit #39582).
+SUPERSEDED_ENGLISH = {1349: 1716}  # Gemma 4 E2B, thinking on: greedy -> Google's sampling
 # Every run of a model taken off the whole site (Ümit #30379): out of every section, the English and repeat-check runs too.
 WITHDRAWN_RUNS = frozenset(run for run, note in HELD_RUNS.items() if "(#30379)" in note)
 # Notes on single runs, after their model's note.
 RUN_NOTES: dict[int, str] = {
+    1716: "Google's recommended sampling (temperature 1.0, top_p 0.95, top_k 64). It replaces an earlier run at temperature 0, "
+          "which had 418 of 547 right.",
     276: "It stopped after 1,792 answers when the service reported the model at capacity, and was resumed for the other "
          "406 questions; the usage and cost of the failed request are unknown.",
     311: "xAI did not answer 31 attempts within the time limit, and the runner sent each such request again. The run "
@@ -5576,6 +5583,9 @@ def main() -> int:
         if public is None:
             raise ValueError("high_confidence: needs `english_reading`")
         data["high_confidence"] = high_confidence(data, answers, public)
+        for entry in data["english_reading"]["english_only"]:
+            if entry["run"] in SUPERSEDED_ENGLISH:
+                entry["superseded_by"] = SUPERSEDED_ENGLISH[entry["run"]]
         data["english_reading"]["against_reference"] = against_reference(data["english_reading"], answers, public, data["runs"])
         decision_scores(data["english_reading"], answers, public, data["runs"])
         data["baselines"] = baselines(answers, data["replay"]["decision"])

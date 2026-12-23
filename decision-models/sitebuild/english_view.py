@@ -31,7 +31,7 @@ import json
 from typing import Any
 
 from sitebuild.english_reading import (NO_OPTION, NO_RATE, NOT_RUN, PATH as COMPARISON, RECORD, RUNNING, TRANSLATORS,
-                                       anchor, check_dont_know, cost_note, english_members, english_only, english_second,
+                                       anchor, check_dont_know, cost_note, english_members, english_only, english_second, every_english_only,
                                        english_value, entry_href, experiments_note, from_run, group_models, idk_key, label,
                                        limit_line, limit_note, measure_card, measure_cell, measure_heads, missing_note,
                                        missing_side, name_html, where_title, noun, only_anchor, seed_note, seed_runs_text, seeds_complete,
@@ -153,8 +153,9 @@ def build(site: Site) -> dict[str, str]:
     counts = {group: len(english_members(site, data, group)) for group in GROUPS}
     # English "I don't know": the English side of each paired model, and the models with an English run only, by
     # setup_key (an English-only setup's by its English reading entry, idk_key).
+    superseded = {model["run"] for model in every_english_only(data) if model.get("superseded_by")}
     english_idk = [(model["text_run"], model["english"]) for model in idk["models"]] + \
-                  [(idk_key(model), model["english"]) for model in english_only(idk)]
+                  [(idk_key(model), model["english"]) for model in english_only(idk) if idk_key(model) not in superseded]
     by_run = {setup_key(model): model for model in models + english_only(data)}
     held = {run: counts for run, counts in english_idk}
     if len(held) != len(english_idk) or any(run not in by_run for run in held):

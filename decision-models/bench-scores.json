@@ -4,7 +4,7 @@
    "bench": "reading-text",
    "title": "Reading · Turkish",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-17T14:43:14Z",
+   "updated": "2026-12-23T12:21:06Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 2,198 Turkish reading and grammar questions right (accuracy 100%)"
@@ -3187,7 +3187,7 @@
    "bench": "turkish-reading",
    "title": "Turkish Reading",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-17T14:43:14Z",
+   "updated": "2026-12-23T12:21:06Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 656 Turkish reading questions (units 1 to 6) right (accuracy 100%)"
@@ -6370,7 +6370,7 @@
    "bench": "turkish-grammar",
    "title": "Turkish Grammar",
    "url": "https://zekiworks.github.io/analysis/decision-models/",
-   "updated": "2026-12-17T14:43:14Z",
+   "updated": "2026-12-23T12:21:06Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 1,542 Turkish grammar questions (units 7 to 20) right (accuracy 100%)"
@@ -9553,7 +9553,7 @@
    "bench": "reading-english",
    "title": "Reading · English",
    "url": "https://zekiworks.github.io/analysis/decision-models/english/",
-   "updated": "2026-12-17T14:43:14Z",
+   "updated": "2026-12-23T12:21:06Z",
    "score": {
     "zero": "chance: 1 of 5 options right on every question (accuracy 20%)",
     "hundred": "every one of the 547 kept reading questions, translated into English, right (accuracy 100%)"
@@ -12604,31 +12604,6 @@
      "notes": "Metask-Jev server, self-hosted; the kept reading questions in English"
     },
     {
-     "repo": "google/gemma-4-E2B-it",
-     "commit": "4adf157",
-     "name": "Gemma 4 E2B",
-     "tag": "reasoning on · chat",
-     "model_key": "gemma-4-e2b",
-     "maker": "Google",
-     "kind": "chat",
-     "params_total": 5.12,
-     "params_active": 5.12,
-     "quantization": "BF16",
-     "score_0_100": 70.52102376599633,
-     "raw": {
-      "metric": "accuracy",
-      "value": 0.7641681901279708,
-      "questions": 547,
-      "options": 5
-     },
-     "calibration_error": null,
-     "improvement_points": null,
-     "runs": [
-      "english:1349"
-     ],
-     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision google/gemma-4-E2B-it@4adf157), one question per request, plain answer line ANSWER: X (no answer schema); sampling temperature 0.0, thinking on; output cap 32,768; the kept reading questions in English"
-    },
-    {
      "repo": "Qwen/Qwen3.5-2B",
      "commit": "15852e8",
      "name": "Qwen3.5-2B",
@@ -12702,6 +12677,31 @@
       "english:1104"
      ],
      "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision ibm-granite/granite-4.2-3b@4e9c275), one question per request, plain answer line ANSWER: X (no answer schema); sampling seed 0, temperature 1.0, top_p 0.95, thinking on; output cap 65,536; the kept reading questions in English"
+    },
+    {
+     "repo": "google/gemma-4-E2B-it",
+     "commit": "4adf157",
+     "name": "Gemma 4 E2B",
+     "tag": "reasoning on · chat",
+     "model_key": "gemma-4-e2b",
+     "maker": "Google",
+     "kind": "chat",
+     "params_total": 5.12,
+     "params_active": 5.12,
+     "quantization": "BF16",
+     "score_0_100": 67.77879341864718,
+     "raw": {
+      "metric": "accuracy",
+      "value": 0.7422303473491774,
+      "questions": 547,
+      "options": 5
+     },
+     "calibration_error": null,
+     "improvement_points": null,
+     "runs": [
+      "english:1716"
+     ],
+     "notes": "our GPU (logic's server, vLLM v0.30.0 BF16, revision google/gemma-4-E2B-it@4adf157), one question per request, plain answer line ANSWER: X (no answer schema); sampling seed 0, temperature 1.0, top_k 64, top_p 0.95, thinking on; output cap 32,768; the kept reading questions in English"
     },
     {
      "repo": "LiquidAI/LFM2.5-2.6B",
