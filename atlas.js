@@ -446,6 +446,29 @@ function v3PartTables(track){
  }).join('')+'</details>';
 }
 
+const financeMethodTitle='V3 · Finance C: right answers by case type';
+function financeMethodTable(){
+ const counts=[["Gemini Decision 2", 480, 116],
+  ["GLiDE v1.3", 500, 88],
+  ["Liquid d1.3-ultra", 551, 20],
+  ["Jev 1.16", 318, 128],
+  ["GLiDE v1.2", 345, 72],
+  ["Drex Max v2", 280, 107],
+  ["Liquid d1.3", 425, 12],
+  ["Liquid d1.2-ultra", 364, 123],
+  ["SubQ Snap 1.3", 226, 131],
+  ["Solon 1.0", 350, 62],
+  ["Gemini Decision 1", 358, 2],
+  ["Bison 31B", 330, 76],
+  ["Liquid d1.2", 309, 26],
+  ["Microsoft-Decision-1.1", 352, 12],
+  ["Perplexity Decider 27B v1.3", 317, 79],
+  ["Jev 1.14", 16, 184],
+  ["Celeris-1.1 Decision", 99, 130],
+  ["GPT-6 Luna", 115, 129]];
+ return '<table class="financeCases"><thead><tr><th scope="col">Model</th><th scope="col">Amount to record<br>/800</th><th scope="col">Nothing to record<br>/200</th></tr></thead><tbody>'+
+  counts.map(([name,amount,none])=>`<tr><th scope="row">${safe(name)}</th><td>${amount}</td><td>${none}</td></tr>`).join('')+'</tbody></table>';
+}
 const decisionMethodV3=[
   [
     "V3 · Decision models · 23 December 2026",
@@ -453,7 +476,11 @@ const decisionMethodV3=[
   ],
   [
     "V3 · How to read the scores",
-    "We round directly from unrounded scores to one decimal for display. Raw percentages come directly from the counts.\nFor a decision with chosen probability p and correctness y (1 or 0), the score is 50 × [1 + y − (p − y)²]. A confident mistake costs more than an uncertain one. Raw accuracy is shown separately and never enters the average in place of points.\nMaths combines 1,000 triangles and 1,000 circles in one part. Geometry has no separate weight. Science uses 426 questions.\nEach of the 1,000 Finance C cases presents two receipts from the same payer. The model decides which amount to book, if any, allowing for settlement dates, currencies and reversals. We average the case scores separately from Finance in Reading.\nThe separate English reading test from v2 no longer counts toward Reading in v3. Reading uses only 666 questions from 93 sources: 23 in Law, 23 in Medicine, 22 in Finance and 25 in Coding. Each source counts equally. For each source, y = 1 only if all answers are correct. We multiply the probabilities of all chosen answers, including incorrect ones, to get p.\nShuffle is the consistency measure on the same 0–100 scale. For Reading and Code tracing separately, divide the number right in both orders by the number right in at least one. Average the two ratios equally and multiply by 100. This is not accuracy or a confidence estimate.\nSolon 1.0 is text only. For Charts, a uniform guess among k options has expected score 50 × (1 + 1/k²). The 327 five-option, 17 four-option and 12 three-option items give 52.1735721 expected points, contributing 4.74305 to the full total only. There is no observed Charts score, accuracy or rank for Solon."
+    "We round directly from unrounded scores to one decimal for display. Raw percentages come directly from the counts.\nFor a decision with chosen probability p and correctness y (1 or 0), the score is 50 × [1 + y − (p − y)²]. A confident mistake costs more than an uncertain one. Raw accuracy is shown separately and never enters the average in place of points.\nMaths combines 1,000 triangles and 1,000 circles in one part. Geometry has no separate weight. Science uses 426 questions.\nEach of the 1,000 Finance C cases presents two receipts from the same payer. The model decides which amount to record in the accounts, if any, allowing for settlement dates, currencies and reversals. We average the case scores separately from Finance in Reading.\nThe separate English reading test from v2 no longer counts toward Reading in v3. Reading uses only 666 questions from 93 sources: 23 in Law, 23 in Medicine, 22 in Finance and 25 in Coding. Each source counts equally. For each source, y = 1 only if all answers are correct. We multiply the probabilities of all chosen answers, including incorrect ones, to get p.\nShuffle is the consistency measure on the same 0–100 scale. For Reading and Code tracing separately, divide the number right in both orders by the number right in at least one. Average the two ratios equally and multiply by 100. This is not accuracy or a confidence estimate.\nSolon 1.0 is text only. For Charts, a uniform guess among k options has expected score 50 × (1 + 1/k²). The 327 five-option, 17 four-option and 12 three-option items give 52.1735721 expected points, contributing 4.74305 to the full total only. There is no observed Charts score, accuracy or rank for Solon."
+  ],
+  [
+    financeMethodTitle,
+    "In 800 of the 1,000 Finance C cases, there is an amount to record in the accounts. In the other 200, there is nothing to record. The table shows correct answers, not confidence-weighted points. Models appear in the order of the full v3 index."
   ],
   [
     "V3 · How we selected and checked Languages",
@@ -517,7 +544,7 @@ const methodExtras={
  Backgammon:[['Risk judgement','Did the model find a worthwhile risk when risk paid, and play safe when safe was right? 100 = every call right, 50 = always plays safe; higher is better. A worthwhile risk is a risky play at least 0.001 better than the best safe play. Each score has its 95% interval. One row per model at its highest reasoning setting, never its best score; late entries included. Leagues played different positions, so close scores across leagues need not mean a real difference.'],['Learning','The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.'],['Learning pilot','Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.']]};
 function methodGroups(list){
  const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
- return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')||s.pa.startsWith(t+' ')?' open':'')+'><summary>'+safe(tr(t))+'</summary>'+x.split('\n').map(p=>'<p>'+safe(tr(p))+'</p>').join('')+'</details>').join('');  // \n starts a new line (Ümit #32848)
+ return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')||s.pa.startsWith(t+' ')?' open':'')+'><summary>'+safe(tr(t))+'</summary>'+x.split('\n').map(p=>'<p>'+safe(tr(p))+'</p>').join('')+(t===financeMethodTitle?financeMethodTable():'')+'</details>').join('');  // \n starts a new line (Ümit #32848)
 }
 function ownMethodArticle(){
  return '<article class="panel guide"><div class="eyelabel">'+safe(s.section)+' · '+safe(dateLabel(s.snapshot))+'</div><h2>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Method'))+'</h2>'+methodGroups(ownMethods[s.section]())+'</article>';

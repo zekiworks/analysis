@@ -317,3 +317,8 @@ tr.selectedRow td.modelCol{background:#f4f3f4}html[data-theme=dark] tr.selectedR
 .indexScores .checkCol input{margin:0}
 .indexScores .rowDetails{padding:0;width:22px}
 }
+.financeCases{table-layout:fixed;width:100%;max-width:72ch;font-variant-numeric:tabular-nums}
+.financeCases :is(th,td){white-space:normal;overflow-wrap:anywhere;text-align:right;padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+.financeCases th:first-child{text-align:left;width:46%}
+.financeCases th[scope=row]{font-weight:500}
+@media(max-width:480px){.financeCases{font-size:12px;line-height:1.4}.financeCases :is(th,td){padding:7px 3px}}
