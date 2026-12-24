@@ -496,6 +496,13 @@ PRICES: dict[tuple[str, str], Price] = {
     # (Ümit #30563). console.nace.ai/docs/drex/reference/pricing lists $0.04 per 1M input tokens, output not billed.
     ("nace", "drex-max-v2"): Price(
         "Nace.AI's list price", "https://console.nace.ai/docs/drex/reference/pricing", "2026-12-13", 0.04,
+        change="$0.035 per 1M input tokens since, as listed on 24 December 2026",
+    ),
+    # drex-max-v2.5: Nace's Drex Max v2.5 (released 24 December 2026; drex-latest points to it), asked by its own id
+    # (Ümit #41498). Nace's pricing page didn't list it yet: $0.035 per 1M input tokens, output not billed, is from
+    # Artificial Analysis's launch post and is what Nace took from our balance (3,255 nUSD for 93 input tokens).
+    ("nace", "drex-max-v2.5"): Price(
+        "Nace.AI's list price", "https://x.com/ArtificialAnlys/status/2136122299883389378", "2026-12-24", 0.035,
     ),
     # Nace.AI's Drex 2.0 (drex-v2.0, released 6 October 2026; console.nace.ai/docs/drex/reference/models and pricing,
     # read 30 October 2026): $0.06 per 1M input tokens, output not billed; text only (images need Drex Max).
@@ -2125,6 +2132,13 @@ def parse_args() -> argparse.Namespace:
         help="requests in flight at once, for --provider vllm, vllm-stated, gemini and the System One providers (default: 1)",
     )
     parser.add_argument(
+        "--requests-per-minute",
+        type=float,
+        metavar="N",
+        help="start requests at least 60/N seconds apart, for a provider's limit on the account; the wait for a turn is not "
+        "part of a request's time (default: no limit)",
+    )
+    parser.add_argument(
         "--claude-bin",
         default="claude",
         help="Claude Code CLI signed in with a Claude subscription, for --provider claude (default: claude)",
@@ -2424,6 +2438,8 @@ def parse_args() -> argparse.Namespace:
         parser.error("--retry-cut is only supported by --provider antigravity, without --restart")
     if args.concurrency < 1:
         parser.error("--concurrency must be at least 1")
+    if args.requests_per_minute is not None and not 0 < args.requests_per_minute < math.inf:
+        parser.error("--requests-per-minute must be above 0")
     concurrent = ("vllm", "vllm-stated", "vllm-plain", "gemini", "xai", "antigravity", "openrouter-chat", "agbench",
                   "copilot", "subq-chat")
     if args.provider == "copilot" and args.agbench_url == AGBENCH_URL:
@@ -6394,9 +6410,17 @@ def evaluate(
         print(f"Resuming with {evaluated}/{total} answers ({runtime_info(connection, identity.run_id, total-evaluated)})")
     batches = [pending[offset : offset + args.batch_size] for offset in range(0, len(pending), args.batch_size)]
     queue = iter(batches)
+    gap = 60 / args.requests_per_minute if args.requests_per_minute else 0.0
+    turn, next_turn = threading.Lock(), time.monotonic()
 
     def request(batch: list[tuple[int, Question]]) -> tuple[list[tuple[int, Question]], list[str | None], str, float, float,
                                                              list[str]]:
+        nonlocal next_turn
+        if gap:
+            with turn:
+                mine = max(next_turn, time.monotonic())
+                next_turn = mine + gap
+            time.sleep(max(0.0, mine - time.monotonic()))
         started = time.monotonic()
         if SPEND_GUARD is None:
             predictions, raw_response = ask_batch(args, [question for _, question in batch], thinking, verbose_log)
