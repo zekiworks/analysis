@@ -4170,7 +4170,9 @@ def reply_error(result: Any) -> str | None:
     reply: an "error" object in its place (OpenRouter reports an upstream failure so, e.g. code 502), a first choice
     that finished with "error", as its finish_reason or its native one (OpenRouter's upstream failure in mid-reply, e.g.
     a timeout or an overloaded provider; OpenRouter bills it nothing), or an error object on that choice. Such replies
-    were once stored as answers without a letter (Zeki #5264; the last two shapes after logic #5327)."""
+    were once stored as answers without a letter (Zeki #5264; the last two shapes after logic #5327). A first choice
+    that finished with "abort" is one too: vLLM ends the open requests of a server that is being stopped so, and sends
+    the text it has so far."""
     if not isinstance(result, dict):
         return None
     if result.get("error") is not None:
@@ -4181,6 +4183,8 @@ def reply_error(result: Any) -> str | None:
     choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else None
     if choice is None:
         return None
+    if choice.get("finish_reason") == "abort":
+        return "finish_reason abort"
     native = choice.get("native_finish_reason")
     if choice.get("finish_reason") == "error" or native == "error":
         return f"finish_reason error ({native})" if native and native != "error" else "finish_reason error"

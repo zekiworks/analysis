@@ -2047,6 +2047,16 @@ class EmptyAndBrokenReplyTests(unittest.TestCase):
         self.assertEqual((predictions, sent), (["B", "A", "C"], 3))
         self.assertEqual(record["response"], good)
 
+    def test_a_reply_ended_by_a_server_stop_is_asked_again_and_its_letters_are_not_read(self) -> None:
+        # vLLM's reply to a request that was open when its server was stopped: HTTP 200, "abort", the text so far.
+        good = self.reply('{"answers": {"1": {"answer": "B", "confidence": 0.9}, "2": {"answer": "A", "confidence": 0.5}, '
+                          '"3": {"answer": "C", "confidence": 0.7}}}')
+        aborted = self.reply('{"answers": {"1": {"answer": "D", "confidence": 0.9}, "2": {"ans', finish="abort")
+        with mock.patch("benchmark_ollama.time.sleep"):
+            predictions, record, sent = self.ask([aborted, good])
+        self.assertEqual((predictions, sent), (["B", "A", "C"], 2))
+        self.assertEqual(record["response"], good)
+
     def test_rescue_re_asks_a_stored_error_reply_and_keeps_it_beside_the_answers(self) -> None:
         path = self.bank()
         connection = open_result_database(path.parent / "results.sqlite")
