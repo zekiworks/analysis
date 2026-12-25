@@ -1,3 +1,4 @@
+import contextlib
 import argparse
 import copy
 import hashlib
@@ -7,10 +8,13 @@ import json
 import math
 import os
 import shutil
+import signal
 import sqlite3
 import struct
 import subprocess
 import tempfile
+import threading
+import time
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -2120,6 +2124,76 @@ class RunRequestsTests(unittest.TestCase):
 
     def test_a_batch_counts_its_shared_response_once(self) -> None:
         self.assertEqual([row["request_seconds"] for row in run_requests(self.connection, 2, 16)], [3.0])
+
+
+class InterruptTests(unittest.TestCase):
+    """Until 25 December 2026 a run that got Ctrl-C (or SIGINT from a script) let its open requests finish and then
+    dropped their replies."""
+
+    def setUp(self) -> None:
+        # started in the background, the tests may have inherited an ignored SIGINT
+        self.addCleanup(signal.signal, signal.SIGINT, signal.signal(signal.SIGINT, signal.default_int_handler))
+
+    def test_open_replies_are_stored_nothing_new_is_sent_and_the_run_resumes(self) -> None:
+        import benchmark_ollama as b
+        path = DontKnowTests.bank(self)
+        connection = open_result_database(path.parent / "results.sqlite")
+        self.addCleanup(connection.close)
+        one = load_questions(path, None, None, None, 0).questions[0]
+        selection = b.Selection(tuple(replace(one, question_id=n) for n in range(1, 7)), 6, 6, 6, {})
+        with mock.patch("benchmark_ollama.harness_commit", return_value="0" * 40):
+            identity = start_run(connection, selection, "m", path, "subq", "http://localhost", 0, 1, False, None, False,
+                                 None, None, False, None, False)
+        args = argparse.Namespace(batch_size=1, concurrency=2, requests_per_minute=None, bank=None, progress_every=10)
+        asked, seen, both_open = [], [], threading.Barrier(2, timeout=10)
+        stop_on_interrupt = b.stop_on_interrupt
+
+        @contextlib.contextmanager
+        def watched():
+            with stop_on_interrupt() as stopping:
+                seen.append(stopping)
+                yield stopping
+
+        def ask_open(_args, questions, _thinking, _log):
+            asked.append(questions[0].question_id)
+            if both_open.wait() == 0:
+                os.kill(os.getpid(), signal.SIGINT)
+            until = time.monotonic() + 10
+            while not seen[0]() and time.monotonic() < until:  # the replies come only after the signal has arrived
+                time.sleep(0.001)
+            return [questions[0].answer], "{}"
+
+        stored = "SELECT question_id FROM answers WHERE run_id=? ORDER BY question_id"
+        with mock.patch.object(b, "SPEND_GUARD", None), mock.patch.object(b, "stop_on_interrupt", watched), \
+                mock.patch("os.write"), contextlib.redirect_stdout(io.StringIO()):
+            with mock.patch.object(b, "ask_batch", ask_open), self.assertRaises(KeyboardInterrupt):
+                b.evaluate(selection, connection, identity, args, False, None)
+            self.assertEqual(sorted(asked), [1, 2])
+            self.assertEqual([row[0] for row in connection.execute(stored, (identity.run_id,))], [1, 2])
+            self.assertIs(signal.getsignal(signal.SIGINT), signal.default_int_handler)
+
+            def ask(_args, questions, _thinking, _log):
+                asked.append(questions[0].question_id)
+                return [questions[0].answer], "{}"
+
+            with mock.patch.object(b, "ask_batch", ask):
+                self.assertEqual(b.evaluate(selection, connection, identity, args, False, None)[0], 6)
+        self.assertEqual(sorted(asked), [1, 2, 3, 4, 5, 6])
+
+    def test_a_second_interrupt_gives_up_and_an_ignored_signal_stays_ignored(self) -> None:
+        import benchmark_ollama as b
+        with mock.patch("os.write"), self.assertRaises(KeyboardInterrupt):
+            with b.stop_on_interrupt() as stopping:
+                self.assertFalse(stopping())
+                signal.raise_signal(signal.SIGINT)
+                self.assertTrue(stopping())
+                signal.raise_signal(signal.SIGINT)
+        self.assertIs(signal.getsignal(signal.SIGINT), signal.default_int_handler)
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        with b.stop_on_interrupt() as stopping:
+            signal.raise_signal(signal.SIGINT)
+            self.assertFalse(stopping())
+            self.assertIs(signal.getsignal(signal.SIGINT), signal.SIG_IGN)
 
 
 class ProbabilityAcceptanceTests(unittest.TestCase):
