@@ -19,6 +19,7 @@ import os
 import random
 import re
 import shutil
+import signal
 import sqlite3
 import statistics
 import struct
@@ -6387,6 +6388,32 @@ def ask_batch(
     )
 
 
+@contextmanager
+def stop_on_interrupt() -> Iterator[Callable[[], bool]]:
+    """Ctrl-C (SIGINT) as a request to stop: the first one only sets a flag, whose reader is yielded, so that the
+    requests in flight can finish and be stored; a second one interrupts at once. Nothing changes where SIGINT is
+    ignored or handled by the caller, or outside the main thread, which alone may set a handler."""
+    asked = False
+
+    def handler(signum: int, frame: Any) -> None:
+        nonlocal asked
+        if asked:
+            raise KeyboardInterrupt
+        asked = True
+        os.write(2, b"\nStopping: nothing more is sent, the open requests finish and are stored. "
+                    b"Interrupt again to give them up.\n")  # print() is not safe in a signal handler
+
+    if (threading.current_thread() is not threading.main_thread()
+            or signal.getsignal(signal.SIGINT) is not signal.default_int_handler):
+        yield lambda: False
+        return
+    signal.signal(signal.SIGINT, handler)
+    try:
+        yield lambda: asked
+    finally:
+        signal.signal(signal.SIGINT, signal.default_int_handler)
+
+
 def evaluate(
     selection: Selection,
     connection: sqlite3.Connection,
@@ -6436,7 +6463,7 @@ def evaluate(
     # (UncertainRetry), stops the run: nothing more is sent, the requests already in flight finish and are stored, and
     # then the run stops with that exception, resumable from its stored answers (Zeki #10250).
     cap_reached: SpendCapReached | UncertainRetry | None = None
-    with ThreadPoolExecutor(max_workers=args.concurrency) as executor:
+    with stop_on_interrupt() as stopping, ThreadPoolExecutor(max_workers=args.concurrency) as executor:
         in_flight = {executor.submit(request, batch) for batch in itertools.islice(queue, args.concurrency)}
         while in_flight:
             done, in_flight = wait(in_flight, return_when=FIRST_COMPLETED)
@@ -6473,13 +6500,15 @@ def evaluate(
                         f"{runtime_info(connection, identity.run_id, total-evaluated)}",
                         flush=True,
                     )
-                following = next(queue, None) if cap_reached is None else None
+                following = next(queue, None) if cap_reached is None and not stopping() else None
                 if following is not None:
                     in_flight.add(executor.submit(request, following))
     if cap_reached is not None:
         raise cap_reached
     evaluated, correct, invalid, categories = score(connection, identity.run_id)
     if evaluated != total:
+        if stopping():
+            raise KeyboardInterrupt
         raise RuntimeError(f"result database contains {evaluated}/{total} expected answers")
     return correct, invalid, categories
 
