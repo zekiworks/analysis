@@ -1,0 +1,2091 @@
+{
+ "unit": "right answers per US dollar at the maker's list price",
+ "listPrices": {
+  "Gemini Decision 2": {
+   "usd_per_million_input": 0.1,
+   "usd_per_million_output": 0,
+   "source": "https://aistudio.google.com/docs/pricing#gemini-decision-2",
+   "read": "2026-12-27"
+  },
+  "Gemini Decision 1": {
+   "usd_per_million_input": 0.1,
+   "usd_per_million_output": 0,
+   "source": "https://aistudio.google.com/docs/pricing#gemini-decision-2",
+   "read": "2026-12-27"
+  },
+  "GLiDE v1.3": {
+   "usd_per_million_input": 0.04,
+   "usd_per_million_output": 0,
+   "source": "https://docs.fastino.ai/pricing",
+   "read": "2026-12-27",
+   "note": "Fastino's price for GLiDE; the model ran on our own card. The page has one price for GLiDE and names no version; it was the same on 22 Oct 2026, when v1.2 was the current one"
+  },
+  "GLiDE v1.2": {
+   "usd_per_million_input": 0.04,
+   "usd_per_million_output": 0,
+   "source": "https://docs.fastino.ai/pricing",
+   "read": "2026-12-27",
+   "note": "Fastino's price for GLiDE; the model ran on our own card. The page has one price for GLiDE and names no version; it was the same on 22 Oct 2026, when v1.2 was the current one"
+  },
+  "Liquid d1.3-ultra": {
+   "usd_per_million_input": 0.042,
+   "usd_per_million_output": 0,
+   "source": "https://www.liquid.ai/pricing",
+   "read": "2026-12-27"
+  },
+  "Liquid d1.3": {
+   "usd_per_million_input": 0.02,
+   "usd_per_million_output": 0,
+   "source": "https://www.liquid.ai/pricing",
+   "read": "2026-12-27"
+  },
+  "Liquid d1.2": {
+   "usd_per_million_input": 0.02,
+   "usd_per_million_output": 0,
+   "source": "https://www.liquid.ai/pricing",
+   "read": "2026-12-27"
+  },
+  "Jev 1.16": {
+   "usd_per_million_input": 0.042,
+   "usd_per_million_output": 0,
+   "source": "https://docs.typesafe.ai/models",
+   "read": "2026-12-27",
+   "note": "normal price; until 31 Dec 2026 it is half of that"
+  },
+  "Jev 1.14": {
+   "usd_per_million_input": 0.042,
+   "usd_per_million_output": 0,
+   "source": "https://docs.typesafe.ai/models",
+   "read": "2026-12-27"
+  },
+  "Drex Max v2": {
+   "usd_per_million_input": 0.035,
+   "usd_per_million_output": 0,
+   "source": "https://console.nace.ai/docs/drex/reference/pricing",
+   "read": "2026-12-27",
+   "note": "Drex Max v2 cost $0.04 until December 2026"
+  },
+  "Drex Max v2.5": {
+   "usd_per_million_input": 0.035,
+   "usd_per_million_output": 0,
+   "source": "https://console.nace.ai/docs/drex/reference/pricing",
+   "read": "2026-12-27"
+  },
+  "SubQ Snap 1.3": {
+   "usd_per_million_input": 0.04,
+   "usd_per_million_output": 0,
+   "usd_per_million_image_input": 0.08,
+   "source": "https://subq.ai/pricing",
+   "read": "2026-12-27",
+   "note": "normal price; image tokens $0.08; half of that through 27 Dec 2026"
+  },
+  "Solon 1.0": {
+   "usd_per_million_input": 0.021,
+   "usd_per_million_output": 0,
+   "source": "https://sciforium.com/pricing",
+   "read": "2026-12-27"
+  },
+  "Bison 31B": {
+   "usd_per_million_input": 0.1,
+   "usd_per_million_output": 0,
+   "source": "https://www.baseten.co/library/bison-1/",
+   "read": "2026-12-27",
+   "note": "Base Labs is a part of Baseten; the model ran on our own card (Charts: at Baseten)"
+  },
+  "Perplexity Decider 27B v1.3": {
+   "usd_per_million_input": 0.02,
+   "usd_per_million_output": 0,
+   "source": "https://docs.perplexity.ai/docs/getting-started/pricing",
+   "read": "2026-12-27",
+   "note": "pplx-decider-v1.3; the model ran on our own card"
+  },
+  "Microsoft-Decision-1.1": {
+   "usd_per_million_input": 0.042,
+   "usd_per_million_output": 0,
+   "source": "https://openrouter.ai/microsoft/microsoft-decision-1.1",
+   "read": "2026-12-27"
+  },
+  "Celeris-1.1 Decision": {
+   "usd_per_million_input": 0.004,
+   "usd_per_million_output": 0,
+   "source": "https://docs.celeris.ai/pricing",
+   "read": "2026-12-27"
+  },
+  "GPT-6 Luna": {
+   "usd_per_million_input": 0.1,
+   "usd_per_million_output": 0,
+   "source": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability",
+   "read": "2026-12-27"
+  }
+ },
+ "fullRun": "all right answers divided by the cost of all requests, each request paid once",
+ "models": {
+  "Solon 1.0": {
+   "tests": {
+    "Maths": {
+     "right": 1087,
+     "of": 2000,
+     "input_tokens": 481951,
+     "without_token_count": 0,
+     "usd": 0.010120971000000001,
+     "mileage": 107400.76223911716
+    },
+    "Finance C": {
+     "right": 412,
+     "of": 1000,
+     "input_tokens": 663522,
+     "without_token_count": 0,
+     "usd": 0.013933962000000001,
+     "mileage": 29568.04389160814
+    },
+    "Reading": {
+     "right": 460,
+     "of": 666,
+     "input_tokens": 624837,
+     "without_token_count": 0,
+     "usd": 0.013121577,
+     "mileage": 35056.76185110982
+    },
+    "Languages": {
+     "right": 425,
+     "of": 600,
+     "input_tokens": 225175,
+     "without_token_count": 0,
+     "usd": 0.004728675,
+     "mileage": 89877.18546950255
+    },
+    "Logic": {
+     "right": 732,
+     "of": 1244,
+     "input_tokens": 406474,
+     "without_token_count": 0,
+     "usd": 0.008535954,
+     "mileage": 85754.91386200066
+    },
+    "Code tracing": {
+     "right": 379,
+     "of": 600,
+     "input_tokens": 292985,
+     "without_token_count": 0,
+     "usd": 0.006152685000000001,
+     "mileage": 61599.12298451814
+    },
+    "Shuffle": {
+     "right": 742,
+     "of": 1266,
+     "input_tokens": 3671288,
+     "without_token_count": 0,
+     "usd": 0.07709704800000002,
+     "mileage": 9624.233602303422
+    },
+    "Science": {
+     "right": 192,
+     "of": 426,
+     "input_tokens": 120716,
+     "without_token_count": 0,
+     "usd": 0.002535036,
+     "mileage": 75738.56939309738
+    },
+    "Tool choice": {
+     "right": 576,
+     "of": 1000,
+     "input_tokens": 446099,
+     "without_token_count": 0,
+     "usd": 0.009368079,
+     "mileage": 61485.39097503341
+    },
+    "Answer Check": {
+     "right": 1841,
+     "of": 2069,
+     "input_tokens": 1844338,
+     "without_token_count": 0,
+     "usd": 0.038731098000000005,
+     "mileage": 47532.86364357653
+    },
+    "BugBench": {
+     "right": 48,
+     "of": 116,
+     "input_tokens": 1157500,
+     "without_token_count": 0,
+     "usd": 0.0243075,
+     "mileage": 1974.699166923789
+    }
+   },
+   "text": {
+    "right": 6894,
+    "usd": 0.189358323,
+    "mileage": 36407.16653368334
+   }
+  },
+  "Gemini Decision 2": {
+   "tests": {
+    "Maths": {
+     "right": 1580,
+     "of": 2000,
+     "input_tokens": 543431,
+     "without_token_count": 0,
+     "usd": 0.054343100000000005,
+     "mileage": 29074.52832098279
+    },
+    "Finance C": {
+     "right": 596,
+     "of": 1000,
+     "input_tokens": 692522,
+     "without_token_count": 0,
+     "usd": 0.0692522,
+     "mileage": 8606.224784194581
+    },
+    "Reading": {
+     "right": 501,
+     "of": 666,
+     "input_tokens": 641186,
+     "without_token_count": 0,
+     "usd": 0.06411860000000001,
+     "mileage": 7813.645338482124
+    },
+    "Languages": {
+     "right": 425,
+     "of": 600,
+     "input_tokens": 244296,
+     "without_token_count": 0,
+     "usd": 0.024429600000000003,
+     "mileage": 17396.928316468544
+    },
+    "Logic": {
+     "right": 740,
+     "of": 1244,
+     "input_tokens": 432881,
+     "without_token_count": 0,
+     "usd": 0.0432881,
+     "mileage": 17094.767384107872
+    },
+    "Code tracing": {
+     "right": 339,
+     "of": 600,
+     "input_tokens": 310799,
+     "without_token_count": 0,
+     "usd": 0.0310799,
+     "mileage": 10907.3710018372
+    },
+    "Shuffle": {
+     "right": 680,
+     "of": 1266,
+     "input_tokens": 3807940,
+     "without_token_count": 0,
+     "usd": 0.380794,
+     "mileage": 1785.7424224121178
+    },
+    "Science": {
+     "right": 231,
+     "of": 426,
+     "input_tokens": 134925,
+     "without_token_count": 0,
+     "usd": 0.0134925,
+     "mileage": 17120.622568093386
+    },
+    "Tool choice": {
+     "right": 381,
+     "of": 1000,
+     "input_tokens": 480099,
+     "without_token_count": 0,
+     "usd": 0.0480099,
+     "mileage": 7935.863228209181
+    },
+    "Answer Check": {
+     "right": 1809,
+     "of": 2069,
+     "input_tokens": 1890650,
+     "without_token_count": 0,
+     "usd": 0.189065,
+     "mileage": 9568.137941977626
+    },
+    "Charts": {
+     "right": 232,
+     "of": 300,
+     "input_tokens": 380637,
+     "without_token_count": 0,
+     "usd": 0.038063700000000006,
+     "mileage": 6095.045936154393
+    },
+    "BugBench": {
+     "right": 60,
+     "of": 116,
+     "input_tokens": 1234111,
+     "without_token_count": 0,
+     "usd": 0.12341110000000001,
+     "mileage": 486.17993033041597
+    }
+   },
+   "full": {
+    "right": 7574,
+    "usd": 0.9841492000000001,
+    "mileage": 7695.987559609864
+   },
+   "text": {
+    "right": 7342,
+    "usd": 0.9460855,
+    "mileage": 7760.397976715635
+   }
+  },
+  "Jev 1.16": {
+   "tests": {
+    "Maths": {
+     "right": 1464,
+     "of": 2000,
+     "input_tokens": 1032193,
+     "without_token_count": 0,
+     "usd": 0.043352106,
+     "mileage": 33769.98570726875
+    },
+    "Finance C": {
+     "right": 446,
+     "of": 1000,
+     "input_tokens": 948522,
+     "without_token_count": 0,
+     "usd": 0.039837924,
+     "mileage": 11195.362489270276
+    },
+    "Reading": {
+     "right": 464,
+     "of": 666,
+     "input_tokens": 826982,
+     "without_token_count": 0,
+     "usd": 0.034733243999999996,
+     "mileage": 13358.959502890086
+    },
+    "Languages": {
+     "right": 342,
+     "of": 600,
+     "input_tokens": 404640,
+     "without_token_count": 0,
+     "usd": 0.01699488,
+     "mileage": 20123.707846127774
+    },
+    "Logic": {
+     "right": 639,
+     "of": 1244,
+     "input_tokens": 750460,
+     "without_token_count": 0,
+     "usd": 0.03151932,
+     "mileage": 20273.2800073098
+    },
+    "Code tracing": {
+     "right": 362,
+     "of": 600,
+     "input_tokens": 451562,
+     "without_token_count": 0,
+     "usd": 0.018965604,
+     "mileage": 19087.18541207546
+    },
+    "Shuffle": {
+     "right": 685,
+     "of": 1266,
+     "input_tokens": 5114174,
+     "without_token_count": 0,
+     "usd": 0.21479530800000002,
+     "mileage": 3189.0826963501454
+    },
+    "Science": {
+     "right": 155,
+     "of": 426,
+     "input_tokens": 240346,
+     "without_token_count": 0,
+     "usd": 0.010094532000000002,
+     "mileage": 15354.8475550922
+    },
+    "Tool choice": {
+     "right": 457,
+     "of": 1000,
+     "input_tokens": 739880,
+     "without_token_count": 0,
+     "usd": 0.031074960000000002,
+     "mileage": 14706.374521479673
+    },
+    "Answer Check": {
+     "right": 1894,
+     "of": 2069,
+     "input_tokens": 2398812,
+     "without_token_count": 0,
+     "usd": 0.10075010400000001,
+     "mileage": 18798.988038761727
+    },
+    "Charts": {
+     "right": 95,
+     "of": 300,
+     "input_tokens": 715899,
+     "without_token_count": 0,
+     "usd": 0.030067758,
+     "mileage": 3159.530550964259
+    },
+    "BugBench": {
+     "right": 48,
+     "of": 116,
+     "input_tokens": 1149901,
+     "without_token_count": 0,
+     "usd": 0.048295842000000005,
+     "mileage": 993.874379496272
+    }
+   },
+   "full": {
+    "right": 7051,
+    "usd": 0.566782734,
+    "mileage": 12440.393076617609
+   },
+   "text": {
+    "right": 6956,
+    "usd": 0.5367149760000001,
+    "mileage": 12960.324028670291
+   }
+  },
+  "GPT-6 Luna": {
+   "tests": {
+    "Maths": {
+     "right": 877,
+     "of": 2000,
+     "input_tokens": 526709,
+     "without_token_count": 0,
+     "usd": 0.0526709,
+     "mileage": 16650.5603663503
+    },
+    "Finance C": {
+     "right": 244,
+     "of": 1000,
+     "input_tokens": 581314,
+     "without_token_count": 0,
+     "usd": 0.0581314,
+     "mileage": 4197.387298430796
+    },
+    "Reading": {
+     "right": 293,
+     "of": 666,
+     "input_tokens": 637197,
+     "without_token_count": 0,
+     "usd": 0.0637197,
+     "mileage": 4598.263959183737
+    },
+    "Languages": {
+     "right": 216,
+     "of": 600,
+     "input_tokens": 260396,
+     "without_token_count": 0,
+     "usd": 0.026039600000000003,
+     "mileage": 8295.058295826357
+    },
+    "Logic": {
+     "right": 444,
+     "of": 1244,
+     "input_tokens": 465638,
+     "without_token_count": 0,
+     "usd": 0.0465638,
+     "mileage": 9535.304249223645
+    },
+    "Code tracing": {
+     "right": 274,
+     "of": 600,
+     "input_tokens": 298202,
+     "without_token_count": 0,
+     "usd": 0.0298202,
+     "mileage": 9188.40249227034
+    },
+    "Shuffle": {
+     "right": 283,
+     "of": 1266,
+     "input_tokens": 3741151,
+     "without_token_count": 0,
+     "usd": 0.37411510000000003,
+     "mileage": 756.4516909368266
+    },
+    "Science": {
+     "right": 134,
+     "of": 426,
+     "input_tokens": 138486,
+     "without_token_count": 0,
+     "usd": 0.0138486,
+     "mileage": 9676.06833903788
+    },
+    "Tool choice": {
+     "right": 147,
+     "of": 1000,
+     "input_tokens": 475883,
+     "without_token_count": 0,
+     "usd": 0.0475883,
+     "mileage": 3088.994563789839
+    },
+    "Answer Check": {
+     "right": 1701,
+     "of": 2069,
+     "input_tokens": 1834088,
+     "without_token_count": 0,
+     "usd": 0.1834088,
+     "mileage": 9274.364152646982
+    },
+    "Charts": {
+     "right": 28,
+     "of": 300,
+     "input_tokens": 282600,
+     "without_token_count": 0,
+     "usd": 0.02826,
+     "mileage": 990.7997169143666
+    },
+    "BugBench": {
+     "right": 52,
+     "of": 116,
+     "input_tokens": 932091,
+     "without_token_count": 0,
+     "usd": 0.0932091,
+     "mileage": 557.8854425158058
+    }
+   },
+   "full": {
+    "right": 4693,
+    "usd": 0.9238356000000001,
+    "mileage": 5079.908156819243
+   },
+   "text": {
+    "right": 4665,
+    "usd": 0.8955756,
+    "mileage": 5208.940484756396
+   }
+  },
+  "Drex Max v2": {
+   "tests": {
+    "Maths": {
+     "right": 1309,
+     "of": 2000,
+     "input_tokens": 557006,
+     "without_token_count": 0,
+     "usd": 0.019495210000000002,
+     "mileage": 67144.6986208407
+    },
+    "Finance C": {
+     "right": 387,
+     "of": 1000,
+     "input_tokens": 706522,
+     "without_token_count": 0,
+     "usd": 0.024728270000000004,
+     "mileage": 15650.104111609908
+    },
+    "Reading": {
+     "right": 458,
+     "of": 666,
+     "input_tokens": 656259,
+     "without_token_count": 0,
+     "usd": 0.022969065000000004,
+     "mileage": 19939.862593449056
+    },
+    "Languages": {
+     "right": 379,
+     "of": 600,
+     "input_tokens": 247473,
+     "without_token_count": 0,
+     "usd": 0.008661555,
+     "mileage": 43756.577196588834
+    },
+    "Logic": {
+     "right": 660,
+     "of": 1244,
+     "input_tokens": 454443,
+     "without_token_count": 0,
+     "usd": 0.015905505,
+     "mileage": 41495.067273877816
+    },
+    "Code tracing": {
+     "right": 357,
+     "of": 600,
+     "input_tokens": 313784,
+     "without_token_count": 0,
+     "usd": 0.010982440000000001,
+     "mileage": 32506.437549397033
+    },
+    "Shuffle": {
+     "right": 686,
+     "of": 1266,
+     "input_tokens": 3880172,
+     "without_token_count": 0,
+     "usd": 0.13580602000000003,
+     "mileage": 5051.322467148362
+    },
+    "Science": {
+     "right": 176,
+     "of": 426,
+     "input_tokens": 137457,
+     "without_token_count": 0,
+     "usd": 0.004810995000000001,
+     "mileage": 36582.86903228957
+    },
+    "Tool choice": {
+     "right": 504,
+     "of": 1000,
+     "input_tokens": 485231,
+     "without_token_count": 0,
+     "usd": 0.016983085000000002,
+     "mileage": 29676.587027621892
+    },
+    "Answer Check": {
+     "right": 1858,
+     "of": 2069,
+     "input_tokens": 1881899,
+     "without_token_count": 0,
+     "usd": 0.06586646500000001,
+     "mileage": 28208.58839168004
+    },
+    "Charts": {
+     "right": 51,
+     "of": 300,
+     "input_tokens": 279437,
+     "without_token_count": 0,
+     "usd": 0.009780295,
+     "mileage": 5214.566636282444
+    },
+    "BugBench": {
+     "right": 50,
+     "of": 116,
+     "input_tokens": 1133899,
+     "without_token_count": 0,
+     "usd": 0.039686465000000004,
+     "mileage": 1259.8753756475915
+    }
+   },
+   "full": {
+    "right": 6875,
+    "usd": 0.34172386500000007,
+    "mileage": 20118.583172410268
+   },
+   "text": {
+    "right": 6824,
+    "usd": 0.3319435700000001,
+    "mileage": 20557.711059141766
+   }
+  },
+  "Drex Max v2.5": {
+   "tests": {
+    "Maths": {
+     "right": 1252,
+     "of": 2000,
+     "input_tokens": 557951,
+     "without_token_count": 0,
+     "usd": 0.019528285000000003,
+     "mileage": 64112.13273464617
+    },
+    "Finance C": {
+     "right": 526,
+     "of": 1000,
+     "input_tokens": 701522,
+     "without_token_count": 0,
+     "usd": 0.024553270000000006,
+     "mileage": 21422.808448732078
+    },
+    "Reading": {
+     "right": 449,
+     "of": 666,
+     "input_tokens": 650145,
+     "without_token_count": 0,
+     "usd": 0.022755075,
+     "mileage": 19731.862013199254
+    },
+    "Languages": {
+     "right": 381,
+     "of": 600,
+     "input_tokens": 247975,
+     "without_token_count": 0,
+     "usd": 0.008679125,
+     "mileage": 43898.43446199934
+    },
+    "Logic": {
+     "right": 679,
+     "of": 1244,
+     "input_tokens": 453746,
+     "without_token_count": 0,
+     "usd": 0.015881110000000004,
+     "mileage": 42755.19784196444
+    },
+    "Code tracing": {
+     "right": 334,
+     "of": 600,
+     "input_tokens": 315785,
+     "without_token_count": 0,
+     "usd": 0.011052475,
+     "mileage": 30219.4757282871
+    },
+    "Shuffle": {
+     "right": 603,
+     "of": 1266,
+     "input_tokens": 3863720,
+     "without_token_count": 0,
+     "usd": 0.13523020000000002,
+     "mileage": 4459.063138263494
+    },
+    "Science": {
+     "right": 155,
+     "of": 426,
+     "input_tokens": 136904,
+     "without_token_count": 0,
+     "usd": 0.004791640000000001,
+     "mileage": 32348.0061106427
+    },
+    "Tool choice": {
+     "right": 389,
+     "of": 1000,
+     "input_tokens": 484099,
+     "without_token_count": 0,
+     "usd": 0.016943465,
+     "mileage": 22958.704137553916
+    },
+    "Answer Check": {
+     "right": 1858,
+     "of": 2069,
+     "input_tokens": 1923047,
+     "without_token_count": 0,
+     "usd": 0.067306645,
+     "mileage": 27605.000962386403
+    },
+    "Charts": {
+     "right": 124,
+     "of": 300,
+     "input_tokens": 381537,
+     "without_token_count": 0,
+     "usd": 0.013353795000000002,
+     "mileage": 9285.74985612704
+    },
+    "BugBench": {
+     "right": 44,
+     "of": 116,
+     "input_tokens": 1241233,
+     "without_token_count": 0,
+     "usd": 0.043443155000000004,
+     "mileage": 1012.8177845278501
+    }
+   },
+   "full": {
+    "right": 6794,
+    "usd": 0.34971069,
+    "mileage": 19427.487332457582
+   },
+   "text": {
+    "right": 6670,
+    "usd": 0.336356895,
+    "mileage": 19830.127162994533
+   }
+  },
+  "Liquid d1.3-ultra": {
+   "tests": {
+    "Maths": {
+     "right": 1519,
+     "of": 2000,
+     "input_tokens": 348461,
+     "without_token_count": 0,
+     "usd": 0.014635362,
+     "mileage": 103789.71152199719
+    },
+    "Finance C": {
+     "right": 571,
+     "of": 1000,
+     "input_tokens": 504027,
+     "without_token_count": 0,
+     "usd": 0.021169134000000003,
+     "mileage": 26973.23376572702
+    },
+    "Reading": {
+     "right": 452,
+     "of": 666,
+     "input_tokens": 588932,
+     "without_token_count": 0,
+     "usd": 0.024735144,
+     "mileage": 18273.59484949835
+    },
+    "Languages": {
+     "right": 355,
+     "of": 600,
+     "input_tokens": 218946,
+     "without_token_count": 0,
+     "usd": 0.009195732,
+     "mileage": 38604.86582253593
+    },
+    "Logic": {
+     "right": 693,
+     "of": 1244,
+     "input_tokens": 364906,
+     "without_token_count": 0,
+     "usd": 0.015326052000000001,
+     "mileage": 45217.12441012205
+    },
+    "Code tracing": {
+     "right": 308,
+     "of": 600,
+     "input_tokens": 251658,
+     "without_token_count": 0,
+     "usd": 0.010569636,
+     "mileage": 29140.076347000027
+    },
+    "Shuffle": {
+     "right": 658,
+     "of": 1266,
+     "input_tokens": 3362361,
+     "without_token_count": 0,
+     "usd": 0.141219162,
+     "mileage": 4659.42433506297
+    },
+    "Science": {
+     "right": 189,
+     "of": 426,
+     "input_tokens": 100905,
+     "without_token_count": 0,
+     "usd": 0.00423801,
+     "mileage": 44596.40255686041
+    },
+    "Tool choice": {
+     "right": 394,
+     "of": 1000,
+     "input_tokens": 391458,
+     "without_token_count": 0,
+     "usd": 0.016441236,
+     "mileage": 23964.13505651278
+    },
+    "Answer Check": {
+     "right": 1899,
+     "of": 2069,
+     "input_tokens": 1730186,
+     "without_token_count": 0,
+     "usd": 0.07266781200000001,
+     "mileage": 26132.61563455357
+    },
+    "Charts": {
+     "right": 63,
+     "of": 300,
+     "input_tokens": 365100,
+     "without_token_count": 0,
+     "usd": 0.015334200000000001,
+     "mileage": 4108.463434675431
+    },
+    "BugBench": {
+     "right": 58,
+     "of": 116,
+     "input_tokens": 970998,
+     "without_token_count": 0,
+     "usd": 0.040781916,
+     "mileage": 1422.1989962413732
+    }
+   },
+   "full": {
+    "right": 7159,
+    "usd": 0.35100861600000005,
+    "mileage": 20395.51074723476
+   },
+   "text": {
+    "right": 7096,
+    "usd": 0.33567441600000003,
+    "mileage": 21139.531825386417
+   }
+  },
+  "Liquid d1.3": {
+   "tests": {
+    "Maths": {
+     "right": 1451,
+     "of": 2000,
+     "input_tokens": 348461,
+     "without_token_count": 0,
+     "usd": 0.00696922,
+     "mileage": 208201.20472592342
+    },
+    "Finance C": {
+     "right": 437,
+     "of": 1000,
+     "input_tokens": 504027,
+     "without_token_count": 0,
+     "usd": 0.01008054,
+     "mileage": 43350.852236090526
+    },
+    "Reading": {
+     "right": 437,
+     "of": 666,
+     "input_tokens": 588932,
+     "without_token_count": 0,
+     "usd": 0.01177864,
+     "mileage": 37101.057507488134
+    },
+    "Languages": {
+     "right": 286,
+     "of": 600,
+     "input_tokens": 218946,
+     "without_token_count": 0,
+     "usd": 0.00437892,
+     "mileage": 65312.90820567629
+    },
+    "Logic": {
+     "right": 621,
+     "of": 1244,
+     "input_tokens": 364906,
+     "without_token_count": 0,
+     "usd": 0.00729812,
+     "mileage": 85090.40684450242
+    },
+    "Code tracing": {
+     "right": 328,
+     "of": 600,
+     "input_tokens": 251658,
+     "without_token_count": 0,
+     "usd": 0.00503316,
+     "mileage": 65167.80710329097
+    },
+    "Shuffle": {
+     "right": 667,
+     "of": 1266,
+     "input_tokens": 3362361,
+     "without_token_count": 0,
+     "usd": 0.06724722,
+     "mileage": 9918.625632405325
+    },
+    "Science": {
+     "right": 171,
+     "of": 426,
+     "input_tokens": 100905,
+     "without_token_count": 0,
+     "usd": 0.0020181,
+     "mileage": 84733.16485803478
+    },
+    "Tool choice": {
+     "right": 396,
+     "of": 1000,
+     "input_tokens": 391458,
+     "without_token_count": 0,
+     "usd": 0.00782916,
+     "mileage": 50580.13886547216
+    },
+    "Answer Check": {
+     "right": 1886,
+     "of": 2069,
+     "input_tokens": 1730186,
+     "without_token_count": 0,
+     "usd": 0.034603720000000004,
+     "mileage": 54502.81068047018
+    },
+    "Charts": {
+     "right": 74,
+     "of": 300,
+     "input_tokens": 365100,
+     "without_token_count": 0,
+     "usd": 0.007302,
+     "mileage": 10134.20980553273
+    },
+    "BugBench": {
+     "right": 49,
+     "of": 116,
+     "input_tokens": 970998,
+     "without_token_count": 0,
+     "usd": 0.01941996,
+     "mileage": 2523.177184710988
+    }
+   },
+   "full": {
+    "right": 6803,
+    "usd": 0.16714696,
+    "mileage": 40700.71032102528
+   },
+   "text": {
+    "right": 6729,
+    "usd": 0.15984496,
+    "mileage": 42097.042033730686
+   }
+  },
+  "Liquid d1.2": {
+   "tests": {
+    "Maths": {
+     "right": 1357,
+     "of": 2000,
+     "input_tokens": 348461,
+     "without_token_count": 0,
+     "usd": 0.00696922,
+     "mileage": 194713.32516407862
+    },
+    "Finance C": {
+     "right": 335,
+     "of": 1000,
+     "input_tokens": 504027,
+     "without_token_count": 0,
+     "usd": 0.01008054,
+     "mileage": 33232.346679840564
+    },
+    "Reading": {
+     "right": 391,
+     "of": 666,
+     "input_tokens": 588932,
+     "without_token_count": 0,
+     "usd": 0.01177864,
+     "mileage": 33195.683033015695
+    },
+    "Languages": {
+     "right": 244,
+     "of": 600,
+     "input_tokens": 218946,
+     "without_token_count": 0,
+     "usd": 0.00437892,
+     "mileage": 55721.50210554201
+    },
+    "Logic": {
+     "right": 573,
+     "of": 1244,
+     "input_tokens": 364906,
+     "without_token_count": 0,
+     "usd": 0.00729812,
+     "mileage": 78513.37056666649
+    },
+    "Code tracing": {
+     "right": 313,
+     "of": 600,
+     "input_tokens": 251658,
+     "without_token_count": 0,
+     "usd": 0.00503316,
+     "mileage": 62187.57202234779
+    },
+    "Shuffle": {
+     "right": 512,
+     "of": 1266,
+     "input_tokens": 3362361,
+     "without_token_count": 0,
+     "usd": 0.06724722,
+     "mileage": 7613.697636868856
+    },
+    "Science": {
+     "right": 135,
+     "of": 426,
+     "input_tokens": 100905,
+     "without_token_count": 0,
+     "usd": 0.0020181,
+     "mileage": 66894.60383529062
+    },
+    "Tool choice": {
+     "right": 296,
+     "of": 1000,
+     "input_tokens": 391458,
+     "without_token_count": 0,
+     "usd": 0.00782916,
+     "mileage": 37807.37652570646
+    },
+    "Answer Check": {
+     "right": 1814,
+     "of": 2069,
+     "input_tokens": 1730186,
+     "without_token_count": 0,
+     "usd": 0.034603720000000004,
+     "mileage": 52422.10953042042
+    },
+    "Charts": {
+     "right": 40,
+     "of": 300,
+     "input_tokens": 365100,
+     "without_token_count": 0,
+     "usd": 0.007302,
+     "mileage": 5477.951246233908
+    },
+    "BugBench": {
+     "right": 35,
+     "of": 116,
+     "input_tokens": 970998,
+     "without_token_count": 0,
+     "usd": 0.01941996,
+     "mileage": 1802.2694176507057
+    }
+   },
+   "full": {
+    "right": 6045,
+    "usd": 0.16714696,
+    "mileage": 36165.77890498278
+   },
+   "text": {
+    "right": 6005,
+    "usd": 0.15984496,
+    "mileage": 37567.65305581108
+   }
+  },
+  "SubQ Snap 1.3": {
+   "tests": {
+    "Maths": {
+     "right": 1315,
+     "of": 2000,
+     "input_tokens": 557006,
+     "without_token_count": 0,
+     "usd": 0.022280240000000003,
+     "mileage": 59020.908212837916
+    },
+    "Finance C": {
+     "right": 357,
+     "of": 1000,
+     "input_tokens": 706522,
+     "without_token_count": 0,
+     "usd": 0.028260880000000002,
+     "mileage": 12632.303028072727
+    },
+    "Reading": {
+     "right": 425,
+     "of": 666,
+     "input_tokens": 656259,
+     "without_token_count": 0,
+     "usd": 0.02625036,
+     "mileage": 16190.254152704953
+    },
+    "Languages": {
+     "right": 364,
+     "of": 600,
+     "input_tokens": 247473,
+     "without_token_count": 0,
+     "usd": 0.00989892,
+     "mileage": 36771.68822457399
+    },
+    "Logic": {
+     "right": 629,
+     "of": 1244,
+     "input_tokens": 454443,
+     "without_token_count": 0,
+     "usd": 0.01817772,
+     "mileage": 34602.79947100076
+    },
+    "Code tracing": {
+     "right": 302,
+     "of": 600,
+     "input_tokens": 313784,
+     "without_token_count": 0,
+     "usd": 0.012551360000000001,
+     "mileage": 24061.137597838002
+    },
+    "Shuffle": {
+     "right": 602,
+     "of": 1266,
+     "input_tokens": 3880172,
+     "without_token_count": 0,
+     "usd": 0.15520688,
+     "mileage": 3878.6940372746367
+    },
+    "Science": {
+     "right": 139,
+     "of": 426,
+     "input_tokens": 137457,
+     "without_token_count": 0,
+     "usd": 0.0054982799999999995,
+     "mileage": 25280.6332162058
+    },
+    "Tool choice": {
+     "right": 443,
+     "of": 1000,
+     "input_tokens": 485231,
+     "without_token_count": 0,
+     "usd": 0.01940924,
+     "mileage": 22824.180647980033
+    },
+    "Answer Check": {
+     "right": 1859,
+     "of": 2069,
+     "input_tokens": 1881899,
+     "without_token_count": 0,
+     "usd": 0.07527596,
+     "mileage": 24695.799296349058
+    },
+    "Charts": {
+     "right": 84,
+     "of": 300,
+     "input_tokens": 279437,
+     "without_token_count": 0,
+     "usd": 0.019997479999999998,
+     "mileage": 4200.529266687603
+    },
+    "BugBench": {
+     "right": 47,
+     "of": 116,
+     "input_tokens": 1133899,
+     "without_token_count": 0,
+     "usd": 0.04535596,
+     "mileage": 1036.2474964701441
+    }
+   },
+   "full": {
+    "right": 6566,
+    "usd": 0.39936156,
+    "mileage": 16441.24186614255
+   },
+   "text": {
+    "right": 6482,
+    "usd": 0.37936408,
+    "mileage": 17086.488525745506
+   }
+  },
+  "Celeris-1.1 Decision": {
+   "tests": {
+    "Maths": {
+     "right": 1244,
+     "of": 2000,
+     "input_tokens": 583951,
+     "without_token_count": 0,
+     "usd": 0.002335804,
+     "mileage": 532578.9321364292
+    },
+    "Finance C": {
+     "right": 229,
+     "of": 1000,
+     "input_tokens": 714522,
+     "without_token_count": 0,
+     "usd": 0.0028580880000000004,
+     "mileage": 80123.4951478051
+    },
+    "Reading": {
+     "right": 375,
+     "of": 666,
+     "input_tokens": 658803,
+     "without_token_count": 0,
+     "usd": 0.002635212,
+     "mileage": 142303.54142285328
+    },
+    "Languages": {
+     "right": 247,
+     "of": 600,
+     "input_tokens": 255775,
+     "without_token_count": 0,
+     "usd": 0.0010231,
+     "mileage": 241423.125794155
+    },
+    "Logic": {
+     "right": 558,
+     "of": 1244,
+     "input_tokens": 469987,
+     "without_token_count": 0,
+     "usd": 0.001879948,
+     "mileage": 296816.72046248085
+    },
+    "Code tracing": {
+     "right": 321,
+     "of": 600,
+     "input_tokens": 323585,
+     "without_token_count": 0,
+     "usd": 0.00129434,
+     "mileage": 248002.84314785915
+    },
+    "Shuffle": {
+     "right": 421,
+     "of": 1266,
+     "input_tokens": 3929552,
+     "without_token_count": 0,
+     "usd": 0.015718208,
+     "mileage": 26784.223748661425
+    },
+    "Science": {
+     "right": 102,
+     "of": 426,
+     "input_tokens": 142718,
+     "without_token_count": 0,
+     "usd": 0.0005708719999999999,
+     "mileage": 178674.02850376267
+    },
+    "Tool choice": {
+     "right": 280,
+     "of": 1000,
+     "input_tokens": 500099,
+     "without_token_count": 0,
+     "usd": 0.0020003959999999998,
+     "mileage": 139972.2854874735
+    },
+    "Answer Check": {
+     "right": 1670,
+     "of": 2069,
+     "input_tokens": 1945719,
+     "without_token_count": 0,
+     "usd": 0.007782876,
+     "mileage": 214573.63576138177
+    },
+    "Charts": {
+     "right": 43,
+     "of": 300,
+     "input_tokens": 145137,
+     "without_token_count": 0,
+     "usd": 0.000580548,
+     "mileage": 74067.94959245404
+    },
+    "BugBench": {
+     "right": 34,
+     "of": 116,
+     "input_tokens": 1243089,
+     "without_token_count": 0,
+     "usd": 0.004972356,
+     "mileage": 6837.804855485006
+    }
+   },
+   "full": {
+    "right": 5524,
+    "usd": 0.039722196,
+    "mileage": 139065.82606862922
+   },
+   "text": {
+    "right": 5481,
+    "usd": 0.039141648,
+    "mileage": 140029.87303958178
+   }
+  },
+  "Jev 1.14": {
+   "tests": {
+    "Maths": {
+     "right": 1390,
+     "of": 2000,
+     "input_tokens": 1032193,
+     "without_token_count": 0,
+     "usd": 0.043352106,
+     "mileage": 32063.032877802983
+    },
+    "Finance C": {
+     "right": 200,
+     "of": 1000,
+     "input_tokens": 948522,
+     "without_token_count": 0,
+     "usd": 0.039837924,
+     "mileage": 5020.341923439585
+    },
+    "Reading": {
+     "right": 373,
+     "of": 666,
+     "input_tokens": 826982,
+     "without_token_count": 0,
+     "usd": 0.034733243999999996,
+     "mileage": 10738.991152107763
+    },
+    "Languages": {
+     "right": 240,
+     "of": 600,
+     "input_tokens": 404640,
+     "without_token_count": 0,
+     "usd": 0.01699488,
+     "mileage": 14121.900242896683
+    },
+    "Logic": {
+     "right": 576,
+     "of": 1244,
+     "input_tokens": 750460,
+     "without_token_count": 0,
+     "usd": 0.03151932,
+     "mileage": 18274.505922082073
+    },
+    "Code tracing": {
+     "right": 326,
+     "of": 600,
+     "input_tokens": 451562,
+     "without_token_count": 0,
+     "usd": 0.018965604,
+     "mileage": 17189.01227717293
+    },
+    "Shuffle": {
+     "right": 493,
+     "of": 1266,
+     "input_tokens": 5114174,
+     "without_token_count": 0,
+     "usd": 0.21479530800000002,
+     "mileage": 2295.2084223366737
+    },
+    "Science": {
+     "right": 131,
+     "of": 426,
+     "input_tokens": 240346,
+     "without_token_count": 0,
+     "usd": 0.010094532000000002,
+     "mileage": 12977.322772368247
+    },
+    "Tool choice": {
+     "right": 270,
+     "of": 1000,
+     "input_tokens": 739880,
+     "without_token_count": 0,
+     "usd": 0.031074960000000002,
+     "mileage": 8688.667660392804
+    },
+    "Answer Check": {
+     "right": 1843,
+     "of": 2069,
+     "input_tokens": 2398812,
+     "without_token_count": 0,
+     "usd": 0.10075010400000001,
+     "mileage": 18292.785087348395
+    },
+    "Charts": {
+     "right": 45,
+     "of": 300,
+     "input_tokens": 715899,
+     "without_token_count": 0,
+     "usd": 0.030067758,
+     "mileage": 1496.6197346672805
+    },
+    "BugBench": {
+     "right": 35,
+     "of": 116,
+     "input_tokens": 1149901,
+     "without_token_count": 0,
+     "usd": 0.048295842000000005,
+     "mileage": 724.7000683826984
+    }
+   },
+   "full": {
+    "right": 5922,
+    "usd": 0.566782734,
+    "mileage": 10448.448134977943
+   },
+   "text": {
+    "right": 5877,
+    "usd": 0.5367149760000001,
+    "mileage": 10949.945991445558
+   }
+  },
+  "Gemini Decision 1": {
+   "tests": {
+    "Maths": {
+     "right": 1487,
+     "of": 2000,
+     "input_tokens": 569951,
+     "without_token_count": 0,
+     "usd": 0.05699510000000001,
+     "mileage": 26089.962119550626
+    },
+    "Finance C": {
+     "right": 360,
+     "of": 1000,
+     "input_tokens": 707522,
+     "without_token_count": 0,
+     "usd": 0.0707522,
+     "mileage": 5088.1810035589
+    },
+    "Reading": {
+     "right": 423,
+     "of": 666,
+     "input_tokens": 652770,
+     "without_token_count": 0,
+     "usd": 0.065277,
+     "mileage": 6480.07720943058
+    },
+    "Languages": {
+     "right": 355,
+     "of": 600,
+     "input_tokens": 251575,
+     "without_token_count": 0,
+     "usd": 0.0251575,
+     "mileage": 14111.10006956176
+    },
+    "Logic": {
+     "right": 595,
+     "of": 1244,
+     "input_tokens": 449540,
+     "without_token_count": 0,
+     "usd": 0.044954,
+     "mileage": 13235.752102148863
+    },
+    "Code tracing": {
+     "right": 329,
+     "of": 600,
+     "input_tokens": 319385,
+     "without_token_count": 0,
+     "usd": 0.0319385,
+     "mileage": 10301.047325328365
+    },
+    "Shuffle": {
+     "right": 475,
+     "of": 1266,
+     "input_tokens": 3888620,
+     "without_token_count": 0,
+     "usd": 0.388862,
+     "mileage": 1221.5130303295257
+    },
+    "Science": {
+     "right": 167,
+     "of": 426,
+     "input_tokens": 139460,
+     "without_token_count": 0,
+     "usd": 0.013946,
+     "mileage": 11974.75978775276
+    },
+    "Tool choice": {
+     "right": 191,
+     "of": 1000,
+     "input_tokens": 490099,
+     "without_token_count": 0,
+     "usd": 0.0490099,
+     "mileage": 3897.1717959024604
+    },
+    "Answer Check": {
+     "right": 1752,
+     "of": 2069,
+     "input_tokens": 1935366,
+     "without_token_count": 0,
+     "usd": 0.1935366,
+     "mileage": 9052.551300374193
+    },
+    "Charts": {
+     "right": 46,
+     "of": 300,
+     "input_tokens": 383637,
+     "without_token_count": 0,
+     "usd": 0.03836370000000001,
+     "mileage": 1199.0501437556854
+    },
+    "BugBench": {
+     "right": 51,
+     "of": 116,
+     "input_tokens": 1241892,
+     "without_token_count": 0,
+     "usd": 0.12418920000000001,
+     "mileage": 410.66372921316827
+    }
+   },
+   "full": {
+    "right": 6231,
+    "usd": 1.0057662,
+    "mileage": 6195.276794944988
+   },
+   "text": {
+    "right": 6185,
+    "usd": 0.9674024999999999,
+    "mileage": 6393.409154927758
+   }
+  },
+  "Microsoft-Decision-1.1": {
+   "tests": {
+    "Maths": {
+     "right": 1362,
+     "of": 2000,
+     "input_tokens": 436152,
+     "without_token_count": 0,
+     "usd": 0.018318384000000004,
+     "mileage": 74351.53668576878
+    },
+    "Finance C": {
+     "right": 364,
+     "of": 1000,
+     "input_tokens": 644522,
+     "without_token_count": 0,
+     "usd": 0.027069924000000002,
+     "mileage": 13446.657626375307
+    },
+    "Reading": {
+     "right": 411,
+     "of": 666,
+     "input_tokens": 610655,
+     "without_token_count": 0,
+     "usd": 0.025647510000000002,
+     "mileage": 16024.947451039106
+    },
+    "Languages": {
+     "right": 220,
+     "of": 600,
+     "input_tokens": 214265,
+     "without_token_count": 0,
+     "usd": 0.008999130000000001,
+     "mileage": 24446.80763584924
+    },
+    "Logic": {
+     "right": 602,
+     "of": 1244,
+     "input_tokens": 379442,
+     "without_token_count": 0,
+     "usd": 0.015936564,
+     "mileage": 37774.76750948322
+    },
+    "Code tracing": {
+     "right": 348,
+     "of": 600,
+     "input_tokens": 279266,
+     "without_token_count": 0,
+     "usd": 0.011729172000000001,
+     "mileage": 29669.61350724501
+    },
+    "Shuffle": {
+     "right": 544,
+     "of": 1266,
+     "input_tokens": 3559692,
+     "without_token_count": 0,
+     "usd": 0.14950706400000002,
+     "mileage": 3638.624058592977
+    },
+    "Science": {
+     "right": 124,
+     "of": 426,
+     "input_tokens": 109484,
+     "without_token_count": 0,
+     "usd": 0.0045983280000000005,
+     "mileage": 26966.323411466077
+    },
+    "Tool choice": {
+     "right": 292,
+     "of": 1000,
+     "input_tokens": 421099,
+     "without_token_count": 0,
+     "usd": 0.017686158,
+     "mileage": 16510.08658861919
+    },
+    "Answer Check": {
+     "right": 1868,
+     "of": 2069,
+     "input_tokens": 1812828,
+     "without_token_count": 0,
+     "usd": 0.07613877599999999,
+     "mileage": 24534.148014147224
+    },
+    "Charts": {
+     "right": 43,
+     "of": 300,
+     "input_tokens": 115737,
+     "without_token_count": 0,
+     "usd": 0.004860954000000001,
+     "mileage": 8846.000188440375
+    },
+    "BugBench": {
+     "right": 37,
+     "of": 116,
+     "input_tokens": 1201137,
+     "without_token_count": 1,
+     "usd": 0.050447754,
+     "mileage": 733.4320572527372
+    }
+   },
+   "full": {
+    "right": 6215,
+    "usd": 0.373563036,
+    "mileage": 16637.085046069707
+   },
+   "text": {
+    "right": 6172,
+    "usd": 0.36870208200000004,
+    "mileage": 16739.802407733623
+   }
+  },
+  "GLiDE v1.3": {
+   "tests": {
+    "Maths": {
+     "right": 1308,
+     "of": 2000,
+     "input_tokens": 505006,
+     "without_token_count": 0,
+     "usd": 0.02020024,
+     "mileage": 64751.705920325694
+    },
+    "Finance C": {
+     "right": 588,
+     "of": 1000,
+     "input_tokens": 680522,
+     "without_token_count": 0,
+     "usd": 0.02722088,
+     "mileage": 21601.06506475911
+    },
+    "Reading": {
+     "right": 475,
+     "of": 666,
+     "input_tokens": 638943,
+     "without_token_count": 0,
+     "usd": 0.025557720000000003,
+     "mileage": 18585.38242065411
+    },
+    "Languages": {
+     "right": 432,
+     "of": 600,
+     "input_tokens": 231873,
+     "without_token_count": 0,
+     "usd": 0.00927492,
+     "mileage": 46577.22115123364
+    },
+    "Logic": {
+     "right": 687,
+     "of": 1244,
+     "input_tokens": 422099,
+     "without_token_count": 0,
+     "usd": 0.01688396,
+     "mileage": 40689.50649018358
+    },
+    "Code tracing": {
+     "right": 338,
+     "of": 600,
+     "input_tokens": 298184,
+     "without_token_count": 0,
+     "usd": 0.011927360000000001,
+     "mileage": 28338.207281410134
+    },
+    "Shuffle": {
+     "right": 709,
+     "of": 1266,
+     "input_tokens": 3748508,
+     "without_token_count": 0,
+     "usd": 0.14994032000000002,
+     "mileage": 4728.547998296922
+    },
+    "Science": {
+     "right": 182,
+     "of": 426,
+     "input_tokens": 126381,
+     "without_token_count": 0,
+     "usd": 0.00505524,
+     "mileage": 36002.24717323016
+    },
+    "Tool choice": {
+     "right": 593,
+     "of": 1000,
+     "input_tokens": 459231,
+     "without_token_count": 0,
+     "usd": 0.018369240000000002,
+     "mileage": 32282.228333888605
+    },
+    "Answer Check": {
+     "right": 1876,
+     "of": 2069,
+     "input_tokens": 1828105,
+     "without_token_count": 0,
+     "usd": 0.0731242,
+     "mileage": 25654.9815245842
+    },
+    "Charts": {
+     "right": 95,
+     "of": 300,
+     "input_tokens": 271937,
+     "without_token_count": 0,
+     "usd": 0.01087748,
+     "mileage": 8733.640512324546
+    },
+    "BugBench": {
+     "right": 55,
+     "of": 116,
+     "input_tokens": 1130883,
+     "without_token_count": 0,
+     "usd": 0.04523532,
+     "mileage": 1215.8640637448789
+    }
+   },
+   "full": {
+    "right": 7338,
+    "usd": 0.3761818,
+    "mileage": 19506.525834051514
+   },
+   "text": {
+    "right": 7243,
+    "usd": 0.36530432,
+    "mileage": 19827.30453338192
+   }
+  },
+  "GLiDE v1.2": {
+   "tests": {
+    "Maths": {
+     "right": 1313,
+     "of": 2000,
+     "input_tokens": 505006,
+     "without_token_count": 0,
+     "usd": 0.02020024,
+     "mileage": 64999.227731947736
+    },
+    "Finance C": {
+     "right": 417,
+     "of": 1000,
+     "input_tokens": 680522,
+     "without_token_count": 0,
+     "usd": 0.02722088,
+     "mileage": 15319.122673477124
+    },
+    "Reading": {
+     "right": 446,
+     "of": 666,
+     "input_tokens": 638943,
+     "without_token_count": 0,
+     "usd": 0.025557720000000003,
+     "mileage": 17450.695914972068
+    },
+    "Languages": {
+     "right": 373,
+     "of": 600,
+     "input_tokens": 231873,
+     "without_token_count": 0,
+     "usd": 0.00927492,
+     "mileage": 40215.980299560535
+    },
+    "Logic": {
+     "right": 648,
+     "of": 1244,
+     "input_tokens": 422099,
+     "without_token_count": 0,
+     "usd": 0.01688396,
+     "mileage": 38379.62184226923
+    },
+    "Code tracing": {
+     "right": 356,
+     "of": 600,
+     "input_tokens": 298184,
+     "without_token_count": 0,
+     "usd": 0.011927360000000001,
+     "mileage": 29847.34258042014
+    },
+    "Shuffle": {
+     "right": 683,
+     "of": 1266,
+     "input_tokens": 3748508,
+     "without_token_count": 0,
+     "usd": 0.14994032000000002,
+     "mileage": 4555.145673958812
+    },
+    "Science": {
+     "right": 175,
+     "of": 426,
+     "input_tokens": 126381,
+     "without_token_count": 0,
+     "usd": 0.00505524,
+     "mileage": 34617.54535887515
+    },
+    "Tool choice": {
+     "right": 459,
+     "of": 1000,
+     "input_tokens": 459231,
+     "without_token_count": 0,
+     "usd": 0.018369240000000002,
+     "mileage": 24987.424629434856
+    },
+    "Answer Check": {
+     "right": 1861,
+     "of": 2069,
+     "input_tokens": 1828105,
+     "without_token_count": 0,
+     "usd": 0.0731242,
+     "mileage": 25449.851075293816
+    },
+    "Charts": {
+     "right": 63,
+     "of": 300,
+     "input_tokens": 271937,
+     "without_token_count": 0,
+     "usd": 0.01087748,
+     "mileage": 5791.78265554154
+    },
+    "BugBench": {
+     "right": 50,
+     "of": 116,
+     "input_tokens": 1130883,
+     "without_token_count": 0,
+     "usd": 0.04523532,
+     "mileage": 1105.3309670407991
+    }
+   },
+   "full": {
+    "right": 6844,
+    "usd": 0.3761818,
+    "mileage": 18193.33099049449
+   },
+   "text": {
+    "right": 6781,
+    "usd": 0.36530432,
+    "mileage": 18562.605555828082
+   }
+  },
+  "Bison 31B": {
+   "tests": {
+    "Maths": {
+     "right": 854,
+     "of": 2000,
+     "input_tokens": 581951,
+     "without_token_count": 0,
+     "usd": 0.05819510000000001,
+     "mileage": 14674.775024014049
+    },
+    "Finance C": {
+     "right": 406,
+     "of": 1000,
+     "input_tokens": 713522,
+     "without_token_count": 0,
+     "usd": 0.07135219999999999,
+     "mileage": 5690.083837639205
+    },
+    "Reading": {
+     "right": 422,
+     "of": 666,
+     "input_tokens": 658137,
+     "without_token_count": 0,
+     "usd": 0.0658137,
+     "mileage": 6412.0388308209385
+    },
+    "Languages": {
+     "right": 342,
+     "of": 600,
+     "input_tokens": 255175,
+     "without_token_count": 0,
+     "usd": 0.0255175,
+     "mileage": 13402.56686587636
+    },
+    "Logic": {
+     "right": 624,
+     "of": 1244,
+     "input_tokens": 468812,
+     "without_token_count": 0,
+     "usd": 0.046881200000000005,
+     "mileage": 13310.239498988933
+    },
+    "Code tracing": {
+     "right": 307,
+     "of": 600,
+     "input_tokens": 322985,
+     "without_token_count": 0,
+     "usd": 0.0322985,
+     "mileage": 9505.085375481833
+    },
+    "Shuffle": {
+     "right": 534,
+     "of": 1266,
+     "input_tokens": 3924488,
+     "without_token_count": 0,
+     "usd": 0.39244880000000004,
+     "mileage": 1360.6870501323992
+    },
+    "Science": {
+     "right": 178,
+     "of": 426,
+     "input_tokens": 142568,
+     "without_token_count": 0,
+     "usd": 0.014256800000000002,
+     "mileage": 12485.270186858199
+    },
+    "Tool choice": {
+     "right": 317,
+     "of": 1000,
+     "input_tokens": 502099,
+     "without_token_count": 0,
+     "usd": 0.0502099,
+     "mileage": 6313.495944026975
+    },
+    "Answer Check": {
+     "right": 1825,
+     "of": 2069,
+     "input_tokens": 1939512,
+     "without_token_count": 0,
+     "usd": 0.19395120000000002,
+     "mileage": 9409.58344160799
+    },
+    "Charts": {
+     "right": 129,
+     "of": 300,
+     "input_tokens": 247437,
+     "without_token_count": 0,
+     "usd": 0.0247437,
+     "mileage": 5213.448271681276
+    },
+    "BugBench": {
+     "right": 52,
+     "of": 116,
+     "input_tokens": 1210247,
+     "without_token_count": 1,
+     "usd": 0.12102470000000001,
+     "mileage": 429.66435777159535
+    }
+   },
+   "full": {
+    "right": 5990,
+    "usd": 0.9985811000000001,
+    "mileage": 5998.511287666069
+   },
+   "text": {
+    "right": 5861,
+    "usd": 0.9738374000000001,
+    "mileage": 6018.458522952599
+   }
+  },
+  "Perplexity Decider 27B v1.3": {
+   "tests": {
+    "Maths": {
+     "right": 789,
+     "of": 2000,
+     "input_tokens": 531006,
+     "without_token_count": 0,
+     "usd": 0.01062012,
+     "mileage": 74292.94584241985
+    },
+    "Finance C": {
+     "right": 396,
+     "of": 1000,
+     "input_tokens": 693522,
+     "without_token_count": 0,
+     "usd": 0.013870440000000001,
+     "mileage": 28549.92343429624
+    },
+    "Reading": {
+     "right": 433,
+     "of": 666,
+     "input_tokens": 647601,
+     "without_token_count": 0,
+     "usd": 0.01295202,
+     "mileage": 33431.07870432566
+    },
+    "Languages": {
+     "right": 357,
+     "of": 600,
+     "input_tokens": 239673,
+     "without_token_count": 0,
+     "usd": 0.00479346,
+     "mileage": 74476.47419609217
+    },
+    "Logic": {
+     "right": 640,
+     "of": 1244,
+     "input_tokens": 438271,
+     "without_token_count": 0,
+     "usd": 0.00876542,
+     "mileage": 73014.18528718533
+    },
+    "Code tracing": {
+     "right": 277,
+     "of": 600,
+     "input_tokens": 305984,
+     "without_token_count": 0,
+     "usd": 0.006119680000000001,
+     "mileage": 45263.80464338004
+    },
+    "Shuffle": {
+     "right": 555,
+     "of": 1266,
+     "input_tokens": 3814340,
+     "without_token_count": 0,
+     "usd": 0.0762868,
+     "mileage": 7275.1773570263795
+    },
+    "Science": {
+     "right": 113,
+     "of": 426,
+     "input_tokens": 131919,
+     "without_token_count": 0,
+     "usd": 0.00263838,
+     "mileage": 42829.311926257775
+    },
+    "Tool choice": {
+     "right": 433,
+     "of": 1000,
+     "input_tokens": 472231,
+     "without_token_count": 0,
+     "usd": 0.00944462,
+     "mileage": 45846.20662345335
+    },
+    "Answer Check": {
+     "right": 1879,
+     "of": 2069,
+     "input_tokens": 1855002,
+     "without_token_count": 0,
+     "usd": 0.03710004,
+     "mileage": 50646.84566377826
+    },
+    "Charts": {
+     "right": 89,
+     "of": 300,
+     "input_tokens": 275837,
+     "without_token_count": 0,
+     "usd": 0.00551674,
+     "mileage": 16132.716060572004
+    },
+    "BugBench": {
+     "right": 54,
+     "of": 116,
+     "input_tokens": 1132391,
+     "without_token_count": 0,
+     "usd": 0.02264782,
+     "mileage": 2384.3354459722837
+    }
+   },
+   "full": {
+    "right": 6015,
+    "usd": 0.19168384,
+    "mileage": 31379.797065835075
+   },
+   "text": {
+    "right": 5926,
+    "usd": 0.1861671,
+    "mileage": 31831.617938937652
+   }
+  }
+ }
+}
