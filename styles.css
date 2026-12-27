@@ -329,7 +329,7 @@ html[data-theme=dark] .modelLabel:is([style*="#111111"],[style*="#3d3d3d"]) .mod
 .listTitle small{font-size:12px;font-weight:500;color:var(--dim)}
 .headNote{display:block;margin-top:3px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--dim)}
 .indexScores thead:has(.headNote) th{vertical-align:top}
-.passCost.miles .measure > .value{flex-basis:8ch!important;width:8ch!important}
+.passCost.miles .measure > .value{flex-basis:12ch!important;width:12ch!important}
 .tipBtn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border:1px solid currentColor;border-radius:50%;font:600 11px/1 var(--font);letter-spacing:0;text-transform:none;color:var(--dim);cursor:help;vertical-align:middle}
 .tipBtn::after{content:'';position:absolute;inset:-11px -11px -11px -4px}
 .tipBtn:hover,.tipBtn[aria-expanded=true]{color:var(--ink)}
@@ -356,3 +356,9 @@ html[data-theme=dark] #tipBox{border-color:#666;background:#333337;color:#fff}
 @media(max-width:760px){.resourceTable.speedTable th:nth-child(1){width:26px}.resourceTable.speedTable th:nth-child(2){width:44%}.resourceTable.speedTable th:nth-child(3){width:20%}.speedTable .sortHead:has(+ .tipBtn){display:inline-block;max-width:calc(100% - 23px);vertical-align:middle}.speedTable .tipBtn{margin-left:5px}}
 /* Method: Drex Max v2.5 and v2 (Ümit #45907) */
 .drexPair th:first-child{width:auto}.drexPair td{white-space:nowrap}
+/* Mileage: the wrong answers per dollar, and grey for a model that can't win (Ümit #46086) */
+.wrongMiles{display:block;margin-top:2px;font:11px/1.4 var(--font);color:var(--dim);white-space:nowrap}
+.v2parts .wrongMiles{white-space:normal}
+.v3parts :is(th,td):last-child{padding-right:0}
+.noWin,.noWin .value,.noWin .wrongMiles{color:#76757a}
+html[data-theme=dark] :is(.noWin,.noWin .value,.noWin .wrongMiles){color:#929196}
