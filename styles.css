@@ -345,3 +345,12 @@ html[data-theme=dark] #tipBox{border-color:#666;background:#333337;color:#fff}
 .indexScores .sortHead:has(+ .tipBtn){display:inline-block;max-width:calc(100% - 23px);vertical-align:middle}
 .indexScores .tipBtn{margin-left:5px}
 }
+/* v3.1's Cost & latency (Ümit #45757) */
+.speedTable .tableHead th{vertical-align:top}
+.speedTable .headNote{white-space:normal}
+.speedTable .usageCell strong{font-size:14px}
+.speedTable+.sourceNote{margin:14px}
+.speedTable .rowName,.speedTable .modelLabel{max-width:100%;white-space:normal}
+.speedTable .modelLabel{flex-wrap:nowrap}
+.speedTable .modelText{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.resourceTable.speedTable th:nth-child(1){width:26px}.resourceTable.speedTable th:nth-child(2){width:44%}.resourceTable.speedTable th:nth-child(3){width:20%}.speedTable .sortHead:has(+ .tipBtn){display:inline-block;max-width:calc(100% - 23px);vertical-align:middle}.speedTable .tipBtn{margin-left:5px}}
