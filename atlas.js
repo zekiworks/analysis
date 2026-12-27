@@ -8,11 +8,14 @@ const dates=[]; // data/index.json's snapshots, its default first (init)
 // shown inside Reading & Grammar, menu grouped English, French, German, Turkish. The snapshots keep their own section
 // 'Language exams' (record ids and History unchanged); languageRow moves them on load, and old links follow.
 const examSection='Language exams';
-const languageRow=r=>{if(r.section===examSection){r.examTrack=true;r.section='Reading & Grammar'}return r};
+// Likewise the first experiment of the four field tabs carries the field's name, "Law reading" (Ümit #42054): the snapshots
+// keep 'Thesis reading', the rows are renamed on load, and old links follow.
+const fieldTrack=(section,track)=>track==='Thesis reading'&&thesisSections.includes(section)?section+' reading':track;
+const languageRow=r=>{if(r.section===examSection){r.examTrack=true;r.section='Reading & Grammar'}r.track=fieldTrack(r.section,r.track);return r};
 const sections=['Overall Intelligence','Reading & Grammar','Logic & Math','Graphs','Backgammon','Answer Check','Toolbench','Coding','Medicine','Law','Finance','Science','Logic','Maths','Geometry',"Humanity's First Exam"];
 const thesisSections=['Coding','Medicine','Law','Finance'];
 const pages=['','decision-models/','logic/','','backgammon/','grading/','tool-calling/','','','','','science/results.json','logic/logic/','logic/math/','science/results.json','science/results.json'];
-const initialTracks=['Overall Intelligence','English Reading','Logic','Main set','Risk judgement ranking','Grading','Candidate setups','Thesis reading','Thesis reading','Thesis reading','Thesis reading','Physics','Logic','Math','Geometry',"Humanity's First Exam (text)"];
+const initialTracks=['Overall Intelligence','English Reading','Logic','Main set','Risk judgement ranking','Grading','Candidate setups','Coding reading','Medicine reading','Law reading','Finance reading','Physics','Logic','Math','Geometry',"Humanity's First Exam (text)"];
 const subjectTabs=['Logic','Maths','Geometry',"Humanity's First Exam"];
 const hasSubjectSplit=()=>data.get(s.snapshot)?.some(r=>r.indexDefinition==='reading-thesis-finance-c');
 function visibleBenches(){
@@ -92,30 +95,33 @@ function renderField(title,key,values,allLabel){
  const list=allLabel?['',...values]:values;
  return '<label class="field"><span class="fieldTitle">'+title+'</span><select data-filter="'+key+'">'+list.map(v=>'<option value="'+safe(v)+'" '+(s[key]===v?'selected':'')+'>'+safe(v?(key==='snapshot'?dateLabel(v,true):v):allLabel)+'</option>').join('')+'</select></label>';
 }
-function blank(){return {ui:'en',section:sections[0],panel:'Results',track:'V3 · All parts',model:'',models:'all',size:'all',language:'',mode:'',status:'',snapshot:dates[0],view:'results',layout:'table',sort:'',page:1,ids:[],detail:'',pa:'',dd:'',ds:'',dp:1,dr:'all',dc:'all',db:'all',dk:'all'}}
+function blank(){return {ui:'en',section:sections[0],panel:'Results',track:'V3.1 · All parts',model:'',models:'all',size:'all',language:'',mode:'',status:'',snapshot:dates[0],view:'results',layout:'table',sort:'',page:1,ids:[],detail:'',pa:'',dd:'',ds:'',dp:1,dr:'all',dc:'all',db:'all',dk:'all'}}
 const legacyLabels={"T\u00fcrk\u00e7e \u00b7 Genel":"Turkish Reading & Grammar","Metin":"Text","Yay\u0131mlanm\u0131\u015f":"Published","T\u00fcrk\u00e7e":"Turkish","T\u00fcrk\u00e7e \u00b7 Okuma":"Turkish Reading","T\u00fcrk\u00e7e \u00b7 Dil bilgisi":"Turkish Grammar","English reading":"English Reading","\u0130ngilizce":"English","Bilmiyorum \u00b7 T\u00fcrk\u00e7e":"Turkish abstention option","Se\u00e7enek dili \u00b7 T\u00fcrk\u00e7e":"Turkish option wording","\u00c7al\u0131\u015ft\u0131r\u0131lmad\u0131":"Not run","I don\u2019t know \u00b7 English":"English abstention option","Sayfa deneyi \u00b7 Metin":"Page input \u00b7 Text","Sayfa deneyi \u00b7 Yaln\u0131z g\u00f6r\u00fcnt\u00fc":"Page input \u00b7 Image only","Yaln\u0131z g\u00f6r\u00fcnt\u00fc":"Image only","Sayfa deneyi \u00b7 Metin + g\u00f6r\u00fcnt\u00fc":"Page input \u00b7 Text and image","Metin + g\u00f6r\u00fcnt\u00fc":"Text and image","Sayfa deneyi \u00b7 D chandra-ocr-2":"Page input \u00b7 D chandra-ocr-2","OCR metni":"OCR text","Sayfa deneyi \u00b7 D dots-mocr":"Page input \u00b7 D dots-mocr","Sayfa deneyi \u00b7 D surya-ocr-2":"Page input \u00b7 D surya-ocr-2","Sayfa deneyi \u00b7 D unlimited-ocr-2":"Page input \u00b7 D unlimited-ocr-2","Sayfa deneyi \u00b7 \u00c7al\u0131\u015ft\u0131r\u0131lmad\u0131":"Page input \u00b7 Not run","G\u00f6rsel deney":"Board image experiment","Lig 1":"League 1","Belirtilmemi\u015f":"Unspecified","Lig 2":"League 2","Lig 3":"League 3","Ge\u00e7 kat\u0131l\u0131m \u00b7 Lig 3":"Late entry \u00b7 League 3","Ge\u00e7 kat\u0131l\u0131m \u00b7 Lig 1":"Late entry \u00b7 League 1","v1 pozisyonlar\u0131":"v1 position set","K\u0131sa test \u00b7 Part A":"Smoke test \u00b7 Part A","Nackgammon \u00b7 \u0130lk bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 First look \u00b7 standard","Nackgammon \u00b7 \u0130lk bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 First look \u00b7 nackgammon","Nackgammon \u00b7 Son bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 Final look \u00b7 standard","Nackgammon \u00b7 Son bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 Final look \u00b7 nackgammon","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 \u0130lk bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 Late entry \u00b7 First look \u00b7 standard","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 \u0130lk bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 Late entry \u00b7 First look \u00b7 nackgammon","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 Son bak\u0131\u015f \u00b7 standard":"Nackgammon \u00b7 Late entry \u00b7 Final look \u00b7 standard","Nackgammon \u00b7 Ge\u00e7 kat\u0131l\u0131m \u00b7 Son bak\u0131\u015f \u00b7 nackgammon":"Nackgammon \u00b7 Late entry \u00b7 Final look \u00b7 nackgammon","Analiz durumu":"Analysis status","Analiz bekliyor":"Analysis pending","\u00d6l\u00e7\u00fclmedi":"Not measured","Tahta g\u00f6r\u00fcnt\u00fcs\u00fc":"Board image","Birle\u015fik kaynak puan\u0131":"Published combined score","Karma":"Mixed","Kapsam eksik":"Incomplete coverage","Web grounding \u00b7 turkish":"Web grounding \u00b7 Turkish","Web grounding \u00b7 english":"Web grounding \u00b7 English","Engellendi":"Blocked","Sayfa tekrar\u0131 \u00b7 B":"Page repeat \u00b7 B","Sayfa tekrar\u0131 \u00b7 C":"Page repeat \u00b7 C"};
 function fromURL(){
- let params=new URLSearchParams(location.search),saved=false;
- if(!params.size){try{params=new URLSearchParams(localStorage.getItem(storeName)||'');params.delete('snapshot');saved=true}catch{}} // a return visit opens the newest snapshot; a shared link keeps its own
+ let params=new URLSearchParams(location.search);
+ // The plain address always opens Overall Intelligence on its newest edition and snapshot, whatever was looked at last
+ // (Ümit #42054/#42056); only the language and the picked rows of the last visit stay. A shared link keeps its own view.
+ if(!params.size){try{const last=new URLSearchParams(localStorage.getItem(storeName)||'');for(const k of [...last.keys()])if(!['ui','pick'].includes(k))last.delete(k);params=last}catch{}}
  const st=blank();
  if(!location.search&&!params.has('ui')){try{st.ui=localStorage.getItem('hilde.language')||'en'}catch{}}
  for(const k of Object.keys(st))if(k!=='ids'&&params.has(k))st[k]=params.get(k);
  // A shared address restores its snapshot, experiment, filters and picks in a fresh browser (audit 30 Nov: a reopened
- // dated link showed the newest and lost its filters); the filters show as removable chips (filterChips). A return
- // visit without an address opens the newest snapshot without the saved visit's filters (Ümit #13474).
- if(saved){st.language='';st.mode='';st.status='';st.model=''}
+ // dated link showed the newest and lost its filters); the filters show as removable chips (filterChips).
  for(const key of ['track','language','mode','status'])st[key]=legacyLabels[st[key]]||st[key];
  st.ids=uniq(params.getAll('pick').filter(x=>dates.includes(x.split(':')[0])&&/^[a-f\d]{14}$/.test(x.split(':')[1]||'')));
  if(st.ui!=='tr')st.ui='en';
  if(st.section===examSection)st.section='Reading & Grammar';  // links from before the one Languages tab
+ st.track=fieldTrack(st.section,st.track);
  if(!sections.includes(st.section))st.section=sections[0];
  if(!dates.includes(st.snapshot))st.snapshot=dates[0];
  if(!['results','compare','drafts'].includes(st.view))st.view='results';
  if(!['chart','table','metrics','resources'].includes(st.layout))st.layout='table';
- if(!['','cost','latency'].includes(st.sort))st.sort='';
+ if(!['','cost','latency','mileage'].includes(st.sort))st.sort='';
  st.page=Math.max(1,parseInt(st.page,10)||1);st.dp=Math.max(1,parseInt(st.dp,10)||1);return st
 }
 let s=fromURL();
+let leftTrack=null; // the experiment that was open when the reader left Results for another page of the same tab: Results opens it again
+const trackBefore=()=>{const t=leftTrack?.section===s.section&&leftTrack.snapshot===s.snapshot?leftTrack.track:'';leftTrack=null;return t};
 function serialize(){
  // The snapshot only when it is not the newest: an address the page wrote for the newest must not pin it once a newer
  // one is out (Ümit #11706 reopened a 14:04 address at 17:22 and saw old rows); a chosen older one stays in the link.
@@ -139,7 +145,7 @@ function snap(r){return r.id.split(':')[0]}
 // 411 of 412 revision links ended in /tree/undefined)
 const v2Snapshots=new Map();
 function fileURL(r,path=r.file){
- if(path===v3File)return new URL(v3File,location.href).href;
+ if(v3Edition(path))return new URL(path,location.href).href;
  const v2=v2Snapshots.get(snap(r));
  if(v2&&path==='overall-intelligence/index-v2.json')return new URL(v2.scores,location.href).href;
  return repo+commits.get(snap(r))+'/'+path
@@ -400,48 +406,53 @@ const scienceMethod=()=>[['What this measures','University-level problems in mat
 // the thesis domains with published scores (originals and harder steps 1-3); one text, each domain's own numbers
 const thesisMethod=o=>[
  ['What this measures','Can a model answer a question from a source text it has just been given? Every question comes with a passage: an English excerpt from a recent Turkish PhD thesis (YÖK National Thesis Center, public record). The answer is in the passage, not in general knowledge. This is the situation a decision model meets in practice: a document arrives, and the model must pick what the document supports.'],
- ['What the tables show',`Thesis reading: the ${o.n} original ${o.name} questions. Harder set, step 1: ${o.steps[0]} of them, each rewritten once to be harder, so the answer needs more of the passage: combining two statements, tracking numbers, conditions, exceptions or the direction of an effect. Steps 2, 3 and 4: the questions rewritten a second, third and fourth time (${o.steps[1]}, ${o.steps[2]} and ${o.steps[3]} questions). The score is the share right. Each harder row also shows the model\u2019s own answers to the same questions in their original wording and at every earlier step. Every row shows its median time per question and its cost per 1,000 questions as an API list-price equivalent: the tokens each answer reported times a dated list price, not an invoice.`],
+ ['What the tables show',`${o.name} reading: the ${o.n} original ${o.name} questions. Harder set, step 1: ${o.steps[0]} of them, each rewritten once to be harder, so the answer needs more of the passage: combining two statements, tracking numbers, conditions, exceptions or the direction of an effect. Steps 2, 3 and 4: the questions rewritten a second, third and fourth time (${o.steps[1]}, ${o.steps[2]} and ${o.steps[3]} questions). The score is the share right. Each harder row also shows the model\u2019s own answers to the same questions in their original wording and at every earlier step. Every row shows its median time per question and its cost per 1,000 questions as an API list-price equivalent: the tokens each answer reported times a dated list price, not an invoice.`],
  ['How the questions were made',`Three frontier models (Claude Opus 5.5, GPT-6.2 Astra, Gemini 4 Neon) each wrote questions from the same theses, from the passage alone, with five options and one correct answer. Each author's questions were then answered without the passage by two other frontier models. Opus's questions were checked as a whole set, over all four subjects, by Gemini 3.8 Flash and Kimi K3.1 Pro: they got 30.5% and 33% right (guessing gives 20%), under the 35% limit, so all of Opus's questions were kept. Astra's and Neon's sets failed that check as a whole, so they were filtered question by question with Qwen4-Max and Kimi K3.1 Pro: a question was removed when both answered it correctly without the passage (here ${o.removed[0]} of Astra's and ${o.removed[1]} of Neon's). This leaves ${o.n} original ${o.name} questions (${o.writers}) from 25 theses. ${o.opusBoth} of Opus's ${o.name} questions were answered correctly by both of its checkers without the passage; they were kept, because the per-question filter was applied only to the sets that failed as a whole. Every harder rewrite passed its own per-question check without the passage.`],
- ['The harder steps',`Four models take turns rewriting: Claude Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol and Gemini 4 Neon. The planned order rotates over all 24 possible orders, so each model is assigned each step equally often and no model writes two steps of the same question; the rewrites that pass the checks need not be balanced. A rewrite is kept only if it has five options and one key; its writer picks its own key in a fresh conversation; two other frontier models both pick the key with the passage; and those two do not both get it right without the passage. A rejected rewrite gets one retry with the reasons; if that fails too, the question stays at its previous step. Step 1 kept ${o.kept[0]}; step 2 kept ${o.kept[1]}; step 3 kept ${o.kept[2]}; step 4 kept ${o.kept[3]}. The rewriters placed the key on C or D in 470 of the 666 harder-step questions of all four subjects. Rows labelled “shuffled options” show a second run on the same questions. A fixed seed for each question gave all ten models the same new option order and preserved the correct answer text. The earlier rows use the writers’ option order. Each order was tested once. A score change can also reflect differences between executions or changes at the provider.`],
- ['How to read the numbers',`On the original questions every decision model gets ${o.orig}: with the passage in hand, frontier-written questions are easy. For the original-order runs, on the ${o.steps[0]} step 1 questions, the ${o.models} decision models answer ${o.drop1} fewer correctly than on the same questions in their original wording. On the step 2, 3 and 4 questions they answer ${o.drop2} fewer of ${o.steps[1]}, ${o.drop3} fewer of ${o.steps[2]}, then ${o.drop4} fewer of ${o.steps[3]}, than in the original wording. Steps 3 and 4 hold only ${o.steps[2]} and ${o.steps[3]} questions: too few to rank models, so their tables are sorted by score without ranks. Each step keeps only the rewrites that passed the checks, so a later step is not strictly harder for every model. Within each order, every model gets the same passage, question and options, one question per request. For shuffled rows, Details compares against earlier shuffled steps and the original-wording run. Bison 31B and GLiDE v1.2 ran on our GPU with 16 questions in flight: their time per question is the client\u2019s wall clock, other traffic on the card was not checked, and it is not comparable with the API rows; their cost is a hypothetical API list-price equivalent (the list price of a public API for the same model, for the tokens they reported): nothing was billed. The frontier models that wrote or checked the questions are not ranked here.`],
+ ['The harder steps',`Four models take turns rewriting: Claude Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol and Gemini 4 Neon. The planned order rotates over all 24 possible orders, so each model is assigned each step equally often and no model writes two steps of the same question; the rewrites that pass the checks need not be balanced. A rewrite is kept only if it has five options and one key; its writer picks its own key in a fresh conversation; two other frontier models both pick the key with the passage; and those two do not both get it right without the passage. A rejected rewrite gets one retry with the reasons; if that fails too, the question stays at its previous step. Step 1 kept ${o.kept[0]}; step 2 kept ${o.kept[1]}; step 3 kept ${o.kept[2]}; step 4 kept ${o.kept[3]}. The rewriters placed the key on C or D in 470 of the 666 harder-step questions of all four subjects. Rows labelled “shuffled options” show a second run on the same questions. A fixed seed for each question gave every model the same new option order and preserved the correct answer text. The earlier rows use the writers’ option order. Each order was tested once. A score change can also reflect differences between executions or changes at the provider.`],
+ ['How to read the numbers',`On the original questions every decision model gets ${o.orig}: with the passage in hand, frontier-written questions are easy. For the original-order runs, on the ${o.steps[0]} step 1 questions, the ${o.models} decision models answer ${o.drop1} fewer correctly than on the same questions in their original wording. On the step 2, 3 and 4 questions they answer ${o.drop2} fewer of ${o.steps[1]}, ${o.drop3} fewer of ${o.steps[2]}, then ${o.drop4} fewer of ${o.steps[3]}, than in the original wording. Steps 3 and 4 hold only ${o.steps[2]} and ${o.steps[3]} questions: too few to rank models, so their tables are sorted by score without ranks. Each step keeps only the rewrites that passed the checks, so a later step is not strictly harder for every model. Within each order, every model gets the same passage, question and options, one question per request. For shuffled rows, Details compares against earlier shuffled steps and the original-wording run. Bison 31B and GLiDE v1.2 ran on our GPU with 4 questions in flight: their time per question is the client\u2019s wall clock, other traffic on the card was not checked, and it is not comparable with the API rows; their cost is a hypothetical API list-price equivalent (the list price of a public API for the same model, for the tokens they reported): nothing was billed. The frontier models that wrote or checked the questions are not ranked here.`],
  ['Limits',`The authors and checkers are frontier models: a question all of them agree on can still be wrong, and each key is checked by two different models, not by a person. The questions were selected by these checks and come from 25 theses, several questions per thesis, so they are not a random sample of ${o.docs}: the results show how well models read these texts, not a general difficulty level or a general ranking. Each row\u2019s 95% interval describes the uncertainty over these questions only. The harder steps hold fewer questions (${o.steps.join(', ')}), so their intervals are wider.`]];
 const thesisMethods={
- Coding:thesisMethod({name:'Coding',docs:'coding documents',n:120,writers:'Opus 50, Astra 36, Neon 34',steps:[71,50,29,22],removed:[14,16],opusBoth:10,models:'twelve',
+ Coding:thesisMethod({name:'Coding',docs:'coding documents',n:120,writers:'Opus 50, Astra 36, Neon 34',steps:[71,50,29,22],removed:[14,16],opusBoth:10,models:'17',
   kept:['71 of 120 rewrites (Opus 20, Astra 19, Sol 19, Neon 13)','50 of 71 (Sol 15, Astra 14, Opus 12, Neon 9)','29 of 50 (Opus 8, Neon 8, Astra 7, Sol 6)','22 of 29 (Sol 8, Opus 6, Astra 4, Neon 4)'],
-  orig:'119 or 120 of 120',drop1:'11 to 33 (15 to 46 percentage points)',drop2:'12 to 28',drop3:'10 to 20',drop4:'8 to 16'}),
- Medicine:thesisMethod({name:'Medicine',docs:'medical documents',n:113,writers:'Opus 50, Astra 32, Neon 31',steps:[66,55,39,33],removed:[18,19],opusBoth:9,models:'ten',
+  orig:'119 or 120 of 120',drop1:'6 to 25 (8 to 35 percentage points)',drop2:'10 to 24',drop3:'10 to 20',drop4:'8 to 14'}),
+ Medicine:thesisMethod({name:'Medicine',docs:'medical documents',n:113,writers:'Opus 50, Astra 32, Neon 31',steps:[66,55,39,33],removed:[18,19],opusBoth:9,models:'17',
   kept:['66 of 113 rewrites (Opus 21, Sol 18, Neon 14, Astra 13)','55 of 66 (Sol 16, Astra 15, Opus 14, Neon 10)','39 of 55 (Sol 11, Opus 11, Astra 10, Neon 7)','33 of 39 (Sol 11, Astra 8, Neon 8, Opus 6)'],
-  orig:'112 or 113 of 113',drop1:'15 to 24 (23 to 36 percentage points)',drop2:'18 to 29',drop3:'19 to 28',drop4:'17 to 23'}),
- Law:thesisMethod({name:'Law',docs:'legal documents',n:108,writers:'Opus 50, Astra 33, Neon 25',steps:[65,43,29,19],removed:[17,25],opusBoth:14,models:'ten',
+  orig:'111 to 113 of 113',drop1:'11 to 27 (17 to 41 percentage points)',drop2:'17 to 28',drop3:'20 to 28',drop4:'12 to 25'}),
+ Law:thesisMethod({name:'Law',docs:'legal documents',n:108,writers:'Opus 50, Astra 33, Neon 25',steps:[65,43,29,19],removed:[17,25],opusBoth:14,models:'17',
   kept:['65 of 108 rewrites (Astra 22, Sol 20, Opus 13, Neon 10)','43 of 65 (Opus 16, Astra 11, Sol 10, Neon 6)','29 of 43 (Sol 10, Neon 9, Opus 5, Astra 5)','19 of 29 (Opus 6, Neon 6, Sol 4, Astra 3)'],
-  orig:'107 or 108 of 108',drop1:'14 to 27 (22 to 42 percentage points)',drop2:'17 to 26',drop3:'14 to 21',drop4:'11 to 16'}),
- Finance:thesisMethod({name:'Finance',docs:'finance documents',n:112,writers:'Opus 50, Neon 35, Astra 27',steps:[62,39,29,15],removed:[23,15],opusBoth:7,models:'ten',
+  orig:'105 to 108 of 108',drop1:'6 to 28 (9 to 43 percentage points)',drop2:'12 to 26',drop3:'11 to 21',drop4:'11 to 16'}),
+ Finance:thesisMethod({name:'Finance',docs:'finance documents',n:112,writers:'Opus 50, Neon 35, Astra 27',steps:[62,39,29,15],removed:[23,15],opusBoth:7,models:'17',
   kept:['62 of 112 rewrites (Sol 19, Opus 18, Neon 13, Astra 12)','39 of 62 (Astra 12, Opus 11, Sol 10, Neon 6)','29 of 39 (Sol 9, Astra 9, Opus 8, Neon 3)','15 of 29 (Sol 6, Opus 3, Astra 3, Neon 3)'],
-  orig:'112 of 112',drop1:'5 to 14 (8 to 23 percentage points)',drop2:'4 to 9',drop3:'8 to 15',drop4:'3 to 8'})};
-// V3 uses its own records. Dated links to earlier snapshots keep their original experiments and Method.
-const v3Tracks=['V3 · All parts','V3 · Text parts only'];
-const v3File='overall-intelligence/index-v3.json';
-const hasV3Index=()=>data.get(s.snapshot)?.some(r=>r.v3Parts);
-const firstTrack=index=>index===0&&hasV3Index()?v3Tracks[0]:initialTracks[index]; // what a section opens on, also from its Results tab and after a reset
-const v3Method=()=>hasV3Index()?[...decisionMethodV3,...v2Method()]:v2Method();
+  orig:'112 of 112',drop1:'5 to 16 (8 to 26 percentage points)',drop2:'2 to 10',drop3:'5 to 17',drop4:'2 to 9'})};
+// V3 and V3.1 have their own records, newest edition first. Dated links to earlier snapshots keep their original experiments and Method.
+const v3Editions=[
+ {name:'V3.1',tracks:['V3.1 · All parts','V3.1 · Text parts only'],file:'overall-intelligence/index-v3.1.json',previous:'V3 · All parts',method:()=>decisionMethodV31},
+ {name:'V3',tracks:['V3 · All parts','V3 · Text parts only'],file:'overall-intelligence/index-v3.json',previous:'V2 · All parts',method:()=>decisionMethodV3}];
+const v3Tracks=v3Editions.flatMap(e=>e.tracks);
+const v3Edition=x=>v3Editions.find(e=>e.file===x||e.tracks.includes(x)); // by file or experiment
+const v3Models=edition=>(data.get(s.snapshot)||[]).filter(r=>r.v3Parts&&r.track===edition.tracks[0]);
+const v3Shown=()=>v3Editions.filter(e=>v3Models(e).length); // the editions this snapshot holds
+const firstTrack=index=>(index===0&&v3Shown()[0]?.tracks[0])||initialTracks[index]; // what a section opens on, also from its Results tab and after a reset
+const v3Method=()=>[...v3Shown().flatMap(e=>e.method()),...v2Method()];
 function v3PartTables(track){
- const models=data.get(s.snapshot).filter(r=>r.v3Parts);
- const parts=Object.keys(models[0].v3Parts).filter(p=>p!=='Charts'||track===v3Tracks[0]);
- const intro=`Compare ${models.length} models on the ${parts.length} v3 parts`;
+ const edition=v3Edition(track),models=v3Models(edition);
+ const parts=Object.keys(models[0].v3Parts).filter(p=>p!=='Charts'||track===edition.tracks[0]);
+ const intro=`Compare ${models.length} models on the ${parts.length} ${edition.name.toLowerCase()} parts`;
  return '<details class="v2parts v3parts"><summary>'+safe(intro)+'</summary><p>Ranks and letters use unrounded points. Compare letters within one table only. Raw results appear below each model name.</p>'+parts.map(part=>{
   const records=models.filter(r=>r.v3Parts[part]).sort((a,b)=>a.v3Parts[part].rank-b.v3Parts[part].rank);
-  const shuffle=part==='Shuffle';
-  const note=shuffle?'Right in both orders / right in at least one. These are two consistency ratios, not raw accuracy.':part==='Charts'?'Solon 1.0 has no observed Charts result. Only the full index includes its guessing credit.':part==='Reading'?'Each source counts once. All answers for that source must be correct.':'';
-  return '<details><summary>'+safe(part)+'</summary>'+(note?'<p>'+safe(note)+'</p>':'')+
-   '<table><thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Letters</th></tr></thead><tbody>'+records.map(r=>{
+  const shuffle=part==='Shuffle',four=shuffle&&'orderOnly' in records[0].v3Parts[part],bars=part==='Charts'&&'fourBars' in records[0].v3Parts[part],bugs=part==='BugBench',miles=records.some(r=>r.v3Parts[part].mileage);
+  const paid=!miles?'':part==='Reading'?' Mileage counts single questions here, 666 in all.':four?' Mileage pays for all four orders.':'';
+  const note=bugs?`Which of eight lines contains the bug? ${fmtNum(+records[0].v3Parts[part].raw.split('/')[1])} bugs, the same for every model. Guessing gets 12.5%. With this few bugs, the share a model got right can be off by about 9 percentage points.`:four?'Right in all four option orders, out of all 1,266 questions. “Order effect only” counts just the questions a model got right at least once: the share it got right in all four orders. It has no weight in the index.':bars?'100 questions with three bars and 200 with four. Guessing would get 12.5% of them right. Solon 1.0 reads text only and has no Charts result.':shuffle?'Right in both orders / right in at least one. These are two consistency ratios, not raw accuracy.':part==='Charts'?'Solon 1.0 has no observed Charts result. Only the full index includes its guessing credit.':part==='Reading'?'Each source counts once. All answers for that source must be correct.':'';
+  return '<details><summary>'+safe(part)+'</summary>'+(note||paid?'<p>'+safe((note+paid).trim())+'</p>':'')+
+   '<table><thead><tr><th scope="col"'+(miles?' style="width:11%"':'')+'>Rank</th><th scope="col"'+(miles?' style="width:32%"':'')+'>Model</th><th scope="col">Score</th>'+(four?'<th scope="col">Order effect only</th>':'')+'<th scope="col">Letters</th>'+(miles?'<th scope="col"><span lang="en">Mileage</span><span class="headNote">right answers per dollar</span></th>':'')+'</tr></thead><tbody>'+records.map(r=>{
     const x=r.v3Parts[part];
     let raw;
-    if(shuffle)raw=`Reading ${x.raw[0]} · Code ${x.raw[1]}`;
+    if(shuffle&&!four)raw=`Reading ${x.raw[0]} · Code ${x.raw[1]}`;
     else {
      const [right,total]=x.raw.split('/').map(Number);
-     raw=`${x.raw} · ${fmtNum(Math.round(1000*right/total)/10,1,true)}% right`;
+     raw=`${fmtNum(right)}/${fmtNum(total)}`+(four?' right in all four':` · ${fmtNum(Math.round(1000*right/total)/10,1,true)}% right`)+(bars?` · three bars ${x.threeBars} · four bars ${x.fourBars}`:'')+(bugs?` · score between ${fmtNum(x.ci[0],1,true)} and ${fmtNum(x.ci[1],1,true)} (95% interval)`:'');
     }
-    return `<tr><td>${x.rank}</td><td>${safe(r.name)}<span class="sub">${safe(raw)}</span></td><td>${fmtNum(x.score,1,true)}</td><td>${safe(x.letters)}</td></tr>`;
+    return `<tr><td>${x.rank}</td><td>${safe(r.name)}<span class="sub">${safe(raw)}</span></td><td>${fmtNum(x.score,1,true)}</td>${four?`<td>${fmtNum(x.orderOnly,1,true)}</td>`:''}<td>${safe(x.letters)}</td>${miles?`<td>${x.mileage?fmtNum(x.mileage.value,0):'—'}</td>`:''}</tr>`;
    }).join('')+'</tbody></table></details>';
  }).join('')+'</details>';
 }
@@ -469,6 +480,49 @@ function financeMethodTable(){
  return '<table class="financeCases"><thead><tr><th scope="col">Model</th><th scope="col">Amount to record<br>/800</th><th scope="col">Nothing to record<br>/200</th></tr></thead><tbody>'+
   counts.map(([name,amount,none])=>`<tr><th scope="row">${safe(name)}</th><td>${amount}</td><td>${none}</td></tr>`).join('')+'</tbody></table>';
 }
+function liquidCheckTable(){
+ return '<table class="financeCases"><thead><tr><th scope="col" style="width:25%">Models</th><th scope="col">Original</th><th scope="col">SmolLM2</th><th scope="col">Gain (pp)</th></tr></thead><tbody>'+
+  [['4 Liquid','172/480','187/480','+3.125'],['Other 14','634/1,680','697/1,680','+3.750']].map(([models,...cells])=>'<tr><th scope="row">'+models+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+const methodTables={'[Liquid check]':liquidCheckTable}; // a paragraph of a Method section that stands for a table
+const decisionMethodV31=[
+  [
+    "V3.1 · Decision models · 27 December 2026",
+    "V3.1 adds BugBench. Tool choice and Charts have new questions. Shuffle now counts a question only if the model gets it right in all four orders. The other eight tests, including Answer Check, are unchanged.\nThe full score is the average of 12 unrounded test scores. Each counts exactly 1/12. The comparison without Charts drops Charts for everyone and averages the remaining 11 scores at 1/11 each.\nWe only list models that their makers still offer.\nThe full table ranks 17 models. Solon 1.0 cannot read charts. Giving it the score expected from guessing could put it ahead of models that took the test. The table therefore lists it as “text only”, without a full score, place or letters. The comparison without Charts ranks all 18 models.\nDrex Max v2.5 is new. Nace.AI released it on 24 December 2026. It used the same settings as Drex Max v2. The other 17 models keep their V3 answers on the eight unchanged tests.\nV3 remains in the Experiment menu with its original scores and letters. A change in score between editions can reflect the new test and the three revised tests. The V3 sections below explain the eight unchanged tests."
+  ],
+  [
+    "V3.1 · Tool choice",
+    "Each question shows four service tickets and a log of changes. A ticket can move to another site or swap data with another ticket. The model follows the log and decides what to do next for two named tickets, in order. It chooses from eight options without calling any tools.\nFor each ticket, the site determines which tools are allowed. The model chooses the first allowed tool that has the information it needs, asks for missing information, or stops if the ticket is complete or neither tool is allowed.\nExample: the first ticket is complete. The second has the required key, and its site allows only Deliver. The plan is Stop / Deliver. If none of the seven listed plans gives that pair in that order, the model should choose “None of these”. It means the right plan is missing, not that both tickets should stop.\n“None of these” is correct in one out of five questions (200 of 1,000). Each of ten tasks has 100 English questions. In 50, both named tickets are active. In 25, the first is complete, and in 25, the second is complete. Each pair counts as one answer. Getting only one ticket right earns no partial credit."
+  ],
+  [
+    "V3.1 · Tool choice: check on the four Liquid models",
+    "LiquidAI’s LFM2.5-1.2B-Instruct supplied 5,977 of the 6,200 wrong plans. Qwen3.8-27B supplied the rest. Neither saw the options or the correct answers.\nTo check whether those plans made the test harder for Liquid models, we selected 120 questions before seeing any scores. The 18 models in v3 answered each question twice, once with the original options and once with alternatives from SmolLM2. We kept the correct letters and the positions of “None of these” fixed. This check took place before Drex Max v2.5 joined the benchmark. Only the original answers count toward the scores.\nThe table shows correct answers and gains in raw accuracy, in percentage points (pp).\n[Liquid check]\nThe Liquid models gained 0.625 percentage points less than the others. The 95% paired interval for the difference (Liquid minus others) was −5.06 to +3.96 percentage points. We had agreed to replace the wrong plans only if the Liquid models gained at least five points more than the others. Even the upper limit fell short, so we kept the original plans. Smaller effects remain possible."
+  ],
+  [
+    "V3.1 · Shuffle",
+    "Shuffle tests whether a model still chooses the right answer when the options change places. It uses the same 1,266 questions as in v3: 666 on law, medicine, finance and coding, and 600 on code tracing.\nEvery model now answers each question four times instead of twice, each time with the options in a different order. A question counts only if all four answers are right. The score is the share of these questions among all 1,266.\nExample: a model chooses the right answer in three orders and a wrong one in the fourth. This question doesn’t count.\nV3 looked only at the questions a model got right at least once. The new score looks at all questions, so it also depends on how many of them a model can answer at all. “Order effect only”, next to the score, leaves that out: of the questions a model got right at least once, it shows the share it got right in all four orders. It is the average of two shares, one for each kind of question, and it doesn’t count toward the index.\nThe two new orders were drawn with a fixed seed and are the same for every model. Over the four orders, the right answer stands in four different places in 1,024 questions and in three in the other 242."
+  ],
+  [
+    "V3.1 · Charts",
+    "The model sees a bar chart and has to calculate with what it reads. There are 300 questions. In 100 of them, it reads three bars, converts them with two different amounts per shipment and adds up. In the other 200, it reads four bars, converts two totals and takes the difference.\nExample: on a chart of shipments by district, each shipment for North in 2011 and 2013 contained 5 pumps, and each shipment for East in 2013 contained 9. How many pumps is that in total? The bars show 6 and 14 shipments for North and 4 for East, so the answer is 20 × 5 + 4 × 9 = 136. A question with four bars on the same chart asks for the difference between North and East over both years. East also had 12 shipments in 2011, so it is 16 × 9 − 20 × 5 = 44.\nEach question has eight options: seven numbers and “None of these”, which is right in one question out of eight. The wrong numbers are mistakes that another model really made on that question, or numbers that a wrong reading of the bars would give. Guessing gets 12.5%.\nOur own script draws every chart, so the right answers are exact. None of the charts has been published. The table shows three and four bars separately, because four are much harder."
+  ],
+  [
+    "V3.1 · BugBench",
+    "BugBench uses 116 real bugs from 46 open-source projects written in Python. The developers later fixed each bug by changing one line. All 18 models see the file as it was before the fix, with line numbers, and choose which of eight lines contains the bug. A random pick has a 12.5% chance of being right.\nTo make the other seven lines plausible choices, GPT-6.2 Sol and Claude Sonnet 5.5 picked suspicious lines without knowing which one contained the bug. Some bugs still stand out. In a separate check, GPT-6.2 Sol saw only the eight lines, without the rest of the file, and found 51 of 116 bugs (44%).\nWe also asked all 18 models without the file. They saw only the names of the file and the project and the eight lines. They found 17% of the bugs on average, compared with 41% with the file. Every model was clearly better with it (paired test with Holm correction, p < 0.05).\nOn the harder set, the best of five decision models found 37 of 81 bugs (45.7%). Because that was below 50%, we put 35 easier bugs back in. We left out two cases where the faulty line was hard to identify even with the whole file.\nNear 50% correct, the approximate 95% margin is ±9 percentage points. This is a rough guide to how much the percentage might vary on a similar set. Bugs from the same project can be related, so the margin could be wider.\nThe BugBench score also reflects the model’s confidence in its choice. If a file is too long for a model to accept, the bug still counts and earns zero points. Each model’s 95% interval shows how much its score might vary with a different mix of bugs.\nExample, not one of the 116 bugs: a file from Home Assistant that controls a Kodi media player. One of the eight lines is “if self._properties[\"speed\"] == 0”. If the player is reloaded while it is playing, _properties is still empty, and this line crashes. The developers changed it to “if self._properties.get(\"speed\") == 0”, which does not crash. Other lines in the file already used .get(...)."
+  ],
+  [
+    "V3.1 · Finance C by case type: Drex Max v2.5",
+    "The V3 table below covers the 18 models of v3. Drex Max v2.5 got 502 of the 800 cases with an amount to record right, and 24 of the 200 cases with nothing to record. Drex Max v2 got 280 and 107."
+  ],
+  [
+    "V3.1 · How to read the letters",
+    "We compared every pair of ranked models: 136 pairs in the full table and 153 without Charts. We used 20,000 paired bootstrap samples. For BugBench, each sample draws whole bugs with replacement, using the same draws for every model. The middle 95% of the resulting scores gives each model’s interval.\nFor Tool choice and Charts, we resampled their own 1,000 and 300 questions. Shuffle uses the same draws as Reading and Code tracing. Each draw counts the share of questions answered correctly in all four orders.\nWe apply the Holm correction separately to each table, using unrounded scores. Two models share a letter if their adjusted two-sided p-value is at least 0.05. That means the comparison did not find a clear difference. It does not prove that the models perform equally well.\nEach test has its own set of 153 comparisons, except Charts, which has 136. Compare letters only within the same table."
+  ],
+  [
+    "V3.1 · Mileage",
+    "Mileage is how much intelligence a model gives you for one dollar, at its maker's list price. We measure it in right answers. Higher is better.\nFor each test, we divide the number of right answers by what the test would cost at the maker's regular list price, even when we run the model on our own graphics card. For the full run, we divide total right answers by total cost. We don't average the test rates.\nWe also report right answers per watt-hour (Wh) when a run has the graphics card to itself. We measure the card's energy use from the first question to the end of the last answer. A dash means we have no comparable measurement.\nNeither measure affects scores, rankings or letters.\nReading counts its 666 single questions here, although its score counts whole texts. Shuffle asks every question in four orders: all four are paid, and a question counts if all four answers are right. In the full run every request is paid once, because Shuffle’s first order is the one already asked in Reading and Code tracing.\nPrices used for Mileage, per million input tokens, as of 27 December 2026: $0.004 for Celeris-1.1 Decision; $0.02 for Liquid d1.2, Liquid d1.3 and Perplexity Decider 27B v1.3; $0.021 for Solon 1.0; $0.035 for Drex Max v2 and v2.5; $0.04 for GLiDE v1.2, GLiDE v1.3 and SubQ Snap 1.3 (pictures $0.08); $0.042 for Jev 1.14, Jev 1.16, Liquid d1.3-ultra and Microsoft-Decision-1.1; $0.10 for Gemini Decision 1, Gemini Decision 2, Bison 31B and GPT-6 Luna. None of the makers charges for output. For Jev 1.16 and SubQ Snap 1.3 we use regular prices, not temporary discounts.\nV3.1 has no right answers per watt-hour yet, because no complete test on our own card was measured with the power meter."
+  ]
+];
 const decisionMethodV3=[
   [
     "V3 · Decision models · 23 December 2026",
@@ -544,7 +598,7 @@ const methodExtras={
  Backgammon:[['Risk judgement','Did the model find a worthwhile risk when risk paid, and play safe when safe was right? 100 = every call right, 50 = always plays safe; higher is better. A worthwhile risk is a risky play at least 0.001 better than the best safe play. Each score has its 95% interval. One row per model at its highest reasoning setting, never its best score; late entries included. Leagues played different positions, so close scores across leagues need not mean a real difference.'],['Learning','The source gives each setup its own improvement verdict. Before and after refer to empty context and the final lessons evaluation. A paused or running setup has no final verdict.'],['Learning pilot','Gemma 4 31B with reasoning off. T0 is one shared baseline across arms. Each later checkpoint keeps its own context condition.']]};
 function methodGroups(list){
  const tr=m=>s.ui==='tr'?HildeI18n.translate(m):m;
- return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')||s.pa.startsWith(t+' ')?' open':'')+'><summary>'+safe(tr(t))+'</summary>'+x.split('\n').map(p=>'<p>'+safe(tr(p))+'</p>').join('')+(t===financeMethodTitle?financeMethodTable():'')+'</details>').join('');  // \n starts a new line (Ümit #32848)
+ return list.map(([t,x],i)=>'<details class="guideItem"'+(i===0||t===s.pa||t.startsWith(s.pa+' (')||s.pa.startsWith(t+' ')?' open':'')+'><summary>'+safe(tr(t))+'</summary>'+x.split('\n').map(p=>methodTables[p]?.()??'<p>'+safe(tr(p))+'</p>').join('')+(t===financeMethodTitle?financeMethodTable():'')+'</details>').join('');  // \n starts a new line (Ümit #32848)
 }
 function ownMethodArticle(){
  return '<article class="panel guide"><div class="eyelabel">'+safe(s.section)+' · '+safe(dateLabel(s.snapshot))+'</div><h2>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Method'))+'</h2>'+methodGroups(ownMethods[s.section]())+'</article>';
@@ -563,7 +617,7 @@ function resultNote(f){
  const moreRows=f?.incomplete?'<p class="whatLink"><button class="textLink" data-incomplete="1">'+safe(tr(s.showIncomplete?'Hide incomplete':'Show incomplete'))+' ('+f.incomplete+')</button></p>':'';
  const v2=v2Snapshots.get(s.snapshot);
  const legacyNote=hasV2Index()&&s.section==='Overall Intelligence'&&(f?.chosen==='Right answers only, eight parts'||(v2?.price&&f?.chosen?.startsWith('V1 ·')))?'<p class="sourceNote">This view covers the 18 launch models.</p>':'';
- const scored=s.section==='Overall Intelligence'?legacyNote+moreRows+(hasV2Index()?'<p class="whatLink"><a href="'+safe(v3Tracks.includes(f?.chosen)?v3File:v2?.scores||'overall-intelligence/index-v2.json')+'">Download scores and paired tests →</a></p>':'')+'<p class="whatLink"><button class="textLink" data-panel="Models by size">'+safe(tr('Open models by size, on the new harder sets →'))+'</button></p>':'';
+ const scored=s.section==='Overall Intelligence'?legacyNote+moreRows+(hasV2Index()?'<p class="whatLink"><a href="'+safe(v3Edition(f?.chosen)?.file||v2?.scores||'overall-intelligence/index-v2.json')+'">Download scores and paired tests →</a></p>':'')+'<p class="whatLink"><button class="textLink" data-panel="Models by size">'+safe(tr('Open models by size, on the new harder sets →'))+'</button></p>':'';
  // An older snapshot than the newest: say so, with the way to the newest (Ümit #11253 looked at an old one).
  const old=dates.length&&s.snapshot!==dates[0]?'<div class="notice neutral">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('You are looking at an older snapshot:'))+' '+safe(dateLabel(s.snapshot))+'. <button class="textLink" data-newest="1">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('Open latest'))+'</button> ('+safe(dateLabel(dates[0]))+')</div>':'';
  // A track the snapshot did not re-read keeps its rows from an earlier snapshot: say from when (Zeki #9682)
@@ -746,7 +800,7 @@ function latencyValue(r){const v=r.latency??r.setupReference?.latency;return has
 function ordered(rows){
  const main=r=>{const [label,v]=metric(r);return v===null?null:(label==='Error rate'||r.lowMetric?-v:v)};
  const byMain=(a,b)=>{const x=main(a),y=main(b);return x===null&&y===null?0:x===null?1:y===null?-1:y-x};
- const key=s.sort==='cost'?costValue:s.sort==='latency'?latencyValue:null;
+ const key=s.sort==='cost'?costValue:s.sort==='latency'?latencyValue:s.sort==='mileage'?r=>r.mileage?-r.mileage.value:null:null; // Mileage: the most right answers per dollar first
  // Overall Intelligence: decision models, then chat models, never one ranking across them (codex #21239); a group with
  // no scored row in this view goes after one that has some, so scored rows lead (codex #23427)
  const scoredGroups=new Set(rows.filter(r=>r.section==='Overall Intelligence'&&main(r)!==null).map(r=>r.modelType));
@@ -761,6 +815,7 @@ function ordered(rows){
 let liftedPick=''; // set by resultSurface: a menu shown right under the size tabs (Toolbench)
 function resultSurface(f){
  if(pendingOnly(f))return pendingPanel();
+ if(s.sort==='mileage'&&!f.rows.some(r=>r.mileage))s.sort='';  // an experiment without Mileage opens by its score
  f={...f,rows:ordered(f.rows)};
  const n=f.rows.length, pageSize=s.section==='Overall Intelligence'?20:10;const last=Math.max(1,Math.ceil(n/pageSize));s.page=Math.min(s.page,last);if(f.chosen)s.track=f.chosen;
  const rows=f.rows.slice((s.page-1)*pageSize,s.page*pageSize);
@@ -825,8 +880,9 @@ function resultSurface(f){
   const noRank=s.section==='Overall Intelligence';
   const hideUsage=hasV2Index() && s.section==='Overall Intelligence' && [...v3Tracks,'Overall Intelligence','V2 · Text parts only','V1 · All parts','V1 · Text parts only','Right answers only, eight parts','V2 without tools · All parts','V2 without tools · Text parts only'].includes(f.chosen) && !md;
   const showPass=hideUsage&&f.chosen==='Overall Intelligence'&&rows.some(r=>r.v2Pass);
-  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:[...(noRank?[]:['Published rank¹']),'Model and setup',measure,...(sameNorm?[]:[s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score']),...(hallCol?['Hallucination']:[]),...(showPass?['Cost of one pass']:hideUsage?[]:['Cost','Latency'])];
-  const sortKey={Cost:'cost',Latency:'latency'};
+  const showMileage=!md&&v3Tracks.includes(f.chosen)&&rows.some(r=>r.mileage),bestMileage=Math.max(...f.rows.map(r=>r.mileage?.value||0));
+  const heads=candidates?['Candidate and setup','Run status','Cost','Latency','Model type','Size verification']:md?['Model and setup','Cost','Latency','ECE','Invalid','Abstained']:[...(noRank?[]:['Published rank¹']),'Model and setup',measure,...(sameNorm?[]:[s.panel==='Learning'?'Verdict':measure==='Normalized score'?'Raw accuracy':besideLabel||'Norm. score']),...(hallCol?['Hallucination']:[]),...(showMileage?['Mileage']:[]),...(showPass?['Cost of one pass']:hideUsage?[]:['Cost','Latency'])];
+  const sortKey={Cost:'cost',Latency:'latency',Mileage:'mileage'};
   // a missing value: Not run, Not reported (another row of this experiment has the field) or Not applicable (none has)
   // scores show one decimal, rounded once from the exact value (Ümit #30616, in place of #30309's whole numbers); the
   // interval is in the record. A tie-group letter goes beside the main score only (76.6 A).
@@ -840,8 +896,13 @@ function resultSurface(f){
   // place several rows share as the range they hold ("2–6", Ümit #30309)
   const ranked=f.rows.filter(x=>Number.isInteger(x.rank));
   const rankText=r=>{if(!Number.isInteger(r.rank))return String(r.rank);const at=1+ranked.filter(x=>x.rank<r.rank).length,n=ranked.filter(x=>x.rank===r.rank).length;return n>1?at+'\u2013'+(at+n-1):String(at)};
+  const v31=v3Edition(f.chosen)?.name==='V3.1'; // its score column is called Score (Ümit #45648)
+  // the "?" beside the score and Mileage (Ümit #45638)
+  const tests=v3Tracks.includes(f.chosen)&&/· (\d+) parts$/.exec(measure)?.[1];
+  const helpMark=k=>{const text=k==='mileage'?'How much intelligence a model gives you for one dollar, at its maker\'s list price. We count right answers. Higher is better.':k===''&&tests?`The average of ${tests} tests, from 0 to 100. Every test counts the same. If two models share a letter, the gap is within the margin of error.`:'';
+   return text?'<button type="button" class="tipBtn" aria-label="'+(k?'What Mileage means':'What the score means')+'" aria-expanded="false" data-tip="'+safe(text)+'">?</button>':''};
   const head=h=>{const k=sortKey[h]??(h===measure?'':null);const tip=HEAD_HELP[h]?' title="'+safe(HEAD_HELP[h])+'"':'';const cls=['Model and setup','Candidate and setup'].includes(h)?' class="modelCol"':h==='Published rank¹'?' class="rankCol"':'';if(k===null||candidates)return '<th scope="col"'+cls+tip+'>'+safe(h)+'</th>';
-   const on=s.sort===k;return '<th scope="col"'+cls+tip+' aria-sort="'+(on?(k?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+safe(h)+(on?'<span aria-hidden="true"> '+(k?'↑':'↓')+'</span>':'')+'</button></th>'};
+   const on=s.sort===k,up=k&&k!=='mileage';return '<th scope="col"'+cls+tip+' aria-sort="'+(on?(up?'ascending':'descending'):'none')+'"><button class="sortHead'+(on?' on':'')+'" data-sort="'+k+'">'+(k==='mileage'?'<span lang="en">Mileage</span>':safe(k===''&&v31?'Score':h))+(on?'<span aria-hidden="true"> '+(up?'↑':'↓')+'</span>':'')+'</button>'+helpMark(k)+(k==='mileage'?'<span class="headNote">right answers per dollar</span>':'')+'</th>'};
   // a table where the 13-model test separates no pair: one line instead of a column of identical letters (Ümit #30359)
   // where letters show, one line says what they compare (Ümit #30379)
   const note=m=>'<p class="sourceNote">'+safe(s.ui==='tr'?HildeI18n.translate(m):m)+'</p>';
@@ -852,7 +913,7 @@ function resultSurface(f){
    // the v2 index views keep one short line under the table; the letters and cost notes are in Method (Ümit #32843)
    +(showTie&&!oiV2&&!oiV3&&f.rows.some(r=>r.tieGroup)?note('Letters here compare the 15 v1 index models.'+v2PartNote):'')
    +(oiV3?v3PartTables(f.chosen):showPass?partTables():'')
-   +'<div class="tableScroll"><table'+(hideUsage?' class="indexScores"':'')+'><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
+   +(oiV3&&!md?'<h3 class="listTitle">'+(s.sort==='mileage'?'<span>Mileage</span> <small>right answers per dollar · higher is better</small>':'<span>Overall Intelligence score</span>')+'</h3>':'')+'<div class="tableScroll"><table'+(hideUsage?' class="indexScores"':'')+'><thead class="tableHead"><tr><th class="checkCol"><span class="sr">Select</span></th>'+heads.map(head).join('')+'<th><span class="sr">Details</span></th></tr></thead><tbody>'+rows.map(r=>{
     const [label,m,u]=metric(r);
     if(candidates)return '<tr><td class="checkCol">'+checkbox(r)+'</td><td class="modelCol">'+recButton(r)+'</td><td>'+statusTag(r)+'</td>'+usageColumns(r)+'<td>'+safe(typeTitles[r.modelType]||'Unclassified')+'</td><td>'+safe(sizeTitles[r.modelClass]||'Unverified')+'</td><td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>';
     let main='<td class="checkCol">'+checkbox(r)+'</td>';
@@ -864,10 +925,10 @@ function resultSurface(f){
     const second=measure==='Normalized score'?cell(r,has(r.acc)?r.acc*100:null,'acc'):besideLabel&&r.besideLabel?'<span class="value">'+safe(has(r.norm)?dec1(r.norm):'')+'</span>'+(has(r.ece)?'<span class="sub">'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('calibration error'))+' '+safe(fmtNum(r.ece*100,1))+'%</span>':''):cell(r,r.norm,'norm');
     if(textOnlyGraph(r))main+='<td colspan="'+(heads.length-(md?1:2))+'"></td>';
     else if(md)main+=usageColumns(r)+'<td>'+cell(r,has(r.ece)?r.ece*100:null,'ece')+'<span class="sub">'+(has(r.ece)?'points':'')+'</span></td><td>'+cell(r,r.invalid,'invalid')+'</td><td>'+cell(r,r.abst,'abst')+'</td>';
-    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):safe((u==='%'||u==='/100')&&!r.lowMetric?dec1(m):fmtNum(m,r.lowMetric?.digits??1,true))+(u==='%'?'%':u===' pp'?' points':'')+tieTag(r)+marginTag(r))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+(showPass?'<td class="passCost">'+(r.v2Pass?'$'+r.v2Pass.usd.toFixed(2)+(r.v2Pass.gpu?' †':r.v2Pass.missing?' *':''):'—')+'</td>':hideUsage?'':usageColumns(r));
+    else main+='<td><div class="measure"><span class="value">'+(m===null?missing(r):safe((u==='%'||u==='/100')&&!r.lowMetric?dec1(m):fmtNum(m,r.lowMetric?.digits??1,true))+(u==='%'?'%':u===' pp'?' points':'')+tieTag(r)+marginTag(r))+'</span>'+(m!==null&&u!==' PR'&&u!==' pp'&&!r.lowMetric?'<div class="miniBar'+(r.section==='Overall Intelligence'?' wideBar':'')+'"><span style="'+barColor(r)+'width:'+Math.max(0,Math.min(100,m))+'%"></span></div>':'')+'</div>'+(label!==measure&&m!==null?'<span class="sub">'+safe(label)+'</span>':'')+'</td>'+(sameNorm?'':'<td>'+(s.panel==='Learning'?(r.verdict?safe(r.verdict):missing(r)):second)+'</td>')+(hallCol?'<td'+(r.hallLabel?' title="'+safe(r.hallLabel)+'"':'')+'><span class="value">'+(has(r.hall)?val(r.hall,1)+'%':missing(r))+'</span></td>':'')+(showMileage?'<td class="passCost miles">'+(r.mileage?'<div class="measure"><span class="value">'+fmtNum(r.mileage.value,0)+'</span><div class="miniBar wideBar"><span style="'+barColor(r)+'width:'+(100*r.mileage.value/bestMileage).toFixed(2)+'%"></span></div></div>':'—')+'</td>':'')+(showPass?'<td class="passCost">'+(r.v2Pass?'$'+r.v2Pass.usd.toFixed(2)+(r.v2Pass.gpu?' †':r.v2Pass.missing?' *':''):'—')+'</td>':hideUsage?'':usageColumns(r));
     return '<tr class="'+(s.ids.includes(r.id)?'selectedRow':'')+'">'+main+'<td><button class="rowDetails" data-detail="'+r.id+'" aria-label="'+safe(r.name)+' details">'+ic('right')+'</button></td></tr>'
   }).join('')+'</tbody></table></div>'
-   +(oiV3?note('A shared letter means the test did not separate the two models in this view. Compare letters within one table only.'):'')
+   +(oiV3?note('A shared letter means the test did not separate the two models in this view. Compare letters within one table only.')+(showMileage?note('Mileage: right answers per dollar at the maker’s list price. Higher is better; the longest bar is the best model in the list. It has no weight and never changes a score.'):'')+(f.rows.some(r=>r.noPlace)?note('Solon 1.0 reads text only, so it has no place in this list. It is ranked on the text parts.'):''):'')
    +(showTie&&oiV2&&f.rows.some(r=>r.tieGroup)?note('Two models that share a letter are within each other’s margin of error, in a test on the same questions.'+(showPass?' * and † are explained in Method.':'')):'')
  }
  const heading=s.section==='Toolbench'?(roster?'Candidate setups':'Results'):s.panel==='Learning'?'Learning results':s.panel==='Learning pilot'?'Learning pilot results':'Experiment results';
@@ -876,7 +937,7 @@ function resultSurface(f){
  // table instead of 'highest first' over rows without a score (codex #23427)
  const noneScored=s.section==='Overall Intelligence'&&n&&!f.rows.some(r=>metric(r)[1]!==null);
  const sortNote=noneScored?'<span class="sortNote"><span>'+safe((m=>s.ui==='tr'?HildeI18n.translate(m):m)('No row here has every part yet, so none has a score; each shows which parts it has.'))+'</span></span>'
-  :n&&!roster?'<span class="sortNote"><span>Sorted by</span>: <strong>'+safe(s.sort==='cost'?'Cost':s.sort==='latency'?'Latency':measure)+'</strong> · <span>'+(s.sort==='cost'?'lowest first':s.sort==='latency'?'fastest first':lower?'lowest first':'highest first')+'</span></span>':'';
+  :n&&!roster?'<span class="sortNote"><span>Sorted by</span>: <strong>'+safe(s.sort==='cost'?'Cost':s.sort==='latency'?'Latency':s.sort==='mileage'?'Mileage':measure)+'</strong> · <span>'+(s.sort==='cost'?'lowest first':s.sort==='latency'?'fastest first':lower?'lowest first':'highest first')+'</span></span>':'';
  return '<div class="topline"><h2 id="resultsHeading" tabindex="-1">'+heading+' <span class="count">'+fmtNum(n,0)+'</span></h2>'+headingActions()+'</div><div class="panel"><div class="panelTools"><div class="toggleGroup">'+radio('table','Table','table')+radio('resources','Cost & latency','clock')+(s.section==='Toolbench'?'':radio('chart','Chart','chart')+radio('metrics','Metrics','filters'))+'</div>'+(pick||'')+'</div>'+(pick?'':trackTabs)+'<div class="contextStrip"><span class="dot"></span>'+labels.map(safe).join('<span class="divider">/</span>')+sortNote+'</div>'+content+(n?'<div class="pager"><span>'+((s.page-1)*pageSize+1)+'–'+Math.min(s.page*pageSize,n)+' / '+fmtNum(n,0)+' records</span><div class="actions"><button class="square" data-page="-1" aria-label="Previous page" '+(s.page===1?'disabled':'')+'>'+ic('left')+'</button><span>'+s.page+' / '+last+'</span><button class="square" data-page="1" aria-label="Next page" '+(s.page===last?'disabled':'')+'>'+ic('right')+'</button></div></div>':'')+'</div><p class="smallnote">'+(roster?'Select a candidate to inspect its eligibility and source.':'¹ Published rank or statistical tier, as the source gives it, ties included; it does not follow the sort. A dash means the source reports no value. Select a model to inspect its method and units.')+'</p>'
 }
 function selected(){return s.ids.map(id=>records.get(id)).filter(Boolean)}
@@ -890,8 +951,9 @@ function metricEntries(r){
  const hint=(...items)=>items.filter(Boolean).join(' · ');
  return [
  entry('Raw accuracy',p(r.acc),has(r.right)&&has(r.n)?fmtNum(r.right,2)+' / '+fmtNum(r.n,0):null),
- entry('V2 · All parts',has(r.v3Previous)?fmtNum(r.v3Previous,1,true):null),entry(r.indexLabel||r.besideLabel||'Normalized score',has(r.norm)?fmtNum(r.norm,1,true):null,r.normLabel||'0 = chance, 100 = every answer right; below chance is negative'),
+ entry(v3Edition(r.file)?.previous,has(r.v3Previous)?fmtNum(r.v3Previous,1,true):null),entry(r.indexLabel||r.besideLabel||'Normalized score',has(r.norm)?fmtNum(r.norm,1,true):null,r.normLabel||'0 = chance, 100 = every answer right; below chance is negative'),
  entry(r.rankType||'Published rank',r.rank),entry('Confidence interval',ciValue(r),r.ciType),
+ ...(r.mileage?[entry('Mileage',fmtNum(r.mileage.value,0)+' right answers/$',`${fmtNum(r.mileage.right,0)} right answers in the full run, which costs $${r.mileage.usd.toFixed(3)} at the maker’s list price ($${r.mileage.price} per million input tokens). It has no weight in the score.`)]:[]),
  entry('Tie group',r.tieGroup||null,'models that share a letter are not separated by a test on the same questions'),
  entry('Cost',m.cost.value,hint(m.cost.scope,m.cost.unit,m.cost.basis)),
  entry('Latency',m.time.value,hint(m.time.scope,m.time.basis)),
@@ -904,11 +966,11 @@ function metricEntries(r){
  entry('Invalid responses',r.invalid,'responses'),entry('Abstentions',r.abst,'responses'),entry('Risk judgement',has(r.risk)?fmtNum(r.risk,2)+' / 100':null,has(r.riskN)?fmtNum(r.riskN)+' decisions with a risk or safety tradeoff':null),
  entry('Error rate',has(r.err)?fmtNum(r.err,3)+' PR':null),...(r.lowMetric?[entry(r.lowMetric.label,has(r.lowMetric.value)?fmtNum(r.lowMetric.value,r.lowMetric.digits??2)+(r.lowMetric.unit||''):null,'lower is better')]:[]),entry('Risk interval',r.riskCI?.map(x=>fmtNum(x,2)).join(' – ')),
  entry(r.section==='Backgammon'?'Brier':'Chosen-answer Brier',has(r.brier)?fmtNum(r.brier,4):null),entry('AUROC',has(r.auroc)?fmtNum(r.auroc,4):null),
- entry('Decision Score',has(r.decisionScore)?fmtNum(r.decisionScore,2):null),entry('Exact match',p(r.exact)),...Object.entries(r.extraMetrics||{}).map(([k,v])=>{const labels={wrong_answer_recall:'Wrong answer recall',false_alarm_rate:'False alarm rate',gpu_seconds_per_1000:'GPU seconds / 1,000 requests',latency_s_p90:'P90 latency (s)',non_hallucination:'Non-hallucination (abstained of answers not right)',seed_min:'Lowest run accuracy',seed_max:'Highest run accuracy',run_cost_usd:'Modeled GPU cost of the whole run (not an invoice)'};if(r.file===v3File)return entry(k,fmtNum(v,1,true));return entry(labels[k]||k,typeof v==='string'?v:k==='run_cost_usd'?'$'+fmtNum(v,4)+' USD':k.endsWith('recall')||k.endsWith('rate')||['non_hallucination','seed_min','seed_max'].includes(k)?p(v):fmtNum(v,3))}),...Object.entries(r.learningMetrics||{}).map(([label,v])=>entry(LEARN_LABELS[label]?.[0]??label,typeof v==='number'?fmtNum(v,3):v,LEARN_LABELS[label]?.[1])),entry('Published improvement verdict',r.verdict),entry('Confidence ≥ 0.99',r.sure?fmtNum(r.sure.answers)+' answers · '+fmtNum(r.sure.wrong)+' incorrect':null)
+ entry('Decision Score',has(r.decisionScore)?fmtNum(r.decisionScore,2):null),entry('Exact match',p(r.exact)),...Object.entries(r.extraMetrics||{}).map(([k,v])=>{const labels={wrong_answer_recall:'Wrong answer recall',false_alarm_rate:'False alarm rate',gpu_seconds_per_1000:'GPU seconds / 1,000 requests',latency_s_p90:'P90 latency (s)',non_hallucination:'Non-hallucination (abstained of answers not right)',seed_min:'Lowest run accuracy',seed_max:'Highest run accuracy',run_cost_usd:'Modeled GPU cost of the whole run (not an invoice)'};if(v3Edition(r.file))return entry(k,fmtNum(v,1,true));return entry(labels[k]||k,typeof v==='string'?v:k==='run_cost_usd'?'$'+fmtNum(v,4)+' USD':k.endsWith('recall')||k.endsWith('rate')||['non_hallucination','seed_min','seed_max'].includes(k)?p(v):fmtNum(v,3))}),...Object.entries(r.learningMetrics||{}).map(([label,v])=>entry(LEARN_LABELS[label]?.[0]??label,typeof v==='number'?fmtNum(v,3):v,LEARN_LABELS[label]?.[1])),entry('Published improvement verdict',r.verdict),entry('Confidence ≥ 0.99',r.sure?fmtNum(r.sure.answers)+' answers · '+fmtNum(r.sure.wrong)+' incorrect':null)
  ]}
 // the three destinations of a record (audit 30 Nov): its bench's page, the source file at the snapshot's commit, and that
 // commit's whole tree
-function sourceLinks(r){if(r.file===v3File)return '<div class="sourceLinks">'+ext(new URL(v3File,location.href).href,'V3 scores and paired tests')+'</div>';if(r.file==='overall-intelligence/english-reading-gd2.json')return '<div class="sourceLinks">'+ext(new URL(r.file,location.href).href,'English Reading run summary')+'</div>';if(r.file==='overall-intelligence/index-v2.json')return '<div class=sourceLinks>'+ext(sourcePage(r),'Method')+ext(fileURL(r),'Scores and paired tests')+'</div>';return '<div class="sourceLinks">'+ext(sourcePage(r),'Benchmark page')+ext(fileURL(r),'Source data')+ext(revisionURL(snap(r)),'Exact revision')+(r.additionalSource?ext(fileURL(r,r.additionalSource),'Metric source'):'')+(r.normSource&&has(r.norm)?ext(fileURL(r,r.normSource),'Score source'):'')+(r.rankSource?ext(fileURL(r,r.rankSource),'Source table'):'')+uniq([...(r.performanceSources||[]),r.unitCost?.file,r.setupReference?.unitCost?.file,r.setupReference?.file].filter(f=>f&&![r.file,r.rankSource,r.additionalSource].includes(f))).map(f=>ext(fileURL(r,f),'Cost and timing source')).join('')+'</div>'}
+function sourceLinks(r){const edition=v3Edition(r.file);if(edition)return '<div class="sourceLinks">'+ext(new URL(edition.file,location.href).href,edition.name+' scores and paired tests')+(edition.name==='V3.1'?ext(new URL('overall-intelligence/mileage-v3.1.json',location.href).href,'Mileage: prices, tokens and costs'):'')+'</div>';if(r.file==='overall-intelligence/english-reading-gd2.json')return '<div class="sourceLinks">'+ext(new URL(r.file,location.href).href,'English Reading run summary')+'</div>';if(r.file==='overall-intelligence/index-v2.json')return '<div class=sourceLinks>'+ext(sourcePage(r),'Method')+ext(fileURL(r),'Scores and paired tests')+'</div>';return '<div class="sourceLinks">'+ext(sourcePage(r),'Benchmark page')+ext(fileURL(r),'Source data')+ext(revisionURL(snap(r)),'Exact revision')+(r.additionalSource?ext(fileURL(r,r.additionalSource),'Metric source'):'')+(r.normSource&&has(r.norm)?ext(fileURL(r,r.normSource),'Score source'):'')+(r.rankSource?ext(fileURL(r,r.rankSource),'Source table'):'')+uniq([...(r.performanceSources||[]),r.unitCost?.file,r.setupReference?.unitCost?.file,r.setupReference?.file].filter(f=>f&&![r.file,r.rankSource,r.additionalSource].includes(f))).map(f=>ext(fileURL(r,f),'Cost and timing source')).join('')+'</div>'}
 function detailsDl(r){
  // a text-only Graphs notice has no run: only who it is, why there is no chart score, and which record this is (Ümit #33702)
  if(textOnlyGraph(r))return '<dl class="detailDl">'+[['Model type',typeTitles[r.modelType]||'Unclassified'],['Model class',sizeTitles[r.modelClass]||'Unclassified'],['Method',r.method],['Snapshot and record',[dateLabel(snap(r)),r.ref].filter(Boolean).join(' · ')]].map(([k,v])=>'<dt>'+safe(k)+'</dt><dd>'+safe(v)+'</dd>').join('')+'</dl>';
@@ -1623,6 +1685,23 @@ async function copy(t){
  const el=document.createElement('textarea');el.value=t;($('#modal').open?$('.dialogBody'):document.body).append(el);el.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok){el.remove();toast('Copied.')}else{el.setAttribute('aria-label','Text to copy');toast('Text selected. Use your device’s copy command.')}
  }
 }
+// the text behind a "?": on hover with a mouse, on a tap or click (again to close), by keyboard; Escape, a tap elsewhere and scrolling close it. It lies on the page itself, so the list's scrolling box can't cut it off
+let tipPinned=null;
+function hideTip(){document.getElementById('tipBox')?.remove();document.querySelectorAll('.tipBtn[aria-expanded=true]').forEach(b=>{b.setAttribute('aria-expanded','false');b.removeAttribute('aria-describedby')});tipPinned=null}
+function showTip(b){
+ hideTip();const box=document.createElement('div');box.id='tipBox';box.setAttribute('role','tooltip');box.textContent=s.ui==='tr'?HildeI18n.translate(b.dataset.tip):b.dataset.tip;document.body.append(box);
+ b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tipBox');
+ const at=b.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
+ box.style.left=Math.max(8,Math.min(at.left+at.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';box.style.top=(at.bottom+8+h>innerHeight&&at.top-8-h>0?at.top-8-h:at.bottom+8)+'px';
+}
+const tipOf=e=>e.target.closest?.('.tipBtn');
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!tipPinned&&tipOf(e))showTip(tipOf(e))});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!tipPinned&&tipOf(e))hideTip()});
+document.addEventListener('focusin',e=>{if(!tipPinned&&tipOf(e)?.matches(':focus-visible'))showTip(tipOf(e))});
+document.addEventListener('focusout',e=>{if(tipOf(e))hideTip()});
+document.addEventListener('click',e=>{const b=tipOf(e),was=tipPinned;hideTip();if(b&&b!==was){showTip(b);tipPinned=b}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+addEventListener('scroll',hideTip,{passive:true,capture:true});
 function chooseBench(index){s.panel='Results';s.pa='';s.section=sections[index];s.track=firstTrack(index);s.models='all';s.size='all';s.page=1;openView('results')} // a type or class chosen on another bench need not exist here
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -1632,8 +1711,10 @@ document.addEventListener('click',e=>{
  const again=b.matches('[data-section],[data-panel],[data-cohort],[data-track],[data-bg-track],[data-layout],[data-sort],[data-page]')?[...b.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-anchor').map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join(''):'';
  if(again)setTimeout(()=>{if(!b.isConnected)document.querySelector(again)?.focus({preventScroll:true})});
  if(decClick(b))return;
+ // the top bar's Results leads to the results also from Method and the other pages of a tab (Ümit's yes to #42069)
+ if(d.view==='results'&&s.panel!=='Results'){s.panel='Results';s.pa='';s.track=trackBefore();s.page=1}
  if(d.view||d.goto)return openView(d.view||d.goto);
- if(d.panel){s.panel=d.panel;s.pa=d.anchor||'';s.track='';s.page=1;openView('results');return}
+ if(d.panel){const left=s.panel==='Results'&&d.panel!=='Results',back=s.panel!=='Results'&&d.panel==='Results';if(left)leftTrack={section:s.section,snapshot:s.snapshot,track:s.track};s.panel=d.panel;s.pa=d.anchor||'';s.track=back?trackBefore():'';s.page=1;openView('results');return}
  if(d.newest){s.snapshot=dates[0];s.page=1;render();persist(true);return}
  if(d.incomplete){s.showIncomplete=!s.showIncomplete;s.page=1;render();return}
  if(d.others){s.showOthers=!s.showOthers;s.page=1;render();return}
