@@ -1,0 +1,471 @@
+{
+ "date": "2026-12-27",
+ "questions": 100,
+ "runs": {
+  "github-1": {
+   "place": "Iowa",
+   "began_utc": 1798377821.593,
+   "ended_utc": 1798377966.033,
+   "machine": {
+    "location": "centralus",
+    "zone": "",
+    "vmSize": "Standard_D2ads_v5"
+   },
+   "connect_ms": {
+    "generativelanguage.googleapis.com": 11.3,
+    "api.fastino.ai": 8.6,
+    "api.typesafe.ai": 5.6,
+    "api.liquid.ai": 14.8,
+    "console.nace.ai": 17.6,
+    "api.subq.ai": 12.1,
+    "inference.baseten.co": 15.7,
+    "inference.celeris.ai": 14.9
+   }
+  },
+  "github-2": {
+   "place": "Virginia",
+   "began_utc": 1798377979.783,
+   "ended_utc": 1798378110.17,
+   "machine": {
+    "location": "eastus2",
+    "zone": "",
+    "vmSize": "Standard_D2ds_v6"
+   },
+   "connect_ms": {
+    "generativelanguage.googleapis.com": 7.4,
+    "api.fastino.ai": 6.2,
+    "api.typesafe.ai": 6.7,
+    "api.liquid.ai": 6.8,
+    "console.nace.ai": 7.1,
+    "api.subq.ai": 6.4,
+    "inference.baseten.co": 6.0,
+    "inference.celeris.ai": 34.9
+   }
+  },
+  "github-3": {
+   "place": "Virginia",
+   "began_utc": 1798378124.437,
+   "ended_utc": 1798378249.977,
+   "machine": {
+    "location": "eastus2",
+    "zone": "",
+    "vmSize": "Standard_D2ds_v5"
+   },
+   "connect_ms": {
+    "generativelanguage.googleapis.com": 6.7,
+    "api.fastino.ai": 6.7,
+    "api.typesafe.ai": 6.5,
+    "api.liquid.ai": 8.0,
+    "console.nace.ai": 8.0,
+    "api.subq.ai": 6.5,
+    "inference.baseten.co": 6.4,
+    "inference.celeris.ai": 35.8
+   }
+  },
+  "ours": {
+   "place": "Zurich",
+   "began_utc": 1798377575.784,
+   "ended_utc": 1798377780.851,
+   "machine": "our own",
+   "connect_ms": {
+    "generativelanguage.googleapis.com": 2.5,
+    "api.fastino.ai": 1.6,
+    "api.typesafe.ai": 1.7,
+    "api.liquid.ai": 2.3,
+    "console.nace.ai": 2.5,
+    "api.subq.ai": 1.6,
+    "inference.baseten.co": 2.2,
+    "inference.celeris.ai": 117.6
+   }
+  }
+ },
+ "models": {
+  "Celeris-1.1 Decision": {
+   "us": {
+    "median_ms": 55.93,
+    "p90_ms": 64.89,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 40.7,
+     "p90_ms": 46.53,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 59.18,
+     "p90_ms": 65.63,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 142.225,
+     "p90_ms": 148.10999999999999,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 40.7,
+     "p90_ms": 46.53
+    },
+    "github-2": {
+     "median_ms": 59.290000000000006,
+     "p90_ms": 65.42
+    },
+    "github-3": {
+     "median_ms": 59.05,
+     "p90_ms": 65.86
+    },
+    "ours": {
+     "median_ms": 142.225,
+     "p90_ms": 148.10999999999999
+    }
+   },
+   "mean_of_places_ms": 49.94
+  },
+  "Jev 1.16": {
+   "us": {
+    "median_ms": 64.31,
+    "p90_ms": 96.01,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 82.845,
+     "p90_ms": 109.46000000000001,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 55.2,
+     "p90_ms": 79.2,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 153.37,
+     "p90_ms": 178.92,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 82.845,
+     "p90_ms": 109.46000000000001
+    },
+    "github-2": {
+     "median_ms": 51.065,
+     "p90_ms": 65.91
+    },
+    "github-3": {
+     "median_ms": 59.459999999999994,
+     "p90_ms": 91.49
+    },
+    "ours": {
+     "median_ms": 153.37,
+     "p90_ms": 178.92
+    }
+   },
+   "mean_of_places_ms": 69.02250000000001
+  },
+  "Bison 31B": {
+   "us": {
+    "median_ms": 102.355,
+    "p90_ms": 133.35,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 124.55000000000001,
+     "p90_ms": 139.95,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 96.575,
+     "p90_ms": 112.83,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 188.89000000000001,
+     "p90_ms": 203.56,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 124.55000000000001,
+     "p90_ms": 139.95
+    },
+    "github-2": {
+     "median_ms": 98.565,
+     "p90_ms": 114.12
+    },
+    "github-3": {
+     "median_ms": 94.33500000000001,
+     "p90_ms": 105.51
+    },
+    "ours": {
+     "median_ms": 188.89000000000001,
+     "p90_ms": 203.56
+    }
+   },
+   "mean_of_places_ms": 110.5625
+  },
+  "Liquid d1.3-ultra": {
+   "us": {
+    "median_ms": 109.76,
+    "p90_ms": 152.23999999999998,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 143.07999999999998,
+     "p90_ms": 168.55,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 103.88,
+     "p90_ms": 128.48000000000002,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 192.43,
+     "p90_ms": 210.10999999999999,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 143.07999999999998,
+     "p90_ms": 168.55
+    },
+    "github-2": {
+     "median_ms": 103.83500000000001,
+     "p90_ms": 125.88
+    },
+    "github-3": {
+     "median_ms": 103.89,
+     "p90_ms": 129.33
+    },
+    "ours": {
+     "median_ms": 192.43,
+     "p90_ms": 210.10999999999999
+    }
+   },
+   "mean_of_places_ms": 123.47999999999999
+  },
+  "Liquid d1.3": {
+   "us": {
+    "median_ms": 110.215,
+    "p90_ms": 143.14,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 133.66500000000002,
+     "p90_ms": 150.10999999999999,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 103.815,
+     "p90_ms": 132.67999999999998,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 194.32999999999998,
+     "p90_ms": 212.29999999999998,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 133.66500000000002,
+     "p90_ms": 150.10999999999999
+    },
+    "github-2": {
+     "median_ms": 103.555,
+     "p90_ms": 122.05000000000001
+    },
+    "github-3": {
+     "median_ms": 104.595,
+     "p90_ms": 135.36
+    },
+    "ours": {
+     "median_ms": 194.32999999999998,
+     "p90_ms": 212.29999999999998
+    }
+   },
+   "mean_of_places_ms": 118.74000000000001
+  },
+  "Gemini Decision 2": {
+   "us": {
+    "median_ms": 118.745,
+    "p90_ms": 146.69,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 130.695,
+     "p90_ms": 156.63,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 111.16,
+     "p90_ms": 138.68,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 108.58000000000001,
+     "p90_ms": 135.86,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 130.695,
+     "p90_ms": 156.63
+    },
+    "github-2": {
+     "median_ms": 116.08500000000001,
+     "p90_ms": 138.38
+    },
+    "github-3": {
+     "median_ms": 106.83500000000001,
+     "p90_ms": 140.87
+    },
+    "ours": {
+     "median_ms": 108.58000000000001,
+     "p90_ms": 135.86
+    }
+   },
+   "mean_of_places_ms": 120.9275
+  },
+  "SubQ Snap 1.3": {
+   "us": {
+    "median_ms": 151.77999999999997,
+    "p90_ms": 199.55999999999997,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 182.20999999999998,
+     "p90_ms": 208.23,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 143.595,
+     "p90_ms": 182.78,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 235.01999999999998,
+     "p90_ms": 265.17,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 182.20999999999998,
+     "p90_ms": 208.23
+    },
+    "github-2": {
+     "median_ms": 142.93,
+     "p90_ms": 181.0
+    },
+    "github-3": {
+     "median_ms": 144.54500000000002,
+     "p90_ms": 182.78
+    },
+    "ours": {
+     "median_ms": 235.01999999999998,
+     "p90_ms": 265.17
+    }
+   },
+   "mean_of_places_ms": 162.90249999999997
+  },
+  "Drex Max v2": {
+   "us": {
+    "median_ms": 239.055,
+    "p90_ms": 297.94,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 235.93,
+     "p90_ms": 306.29,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 239.76,
+     "p90_ms": 294.53000000000003,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 322.855,
+     "p90_ms": 461.89000000000004,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 235.93,
+     "p90_ms": 306.29
+    },
+    "github-2": {
+     "median_ms": 234.78500000000003,
+     "p90_ms": 289.16999999999996
+    },
+    "github-3": {
+     "median_ms": 244.63,
+     "p90_ms": 294.53000000000003
+    },
+    "ours": {
+     "median_ms": 322.855,
+     "p90_ms": 461.89000000000004
+    }
+   },
+   "mean_of_places_ms": 237.845
+  },
+  "Drex Max v2.5": {
+   "us": {
+    "median_ms": 258.34,
+    "p90_ms": 328.15,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 261.28,
+     "p90_ms": 315.53,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 257.645,
+     "p90_ms": 330.90999999999997,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 346.45500000000004,
+     "p90_ms": 491.25,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 261.28,
+     "p90_ms": 315.53
+    },
+    "github-2": {
+     "median_ms": 259.475,
+     "p90_ms": 335.07
+    },
+    "github-3": {
+     "median_ms": 253.615,
+     "p90_ms": 326.51000000000005
+    },
+    "ours": {
+     "median_ms": 346.45500000000004,
+     "p90_ms": 491.25
+    }
+   },
+   "mean_of_places_ms": 259.4625
+  }
+ }
+}
