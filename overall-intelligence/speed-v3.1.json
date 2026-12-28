@@ -208,7 +208,10 @@
     }
    },
    "same_answers_as_our_own_copy": {
-    "GLiDE v1.3": 93
+    "GLiDE v1.3": [
+     93,
+     93
+    ]
    }
   },
   {
@@ -343,6 +346,142 @@
     }
    },
    "same_answers_as_our_own_copy": {}
+  },
+  {
+   "models": [
+    "Perplexity Decider 27B v1.3"
+   ],
+   "date": "2026-12-28",
+   "runs": {
+    "pplx-2b": {
+     "place": "Iowa",
+     "began_utc": 1798455294.889,
+     "ended_utc": 1798455324.719,
+     "machine": {
+      "location": "centralus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v6"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 8.6,
+      "api.fastino.ai": 8.4,
+      "api.typesafe.ai": 6.0,
+      "api.liquid.ai": 14.2,
+      "console.nace.ai": 20.3,
+      "api.subq.ai": 12.3,
+      "inference.baseten.co": 14.6,
+      "inference.celeris.ai": 15.1,
+      "api.perplexity.ai": 6.0,
+      "openrouter.ai": 5.7,
+      "api.openai.com": 6.1,
+      "api.sciforium.com": 24.2
+     }
+    },
+    "pplx-1b": {
+     "place": "Virginia",
+     "began_utc": 1798455187.317,
+     "ended_utc": 1798455217.231,
+     "machine": {
+      "location": "eastus2",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v7"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 8.7,
+      "api.fastino.ai": 6.4,
+      "api.typesafe.ai": 7.6,
+      "api.liquid.ai": 6.5,
+      "console.nace.ai": 7.6,
+      "api.subq.ai": 7.4,
+      "inference.baseten.co": 8.4,
+      "inference.celeris.ai": 35.1,
+      "api.perplexity.ai": 7.7,
+      "openrouter.ai": 6.3,
+      "api.openai.com": 6.4,
+      "api.sciforium.com": 8.9
+     }
+    },
+    "pplx-3a": {
+     "place": "Virginia",
+     "began_utc": 1798455386.582,
+     "ended_utc": 1798455411.539,
+     "machine": {
+      "location": "eastus2",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v6"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 5.9,
+      "api.fastino.ai": 5.6,
+      "api.typesafe.ai": 5.6,
+      "api.liquid.ai": 6.2,
+      "console.nace.ai": 6.7,
+      "api.subq.ai": 5.5,
+      "inference.baseten.co": 6.0,
+      "inference.celeris.ai": 34.6,
+      "api.perplexity.ai": 5.6,
+      "openrouter.ai": 5.5,
+      "api.openai.com": 5.4,
+      "api.sciforium.com": 5.8
+     }
+    },
+    "pplx-ours": {
+     "place": "Zurich",
+     "began_utc": 1798455162.759,
+     "ended_utc": 1798455219.43,
+     "machine": "our own",
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.5,
+      "api.fastino.ai": 2.0,
+      "api.typesafe.ai": 2.0,
+      "api.liquid.ai": 2.0,
+      "console.nace.ai": 2.8,
+      "api.subq.ai": 1.8,
+      "inference.baseten.co": 2.7,
+      "inference.celeris.ai": 117.7,
+      "api.perplexity.ai": 1.8,
+      "openrouter.ai": 1.7,
+      "api.openai.com": 2.3,
+      "api.sciforium.com": 86.9
+     }
+    }
+   },
+   "beside_median_ms_first_and_second_day": {
+    "Jev 1.16": {
+     "Iowa": [
+      82.845,
+      88.455
+     ],
+     "Virginia": [
+      55.2,
+      57.864999999999995
+     ],
+     "Zurich": [
+      153.37,
+      150.64999999999998
+     ]
+    },
+    "Celeris-1.1 Decision": {
+     "Iowa": [
+      40.7,
+      36.2
+     ],
+     "Virginia": [
+      59.18,
+      57.495000000000005
+     ],
+     "Zurich": [
+      142.225,
+      141.395
+     ]
+    }
+   },
+   "same_answers_as_our_own_copy": {
+    "Perplexity Decider 27B v1.3": [
+     92,
+     94
+    ]
+   }
   }
  ],
  "models": {
@@ -603,6 +742,49 @@
     }
    },
    "mean_of_places_ms": 116.065
+  },
+  "Perplexity Decider 27B v1.3": {
+   "us": {
+    "median_ms": 116.66999999999999,
+    "p90_ms": 263.62,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 135.405,
+     "p90_ms": 192.73000000000002,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 100.35,
+     "p90_ms": 294.69,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 194.125,
+     "p90_ms": 459.19,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 135.405,
+     "p90_ms": 192.73000000000002
+    },
+    "github-2": {
+     "median_ms": 101.275,
+     "p90_ms": 372.95
+    },
+    "github-3": {
+     "median_ms": 99.515,
+     "p90_ms": 178.04
+    },
+    "ours": {
+     "median_ms": 194.125,
+     "p90_ms": 459.19
+    }
+   },
+   "mean_of_places_ms": 117.8775
   },
   "Gemini Decision 2": {
    "us": {
