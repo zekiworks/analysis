@@ -482,6 +482,141 @@
      94
     ]
    }
+  },
+  {
+   "models": [
+    "Kettei Fat"
+   ],
+   "date": "2026-12-28",
+   "runs": {
+    "kettei-5b": {
+     "place": "Iowa",
+     "began_utc": 1798480026.526,
+     "ended_utc": 1798480251.395,
+     "machine": {
+      "location": "centralus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v6"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 12.0,
+      "api.fastino.ai": 8.8,
+      "api.typesafe.ai": 5.9,
+      "api.liquid.ai": 15.2,
+      "console.nace.ai": 9.4,
+      "api.subq.ai": 27.4,
+      "inference.baseten.co": 14.9,
+      "inference.celeris.ai": 15.6,
+      "api.perplexity.ai": 6.1,
+      "openrouter.ai": 6.1,
+      "api.openai.com": 6.0,
+      "api.sciforium.com": 24.9,
+      "api.sqwish.ai": 6.1
+     }
+    },
+    "kettei-2a": {
+     "place": "Virginia",
+     "began_utc": 1798479093.906,
+     "ended_utc": 1798479318.232,
+     "machine": {
+      "location": "eastus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v5"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.1,
+      "api.fastino.ai": 1.6,
+      "api.typesafe.ai": 1.4,
+      "api.liquid.ai": 1.9,
+      "console.nace.ai": 2.2,
+      "api.subq.ai": 1.5,
+      "inference.baseten.co": 2.1,
+      "inference.celeris.ai": 31.2,
+      "api.perplexity.ai": 2.0,
+      "openrouter.ai": 1.7,
+      "api.openai.com": 1.5,
+      "api.sciforium.com": 1.7,
+      "api.sqwish.ai": 1.6
+     }
+    },
+    "kettei-2b": {
+     "place": "Virginia",
+     "began_utc": 1798479331.561,
+     "ended_utc": 1798479556.323,
+     "machine": {
+      "location": "eastus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v7"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.5,
+      "api.fastino.ai": 2.3,
+      "api.typesafe.ai": 1.8,
+      "api.liquid.ai": 2.1,
+      "console.nace.ai": 3.5,
+      "api.subq.ai": 1.7,
+      "inference.baseten.co": 2.2,
+      "inference.celeris.ai": 31.7,
+      "api.perplexity.ai": 3.1,
+      "openrouter.ai": 3.0,
+      "api.openai.com": 3.1,
+      "api.sciforium.com": 2.9,
+      "api.sqwish.ai": 1.6
+     }
+    },
+    "kettei-ours": {
+     "place": "Zurich",
+     "began_utc": 1798478760.883,
+     "ended_utc": 1798478985.479,
+     "machine": "our own",
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.4,
+      "api.fastino.ai": 1.5,
+      "api.typesafe.ai": 1.9,
+      "api.liquid.ai": 2.2,
+      "console.nace.ai": 1.9,
+      "api.subq.ai": 1.5,
+      "inference.baseten.co": 1.9,
+      "inference.celeris.ai": 117.6,
+      "api.perplexity.ai": 2.0,
+      "openrouter.ai": 1.9,
+      "api.openai.com": 1.9,
+      "api.sciforium.com": 86.9,
+      "api.sqwish.ai": 1.8
+     }
+    }
+   },
+   "beside_median_ms_first_and_second_day": {
+    "Celeris-1.1 Decision": {
+     "Iowa": [
+      40.7,
+      40.56
+     ],
+     "Virginia": [
+      59.18,
+      57.480000000000004
+     ],
+     "Zurich": [
+      142.225,
+      144.55
+     ]
+    },
+    "Jev 1.16": {
+     "Iowa": [
+      82.845,
+      95.655
+     ],
+     "Virginia": [
+      55.2,
+      52.51
+     ],
+     "Zurich": [
+      153.37,
+      151.125
+     ]
+    }
+   },
+   "same_answers_as_our_own_copy": {}
   }
  ],
  "models": {
@@ -957,6 +1092,49 @@
     }
    },
    "mean_of_places_ms": 184.45
+  },
+  "Kettei Fat": {
+   "us": {
+    "median_ms": 222.26,
+    "p90_ms": 273.64,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 223.38,
+     "p90_ms": 276.82,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 222.17000000000002,
+     "p90_ms": 262.18,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 217.65,
+     "p90_ms": 259.44,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 223.38,
+     "p90_ms": 276.82
+    },
+    "github-2": {
+     "median_ms": 221.96,
+     "p90_ms": 262.18
+    },
+    "github-3": {
+     "median_ms": 223.09999999999997,
+     "p90_ms": 261.85
+    },
+    "ours": {
+     "median_ms": 217.65,
+     "p90_ms": 259.44
+    }
+   },
+   "mean_of_places_ms": 222.775
   },
   "Drex Max v2.5": {
    "us": {
