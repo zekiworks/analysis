@@ -79,133 +79,272 @@
    }
   }
  },
- "later": {
-  "model": "GLiDE v1.3",
-  "date": "2026-12-28",
-  "runs": {
-   "glide-1d": {
-    "place": "Iowa",
-    "began_utc": 1798451040.099,
-    "ended_utc": 1798451114.46,
-    "machine": {
-     "location": "centralus",
-     "zone": "",
-     "vmSize": "Standard_D2ds_v5"
+ "later": [
+  {
+   "models": [
+    "GLiDE v1.3"
+   ],
+   "date": "2026-12-28",
+   "runs": {
+    "glide-1d": {
+     "place": "Iowa",
+     "began_utc": 1798451040.099,
+     "ended_utc": 1798451114.46,
+     "machine": {
+      "location": "centralus",
+      "zone": "",
+      "vmSize": "Standard_D2ds_v5"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 13.2,
+      "api.fastino.ai": 23.1,
+      "api.typesafe.ai": 6.4,
+      "api.liquid.ai": 14.7,
+      "console.nace.ai": 18.5,
+      "api.subq.ai": 9.8,
+      "inference.baseten.co": 28.2,
+      "inference.celeris.ai": 17.3
+     }
     },
-    "connect_ms": {
-     "generativelanguage.googleapis.com": 13.2,
-     "api.fastino.ai": 23.1,
-     "api.typesafe.ai": 6.4,
-     "api.liquid.ai": 14.7,
-     "console.nace.ai": 18.5,
-     "api.subq.ai": 9.8,
-     "inference.baseten.co": 28.2,
-     "inference.celeris.ai": 17.3
+    "glide-1c": {
+     "place": "Virginia",
+     "began_utc": 1798450944.654,
+     "ended_utc": 1798451025.812,
+     "machine": {
+      "location": "eastus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v5"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 1.8,
+      "api.fastino.ai": 1.9,
+      "api.typesafe.ai": 1.6,
+      "api.liquid.ai": 1.7,
+      "console.nace.ai": 3.6,
+      "api.subq.ai": 2.1,
+      "inference.baseten.co": 2.0,
+      "inference.celeris.ai": 30.7
+     }
+    },
+    "glide-3a": {
+     "place": "Virginia",
+     "began_utc": 1798451215.077,
+     "ended_utc": 1798451298.565,
+     "machine": {
+      "location": "eastus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v5"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.5,
+      "api.fastino.ai": 1.9,
+      "api.typesafe.ai": 1.7,
+      "api.liquid.ai": 2.0,
+      "console.nace.ai": 3.7,
+      "api.subq.ai": 2.1,
+      "inference.baseten.co": 2.3,
+      "inference.celeris.ai": 32.5
+     }
+    },
+    "glide-ours": {
+     "place": "Zurich",
+     "began_utc": 1798450603.997,
+     "ended_utc": 1798450700.686,
+     "machine": "our own",
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.4,
+      "api.fastino.ai": 1.9,
+      "api.typesafe.ai": 1.7,
+      "api.liquid.ai": 3.2,
+      "console.nace.ai": 8.8,
+      "api.subq.ai": 2.0,
+      "inference.baseten.co": 2.4,
+      "inference.celeris.ai": 117.3
+     }
     }
    },
-   "glide-1c": {
-    "place": "Virginia",
-    "began_utc": 1798450944.654,
-    "ended_utc": 1798451025.812,
-    "machine": {
-     "location": "eastus",
-     "zone": "",
-     "vmSize": "Standard_D2ads_v5"
+   "beside_median_ms_first_and_second_day": {
+    "Liquid d1.3": {
+     "Iowa": [
+      133.66500000000002,
+      135.97500000000002
+     ],
+     "Virginia": [
+      103.815,
+      103.1
+     ],
+     "Zurich": [
+      194.32999999999998,
+      194.79500000000002
+     ]
     },
-    "connect_ms": {
-     "generativelanguage.googleapis.com": 1.8,
-     "api.fastino.ai": 1.9,
-     "api.typesafe.ai": 1.6,
-     "api.liquid.ai": 1.7,
-     "console.nace.ai": 3.6,
-     "api.subq.ai": 2.1,
-     "inference.baseten.co": 2.0,
-     "inference.celeris.ai": 30.7
+    "Celeris-1.1 Decision": {
+     "Iowa": [
+      40.7,
+      40.355000000000004
+     ],
+     "Virginia": [
+      59.18,
+      59.22
+     ],
+     "Zurich": [
+      142.225,
+      141.85
+     ]
+    },
+    "Jev 1.16": {
+     "Iowa": [
+      82.845,
+      87.30000000000001
+     ],
+     "Virginia": [
+      55.2,
+      55.7
+     ],
+     "Zurich": [
+      153.37,
+      151.75
+     ]
     }
    },
-   "glide-3a": {
-    "place": "Virginia",
-    "began_utc": 1798451215.077,
-    "ended_utc": 1798451298.565,
-    "machine": {
-     "location": "eastus",
-     "zone": "",
-     "vmSize": "Standard_D2ads_v5"
-    },
-    "connect_ms": {
-     "generativelanguage.googleapis.com": 2.5,
-     "api.fastino.ai": 1.9,
-     "api.typesafe.ai": 1.7,
-     "api.liquid.ai": 2.0,
-     "console.nace.ai": 3.7,
-     "api.subq.ai": 2.1,
-     "inference.baseten.co": 2.3,
-     "inference.celeris.ai": 32.5
-    }
-   },
-   "glide-ours": {
-    "place": "Zurich",
-    "began_utc": 1798450603.997,
-    "ended_utc": 1798450700.686,
-    "machine": "our own",
-    "connect_ms": {
-     "generativelanguage.googleapis.com": 2.4,
-     "api.fastino.ai": 1.9,
-     "api.typesafe.ai": 1.7,
-     "api.liquid.ai": 3.2,
-     "console.nace.ai": 8.8,
-     "api.subq.ai": 2.0,
-     "inference.baseten.co": 2.4,
-     "inference.celeris.ai": 117.3
-    }
+   "same_answers_as_our_own_copy": {
+    "GLiDE v1.3": 93
    }
   },
-  "beside_median_ms_first_and_second_day": {
-   "Liquid d1.3": {
-    "Iowa": [
-     133.66500000000002,
-     135.97500000000002
-    ],
-    "Virginia": [
-     103.815,
-     103.1
-    ],
-    "Zurich": [
-     194.32999999999998,
-     194.79500000000002
-    ]
+  {
+   "models": [
+    "Microsoft-Decision-1.1",
+    "GPT-6 Luna",
+    "Solon 1.0"
+   ],
+   "date": "2026-12-28",
+   "runs": {
+    "three-1b": {
+     "place": "Iowa",
+     "began_utc": 1798453648.269,
+     "ended_utc": 1798453716.666,
+     "machine": {
+      "location": "centralus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v7"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 11.6,
+      "api.fastino.ai": 11.4,
+      "api.typesafe.ai": 6.2,
+      "api.liquid.ai": 14.8,
+      "console.nace.ai": 20.0,
+      "api.subq.ai": 9.5,
+      "inference.baseten.co": 14.5,
+      "inference.celeris.ai": 16.9,
+      "api.perplexity.ai": 6.6,
+      "openrouter.ai": 6.2,
+      "api.openai.com": 5.9,
+      "api.sciforium.com": 24.3
+     }
+    },
+    "three-2c": {
+     "place": "Virginia",
+     "began_utc": 1798453872.059,
+     "ended_utc": 1798453932.843,
+     "machine": {
+      "location": "eastus2",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v5"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 5.6,
+      "api.fastino.ai": 5.7,
+      "api.typesafe.ai": 5.2,
+      "api.liquid.ai": 5.8,
+      "console.nace.ai": 7.0,
+      "api.subq.ai": 5.0,
+      "inference.baseten.co": 5.8,
+      "inference.celeris.ai": 34.7,
+      "api.perplexity.ai": 5.5,
+      "openrouter.ai": 5.4,
+      "api.openai.com": 5.5,
+      "api.sciforium.com": 6.0
+     }
+    },
+    "three-3a": {
+     "place": "Virginia",
+     "began_utc": 1798453989.314,
+     "ended_utc": 1798454048.168,
+     "machine": {
+      "location": "eastus",
+      "zone": "",
+      "vmSize": "Standard_D2ads_v5"
+     },
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.5,
+      "api.fastino.ai": 2.1,
+      "api.typesafe.ai": 2.3,
+      "api.liquid.ai": 2.2,
+      "console.nace.ai": 3.5,
+      "api.subq.ai": 1.7,
+      "inference.baseten.co": 2.3,
+      "inference.celeris.ai": 32.2,
+      "api.perplexity.ai": 1.6,
+      "openrouter.ai": 1.9,
+      "api.openai.com": 2.4,
+      "api.sciforium.com": 1.9
+     }
+    },
+    "three-ours": {
+     "place": "Zurich",
+     "began_utc": 1798453622.345,
+     "ended_utc": 1798453730.287,
+     "machine": "our own",
+     "connect_ms": {
+      "generativelanguage.googleapis.com": 2.4,
+      "api.fastino.ai": 1.4,
+      "api.typesafe.ai": 1.8,
+      "api.liquid.ai": 2.4,
+      "console.nace.ai": 2.0,
+      "api.subq.ai": 1.6,
+      "inference.baseten.co": 1.8,
+      "inference.celeris.ai": 118.4,
+      "api.perplexity.ai": 1.8,
+      "openrouter.ai": 1.9,
+      "api.openai.com": 1.9,
+      "api.sciforium.com": 87.0
+     }
+    }
    },
-   "Celeris-1.1 Decision": {
-    "Iowa": [
-     40.7,
-     40.355000000000004
-    ],
-    "Virginia": [
-     59.18,
-     59.22
-    ],
-    "Zurich": [
-     142.225,
-     141.85
-    ]
+   "beside_median_ms_first_and_second_day": {
+    "Jev 1.16": {
+     "Iowa": [
+      82.845,
+      85.975
+     ],
+     "Virginia": [
+      55.2,
+      56.41
+     ],
+     "Zurich": [
+      153.37,
+      148.64999999999998
+     ]
+    },
+    "Celeris-1.1 Decision": {
+     "Iowa": [
+      40.7,
+      39.089999999999996
+     ],
+     "Virginia": [
+      59.18,
+      61.42
+     ],
+     "Zurich": [
+      142.225,
+      140.60500000000002
+     ]
+    }
    },
-   "Jev 1.16": {
-    "Iowa": [
-     82.845,
-     87.30000000000001
-    ],
-    "Virginia": [
-     55.2,
-     55.7
-    ],
-    "Zurich": [
-     153.37,
-     151.75
-    ]
-   }
-  },
-  "same_answer_as_our_own_copy": 93
- },
+   "same_answers_as_our_own_copy": {}
+  }
+ ],
  "models": {
   "Celeris-1.1 Decision": {
    "us": {
@@ -422,6 +561,49 @@
    },
    "mean_of_places_ms": 118.74000000000001
   },
+  "GPT-6 Luna": {
+   "us": {
+    "median_ms": 112.15,
+    "p90_ms": 155.41,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 130.07,
+     "p90_ms": 167.91,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 102.06,
+     "p90_ms": 142.41,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 185.995,
+     "p90_ms": 221.70999999999998,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 130.07,
+     "p90_ms": 167.91
+    },
+    "github-2": {
+     "median_ms": 105.58000000000001,
+     "p90_ms": 145.71
+    },
+    "github-3": {
+     "median_ms": 96.435,
+     "p90_ms": 132.88
+    },
+    "ours": {
+     "median_ms": 185.995,
+     "p90_ms": 221.70999999999998
+    }
+   },
+   "mean_of_places_ms": 116.065
+  },
   "Gemini Decision 2": {
    "us": {
     "median_ms": 118.745,
@@ -507,6 +689,92 @@
     }
    },
    "mean_of_places_ms": 162.90249999999997
+  },
+  "Microsoft-Decision-1.1": {
+   "us": {
+    "median_ms": 169.255,
+    "p90_ms": 189.84,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 173.185,
+     "p90_ms": 191.8,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 168.26,
+     "p90_ms": 189.13,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 272.77,
+     "p90_ms": 296.84,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 173.185,
+     "p90_ms": 191.8
+    },
+    "github-2": {
+     "median_ms": 172.99,
+     "p90_ms": 191.83
+    },
+    "github-3": {
+     "median_ms": 163.76,
+     "p90_ms": 183.47
+    },
+    "ours": {
+     "median_ms": 272.77,
+     "p90_ms": 296.84
+    }
+   },
+   "mean_of_places_ms": 170.7225
+  },
+  "Solon 1.0": {
+   "us": {
+    "median_ms": 178.575,
+    "p90_ms": 210.52,
+    "answers": 300
+   },
+   "places": {
+    "Iowa": {
+     "median_ms": 197.45999999999998,
+     "p90_ms": 220.44,
+     "answers": 100
+    },
+    "Virginia": {
+     "median_ms": 171.44,
+     "p90_ms": 192.58,
+     "answers": 200
+    },
+    "Zurich": {
+     "median_ms": 260.05999999999995,
+     "p90_ms": 286.54,
+     "answers": 100
+    }
+   },
+   "runs": {
+    "github-1": {
+     "median_ms": 197.45999999999998,
+     "p90_ms": 220.44
+    },
+    "github-2": {
+     "median_ms": 172.155,
+     "p90_ms": 195.26
+    },
+    "github-3": {
+     "median_ms": 170.275,
+     "p90_ms": 191.3
+    },
+    "ours": {
+     "median_ms": 260.05999999999995,
+     "p90_ms": 286.54
+    }
+   },
+   "mean_of_places_ms": 184.45
   },
   "Drex Max v2.5": {
    "us": {
