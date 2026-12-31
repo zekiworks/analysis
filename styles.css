@@ -399,3 +399,8 @@ html[data-theme=dark] :is(.noWin,.noWin .value,.noWin .wrongMiles){color:#929196
 .bugTable .tipBtn{margin-left:5px}
 .bugTable th:last-child .tipBtn::after{right:-4px}
 }
+/* Open models from 8B to 15B: the buttons for the two views; the lines under the table start where the table does (Ümit #50037, #50097) */
+.toggleGroup.openViews{width:max-content;max-width:calc(100% - 28px);margin:14px 14px 4px}
+.openViews~.sourceNote{margin-left:14px;margin-right:14px}
+.openViews~.tableScroll .modelCol>.sub{display:block;margin-left:31px}
+@media(max-width:760px){.toggleGroup.openViews{margin:14px 8px 4px}.openViews~.sourceNote{margin-left:8px;margin-right:8px}}
