@@ -362,3 +362,40 @@ html[data-theme=dark] #tipBox{border-color:#666;background:#333337;color:#fff}
 .v3parts :is(th,td):last-child{padding-right:0}
 .noWin,.noWin .value,.noWin .wrongMiles{color:#76757a}
 html[data-theme=dark] :is(.noWin,.noWin .value,.noWin .wrongMiles){color:#929196}
+/* BugBench: two groups, two columns from the same runs (Ümit #48651/#48655/#48710) */
+.bugAbout{margin:0 14px 12px;font-size:13px;line-height:1.5;color:var(--dim)}
+.bugTable .bugGroup th{text-align:left;font:650 13px/1.3 var(--font);letter-spacing:0;text-transform:none;color:var(--ink);padding:14px 10px 7px;border-bottom:1px solid var(--line)}
+.bugTable .bugGroup small{font-weight:400;font-size:12px;color:var(--dim);margin-left:4px}
+.bugEffort{font-weight:400;font-size:.86em;color:var(--dim);white-space:nowrap}
+.bugTable .rowName{white-space:normal}
+.bugTable .tableHead th{vertical-align:top;white-space:normal}
+.bugTable .measure:has(> .wideBar) > .value{flex:0 0 12ch;width:12ch}
+.bugMiles{margin-top:9px}
+.bugTable .bugRow td:nth-child(n+3){vertical-align:top}
+.milesLabel{display:block;font-size:11px;color:var(--dim);margin-bottom:1px}
+.bugMiles .miniBar.wideBar{height:6px}
+.bugTable td>.sub{margin-top:3px}
+.bugTable~.sourceNote{margin:14px}
+@media(max-width:760px){
+.tableScroll.bugTable table{min-width:0;table-layout:fixed;width:100%}
+.bugTable :is(th,td){padding:9px 4px}
+.bugTable .bugGroup th{padding:13px 8px 6px}
+.bugAbout{margin:0 8px 10px}
+.bugTable th.checkCol{width:28px}
+.bugTable .checkCol{padding-left:4px;padding-right:0}
+.bugTable .checkCol input{margin:0}
+.bugTable th.modelCol{width:38%}
+.bugTable .sortHead{white-space:normal}
+.bugTable .rowName,.bugTable .modelLabel{max-width:100%;white-space:normal}
+.bugTable .modelLabel{flex-wrap:nowrap}
+.bugTable .modelText{min-width:0;overflow-wrap:anywhere}
+.bugTable .measure{flex-direction:column;align-items:stretch;gap:6px}
+.bugTable .measure:has(> .wideBar) > .value{flex:none;width:100%}
+.bugTable .measure > .miniBar.wideBar{width:100%;height:8px}
+.bugTable .bugMiles .measure > .miniBar.wideBar{height:5px}
+.bugMiles .measure{gap:4px!important}
+.bugMiles .value{font-size:11.5px;white-space:nowrap}
+.bugTable .sortHead:has(+ .tipBtn){display:inline-block;max-width:calc(100% - 23px);vertical-align:middle}
+.bugTable .tipBtn{margin-left:5px}
+.bugTable th:last-child .tipBtn::after{right:-4px}
+}

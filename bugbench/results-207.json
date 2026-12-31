@@ -1,0 +1,272 @@
+{
+ "title": "BugBench",
+ "about": "Agent Hub is our own open-source app. Each model got the same 207 real bugs from it, with 15 minutes for each bug.",
+ "bugs": 207,
+ "minutes_per_bug": 15,
+ "reasoning_effort": "high",
+ "method": [
+  [
+   "What did the models do?",
+   "Each model got the same 207 English bug reports from Agent Hub, our own open-source app. For each report it started with a separate copy of the project at the revision containing the bug. It could inspect and search files, edit the source and run local commands and tests. The checkout had no outbound network access. All models ran at high reasoning effort. We show the latest version of each model once it has finished all 207 bugs.\nWe corrected 12 of the reports along the way. All models shown here ran the new versions."
+  ],
+  [
+   "What are Frontier and Workhorse models?",
+   "Frontier models cost $4 or more per million input tokens at their maker’s list price. Workhorse models cost less. Higher prices for very long requests don’t count."
+  ],
+  [
+   "What counted as a fix?",
+   "The model had to finish its repair and leave a source change that passed our checks for that bug. A wrong or missing change, a failed check, or an unfinished attempt counted as a miss. A passing patch alone did not earn credit if the model had not finished. Each bug counted once. The score is fixes divided by 207.\nGPT-6.3 Astra and Kimi K3.1 Pro independently reviewed all 102 code changes our checks rejected. They also reviewed the same 60 accepted changes, picked at random, 20 per model. Neither reviewer saw which model wrote each change. Astra also took the test. Kimi did not.\nSome checks were too strict. For example, a check rejected a fix because a notice disappeared after four seconds instead of three, even though the bug report set no time limit. Other checks let faulty fixes pass.\nWe corrected 18 checks. Each still caught the original bug and passed with the original fix. We reran each corrected check on every model’s saved changes for that bug, keeping the original deadlines. Nobody added points by hand. For 56 of the 162 submissions, the reviewers disagreed or the evidence was unclear. We made no further changes on that basis.\nThe old checks wrongly rejected 6 working fixes from Claude Opus 5.6, 7 from GPT-6.3 Astra and 11 from GPT-6.2 Sol. One of Opus’s 6 missed the 15-minute deadline. The other 5 counted, as did all 7 from Astra and all 11 from Sol. The corrected checks also caught two faulty fixes that had previously passed, one from Opus and one from Astra."
+  ],
+  [
+   "Could a model have seen the original fixes?",
+   "None of these fixes existed by the training cutoffs that the makers report. The project’s public repository was created on 11 November 2026, and all 207 original fixes were committed between 11 and 30 November. Each model’s copy held no project history, so it could not look up a later commit either."
+  ],
+  [
+   "Did the models know how much time they had?",
+   "Models were not told the time budget in the task. The runner enforced the limit externally. We found no countdown in the initial request; we did not verify every later tool message."
+  ],
+  [
+   "Who wrote the original fixes and the checks?",
+   "Agents committed the original fixes: 182 in Claude Opus 5.5 sessions, 23 in GPT-5.6 Sol sessions, one in Kimi Code (kimi-for-coding) and one in Codex (GPT version unknown). These are commit sessions, not necessarily sole authors. GPT-5.6 Sol is distinct from GPT-6.2 Sol here.\nClaude Opus 5.5 wrote 156 revised checks. GPT-6.3 Astra adjusted two UI selectors. Of the other 51, nine use the exact tests from the fix commits (eight Opus 5.5 sessions, one GPT-5.6 Sol). The full test text for 24 more matches Claude Sonnet 5.5 drafts and one matches Claude Opus 5.5. We couldn’t verify the final writers of 17.\nAfter the blind review, GPT-6.3 Astra wrote the 18 corrected checks. The agent that maintains Agent Hub reviewed and approved them before we reran them. Astra took this test too.\nBefore these corrections, at least 189 of the 207 checks came from Claude models, most of them from Claude Opus 5.5. Opus 5.5 took this test too. Before the blind review of the checks, it fixed 120 of the 207 bugs within 15 minutes, the fewest of the first four big models, and GPT-6.3 Astra fixed the most, 177. Opus 5.5 isn’t in the table because there’s a newer version, not because of its score. The checks are still not independent of the Claude family, and the 18 corrected ones are not independent of GPT-6.3 Astra."
+  ],
+  [
+   "Why are there two columns?",
+   "Each attempt had 15 minutes. The five-minute column is our result. It counts only successful attempts with a recorded finish time of 300 seconds or less. We used the final submission time, not the time of the first promising edit. These are two views of the same runs, not separate five-minute trials.\nWith the clock actually stopped at five minutes, Claude Opus 5.6 fixed 132 of the 207 bugs and GPT-6.3 Astra fixed 115, graded with the same corrected checks. That gap is within the margin of error. These separate runs are not used in either column."
+  ],
+  [
+   "How should I compare the results?",
+   "Compare letters within one group and one column only. We compared the models of each group on the same bugs using two-sided exact McNemar tests and applied the Holm correction across all model pairs of the group in each column at 5%. If two models share a letter, the gap is within the margin of error. One model alone has no pair to compare, so it has no letter. The 15-minute results provide context, not a second ranking. These results measure repairs in one project, not the separate 116-question Decision test that asks which line contains a bug.\nAfter five minutes, both Frontier models were clearly ahead of GPT-6.2 Sol. After 15 minutes, both gaps were within the margin of error. These tests are in the download. They change no letter."
+  ],
+  [
+   "How is Mileage worked out?",
+   "Mileage is the number of bugs a model fixes for one dollar at its maker’s regular list price. The cost covers all 207 attempts, including the failed ones. Tokens read from or written to the cache count at their own prices. To win, a model has to fix more than half of the bugs, so at least 104. Mileage never changes a score. The small number below it is how many bugs stayed unfixed for one dollar. Colors show the maker.\nSome replies were still being written when the five minutes were up: 20 for Claude Opus 5.6, 47 for GPT-6.3 Astra and 90 for GPT-6.2 Sol. The logs price only whole replies, so the five-minute column counts these in full. Without them, Mileage would be a little higher: 0.750 instead of 0.744 for Claude Opus 5.6, 0.782 instead of 0.770 for GPT-6.3 Astra and 1.747 instead of 1.681 for GPT-6.2 Sol.\nTwo of GPT-6.2 Sol’s requests ended in an error without recording their usage, so they are missing from its cost. We ran the test on subscriptions. These prices are what the same tokens cost at list price, not what we paid.\nA lead only wins if it is bigger than the margin of error. GPT-6.3 Astra fixed 3.5% more bugs per dollar than Claude Opus 5.6 after five minutes (95% interval −10.3% to +19.3%), so Mileage has no winner in that column. After 15 minutes it fixed 8.3% more (+0.2% to +17.2%). That is just outside the margin of error, so GPT-6.3 Astra wins among the Frontier models there. A group with only one model has no winner."
+  ]
+ ],
+ "groups": {
+  "Frontier": [
+   "Claude Opus 5.6",
+   "GPT-6.3 Astra"
+  ],
+  "Workhorse": [
+   "GPT-6.2 Sol"
+  ]
+ },
+ "views": {
+  "within_5_min": {
+   "results": [
+    {
+     "model": "Claude Opus 5.6",
+     "group": "Frontier",
+     "fixes": 126,
+     "percent": 60.9,
+     "letter": "A",
+     "mileage": {
+      "usd_all_207_attempts": [
+       168.04,
+       169.27
+      ],
+      "fixed_per_usd": [
+       0.74438597,
+       0.74983523
+      ],
+      "unfixed_per_usd": [
+       0.47853384,
+       0.48203693
+      ],
+      "can_win": true
+     }
+    },
+    {
+     "model": "GPT-6.3 Astra",
+     "group": "Frontier",
+     "fixes": 124,
+     "percent": 59.9,
+     "letter": "A",
+     "mileage": {
+      "usd_all_207_attempts": [
+       158.52,
+       160.95
+      ],
+      "fixed_per_usd": [
+       0.77043367,
+       0.78223547
+      ],
+      "unfixed_per_usd": [
+       0.51569351,
+       0.52359309
+      ],
+      "can_win": true
+     }
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "group": "Workhorse",
+     "fixes": 86,
+     "percent": 41.5,
+     "letter": null,
+     "mileage": {
+      "usd_all_207_attempts": [
+       49.21,
+       51.16
+      ],
+      "fixed_per_usd": [
+       1.68088096,
+       1.74749711
+      ],
+      "unfixed_per_usd": [
+       2.36496041,
+       2.45868779
+      ],
+      "can_win": false
+     }
+    }
+   ],
+   "comparisons_within_groups": [
+    {
+     "first": "Claude Opus 5.6",
+     "second": "GPT-6.3 Astra",
+     "first_only": 36,
+     "second_only": 34,
+     "exact_p": 0.9049745264594623,
+     "holm_p": 0.9049745264594623
+    }
+   ],
+   "comparisons_between_groups_no_letters": [
+    {
+     "first": "Claude Opus 5.6",
+     "second": "GPT-6.2 Sol",
+     "first_only": 57,
+     "second_only": 17,
+     "exact_p": 3.3971668169915196e-06,
+     "holm_p": 3.761924312858803e-06
+    },
+    {
+     "first": "GPT-6.3 Astra",
+     "second": "GPT-6.2 Sol",
+     "first_only": 51,
+     "second_only": 13,
+     "exact_p": 1.8809621564294015e-06,
+     "holm_p": 3.761924312858803e-06
+    }
+   ],
+   "mileage_gap_frontier": {
+    "first": "GPT-6.3 Astra",
+    "second": "Claude Opus 5.6",
+    "lead_percent": 3.5,
+    "interval_95_percent": [
+     -10.3,
+     19.3
+    ],
+    "winner": null
+   }
+  },
+  "within_15_min": {
+   "results": [
+    {
+     "model": "Claude Opus 5.6",
+     "group": "Frontier",
+     "fixes": 178,
+     "percent": 86.0,
+     "letter": "A",
+     "mileage": {
+      "usd_all_207_attempts": [
+       186.21,
+       186.21
+      ],
+      "fixed_per_usd": [
+       0.95593528,
+       0.95593528
+      ],
+      "unfixed_per_usd": [
+       0.15574226,
+       0.15574226
+      ],
+      "can_win": true
+     }
+    },
+    {
+     "model": "GPT-6.3 Astra",
+     "group": "Frontier",
+     "fixes": 183,
+     "percent": 88.4,
+     "letter": "A",
+     "mileage": {
+      "usd_all_207_attempts": [
+       176.68,
+       176.68
+      ],
+      "fixed_per_usd": [
+       1.0357488,
+       1.0357488
+      ],
+      "unfixed_per_usd": [
+       0.13583591,
+       0.13583591
+      ],
+      "can_win": true
+     }
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "group": "Workhorse",
+     "fixes": 179,
+     "percent": 86.5,
+     "letter": null,
+     "mileage": {
+      "usd_all_207_attempts": [
+       62.96,
+       62.96
+      ],
+      "fixed_per_usd": [
+       2.8432541,
+       2.8432541
+      ],
+      "unfixed_per_usd": [
+       0.44475483,
+       0.44475483
+      ],
+      "can_win": true
+     }
+    }
+   ],
+   "comparisons_within_groups": [
+    {
+     "first": "Claude Opus 5.6",
+     "second": "GPT-6.3 Astra",
+     "first_only": 12,
+     "second_only": 17,
+     "exact_p": 0.45825831964612007,
+     "holm_p": 0.45825831964612007
+    }
+   ],
+   "comparisons_between_groups_no_letters": [
+    {
+     "first": "Claude Opus 5.6",
+     "second": "GPT-6.2 Sol",
+     "first_only": 18,
+     "second_only": 19,
+     "exact_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "first": "GPT-6.3 Astra",
+     "second": "GPT-6.2 Sol",
+     "first_only": 18,
+     "second_only": 14,
+     "exact_p": 0.5966148958541453,
+     "holm_p": 1.0
+    }
+   ],
+   "mileage_gap_frontier": {
+    "first": "GPT-6.3 Astra",
+    "second": "Claude Opus 5.6",
+    "lead_percent": 8.35,
+    "interval_95_percent": [
+     0.2,
+     17.2
+    ],
+    "winner": "GPT-6.3 Astra"
+   }
+  }
+ }
+}
