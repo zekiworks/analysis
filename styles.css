@@ -404,3 +404,10 @@ html[data-theme=dark] :is(.noWin,.noWin .value,.noWin .wrongMiles){color:#929196
 .openViews~.sourceNote{margin-left:14px;margin-right:14px}
 .openViews~.tableScroll .modelCol>.sub{display:block;margin-left:31px}
 @media(max-width:760px){.toggleGroup.openViews{margin:14px 8px 4px}.openViews~.sourceNote{margin-left:8px;margin-right:8px}}
+/* latency from 15 places: the menu above the list, and a column for the way to the first server */
+.placePick{display:flex;align-items:center;gap:8px;margin:0 14px 12px;font-size:12px;color:var(--dim)}
+.placePick span{flex:none}
+.placePick select{font-size:13px;min-width:0;max-width:100%;flex:0 1 300px;height:34px;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--ink);padding:0 8px}
+.placeTable+.sourceNote,.placeTable~.sourceNote{margin:14px}
+.placeTable .usageCell.noWin strong{color:inherit}
+@media(max-width:760px){.placePick{margin:0 8px 10px}.resourceTable.placeTable th:nth-child(2){width:36%}.resourceTable.placeTable th:nth-child(3){width:17%}.resourceTable.placeTable th:nth-child(4){width:23%}.placeTable .plainHead{display:inline-block;max-width:calc(100% - 23px);white-space:normal;vertical-align:middle}.placeTable .plainHead+.tipBtn{margin-left:5px}.placeTable .usageCell strong{font-size:13px}.placeTable~.sourceNote{margin:12px 8px}}

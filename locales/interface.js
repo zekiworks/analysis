@@ -14,6 +14,8 @@ const HildeI18n=(()=>{
   }
   return text;
  }
+ // The decision models' edition V3.1 got a new name on 2 January 2027; links and data keep V3.1. A word joiner behind it keeps the old name
+ const edition=text=>text&&text.replace(/(?<![-\w\/])V3\.1\b(?!\u2060|\.json)/gi,'2027 V1');
  const originals=new WeakMap();
  const attributes=new WeakMap();
  const skip='script,style,textarea,svg,datalist,[data-verbatim],.modelText,.initials,[data-ui]';
@@ -42,7 +44,7 @@ const HildeI18n=(()=>{
    if(!n.textContent.trim()||n.parentElement?.closest(skip))continue;
    const prev=originals.get(n);
    const input=prev&&n.data===prev.output?prev.input:n.data;
-   const output=tr?translate(input):rename(input);
+   const output=edition(tr?translate(input):rename(input));
    if(n.data!==output)n.data=output;
    originals.set(n,{input,output});
   }
@@ -52,12 +54,12 @@ const HildeI18n=(()=>{
    for(const key of ['aria-label','placeholder','title']){
     const current=el.getAttribute(key);if(!current)continue;
     const input=prev[key]&&prev[key].output===current?prev[key].input:current;
-    const output=tr?translate(input):rename(input);
+    const output=edition(tr?translate(input):rename(input));
     if(current!==output)el.setAttribute(key,output);
     prev[key]={input,output};
    }
    attributes.set(el,prev);
   }
  }
- return {translate,localize};
+ return {translate:text=>edition(translate(text)),localize};
 })();
